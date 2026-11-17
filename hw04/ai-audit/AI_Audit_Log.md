@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T15:02:39+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T15:16:31+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -44,7 +44,10 @@ Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên 
 | [32](#interaction-32) | 2026-11-17T14:50:00+07:00 | Claude Code (claude-opus-5-5) | Triển khai phần skill này cho tui để tui áp dụng vào FR-19 | xong |
 | [33](#interaction-33) | 2026-11-17T15:00:59+07:00 | Claude Code (claude-opus-5-5) | Bạn chạy xong chưa | xong |
 | [34](#interaction-34) | 2026-11-17T15:01:05+07:00 | Claude Code | <task-notification> <task-id>bwr6labwv</task-id> <tool-use-id>toolu_015UdzuvdiWN… | đang chờ |
-| [35](#interaction-35) | 2026-11-17T15:02:39+07:00 | Claude Code | Commit | đang chờ |
+| [35](#interaction-35) | 2026-11-17T15:02:39+07:00 | Claude Code (claude-opus-5-5) | Commit | xong |
+| [36](#interaction-36) | 2026-11-17T15:03:05+07:00 | Claude Code (claude-opus-5-5) | Bắt đầu FR-19 | xong |
+| [37](#interaction-37) | 2026-11-17T15:07:38+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
+| [38](#interaction-38) | 2026-11-17T15:16:31+07:00 | Claude Code | Commit FR-19 | đang chờ |
 
 ---
 
@@ -2201,14 +2204,214 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 <a id="interaction-35"></a>
 ## Interaction 35
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-11-17T15:02:39+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T15:02:52+07:00
 - **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
 
 ### Prompt
 
 ```text
 Commit
+```
+
+### Output của AI
+
+```text
+Đã commit thành 2 commit trên nhánh `HW4_THMTHANG`:
+
+- **`bfb4a41` feat(hw04):** skill `playwright-feature-automation`, bản chép trong `hw04/skills/` (kèm `ai-audit-log` và README), và AI audit log.
+- **`41e7403` test(hw04):** sửa TC-FR05-03 chạy chậm (lỗi do skill phát hiện), thêm `hw02Result` vào `fr05.json` và `fr07.json`, cập nhật file review FR-05.
+
+Giờ có **4/8 commit** sửa file `.spec`. Thư mục `reports/` vẫn cố ý để ngoài git.
+
+Khi sẵn sàng quay video demo skill, bạn bật ghi màn hình, chạy `whoami` và `hostname` trong terminal, rồi gõ **"Bắt đầu FR-19"**.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+1. `Bash: Commit skill and FR-05 fix`
+2. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-36"></a>
+## Interaction 36
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T15:03:05+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T15:07:16+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bắt đầu FR-19
+```
+
+### Output của AI
+
+```text
+Mình làm FR-19 theo skill `playwright-feature-automation`. Bước 1: đọc lại hướng dẫn của skill và các mẫu lỗi cần tránh.
+
+Bước 1 (tiếp): đọc mã nguồn trang Admin, các API admin và danh sách Issue của FR-19.
+
+Mình đã đủ thông tin. Giờ chép ảnh bằng chứng của HW02 rồi viết thiết kế FR-19 theo template của skill.
+
+Xong Bước 1 và Bước 2 của skill. Bản thiết kế: [hw04/design/FR-19_test_design.md](hw04/design/FR-19_test_design.md). Chưa sinh dữ liệu JSON hay script, mình dừng ở đây chờ bạn duyệt đúng như quy trình của skill.
+
+**Bước 1: Đọc và khảo sát**
+- Đã đọc đủ 19 case FR-19 của HW02 (12 PASS / 7 FAIL, Issue #11–#15), đặc tả FR-12/FR-19/FR-21/SEC, và mã nguồn trang Admin cùng backend.
+- **Dò SUT thật** bằng một spec tạm (đã xóa sau khi dùng). Mọi kết quả khớp HW02:
+  - User thường gọi API admin vẫn nhận 200 kèm danh sách.
+  - Xóa ID 999999 trả 200 "User deleted".
+  - Khi DB chặn xóa, API vẫn trả 200 trong khi user còn nguyên.
+  - Khi DB lỗi lúc đọc, trang Admin trắng hoàn toàn.
+  - Nút Xóa màu đỏ; trang có đúng 1 `<h1>`; còn nhãn tiếng Anh "Dashboard", "Role".
+
+**Bước 2: Thiết kế (tổng 22 case)**
+- Chép đầy đủ phần HW02 và ảnh bằng chứng sang `evidence-hw02/`.
+- **3 case mới:**
+  - **TC-FR19-13:** xóa user, tải lại trang, user đó không đăng nhập được nữa. Đây là kiểm thử chuyển trạng thái mà HW02 đã đề xuất.
+  - **TC-FR19-14:** đưa token của user thường vào trang Admin thì không được vào. Căn cứ là FR-12.
+  - **TC-FR19-15:** bấm Xóa trên chính dòng của Admin. HW02 chỉ thử việc này qua API.
+- **Dự đoán:** 13 pass / 9 fail.
+
+**Skill đã định hướng thiết kế ngay từ đầu**, xem bảng ở mục 6 của thiết kế:
+- **Chờ trang render (P3):** tab "Người dùng" không đổi URL, nên script chờ tiêu đề trang và dòng của Admin hiện ra.
+- **Neo trước khi kiểm tra "đã biến mất" (P2):** chờ xong request xóa và request tải lại danh sách, rồi đọc thẳng DB làm oracle độc lập.
+- **Đọc một lần (P1):** các mục kiểm tra giao diện chỉ đọc một lần, không retry.
+- **Không dùng chung dữ liệu (P10):** fixture có hàm khôi phục; không bao giờ đăng nhập sai mật khẩu, vì mỗi lần sai SUT tăng bộ đếm và có thể khóa tài khoản.
+- **Trang Admin không có thẻ `<main>`:** đây là điểm mới so với FR-05 và FR-07, nên locator được neo vào tiêu đề "Quản lý Người dùng" và bảng bên dưới.
+
+**Quyết định quan trọng nhất, nên duyệt kỹ:** TC-FR19-11 và TC-FR19-12 dùng **lỗi DB thật** (tạm đổi tên bảng users, và một trigger chặn lệnh xóa) thay vì mock bằng `page.route`. Mock trả 500 sẽ làm trang Admin hiện alert báo lỗi, khiến test pass và che mất đúng bug mà HW02 đã tìm ra: backend báo thành công dù thực tế thất bại.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (13)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\SKILL.md`
+3. `Bash: Read FR-19 section of HW02 report`
+4. `Bash: Read admin backend routes and FR-19 issue links`
+5. `Bash: Map FR-19 issues and scan admin FE code`
+6. `Bash: Read admin FE data loading, login, users tab`
+7. `Bash: Read login logic, users schema and seed`
+8. `Bash: Add users DB fixtures and probe FR-19 behaviors`
+9. `Bash: Read FR-12, FR-19, SEC and admin API spec`
+10. `Bash: Copy FR-19 HW02 evidence images`
+11. `mcp__ccd_turn__update_plan`
+12. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-19_test_design.md`
+13. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-37"></a>
+## Interaction 37
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T15:07:38+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T15:15:48+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Duyệt, sinh script
+```
+
+### Output của AI
+
+```text
+Bắt đầu Bước 3 của skill. Trước khi sinh script, mình mở lại bảng rà soát trong `pitfalls.md` để đối chiếu.
+
+FR-19 đã chạy xong theo đủ 5 bước của skill. **Cả 3 trình duyệt đều cho 13 pass / 9 fail**, giống nhau hoàn toàn, khớp với HW02 và đúng con số dự đoán trong thiết kế. Chưa commit.
+
+| Trình duyệt | Run at (ISO 8601) | Pass | Fail | Thời gian |
+|---|---|---|---|---|
+| Chromium | 2026-11-17T08:11:41.965Z | 13 | 9 | 38 s |
+| Firefox | 2026-11-17T08:12:28.500Z | 13 | 9 | 87 s |
+| WebKit | 2026-11-17T08:13:57.535Z | 13 | 9 | 34 s |
+
+- **19 case của HW02:** cùng kết luận (12 PASS / 7 FAIL) và cùng lý do fail với lúc bạn chạy tay.
+- **3 case mới:**
+  - TC-FR19-13 (xóa user, tải lại trang, user đó không đăng nhập được nữa): **pass**.
+  - TC-FR19-14 (đưa token của user thường vào trang Admin): **fail**, biểu hiện ở giao diện của Issue #13.
+  - TC-FR19-15 (bấm Xóa trên chính dòng Admin): **fail**, biểu hiện ở giao diện của Issue #12.
+- **Không có bug mới cần tạo Issue.**
+
+## Skill có tác dụng thật
+Đây là số liệu để đưa vào video và AI Critique:
+
+| Tính năng | Có skill? | Lỗi AI phải sửa | Lỗi làm sai kết luận pass/fail của case |
+|---|---|---|---|
+| FR-05 | Không | 6 | 3 |
+| FR-07 | Không | 4 | 3 |
+| **FR-19** | **Có** | **2** | **0** |
+
+7 mẫu lỗi đã biết được chặn ngay từ bản nháp:
+- **Đọc một lần:** dữ liệu tĩnh không dùng soft assertion có retry. Case 1.000 user chỉ chạy 2–9 s.
+- **Neo trước khi kiểm tra phủ định:** chờ request xóa và lượt tải lại danh sách, rồi đọc thẳng DB.
+- **Chờ SPA render:** đợi tiêu đề trang và dòng của Admin hiện ra.
+- Không lỗi cache trên Firefox, không lỗi strict mode trên WebKit, và fixture luôn được khôi phục.
+
+## 2 lỗi mới trong bản AI sinh, đã sửa và thêm vào skill
+1. **P11, tab order fail sai:** script so tọa độ pixel, nhưng nút Xóa cao hơn checkbox cùng dòng nên bị hiểu nhầm là "đi lên trên". Sửa: so theo chỉ số dòng/ô của bảng.
+2. **P12, kiểm tra "UI không vỡ" pass sai:** heading được kiểm tra ở khung hình đầu tiên, trước khi dữ liệu lỗi làm trang trắng. Sửa: chờ tải xong rồi mới đọc.
+
+Cả hai lỗi không làm đổi kết luận của case, nên `summarize.mjs` không gắn cờ. Mình phát hiện được nhờ so **từng lý do fail** với cột Actual Output của HW02. Bước này đã được thêm vào `SKILL.md`, tức skill tiếp tục học sau mỗi tính năng.
+
+## File
+- Thiết kế: [FR-19_test_design.md](hw04/design/FR-19_test_design.md)
+- Review: [FR-19_ai_review.md](hw04/review/FR-19_ai_review.md)
+- Script và dữ liệu: [fr19-admin-users.spec.ts](hw04/automation/tests/fr19-admin-users.spec.ts), [AdminUsersPage.ts](hw04/automation/pages/AdminUsersPage.ts), [fr19.json](hw04/automation/data/fr19.json)
+- Fixture lỗi DB thật trong [db.ts](hw04/automation/utils/db.ts)
+- Bản nháp AI sinh: `review/ai-draft-fr19/`
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (22)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+3. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\data\fr19.json`
+4. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\AdminUsersPage.ts`
+5. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr19-admin-users.spec.ts`
+6. `Bash: Typecheck and snapshot FR-19 AI draft`
+7. `mcp__ccd_turn__update_plan`
+8. `Bash: Run FR-19 on Chromium and summarize with skill script`
+9. `Bash: Summarize FR-19 Chromium results`
+10. `Bash: Show error details for TC-FR19-01 and 11`
+11. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr19-admin-users.spec.ts`
+12. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr19-admin-users.spec.ts`
+13. `Bash: Rerun FR-19 Chromium after fixes`
+14. `mcp__ccd_turn__update_plan`
+15. `Bash: Run FR-19 on Firefox and WebKit and summarize`
+16. `mcp__ccd_turn__update_plan`
+17. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-19_ai_review.md`
+18. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+19. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+20. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\SKILL.md`
+21. `Bash: Renumber skill steps, update counts, resync copy`
+22. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-38"></a>
+## Interaction 38
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T15:16:31+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Commit FR-19
 ```
 
 ### Output của AI
