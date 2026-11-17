@@ -192,7 +192,8 @@
       "account": "admin",
       "item": { "id": 101, "name": "A", "price": 10000, "quantity": 1 },
       "times": 2,
-      "expected": { "lines": 1, "quantity": 2 }
+      "expected": { "lines": 1, "quantity": 2 },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/48"
     }
   ]
 }

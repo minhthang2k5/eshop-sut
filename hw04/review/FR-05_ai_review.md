@@ -39,11 +39,11 @@
 | TC-FR05-03 | Không có empty state; từ khóa bị render thành `<b>` | Lỗi SUT | #1 |
 | BVA-FR05-04, BVA-FR05-08 | Không có empty state | Lỗi SUT | #1 |
 | TC-FR05-08 | Không có empty state (0 thẻ, đúng) | Lỗi SUT | #1 (cùng lỗi empty state) |
-| TC-FR05-10 | `%` trả về cả 5 sản phẩm | Lỗi SUT (exploratory) | **Mới**, cần tạo Issue |
+| TC-FR05-10 | `%` trả về cả 5 sản phẩm | Lỗi SUT (exploratory) | #47 (mới, HW04) |
 | TC-FR05-04, TC-FR05-05, BVA-FR05-01 | Không yêu cầu nhập từ khóa; vẫn gửi request rỗng | Kỳ vọng exploratory | #2 |
 | TC-FR05-06 | Không có thông báo khi API lỗi | Kỳ vọng exploratory | #3 |
 | TC-FR05-07 | Thẻ thiếu ảnh không có `src` / placeholder | Kỳ vọng exploratory | #5 |
-| TC-FR05-09 | HTTP 500, lộ "Database Error"/SQLite | Lỗi SUT (exploratory) | **Mới**, cần tạo Issue (trùng hiện tượng BUG-02 của HW03) |
+| TC-FR05-09 | HTTP 500, lộ "Database Error"/SQLite | Lỗi SUT (exploratory) | #22 (BUG-02 của HW03, đã thêm comment bằng chứng automation) |
 | BVA-FR05-05, BVA-FR05-06 | `alt=""`, giá `1.000 VND` | Lỗi SUT | #4 |
 
 ## 3. Điểm còn yếu, chưa sửa (sinh viên cân nhắc)

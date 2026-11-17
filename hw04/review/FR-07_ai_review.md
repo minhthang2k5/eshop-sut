@@ -39,7 +39,7 @@ Ba case pass: TC-FR07-08 (giống PASS duy nhất của HW02), TC-FR07-09 và TC
 | BVA-FR07-07, BVA-FR07-08 | Cột "Giá" thay vì "Đơn giá"; nhãn "Tổng tạm tính"; không có `<h1>`, breadcrumb, badge, nút `+/-` | Lỗi SUT | #8 |
 | TC-FR07-06 | Không có dialog; bấm Xóa là mất dòng ngay nên không hủy được | Lỗi SUT | #10 |
 | TC-FR07-07 | Xóa được nhưng không có dialog xác nhận | Lỗi SUT | #10 |
-| TC-FR07-10 | API `POST /api/cart` hai lần tạo 2 phần tử, không gộp | Lỗi SUT (exploratory) | **Mới**, cần tạo Issue |
+| TC-FR07-10 | API `POST /api/cart` hai lần tạo 2 phần tử, không gộp | Lỗi SUT (exploratory) | #48 (mới, HW04) |
 
 ## 3. Điểm còn yếu, chưa sửa (sinh viên cân nhắc)
 

@@ -68,7 +68,8 @@
       "id": "TC-FR05-10", "type": "edge", "source": "HW04", "exploratory": true,
       "title": "Ký tự '%' được coi là chữ thường, không khớp sản phẩm nào",
       "partitions": "R3, R6",
-      "query": "%", "checkKeywordEcho": false
+      "query": "%", "checkKeywordEcho": false,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/47"
     }
   ],
 
@@ -124,7 +125,8 @@
       "id": "TC-FR05-09", "type": "negative", "source": "HW04", "exploratory": true,
       "title": "Từ khóa có dấu nháy đơn không làm lộ lỗi kỹ thuật",
       "partitions": "Ký tự đặc biệt SQL",
-      "query": "o'"
+      "query": "o'",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/22"
     }
   ],
 
