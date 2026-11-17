@@ -147,10 +147,14 @@ test.describe('FR-05 — Danh sách & tìm kiếm sản phẩm', () => {
         const response = await home.search(query);
         expect(response, 'Phải gửi request tìm kiếm').not.toBeNull();
         await expect(home.cards, 'Không được hiện thẻ sản phẩm nào').toHaveCount(0);
-        await expect.soft(home.textMatching(P.emptyState), 'R6: phải có empty state').toBeVisible();
+        // Sửa sau review (phát hiện bằng skill, cờ CHẬM ~22 s): kết quả đã render xong nên đọc một lần,
+        // không dùng expect.soft có retry 7 s cho từng yêu cầu (pitfalls P1).
+        const emptyShown = (await home.textMatching(P.emptyState).count()) > 0;
+        expect.soft(emptyShown, 'R6: phải có empty state').toBe(true);
         if (c.checkKeywordEcho) {
-          await expect.soft(home.keywordEcho, 'R4: từ khóa hiện nguyên văn').toContainText(query);
-          await expect.soft(home.keywordEcho.locator('b, img, script'), 'R4: không được render thẻ HTML từ từ khóa').toHaveCount(0);
+          await home.keywordEcho.waitFor({ state: 'visible' });
+          expect.soft((await home.keywordEcho.textContent()) ?? '', 'R4: từ khóa hiện nguyên văn').toContain(query);
+          expect.soft(await home.keywordEcho.locator('b, img, script').count(), 'R4: không được render thẻ HTML từ từ khóa').toBe(0);
         }
         await expect(home.searchInput, 'UI không vỡ').toBeVisible();
       });
