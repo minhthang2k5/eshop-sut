@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T12:21:48+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T14:41:24+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -25,6 +25,20 @@ Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên 
 | [13](#interaction-13) | 2026-11-17T10:23:20+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
 | [14](#interaction-14) | 2026-11-17T10:41:08+07:00 | Claude Code (claude-opus-5-5) | Chạy xong rồi báo kết quả cho tui | xong |
 | [15](#interaction-15) | 2026-11-17T10:41:53+07:00 | Claude Code | <task-notification> <task-id>bddh2itc4</task-id> <tool-use-id>toolu_016UqgdEc78h… | đang chờ |
+| [16](#interaction-16) | 2026-11-17T11:56:41+07:00 | Claude Code (claude-opus-5-5) | This session is being continued from a previous conversation that ran out of con… | xong |
+| [17](#interaction-17) | 2026-11-17T12:21:48+07:00 | Claude Code | Commit the working tree changes with a sensible message. | đang chờ |
+| [18](#interaction-18) | 2026-11-17T12:22:29+07:00 | Claude Code (claude-opus-5-5) | Gỡ khỏi git | xong |
+| [19](#interaction-19) | 2026-11-17T13:46:05+07:00 | Claude Code (claude-opus-5-5) | Ủa script automation bạn viết vào những file nào vậy để tui đọc thử | xong |
+| [20](#interaction-20) | 2026-11-17T13:50:21+07:00 | Claude Code (claude-opus-5-5) | Describe là gì thử giải thích 1 hàm trong code cho tui | xong |
+| [21](#interaction-21) | 2026-11-17T13:52:45+07:00 | Claude Code (claude-opus-5-5) | tui thấy ổn rổi giờ hướng dẫn tui khởi chạy thử 1 cái | xong |
+| [22](#interaction-22) | 2026-11-17T13:53:53+07:00 | Claude Code (claude-opus-5-5) | <pasted_content id="7109"> Windows PowerShell 5.1 Copyright (C) Microsoft Corpor… | xong |
+| [23](#interaction-23) | 2026-11-17T13:57:26+07:00 | Claude Code (claude-opus-5-5) | Ủa sao cái chronium tui có 1 cái vậy mấy cái kia tui thấy có nhiều cái mà [image… | xong |
+| [24](#interaction-24) | 2026-11-17T13:57:27+07:00 | Claude Code | Ủa sao cái chronium tui có 1 cái vậy mấy cái kia tui thấy có nhiều cái mà | đang chờ |
+| [25](#interaction-25) | 2026-11-17T14:04:36+07:00 | Claude Code (claude-opus-5-5) | Bắt đầu FR-07 | xong |
+| [26](#interaction-26) | 2026-11-17T14:10:11+07:00 | Claude Code (claude-opus-5-5) | Có cách nào thêm plugin vào mà khi claude desktop hoàn thành hoặc hỏi câu hỏi th… | xong |
+| [27](#interaction-27) | 2026-11-17T14:11:18+07:00 | Claude Code (claude-opus-5-5) | tui muốn bật nháy taskbar luôn | xong |
+| [28](#interaction-28) | 2026-11-17T14:12:20+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
+| [29](#interaction-29) | 2026-11-17T14:41:24+07:00 | Claude Code | Commit FR-07 | đang chờ |
 
 ---
 
@@ -1016,6 +1030,923 @@ Chi tiết trong [hw04/review/FR-05_ai_review.md](hw04/review/FR-05_ai_review.md
 <status>completed</status>
 <summary>Background command "Run FR-05 on all three browsers" completed (exit code 0)</summary>
 </task-notification>
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-16"></a>
+## Interaction 16
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T11:56:41+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T12:22:14+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+````text
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+1. Primary Request and Intent:
+   - The user is a student, Trịnh Hồ Minh Thắng, MSSV **23120354**, doing HW04 "Automation Testing" in the HCMUS FIT Software Testing course. They want to score 100/100 and prefer Vietnamese responses.
+   - HW04 requirements (from the brief I translated):
+     - Automate the same 3 web features as HW02 (FR-05 Pool A, FR-07 Pool B, FR-19 Pool C), with at least 12 test cases each.
+     - Drive the AI step by step; human review is required.
+     - Test data must live in separate .csv/.json files; at least 3 distinct assertion patterns.
+     - Run on 3 browsers (at least 9 runs). Each HTML report must show "Run by: StudentID" plus an ISO timestamp.
+     - Review and fix the AI scripts and explain what the AI missed and why.
+     - Bug reports on GitHub Issues with screenshots.
+     - A demo video of at least 5 minutes, in Vietnamese, showing whoami/hostname.
+     - An Agent Skill.
+     - An AI Audit Report (tool, date/time, prompt, output) and an AI Critique of 200–300 words.
+     - At least 8 commits that touch .spec files; a git log text file; a README with a self-assessment table.
+     - Zip name: `23120354_HW04_AI_Automation_<grade>.zip`.
+   - Explicit requests in order:
+     1. Translate the brief.
+     2. Find the HW02 features.
+     3. Plan for 100 points.
+     4. Create an ai-audit-log skill plus hooks that log every chat turn.
+     5. Do phase 0.
+     6. Commit (done).
+     7. Use MSSV 23120354.
+     8. Start FR-05.
+     9. Base the work on the HW02 test cases; re-read the restored hw02 and gitignore hw02.
+     10. Write the test design fully (self-contained), because only the hw04 folder is submitted.
+     11. "Duyệt, sinh script".
+     12. "Chạy xong rồi báo kết quả cho tui".
+
+2. Key Technical Concepts:
+   - Playwright 1.65.1 with TypeScript (tsconfig module/moduleResolution "nodenext"); projects chromium, firefox (channel `moz-firefox` via WebDriver BiDi, because the bundled Firefox fails with a mozglue side-by-side error on this Windows 11 machine), and webkit.
+   - webServer list: backend `node server.js` on port 3000, frontend-web Vite on 5173, frontend-admin on 5174. The backend drops and reseeds the SQLite DB on every start, which gives a clean DB per run.
+   - HTML reporter `title` set to "Run by: … | feature | browser | ISO"; metadata; JSON reporter; per-run folder `reports/<feature>-<browser>/`.
+   - Data-driven tests from JSON grouped into scenario sections; tags (@FR-05, @type, @hw02/@hw04, @exploratory); annotations (Partitions, Oracle, issue link).
+   - Domain Testing (EC) and BVA, carried over from HW02.
+   - page.route for delay, abort, and fulfill (mock data); a DB fixture via sqlite3 from backend/node_modules.
+   - expect.soft without retry for static values; event-based waiting for image load.
+   - Hooks: UserPromptSubmit and Stop running a Python audit script that parses the Claude Code transcript JSONL.
+   - SUT bugs in FR-05:
+     - Search keyword rendered via dangerouslySetInnerHTML (XSS).
+     - `alt=""` on product images.
+     - Prices shown as "VND" instead of ₫.
+     - Two `<h1>` elements.
+     - No loading state, no empty state, no error state.
+     - SQL injection: `o'` returns HTTP 500 with a "Database Error"; `%`, `_` and `' OR '1'='1` return all products.
+     - Search query is not URL-encoded.
+     - LIKE is case-insensitive only for ASCII.
+
+3. Files and Code Sections:
+   - **.claude/settings.json** (committed): hooks
+     - UserPromptSubmit runs `python "$CLAUDE_PROJECT_DIR/.claude/skills/ai-audit-log/scripts/audit_hook.py" prompt`.
+     - Stop runs the same script with `stop`.
+     - timeout 30.
+   - **.claude/skills/ai-audit-log/SKILL.md** and **scripts/audit_hook.py** (committed):
+     - Subcommands prompt / stop / backfill <transcript.jsonl...> / render.
+     - Output dir is hw04/ai-audit (override with the AUDIT_LOG_DIR env var).
+     - Parses the transcript: real user prompts (strips system-reminder, skips injected prefixes), assistant text, tool_use summaries, model.
+     - Renders AI_Audit_Log.md with the line "I use AI tools for the following tasks.", a summary table, and per-interaction prompt/output/tool actions.
+     - Time zone UTC+07.
+     - Transcripts live at ~/.claude/projects/D--HCMUS-Nam-4-Testing-HW-HW4-eshop-sut/<session>.jsonl.
+   - **hw04/automation/run-context.ts**:
+     - Reads the student ID via `readStudentId()`: env STUDENT_ID first, else student.json.
+     - Sets `process.env.RUN_TIMESTAMP ??= new Date().toISOString()`.
+     - FEATURES: smoke/fr05/fr07/fr19/all; FEATURE env var.
+     - Exports `run` {studentId, timestamp, feature, featureTitle, browser (RUN_BROWSER), host, osUser} and `runBy`.
+   - **hw04/automation/student.json**: `{"studentId": "23120354"}` (uncommitted).
+   - **hw04/automation/playwright.config.ts**:
+     - testMatch by feature: smoke.spec.ts, fr05-*.spec.ts, fr07-*, fr19-*.
+     - workers 1, fullyParallel false, retries 0, timeout 30s, expect timeout 7s.
+     - globalSetup './global-setup.ts'; outputDir test-results/<feature>-<browser>.
+     - Reporters: list; html (outputFolder reports/<feature>-<browser>, title); json (results.json).
+     - Metadata: Run by, Run at, Feature, Browser, Host, OS user.
+     - use: baseURL http://localhost:5173, trace/screenshot/video on failure, locale vi-VN, timezone Asia/Ho_Chi_Minh.
+     - firefox project uses `channel: process.env.FIREFOX_CHANNEL || 'moz-firefox'` unless FIREFOX_CHANNEL=bundled.
+     - webServer x3 with `reuseExistingServer: REUSE_SERVERS==='1'`.
+   - **hw04/automation/global-setup.ts**: checks GET /api/products returns 5 items; admin login works; /api/admin/users returns 2 users. Warns if MSSV is missing.
+   - **hw04/automation/data/env.json**: seed accounts (admin@eshop.com/Admin123!, test@eshop.com/Test1234!), productCount 5, userCount 2.
+   - **hw04/automation/fixtures/base.ts** (latest):
+     ```ts
+     export const API_URL = 'http://localhost:3000'; export const ADMIN_URL = 'http://localhost:5174';
+     export const test = base.extend<{ runInfo: void; freshApi: void }>({
+       runInfo: [async ({}, use, testInfo) => { testInfo.annotations.push({type:'Run by',...},{type:'Run at (ISO 8601)',...},{type:'Browser',...}); await use(); }, { auto: true }],
+       freshApi: [async ({ page }, use) => {
+         await page.route((url) => url.port === '3000' && url.pathname.startsWith('/api/'), async (route) => {
+           const headers = { ...route.request().headers() }; delete headers['if-none-match']; delete headers['if-modified-since'];
+           await route.continue({ headers }); });
+         await use(); }, { auto: true }],
+     });
+     export { expect, runBy };
+     ```
+   - **hw04/automation/utils/data.ts**:
+     - BaseCase {id, title, type, source?, exploratory?, partitions?, knownBug?}.
+     - loadCases(file) for arrays or {cases}.
+     - loadSuite<S>(file, groups) validates unique ids across groups.
+     - tagsOf(feature, c) and annotationsOf(c) (Partitions, Oracle exploratory, issue link).
+   - **hw04/automation/utils/db.ts**:
+     - Uses createRequire on backend/package.json to load sqlite3.
+     - Opens DB_PATH backend/database.sqlite.
+     - `replaceProducts(rows): Promise<() => Promise<void>>` backs up the table, deletes it, inserts the rows, and returns a restore function.
+   - **hw04/automation/pages/HomePage.ts** (latest):
+     - Locators:
+       - searchInput = getByPlaceholder('Tìm kiếm')
+       - searchButton = getByRole('button',{name:'Tìm',exact:true})
+       - productNames = getByRole('main').getByRole('heading',{level:2})
+       - cards = productNames.locator('xpath=..')
+       - headings1 = locator('h1')
+       - keywordEcho = getByText('Kết quả tìm kiếm cho:')
+     - Helpers:
+       - textMatching(pattern) uses a regex within main.
+       - loadingIndicator: role status, or aria-busy, or text.
+       - errorMessage: role alert, or text.
+       - isProductsRequest.
+       - open() waits for the products response.
+     - Typing and search:
+       ```ts
+       async typeQuery(query) { await this.searchInput.fill(query.slice(0, -1)); if (query.length > 0) await this.searchInput.pressSequentially(query.slice(-1)); }
+       async search(query, timeout = 5_000) { await this.typeQuery(query); const responsePromise = this.page.waitForResponse(r => this.isProductsRequest(r.url(), true), { timeout }).catch(() => null);
+         await this.searchButton.click(); const response = await responsePromise;
+         if (response && query.trim() !== '') { const sent = new URL(response.url()).searchParams.get('search'); if (sent !== query) throw new Error(`Điều kiện tiên quyết sai: ...`); }
+         return response; }
+       ```
+   - **hw04/automation/data/fr05.json**: 18 cases.
+     - patterns:
+       - price `^\d{1,3}(\.\d{3})* ₫$`
+       - emptyState `không tìm thấy|không có (sản phẩm|kết quả)|chưa có sản phẩm`
+       - loading `đang tải`
+       - errorState `lỗi|không thể tải|thử lại|mất kết nối`
+       - askKeyword `nhập từ khóa|vui lòng nhập`
+       - technicalError `database error|sqlite|syntax error|stack`
+     - fixtureImage: an SVG data URI.
+     - Groups:
+       - listing: TC-FR05-01 (delay 1500, loading, 5 cards, checkCards, h1=1, issue #4); BVA-FR05-07.
+       - searchFound: TC-FR05-02 'iPhone'.
+       - searchNoResult: TC-FR05-03 '<b>ZZZ-no-match</b>' (#1); BVA-FR05-04 'not-found'; BVA-FR05-08 queryRepeat x×10000; TC-FR05-08 'Điện thoại'; TC-FR05-10 '%'.
+       - invalidQuery: TC-FR05-04 "", TC-FR05-05 "   ", BVA-FR05-01 "" (#2).
+       - apiFailure: TC-FR05-06 abort (#3).
+       - malformedData: TC-FR05-07 mock with one imageUrl null (#5).
+       - sqlRobustness: TC-FR05-09 "o'".
+       - dbFixture: BVA-FR05-02 ('a'), BVA-FR05-03 ('ab'), BVA-FR05-05 ('a', checkCards), BVA-FR05-06 (two 'a', checkCards).
+     - Issue URLs have the form https://github.com/minhthang2k5/eshop-sut/issues/N.
+   - **hw04/automation/tests/fr05-product-search.spec.ts**: one describe block per group, looping over the cases with `test(\`${c.id}: ${c.title}\`, details(c), ...)`. Key points:
+     - `expectCardsWellFormed` reads values once (heading textContent, alt getAttribute, price textContent, naturalWidth via the load/error event in evaluate), then uses non-retrying `expect.soft(value)`.
+     - The listing route uses a predicate `url.pathname === '/api/products'`, counts `delayed`, and calls `route.fallback()`. It asserts `delayed > 0`.
+     - The apiFailure route aborts requests where search !== ''.
+     - malformedData fulfills the JSON and checks every img has a non-empty src.
+     - dbFixture wraps the test in try/finally with restore().
+   - **hw04/automation/tests/smoke.spec.ts** and **data/smoke.json**: 3 smoke cases (SMK-01..03).
+   - **hw04/automation/scripts/run-all.mjs**:
+     - Runs the feature × browser matrix (default fr05/fr07/fr19 × 3 browsers; args filter them).
+     - Takes the MSSV from env or student.json.
+     - Sets env FEATURE, RUN_BROWSER, RUN_TIMESTAMP, REUSE_SERVERS=0.
+     - Writes reports/summary.md and summary.json.
+   - **hw04/automation/package.json** scripts: test, test:smoke (cross-env FEATURE=smoke), test:all, report, typecheck. **.gitignore** (automation): node_modules/, test-results/, reports/smoke-*/, reports/all-*/. **README.md** has usage notes.
+   - **hw04/design/FR-05_test_design.md**: self-contained design document. Sections:
+     - Spec rules R1–R7 plus FR-21, FR-24, API 3.1, and the seed table.
+     - HW02 I/O variables and EC01–EC10.
+     - Coverage table and minimum set (7 cases).
+     - BVA variables and 8 BVA cases.
+     - HW02 actual results (3 pass / 12 fail) and bug table with Issue links #1–#5 and images.
+     - HW04 survey and 3 new cases (TC-FR05-08/09/10).
+     - Total of 18 cases: 2 positive, 6 negative, 10 edge, 7 exploratory.
+     - Automation mapping per case, assertion patterns, and non-automatable points.
+   - **hw04/design/evidence-hw02/**: 5 bug-fr05-*.png files copied from hw02/bug-evidence.
+   - **hw04/review/ai-draft-fr05/**: raw AI draft snapshot (spec, HomePage, fr05.json, db.ts).
+   - **hw04/review/FR-05_ai_review.md**: table of the 5 AI-draft defects (problem, consequence, fix, why the AI missed it), a failure classification table, before/after results per browser, remaining weaknesses, and an empty "Sinh viên tự review" table.
+   - **Root .gitignore**: appended `hw02/` with a comment.
+   - **hw02/** (restored locally, ignored): Main_Report.md has the full HW02 test cases (FR-05: 15, FR-07: 16, FR-19: 19) and bug table with Issues #1–#20; bug-evidence images are in hw02/bug-evidence/.
+   - Memory: student-id-and-hw04.md, indexed in MEMORY.md.
+
+4. Errors and fixes:
+   - **Bundled Firefox would not launch** ("spawn UNKNOWN" / Windows side-by-side error: mozglue dependent assembly not found, even after `playwright install --force`). Fix: use channel `moz-firefox` (the installed Firefox stable). This is documented in the config and README.
+   - **tsconfig moduleResolution "node" removed in TS 7**: switched to nodenext.
+   - **Shell encoding gave a wrong probe result**: "phím" appeared to return 0 results. Re-probing with Python showed it returns 1; only "BÀN PHÍM" fails.
+   - **AI draft #1**: retrying expect.soft on static alt/price values caused a 30 s timeout in TC-FR05-01, so the h1 check never ran. Fix: read values once and use non-retrying soft assertions (TC-FR05-01 now takes 9.4 s).
+   - **AI draft #2**: naturalWidth polling. Fix: wait for the image load/error event.
+   - **AI draft #3**: the delay route was not verified. Fix: predicate route plus a `delayed` counter assertion.
+   - **#4, Firefox HTTP cache returned 304** without a body (`response.json` failed with "Response body is unavailable for redirect responses"; status 304 ≠ 200). Fix: auto fixture `freshApi` strips conditional headers; test routes use `route.fallback()`.
+   - **#5, Firefox BiDi `fill()` does not trigger React onChange**, so the app searched with an empty query. This made TC-FR05-09 a false pass and TC-FR05-02 a lucky pass. Fix: typeQuery (fill all but the last character, then pressSequentially the last one) plus a precondition check that the request's search param equals the query.
+   - **database.sqlite (tracked) changes after every run**: run `git restore backend/database.sqlite` each time.
+   - **Earlier wrong claim** that HW02 had no test cases. The user corrected this by restoring hw02, and I rewrote the design based on HW02.
+
+5. Problem Solving:
+   - The final FR-05 runs (Run by 23120354) give **3 pass / 15 fail** on chromium (2026-11-17T03:52:17.781Z), firefox (03:54:55.461Z) and webkit (03:58:32.542Z). Results are identical across browsers: TC-FR05-02, BVA-FR05-02 and BVA-FR05-03 pass, which matches HW02's 3 PASS. There are no harness errors or timeouts.
+   - Two new bugs still need GitHub Issues: TC-FR05-10 (`%` returns all products) and TC-FR05-09 (`o'` returns HTTP 500 and leaks the SQLite error). The missing loading state is also a finding not covered by an existing issue.
+   - 11 hw02 files are still tracked by git despite the gitignore. I asked whether to run `git rm --cached`; there is no answer yet.
+
+6. All user messages:
+   - "Tuần này tui làm BT trong hw04 bạn đọc đề và dịch sang tiếng việt cho tui"
+   - "Giờ bạn đọc lại HW2 xem coi tui đã chọn những tính năng nào"
+   - "GIờ lên kế hoạch để tui hoàng thành bài trên mà trọn vẹn 100/100đ cho tui"
+   - "Giờ trước tiên bạn tạo skill để tạo ra AI-audit-log ghi lại lịch sử cho tui và add hook để mỗi lần tui chat bạn lưu lại được"
+   - "Giờ bắt đầu giai đoạn 0 cho tui"
+   - "Commit the working tree changes with a sensible message."
+   - "MSSV của tui là 23120354"
+   - "Bắt đầu FR-05"
+   - "Bạn có dựa vào testcase đã làm ở HW2 không hay là tự làm lại"
+   - "Tui mới khôi phục lại toàn bộ thư mục hw2 bạn đọc lại thử và gitignore cái hw2"
+   - "Bạn ghi lại đầy đủ trong test_design không chỉ ghi là từ HW02 ghi vì tui chỉ nộp folder HW4 mà nếu vậy thì làm sao TC có thể biết"
+   - "Duyệt, sinh script"
+   - "Chạy xong rồi báo kết quả cho tui"
+
+7. Pending Tasks:
+   - Give the user the final FR-05 results report. The wrap_up was already called with the ask "Commit phần FR-05 chứ?", but the closing message was never written.
+   - Pending user decisions: whether to commit FR-05; whether to `git rm --cached` the 11 tracked hw02 files.
+   - Later phases (not yet requested in detail):
+     - FR-07 and FR-19: design docs in the same self-contained style based on HW02, then JSON, spec, and 3-browser runs.
+     - GitHub Issues for the new bugs (needs user approval).
+     - Agent Skill, video (done by the user), main report, AI Critique, README, git log file, zip.
+   - Need at least 8 commits that touch .spec files; so far 1 (d166885).
+
+8. Current Work:
+   I had just finished FR-05 automation and verification on all 3 browsers, after fixing the Firefox 304-cache and fill()/React issues and updating hw04/review/FR-05_ai_review.md. I called wrap_up with:
+   - recap: "FR-05 đã tự động hóa đủ 18 case (data-driven từ fr05.json) và chạy trên 3 trình duyệt: mỗi trình duyệt 3 pass / 15 fail, kết quả giống nhau, có báo cáo HTML ghi Run by 23120354. Đã sửa 5 lỗi của script AI sinh, ghi trong hw04/review/FR-05_ai_review.md. Chưa commit, chưa tạo Issue cho 2 bug mới."
+   - ask: "Commit phần FR-05 chứ?"
+   
+   The closing message to the user, which reports results in reply to "Chạy xong rồi báo kết quả cho tui", has not yet been written.
+   
+   Uncommitted changes: student.json, run-context.ts, run-all.mjs, README, fixtures/base.ts, utils/data.ts, utils/db.ts, pages/HomePage.ts, data/fr05.json, tests/fr05-product-search.spec.ts, hw04/design/*, hw04/review/*, hw04/ai-audit/*, the root .gitignore, and reports/fr05-* (not ignored). Before any commit, run `git restore backend/database.sqlite`.
+
+9. Optional Next Step:
+   Write the closing message in Vietnamese reporting the FR-05 results the user asked for ("Chạy xong rồi báo kết quả cho tui"):
+   - Summary table: 3 browsers × 3 pass / 15 fail, with ISO timestamps and report paths reports/fr05-<browser>/index.html.
+   - Which 3 cases pass.
+   - The failure classification: real SUT bugs versus exploratory.
+   - The 2 new bugs (TC-FR05-09 `o'` returning HTTP 500, TC-FR05-10 `%`) that need GitHub Issues.
+   - The 5 AI-script fixes, especially the Firefox cache and fill() false-pass findings.
+   
+   Do not ask the commit question again; the wrap_up box already asks "Commit phần FR-05 chứ?". Then wait for the user's decision on committing (and on `git rm --cached` for hw02) before proceeding to FR-07.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\Minh Thang\.claude\projects\D--HCMUS-Nam-4-Testing-HW-HW4-eshop-sut\0c967723-8194-408c-bda6-1ff235a5b3bc.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+````
+
+### Output của AI
+
+```text
+Phần FR-05 đã được commit thành 2 commit trên nhánh `HW4_THMTHANG`:
+
+- **`5f02817` docs(hw04):** thiết kế test FR-05, file review 5 lỗi script AI sinh kèm bản nháp gốc, AI audit log, và `.gitignore` (bỏ qua `hw02/`).
+- **`94396ad` test(hw04):** script FR-05, gồm `fr05.json`, `HomePage.ts`, `db.ts`, `fixtures/base.ts`, `run-context.ts`, `run-all.mjs`, README và `student.json`.
+
+Đến giờ có **2/8 commit** sửa file `.spec`.
+
+Hai thứ mình cố ý chưa commit:
+- **`hw04/automation/reports/` (khoảng 55 MB):** chủ yếu là video và trace của các test fail. Báo cáo cuối sẽ chạy lại trước khi nộp và bỏ vào file zip, nên không cần đưa lên git.
+- **Thay đổi trong `hw02/`:** 3 file đã bị xóa và 8 file đã bị sửa so với bản đang lưu trong git. Commit chúng sẽ xóa hoặc ghi đè bản HW02 trên repo, nên mình chưa đụng tới.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Restore DB and show working tree status`
+3. `Bash: Commit FR-05 docs and automation in two commits`
+4. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-17"></a>
+## Interaction 17
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T12:21:48+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Commit the working tree changes with a sensible message.
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-18"></a>
+## Interaction 18
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T12:22:29+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T12:22:40+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Gỡ khỏi git
+```
+
+### Output của AI
+
+```text
+Mình đã gỡ `hw02/` khỏi git trong commit `6cd3262`. Thư mục trên máy vẫn còn nguyên (Main_Report, AI_Critique, ảnh bằng chứng bug…), từ giờ git sẽ bỏ qua nó. Các file hw02 cũ vẫn còn trong lịch sử của những commit trước.
+
+Hiện working tree chỉ còn hai thứ chưa commit:
+- **AI audit log:** hook cập nhật file này sau mỗi lượt chat, nên mình sẽ commit nó cùng phần việc tiếp theo.
+- **`reports/`:** cố ý không commit.
+
+Bạn nói "Bắt đầu FR-07" thì mình làm tiếp, giống cách đã làm FR-05: viết thiết kế đầy đủ từ test case HW02, đưa bạn duyệt, rồi mới sinh script.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+1. `Bash: Untrack hw02 folder and commit`
+2. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-19"></a>
+## Interaction 19
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T13:46:05+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T13:46:17+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Ủa script automation bạn viết vào những file nào vậy để tui đọc thử
+```
+
+### Output của AI
+
+```text
+Script FR-05 nằm trong `hw04/automation/`. Nên đọc theo thứ tự này, từ file chính tới các file hỗ trợ:
+
+**1. Test chính, đọc trước**
+- [tests/fr05-product-search.spec.ts](hw04/automation/tests/fr05-product-search.spec.ts): toàn bộ 18 test, chia thành 8 `describe` theo nhóm kịch bản. Mỗi nhóm lặp qua các case trong JSON. Hàm `expectCardsWellFormed` (dòng 58) kiểm tra tên, ảnh, alt và giá của từng thẻ sản phẩm.
+
+**2. Dữ liệu test, tách riêng theo yêu cầu của đề**
+- [data/fr05.json](hw04/automation/data/fr05.json): từ khóa, số sản phẩm mong đợi, regex cho giá, empty state, loading, lỗi, cùng link Issue của từng case.
+
+**3. Page Object, các thao tác với trang**
+- [pages/HomePage.ts](hw04/automation/pages/HomePage.ts): locator (ô tìm kiếm, nút Tìm, thẻ sản phẩm, `<h1>`), hàm `open()` và `search()`. Hàm `typeQuery()` ở dòng 62 là chỗ sửa lỗi `fill()` trên Firefox.
+
+**4. Hạ tầng dùng chung**
+- [fixtures/base.ts](hw04/automation/fixtures/base.ts): gắn "Run by 23120354" và timestamp vào từng test. Fixture `freshApi` sửa lỗi cache 304 trên Firefox.
+- [utils/data.ts](hw04/automation/utils/data.ts): đọc file JSON, kiểm tra trùng ID, tạo tag và annotation cho báo cáo.
+- [utils/db.ts](hw04/automation/utils/db.ts): tạm thay bảng products cho các case BVA (ví dụ chỉ có 1 sản phẩm tên "a"), chạy xong thì khôi phục lại.
+- [run-context.ts](hw04/automation/run-context.ts): lấy MSSV từ [student.json](hw04/automation/student.json), xác định timestamp, tính năng và trình duyệt.
+
+**5. Cấu hình và chạy**
+- [playwright.config.ts](hw04/automation/playwright.config.ts): khai báo 3 trình duyệt, tự khởi động backend, web và admin. Báo cáo HTML có tiêu đề "Run by…".
+- [global-setup.ts](hw04/automation/global-setup.ts): trước khi chạy, kiểm tra seed có 5 sản phẩm và 2 user.
+- [scripts/run-all.mjs](hw04/automation/scripts/run-all.mjs): chạy ma trận tính năng × trình duyệt và ghi `reports/summary.md`.
+
+Muốn so sánh với bản AI sinh lúc đầu, trước khi review và sửa, thì xem [hw04/review/ai-draft-fr05/](hw04/review/ai-draft-fr05/), đặt cạnh file review [FR-05_ai_review.md](hw04/review/FR-05_ai_review.md). Trong lúc đọc, bạn thấy chỗ nào đáng chú ý thì ghi vào bảng "Sinh viên tự review" ở cuối file đó.
+```
+
+---
+
+<a id="interaction-20"></a>
+## Interaction 20
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T13:50:21+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T13:50:36+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Describe là gì thử giải thích 1 hàm trong code cho tui
+```
+
+### Output của AI
+
+````text
+## `describe` là gì
+
+`test.describe(tên, () => {...})` dùng để **gom nhiều test vào một nhóm**. Bản thân nó không kiểm tra gì cả. Nó có ba tác dụng:
+
+1. **Tổ chức báo cáo:** báo cáo HTML hiện test theo dạng cây, ví dụ `FR-05 — Danh sách & tìm kiếm sản phẩm › Tìm kiếm có kết quả › TC-FR05-02: …`.
+2. **Dùng chung thiết lập:** `beforeEach` khai báo trong một `describe` sẽ chạy trước **mọi test bên trong** nhóm đó.
+3. **Chạy riêng một nhóm:** có thể lọc theo tên nhóm bằng `--grep "Tìm kiếm có kết quả"`.
+
+Trong file spec có một `describe` lớn cho FR-05, bên trong là 8 `describe` nhỏ, mỗi cái ứng với một nhóm kịch bản trong `fr05.json`.
+
+## Giải thích một nhóm: "Tìm kiếm có kết quả"
+
+Code ở [fr05-product-search.spec.ts:125-140](hw04/automation/tests/fr05-product-search.spec.ts:125):
+
+```ts
+test.describe('Tìm kiếm có kết quả', () => {
+  for (const c of data.searchFound) {
+    test(`${c.id}: ${c.title}`, details(c), async () => {
+      await home.open();
+      const response = await home.search(c.query);
+      expect(response, 'Phải gửi request tìm kiếm').not.toBeNull();
+      expect(response!.status()).toBe(200);
+      const products: ApiProduct[] = await response!.json();
+      expect(products.length).toBeGreaterThan(0);
+      await expect(home.cards).toHaveCount(products.length);
+      for (const name of c.mustInclude) {
+        await expect(home.productNames.filter({ hasText: name })).toHaveCount(1);
+      }
+    });
+  }
+});
+```
+
+Đọc từng bước:
+
+| Dòng | Ý nghĩa |
+|---|---|
+| `for (const c of data.searchFound)` | Lặp qua mảng `searchFound` trong `fr05.json`. Mỗi phần tử sinh ra **một test**. Hiện mảng chỉ có TC-FR05-02, muốn thêm case thì chỉ cần thêm dữ liệu vào JSON, không phải sửa code. Đây là **data-driven**. |
+| `test(\`${c.id}: ${c.title}\`, details(c), …)` | Đặt tên test từ ID và tiêu đề trong JSON. `details(c)` gắn tag (`@FR-05`, `@hw02`…) và annotation (Partitions, link Issue) để hiện trong báo cáo. |
+| `await home.open()` | Mở trang chủ và chờ API trả danh sách sản phẩm ban đầu. |
+| `home.search(c.query)` | Gõ từ khóa (ở đây là `iPhone`), bấm **Tìm**, rồi trả về response của API. Hàm này còn kiểm tra từ khóa gửi lên server có đúng là từ đã gõ hay không. Đây là phần sửa cho lỗi Firefox. |
+| `expect(response).not.toBeNull()` | Phải có request tìm kiếm được gửi đi. |
+| `expect(response!.status()).toBe(200)` | Server trả thành công. |
+| `products.length > 0` | API phải tìm ra ít nhất 1 sản phẩm. |
+| `toHaveCount(products.length)` | **So khớp giao diện với API:** số thẻ hiện trên trang phải bằng số sản phẩm API trả về. Đây là assertion có retry: Playwright chờ tối đa 7 s cho React render xong. |
+| `for (name of c.mustInclude)` | Với từng tên bắt buộc phải có (ví dụ `iPhone 15 Pro`), trên trang phải có **đúng 1** thẻ mang tên đó. |
+
+Tóm lại, test này kiểm tra quy tắc: **"gõ từ khóa có trong DB thì trang hiện đúng các sản phẩm khớp"**. Nó so ba lớp với nhau: dữ liệu đầu vào (JSON), phản hồi của server (API) và thứ người dùng thấy (UI). Vì vậy khi test fail, bạn biết lỗi nằm ở lớp nào.
+
+Muốn mình giải thích tiếp hàm nào thì nói nhé, ví dụ `expectCardsWellFormed`, `search()` hay `replaceProducts()`.
+````
+
+---
+
+<a id="interaction-21"></a>
+## Interaction 21
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T13:52:45+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T13:52:59+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+tui thấy ổn rổi giờ hướng dẫn tui khởi chạy thử 1 cái
+```
+
+### Output của AI
+
+````text
+Bạn mở terminal tại `hw04/automation` rồi làm theo các bước dưới. Không cần tự bật backend hay frontend: Playwright tự khởi động cả 3 server (cổng 3000, 5173, 5174) và tắt khi chạy xong.
+
+### Bước 1: Vào đúng thư mục
+```bash
+cd "D:/HCMUS/Nam_4/Testing/HW/HW4/eshop-sut/hw04/automation"
+```
+
+### Bước 2: Chạy 1 test, mở trình duyệt để xem nó tự thao tác
+Lệnh dưới chạy TC-FR05-02 (tìm "iPhone"), một case pass, trên Chromium. Cờ `--headed` mở cửa sổ trình duyệt thật:
+```bash
+npx cross-env FEATURE=fr05 RUN_BROWSER=chromium playwright test --project=chromium --grep "TC-FR05-02" --headed
+```
+- `FEATURE=fr05`: chỉ chạy file spec của FR-05.
+- `RUN_BROWSER=chromium`: báo cáo được ghi vào `reports/fr05-chromium/`.
+- `--grep "TC-FR05-02"`: lọc theo tên test. Đổi thành `"TC-FR05-03"` nếu muốn xem một case fail do bug XSS.
+
+### Bước 3: Mở báo cáo HTML
+```bash
+npx playwright show-report reports/fr05-chromium
+```
+Ở đầu báo cáo bạn sẽ thấy dòng **"Run by: 23120354 | … | ISO timestamp"**. Bấm vào một test để xem annotation, ảnh chụp và video (chỉ có khi test fail).
+
+### Muốn xem từng bước chậm (nên thử)
+Chế độ UI cho phép bấm chạy từng test và tua lại từng thao tác:
+```bash
+npx cross-env FEATURE=fr05 playwright test --ui
+```
+
+### Sau khi chạy xong
+Backend tạo lại DB mỗi lần khởi động, nên file `backend/database.sqlite` sẽ bị thay đổi. Chạy lệnh này để git không báo file đó đã sửa:
+```bash
+git restore ../../backend/database.sqlite
+```
+
+**Lưu ý:** nếu báo lỗi cổng 3000, 5173 hoặc 5174 đang bị dùng, hãy tắt các server bạn đang tự chạy (`npm run dev`, `node server.js`) trước khi chạy test.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+1. `Bash: Check npm scripts and env usage`
+
+</details>
+
+---
+
+<a id="interaction-22"></a>
+## Interaction 22
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T13:53:53+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T13:54:03+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+<pasted_content id="7109">
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\Minh Thang> cd "D:/HCMUS/Nam_4/Testing/HW/HW4/eshop-sut/hw04/automation"
+PS D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation> npx cross-env FEATURE=fr05 RUN_BROWSER=chromium playwright test --project=chromium --grep "TC-FR05-02" --headed
+[web] Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+[web]   npx update-browserslist-db@latest
+[web]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[admin] Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+[admin]   npx update-browserslist-db@latest
+[admin]   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[setup] DB sạch. 23120354 | FR-05 — Danh sách & tìm kiếm sản phẩm | chromium | 2026-11-17T06:53:41.965Z
+
+Running 1 test using 1 worker
+
+  x  1 …kiếm sản phẩm › Tìm kiếm có kết quả › TC-FR05-02: Tìm 'iPhone' trả kết quả theo tên @FR-05 @positive @hw02 (1ms)
+
+
+  1) [chromium] › tests\fr05-product-search.spec.ts:127:7 › FR-05 — Danh sách & tìm kiếm sản phẩm › Tìm kiếm có kết quả › TC-FR05-02: Tìm 'iPhone' trả kết quả theo tên @FR-05 @positive @hw02
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Minh Thang\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\fr05-chromium\fr05-product-search-FR-05--0749a-iPhone-trả-kết-quả-theo-tên-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\fr05-chromium\fr05-product-search-FR-05--0749a-iPhone-trả-kết-quả-theo-tên-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\fr05-chromium\fr05-product-search-FR-05--0749a-iPhone-trả-kết-quả-theo-tên-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\fr05-product-search.spec.ts:127:7 › FR-05 — Danh sách & tìm kiếm sản phẩm › Tìm kiếm có kết quả › TC-FR05-02: Tìm 'iPhone' trả kết quả theo tên @FR-05 @positive @hw02
+
+To open last HTML report run:
+
+  npx playwright show-report reports\fr05-chromium
+</pasted_content id="7109">
+```
+
+### Output của AI
+
+````text
+Lỗi này **không do script**. Trên máy bạn chưa có bản Chromium "đầy đủ".
+
+- Các lần chạy trước là **headless** (không mở cửa sổ), nên Playwright dùng bản `chromium-headless-shell`. Bản này đã được cài.
+- Cờ `--headed` cần bản Chromium đầy đủ có giao diện (`chromium-1255\chrome-win64\chrome.exe`). Bản này chưa được tải về.
+
+Dòng `[setup] DB sạch. 23120354 | …` cho thấy 3 server và global-setup đều chạy ổn. Chỉ có bước mở trình duyệt là bị lỗi.
+
+### Cách sửa: tải Chromium đầy đủ
+Lệnh dưới tải trình duyệt chính thức của Playwright, khoảng 150 MB:
+```bash
+npx playwright install chromium
+```
+
+Tải xong thì chạy lại lệnh cũ:
+```bash
+npx cross-env FEATURE=fr05 RUN_BROWSER=chromium playwright test --project=chromium --grep "TC-FR05-02" --headed
+```
+
+### Nếu không muốn tải thêm
+Bỏ `--headed` để chạy không mở cửa sổ. Lệnh này chạy được ngay với bản đã cài:
+```bash
+npx cross-env FEATURE=fr05 RUN_BROWSER=chromium playwright test --project=chromium --grep "TC-FR05-02"
+```
+
+Hoặc dùng `--ui` để vẫn xem được từng bước mà không cần Chromium đầy đủ.
+
+### Lưu ý
+- **Báo cáo bị ghi đè:** lần chạy vừa rồi đã ghi đè `reports/fr05-chromium/` bằng một báo cáo chỉ có 1 test fail này. Không sao, vì trước khi nộp mình sẽ chạy lại đủ 9 lượt (`npm run test:all`). Trong lúc thử nghiệm, nếu muốn giữ báo cáo đầy đủ thì đặt `RUN_BROWSER` thành tên khác, ví dụ `RUN_BROWSER=try`.
+- **Khôi phục DB:** nhớ chạy `git restore ../../backend/database.sqlite` sau mỗi lần chạy.
+````
+
+---
+
+<a id="interaction-23"></a>
+## Interaction 23
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T13:57:26+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T13:57:35+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Ủa sao cái chronium tui có 1 cái vậy mấy cái kia tui thấy có nhiều cái mà
+[image attached]
+```
+
+### Output của AI
+
+````text
+Báo cáo Chromium chỉ còn 1 test vì **lần chạy thử vừa rồi đã ghi đè lên báo cáo cũ**.
+
+Mỗi lần chạy, Playwright **xóa thư mục báo cáo rồi tạo lại** từ đầu. Thư mục được đặt tên theo `FEATURE` và `RUN_BROWSER`. Lệnh thử của bạn có `FEATURE=fr05 RUN_BROWSER=chromium` và `--grep "TC-FR05-02"`, nên báo cáo 18 test trong `reports/fr05-chromium/` bị thay bằng báo cáo chỉ có 1 test. Firefox và WebKit không bị đụng tới nên vẫn còn đủ 18 test.
+
+Bạn nhìn tiêu đề sẽ thấy: thời gian là `06:55:46Z`, tức lần chạy thử vừa xong, không phải lần chạy đầy đủ lúc `03:52Z`.
+
+### Tạo lại báo cáo Chromium đủ 18 test
+Bỏ `--grep` (và `--headed`) đi:
+```bash
+npx cross-env FEATURE=fr05 RUN_BROWSER=chromium playwright test --project=chromium
+```
+Lệnh này mất khoảng 2,5 phút. Kết quả mong đợi là 3 pass / 15 fail, giống lần trước. Chạy xong nhớ khôi phục DB:
+```bash
+git restore ../../backend/database.sqlite
+```
+
+### Lần sau muốn chạy thử mà không mất báo cáo
+Đổi `RUN_BROWSER` sang tên khác, ví dụ `try`. Báo cáo sẽ được ghi vào `reports/fr05-try/` và không đè lên báo cáo chính:
+```bash
+npx cross-env FEATURE=fr05 RUN_BROWSER=try playwright test --project=chromium --grep "TC-FR05-02" --headed
+```
+
+Dù sao thì trước khi nộp mình cũng sẽ chạy lại đủ 9 lượt bằng `npm run test:all`, nên báo cáo cuối cùng sẽ đầy đủ.
+````
+
+---
+
+<a id="interaction-24"></a>
+## Interaction 24
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T13:57:27+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Ủa sao cái chronium tui có 1 cái vậy mấy cái kia tui thấy có nhiều cái mà
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-25"></a>
+## Interaction 25
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:04:36+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:07:39+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bắt đầu FR-07
+```
+
+### Output của AI
+
+```text
+Mình đã đọc xong 16 test case FR-07 của HW02, đặc tả và code giỏ hàng. Giờ mình kiểm tra API giỏ và dữ liệu seed trước khi viết thiết kế.
+
+Mình đã nắm đủ thông tin: giỏ hàng chỉ nằm trong state của React (tải lại trang là mất), API giỏ lưu trong RAM. Giờ mình viết tài liệu thiết kế FR-07.
+
+Bản thiết kế FR-07 đã xong: [hw04/design/FR-07_test_design.md](hw04/design/FR-07_test_design.md). Tài liệu viết giống FR-05, chép lại đầy đủ phần HW02 nên chỉ cần nộp thư mục hw04 là đọc được. Chưa sinh dữ liệu JSON hay script.
+
+**Nội dung tài liệu**
+- **Từ HW02:** đặc tả R1–R6, biến Input/Output, 20 EC, 8 case minimum set, 8 case BVA, kết quả chạy tay (1 PASS / 15 FAIL) và bảng bug nối với Issue #6–#10. Ảnh bằng chứng đã chép vào `evidence-hw02/`.
+- **Thêm ở HW04, 3 case:**
+  - **TC-FR07-09:** gọi API giỏ hàng không có token hoặc token sai thì phải bị từ chối. HW02 đã bỏ case này khỏi phạm vi, giờ đưa lại.
+  - **TC-FR07-10 (exploratory):** gọi `POST /api/cart` hai lần cùng sản phẩm thì phải gộp thành số lượng 2.
+  - **TC-FR07-11:** từ giỏ [A, B], xóa A thì chỉ còn B, tổng 20.000 ₫. Đây là phần kiểm thử chuyển trạng thái mà HW02 đã đề xuất.
+- **Tổng cộng 19 case:** 7 positive, 3 negative, 9 edge.
+
+**Ba quyết định automation quan trọng, bạn nên đọc kỹ**
+1. **Dữ liệu sản phẩm:** dùng fixture DB tạo đúng sản phẩm A (10.000 ₫) và B (20.000 ₫) như thiết kế ở HW02. Lúc chạy tay HW02 bạn dùng iPhone 30 triệu thay cho A và B.
+2. **Giỏ chỉ nằm trong state React, tải lại trang là mất:**
+   - Script phải bấm link trong app để chuyển trang, không dùng `page.goto`.
+   - Để tạo sẵn giỏ "A×1" làm điều kiện ban đầu, script dùng nút ở trang chủ, vì nút này chạy đúng ngay lần bấm đầu.
+3. **Hai case nhập số lượng sai (`0`, `1.5`) cố ý bấm "Thêm vào giỏ hàng" hai lần:** SUT bỏ qua lần bấm đầu tiên. Nếu chỉ bấm một lần thì không có gì được thêm vào giỏ, và test sẽ pass sai. Đây là kiểu lỗi giống lỗi `fill()` trên Firefox ở FR-05.
+
+Dự đoán sau khi chạy sẽ có khoảng 3 pass: TC-FR07-08, TC-FR07-09 và TC-FR07-11.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (14)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Locate FR-07 content in HW02 report`
+3. `Bash: Read full FR-07 section of HW02 report`
+4. `Bash: Get FR-07 issue links, spec lines, frontend files`
+5. `Bash: Read FR-07 spec and cart frontend code`
+6. `Bash: Read App routes/nav, Home add button, backend cart API`
+7. `Bash: Read cart API, home add button, seed data`
+8. `Bash: Read cart API spec and auth middleware`
+9. `Bash: Read auth context and FR-05 design format`
+10. `Bash: Copy FR-07 evidence and view FR-05 design outline`
+11. `Bash: Read FR-05 design sections 4-6 for format`
+12. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-07_test_design.md`
+13. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-07_test_design.md`
+14. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-26"></a>
+## Interaction 26
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:10:11+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:10:24+07:00
+- **Session:** `64516c8e-082f-41f5-9a68-d2db450341ed`
+
+### Prompt
+
+```text
+Có cách nào thêm plugin vào mà khi claude desktop hoàn thành hoặc hỏi câu hỏi thì nó thông báo lên để tui trả lời không
+```
+
+### Output của AI
+
+```text
+Bạn không cần cài thêm plugin, vì Claude Desktop đã có sẵn tính năng này. Mình vừa xem cài đặt của bạn, cả ba loại thông báo đều đang **bật ở mức Banner** (mặc định):
+
+| Khi nào | Cài đặt hiện tại |
+|---|---|
+| Claude làm xong, chờ bạn trả lời | Banner ✅ |
+| Claude hỏi câu hỏi (chọn phương án) | Banner ✅ |
+| Claude xin quyền dùng tool | Banner ✅ |
+| Âm thanh thông báo | Âm thanh hệ thống ✅ |
+| Nháy nút trên taskbar | **Tắt** |
+
+**Banner chỉ hiện khi cửa sổ Claude đang chạy nền.** Nếu bạn đang mở Claude ở trên cùng thì sẽ không có thông báo.
+
+Nếu bạn vẫn không thấy thông báo, hãy kiểm tra trên Windows:
+1. **Settings → System → Notifications**: bật thông báo chung và bật riêng cho **Claude**.
+2. **Do not disturb** (trước đây gọi là Focus Assist) phải đang tắt, nếu không banner sẽ bị ẩn vào Notification Center.
+
+Bạn cũng có thể bật thêm **nháy nút Claude trên taskbar** khi Claude cần bạn. Cách này hữu ích vì vẫn thấy được ngay cả khi Windows đang chặn banner.
+
+Ngoài ra, máy bạn hình như đã cài sẵn plugin `claude-win-notify` (mình thấy skill `claude-win-notify:plugin-dev` có trong danh sách). Plugin này dùng hook để gửi toast cho Windows. Nếu bạn dùng nó song song với thông báo có sẵn của app thì có thể mỗi lần sẽ nhận **hai** thông báo.
+
+Bạn muốn mình bật nháy taskbar luôn không?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+1. `ToolSearch: select:mcp__ccd_settings__get_settings,mcp__ccd_settings__set_setting`
+2. `mcp__ccd_settings__get_settings`
+
+</details>
+
+---
+
+<a id="interaction-27"></a>
+## Interaction 27
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:11:18+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:11:24+07:00
+- **Session:** `64516c8e-082f-41f5-9a68-d2db450341ed`
+
+### Prompt
+
+```text
+tui muốn bật nháy taskbar luôn
+```
+
+### Output của AI
+
+```text
+Mình đã bật tính năng nháy taskbar. Từ giờ, khi Claude làm xong, hỏi bạn hoặc xin quyền mà cửa sổ app không ở trên cùng, nút Claude trên taskbar sẽ nháy kèm theo banner. Muốn tắt lại thì bạn vào **Settings → Claude Code**.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+1. `mcp__ccd_settings__set_setting`
+
+</details>
+
+---
+
+<a id="interaction-28"></a>
+## Interaction 28
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:12:20+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:38:50+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Duyệt, sinh script
+```
+
+### Output của AI
+
+```text
+Giờ mình thêm vào HomePage hai thao tác dùng chung: lấy thẻ sản phẩm theo tên và link "Giỏ hàng" trên header.
+
+Kết quả Chromium giờ là **3 pass / 16 fail**, mọi case fail đều do lỗi thật của SUT, đúng như dự đoán trong thiết kế. Tiếp theo mình chạy Firefox và WebKit.
+
+WebKit có 4 case (TC-FR07-02, BVA-FR07-03/04/05) fail rất nhanh ở `toHaveText`, khác với Chromium và Firefox. Mình xem chi tiết.
+
+Đã sinh xong script FR-07 cho cả 19 case và chạy trên 3 trình duyệt. **Mỗi trình duyệt cho 3 pass / 16 fail**, kết quả giống nhau hoàn toàn. Chưa commit.
+
+| Trình duyệt | Run at (ISO 8601) | Pass | Fail | Thời gian |
+|---|---|---|---|---|
+| Chromium | 2026-11-17T07:29:30.102Z | 3 | 16 | 141 s |
+| Firefox | 2026-11-17T07:31:53.212Z | 3 | 16 | 212 s |
+| WebKit | 2026-11-17T07:35:27.778Z | 3 | 16 | 136 s |
+
+**Ba case pass** khớp với dự đoán trong thiết kế:
+- **TC-FR07-08** (Tiếp tục mua sắm): cũng là case PASS duy nhất ở HW02.
+- **TC-FR07-09** (API từ chối khi không có token) và **TC-FR07-11** (từ [A, B] xóa A thì còn B): hai case mới của HW04.
+
+**16 case fail đều do lỗi thật của SUT**, ứng với các Issue #6–#10 đã có. Riêng TC-FR07-10 (API thêm cùng sản phẩm hai lần không gộp số lượng) là **bug mới, cần tạo Issue**.
+
+## File đã tạo
+- [data/fr07.json](hw04/automation/data/fr07.json): 9 nhóm kịch bản, sản phẩm fixture A/B, số tiền mong đợi.
+- [pages/CartPage.ts](hw04/automation/pages/CartPage.ts), [pages/ProductDetailPage.ts](hw04/automation/pages/ProductDetailPage.ts). Thêm vào [HomePage.ts](hw04/automation/pages/HomePage.ts) các hàm thêm vào giỏ từ trang chủ và mở trang chi tiết.
+- [tests/fr07-cart.spec.ts](hw04/automation/tests/fr07-cart.spec.ts): có cả test giao diện lẫn test API, dùng 7 kiểu assertion, trong đó có bắt `dialog` và `toHaveURL`.
+
+## 4 lỗi của script AI sinh đã được sửa
+Chi tiết trong [FR-07_ai_review.md](hw04/review/FR-07_ai_review.md). Bản gốc AI sinh lưu ở `review/ai-draft-fr07/`.
+1. **Pass sai ở 3 case số lượng sai** (`0`, `1.5`):
+   - Script chỉ chờ URL đổi sang `/cart`, nhưng React đổi URL trước khi vẽ trang giỏ.
+   - Vì vậy assertion "không có dòng A" chạy trên trang cũ và pass ngay.
+   - Mình thử tay thì SUT **có** thêm dòng A số lượng 0. Phát hiện được vì kết quả pass trái với HW02.
+2. **Soft assertion chờ 7 s cho dữ liệu tĩnh:** BVA-FR07-07/08 chạy 31 s, vượt timeout 30 s. Đây là lỗi lặp lại từ FR-05, AI không tự rút kinh nghiệm.
+3. **Coi chữ "Đã thêm" trên nút là toast:** đặc tả yêu cầu toast hoặc badge, không phải đổi chữ trên nút.
+4. **Chỉ lộ trên WebKit:** test kiểm tra heading trong lúc trang chủ chưa chuyển đi. Trang chủ có 2 thẻ `<h1>`, nên Playwright báo lỗi "strict mode" và che mất bug thật cần kiểm tra.
+
+Lỗi 1 và lỗi 4 là ví dụ tốt để kể trong video và AI Critique: cả hai đều xuất phát từ việc AI không hiểu rằng trong ứng dụng React, đổi URL chưa có nghĩa là trang mới đã hiện ra.
+
+## Còn lại cho FR-07
+- Tạo Issue cho bug TC-FR07-10. Có thể gộp chung một lượt với 2 bug mới của FR-05.
+- Bạn tự đọc code và điền vào bảng "Sinh viên tự review" trong file review.
+- Đến giờ có **2/8 commit** sửa file `.spec`. Commit FR-07 sẽ thành 3/8.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (25)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Read data utils, env, global setup, register API`
+3. `Bash: Add loadJson helper to data utils`
+4. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\HomePage.ts`
+5. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\ProductDetailPage.ts`
+6. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\CartPage.ts`
+7. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\data\fr07.json`
+8. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr07-cart.spec.ts`
+9. `Bash: Snapshot AI draft and run typecheck`
+10. `mcp__ccd_turn__update_plan`
+11. `Bash: Run FR-07 suite on Chromium`
+12. `Bash: Summarize FR-07 errors from JSON report`
+13. `Bash: Probe detail page add flow with q=0 and q=1`
+14. `Bash: Apply review fixes to cart page and spec`
+15. `Bash: Rerun FR-07 on Chromium and summarize errors`
+16. `mcp__ccd_turn__update_plan`
+17. `Bash: Run FR-07 on Firefox and WebKit and summarize`
+18. `Bash: Show WebKit error details for detail-page cases`
+19. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\HomePage.ts`
+20. `Bash: Rerun FR-07 on all 3 browsers and summarize`
+21. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-07_test_design.md`
+22. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-07_test_design.md`
+23. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-07_ai_review.md`
+24. `Bash: Show working tree status`
+25. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-29"></a>
+## Interaction 29
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T14:41:24+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Commit FR-07
 ```
 
 ### Output của AI

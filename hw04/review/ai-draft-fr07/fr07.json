@@ -1,0 +1,198 @@
+{
+  "_doc": "Dữ liệu test FR-07. Thiết kế chi tiết: hw04/design/FR-07_test_design.md. Mỗi nhóm ứng với một mẫu test trong tests/fr07-cart.spec.ts. Sản phẩm A/B được nạp vào DB bằng fixture trước mỗi test UI.",
+  "patterns": {
+    "price": "^\\d{1,3}(\\.\\d{3})* ₫$",
+    "emptyCart": "giỏ hàng (của bạn )?(đang )?trống|chưa có sản phẩm",
+    "addedFeedback": "đã thêm|thêm vào giỏ (hàng )?thành công",
+    "totalLabel": "^\\s*Tổng cộng"
+  },
+  "columns": ["Sản phẩm", "Đơn giá", "Số lượng", "Thành tiền", "Thao tác"],
+  "fixtureImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='%23ccc'/></svg>",
+  "products": {
+    "A": { "id": 101, "name": "A", "price": 10000, "description": "Sản phẩm fixture A" },
+    "B": { "id": 102, "name": "B", "price": 20000, "description": "Sản phẩm fixture B" }
+  },
+
+  "emptyCart": [
+    {
+      "id": "TC-FR07-01", "type": "positive", "source": "HW02",
+      "title": "Giỏ trống có hình minh họa và thông báo rõ ràng",
+      "partitions": "EC01, EC03, EC12",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/6"
+    },
+    {
+      "id": "BVA-FR07-06", "type": "edge", "source": "HW02",
+      "title": "Biên D = 0: empty state",
+      "partitions": "D = 0 (LB); EC01, EC03, EC12",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/6"
+    }
+  ],
+
+  "addFromDetail": [
+    {
+      "id": "TC-FR07-02", "type": "positive", "source": "HW02",
+      "title": "Thêm A (q = 1) từ trang chi tiết, rồi bấm + và -",
+      "partitions": "EC01, EC03, EC05, EC07, EC13, EC19, EC20",
+      "product": "A", "quantity": "1", "clicks": 1, "checkLayout": true,
+      "expected": { "quantity": "1", "lineTotal": "10.000 ₫", "total": "10.000 ₫" },
+      "adjust": [
+        { "press": "+", "quantity": "2", "lineTotal": "20.000 ₫", "total": "20.000 ₫" },
+        { "press": "-", "quantity": "1", "lineTotal": "10.000 ₫", "total": "10.000 ₫" }
+      ],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/8"
+    },
+    {
+      "id": "BVA-FR07-02", "type": "edge", "source": "HW02",
+      "title": "Biên q = 1 (LB): thêm một lần được một dòng A",
+      "partitions": "q = 1 (LB); EC01, EC03, EC05, EC07, EC13",
+      "product": "A", "quantity": "1", "clicks": 1, "checkLayout": false,
+      "expected": { "quantity": "1", "lineTotal": "10.000 ₫", "total": "10.000 ₫" },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    },
+    {
+      "id": "BVA-FR07-03", "type": "edge", "source": "HW02",
+      "title": "Biên q = 2 (LB+1)",
+      "partitions": "q = 2 (LB+1); EC01, EC03, EC05, EC07, EC13",
+      "product": "A", "quantity": "2", "clicks": 1, "checkLayout": false,
+      "expected": { "quantity": "2", "lineTotal": "20.000 ₫", "total": "20.000 ₫" },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    },
+    {
+      "id": "BVA-FR07-04", "type": "edge", "source": "HW02",
+      "title": "Giá trị danh nghĩa q = 10",
+      "partitions": "q = 10 (nominal); EC01, EC03, EC05, EC07, EC13",
+      "product": "A", "quantity": "10", "clicks": 1, "checkLayout": false,
+      "expected": { "quantity": "10", "lineTotal": "100.000 ₫", "total": "100.000 ₫" },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    },
+    {
+      "id": "BVA-FR07-05", "type": "edge", "source": "HW02",
+      "title": "Dữ liệu cực trị q = 10.000",
+      "partitions": "q = 10.000 (9*, không phải UB); EC01, EC03, EC05, EC07, EC13",
+      "product": "A", "quantity": "10000", "clicks": 1, "checkLayout": false,
+      "expected": { "quantity": "10000", "lineTotal": "100.000.000 ₫", "total": "100.000.000 ₫" },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    }
+  ],
+
+  "invalidQuantity": [
+    {
+      "id": "TC-FR07-04", "type": "negative", "source": "HW02",
+      "title": "Số lượng 0 bị từ chối",
+      "partitions": "EC01, EC03, EC05, EC08, EC14",
+      "product": "A", "quantity": "0", "clicks": 2,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/9"
+    },
+    {
+      "id": "TC-FR07-05", "type": "negative", "source": "HW02",
+      "title": "Số lượng không nguyên 1.5 bị từ chối",
+      "partitions": "EC01, EC03, EC05, EC09, EC14",
+      "product": "A", "quantity": "1.5", "clicks": 2,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/9"
+    },
+    {
+      "id": "BVA-FR07-01", "type": "edge", "source": "HW02",
+      "title": "Biên q = 0 (LB-1) bị từ chối",
+      "partitions": "q = 0 (LB-1); EC01, EC03, EC05, EC08, EC14",
+      "product": "A", "quantity": "0", "clicks": 2,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/9"
+    }
+  ],
+
+  "duplicateAdd": [
+    {
+      "id": "TC-FR07-03", "type": "positive", "source": "HW02",
+      "title": "Thêm lại cùng sản phẩm thì tăng số lượng, không tạo dòng mới",
+      "partitions": "EC01, EC04, EC06, EC07, EC13",
+      "seedCart": ["A"], "addAgain": "A",
+      "expected": { "rows": 1, "quantity": "2", "lineTotal": "20.000 ₫", "total": "20.000 ₫" },
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/7"
+    }
+  ],
+
+  "cartLayout": [
+    {
+      "id": "BVA-FR07-07", "type": "edge", "source": "HW02",
+      "title": "Biên D = 1: một dòng, đủ 5 cột, Tổng cộng 10.000 ₫",
+      "partitions": "D = 1 (LB+1); EC01, EC04, EC13",
+      "seedCart": ["A"],
+      "expectedRows": [{ "name": "A", "unitPrice": "10.000 ₫", "quantity": "1", "lineTotal": "10.000 ₫" }],
+      "total": "10.000 ₫",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/8"
+    },
+    {
+      "id": "BVA-FR07-08", "type": "edge", "source": "HW02",
+      "title": "D = 2: hai dòng, Tổng cộng 30.000 ₫",
+      "partitions": "D = 2 (nominal); EC01, EC04, EC13",
+      "seedCart": ["A", "B"],
+      "expectedRows": [
+        { "name": "A", "unitPrice": "10.000 ₫", "quantity": "1", "lineTotal": "10.000 ₫" },
+        { "name": "B", "unitPrice": "20.000 ₫", "quantity": "1", "lineTotal": "20.000 ₫" }
+      ],
+      "total": "30.000 ₫",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/8"
+    }
+  ],
+
+  "deletion": [
+    {
+      "id": "TC-FR07-06", "type": "positive", "source": "HW02",
+      "title": "Xóa A rồi hủy dialog: giỏ giữ nguyên",
+      "partitions": "EC01, EC04, EC10, EC16",
+      "seedCart": ["A"], "remove": "A", "choice": "cancel", "requireDialog": true,
+      "expectedRemaining": ["A"], "total": "10.000 ₫", "expectEmpty": false,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    },
+    {
+      "id": "TC-FR07-07", "type": "positive", "source": "HW02",
+      "title": "Xóa A rồi xác nhận: giỏ chuyển sang empty state",
+      "partitions": "EC01, EC04, EC11, EC12, EC17",
+      "seedCart": ["A"], "remove": "A", "choice": "confirm", "requireDialog": true,
+      "expectedRemaining": [], "expectEmpty": true,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/10"
+    },
+    {
+      "id": "TC-FR07-11", "type": "positive", "source": "HW04",
+      "title": "Từ [A, B] xóa A: chỉ còn B, tổng 20.000 ₫",
+      "partitions": "EC04, EC11, EC17 (state transition)",
+      "seedCart": ["A", "B"], "remove": "A", "choice": "confirm", "requireDialog": false,
+      "expectedRemaining": ["B"], "total": "20.000 ₫", "expectEmpty": false
+    }
+  ],
+
+  "navigation": [
+    {
+      "id": "TC-FR07-08", "type": "positive", "source": "HW02",
+      "title": "Tiếp tục mua sắm quay về trang chủ",
+      "partitions": "EC01, EC18",
+      "expectedPath": "/"
+    }
+  ],
+
+  "apiAuth": [
+    {
+      "id": "TC-FR07-09", "type": "negative", "source": "HW04",
+      "title": "API giỏ hàng từ chối request không có token hoặc token sai",
+      "partitions": "EC02, EC15",
+      "requests": [
+        { "method": "GET", "auth": "none" },
+        { "method": "GET", "auth": "invalid" },
+        { "method": "POST", "auth": "none", "body": { "id": 101, "name": "A", "price": 10000, "quantity": 1 } },
+        { "method": "POST", "auth": "invalid", "body": { "id": 101, "name": "A", "price": 10000, "quantity": 1 } }
+      ],
+      "invalidToken": "invalid.token.value"
+    }
+  ],
+
+  "apiMerge": [
+    {
+      "id": "TC-FR07-10", "type": "edge", "source": "HW04", "exploratory": true,
+      "title": "POST /api/cart cùng sản phẩm hai lần được gộp thành số lượng 2",
+      "partitions": "EC06 (mức API)",
+      "account": "admin",
+      "item": { "id": 101, "name": "A", "price": 10000, "quantity": 1 },
+      "times": 2,
+      "expected": { "lines": 1, "quantity": 2 }
+    }
+  ]
+}
