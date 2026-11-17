@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T10:05:08+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T12:21:48+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -16,7 +16,15 @@ Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên 
 | [4](#interaction-4) | 2026-11-17T09:51:32+07:00 | Claude Code (claude-opus-5-5) | Giờ trước tiên bạn tạo skill để tạo ra AI-audit-log ghi lại lịch sử cho tui và a… | xong |
 | [5](#interaction-5) | 2026-11-17T09:55:19+07:00 | Claude Code (claude-opus-5-5) | Giờ bắt đầu giai đoạn 0 cho tui | xong |
 | [6](#interaction-6) | 2026-11-17T10:04:08+07:00 | Claude Code | <task-notification> <task-id>b0bj8c4jw</task-id> <tool-use-id>toolu_01WEnXmxDZLo… | đang chờ |
-| [7](#interaction-7) | 2026-11-17T10:05:08+07:00 | Claude Code | Commit the working tree changes with a sensible message. | đang chờ |
+| [7](#interaction-7) | 2026-11-17T10:05:08+07:00 | Claude Code (claude-opus-5-5) | Commit the working tree changes with a sensible message. | xong |
+| [8](#interaction-8) | 2026-11-17T10:05:38+07:00 | Claude Code (claude-opus-5-5) | MSSV của tui là 23120354 | xong |
+| [9](#interaction-9) | 2026-11-17T10:09:35+07:00 | Claude Code (claude-opus-5-5) | Bắt đầu FR-05 | xong |
+| [10](#interaction-10) | 2026-11-17T10:13:58+07:00 | Claude Code (claude-opus-5-5) | Bạn có dựa vào testcase đã làm ở HW2 không hay là tự làm lại | xong |
+| [11](#interaction-11) | 2026-11-17T10:15:59+07:00 | Claude Code (claude-opus-5-5) | Tui mới khôi phục lại toàn bộ thư mục hw2 bạn đọc lại thử và gitignore cái hw2 | xong |
+| [12](#interaction-12) | 2026-11-17T10:19:18+07:00 | Claude Code (claude-opus-5-5) | Bạn ghi lại đầy đủ trong test_design không chỉ ghi là từ HW02 ghi vì tui chỉ nộp… | xong |
+| [13](#interaction-13) | 2026-11-17T10:23:20+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
+| [14](#interaction-14) | 2026-11-17T10:41:08+07:00 | Claude Code (claude-opus-5-5) | Chạy xong rồi báo kết quả cho tui | xong |
+| [15](#interaction-15) | 2026-11-17T10:41:53+07:00 | Claude Code | <task-notification> <task-id>bddh2itc4</task-id> <tool-use-id>toolu_016UqgdEc78h… | đang chờ |
 
 ---
 
@@ -572,14 +580,442 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 <a id="interaction-7"></a>
 ## Interaction 7
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-11-17T10:05:08+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:05:29+07:00
 - **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
 
 ### Prompt
 
 ```text
 Commit the working tree changes with a sensible message.
+```
+
+### Output của AI
+
+```text
+Mình đã commit thành 2 commit trên nhánh `HW4_THMTHANG`, **chưa push**:
+
+1. `2d13d80` **chore(hw04): add assignment brief and AI audit-log skill with hooks**: đề HW04, AI Templates, skill `ai-audit-log` và hook trong `.claude/`, cùng log audit hiện có trong `hw04/ai-audit/`.
+2. `d166885` **test(hw04): scaffold Playwright suite for 3 browsers with Run-by reports**: toàn bộ `hw04/automation/`. Commit này có sửa `smoke.spec.ts` nên **được tính** vào mốc ≥8 commit có sửa test script mà đề yêu cầu.
+
+Ngoài 2 commit này:
+- **Không commit** `hw04/automation/reports/summary.*`: đó là kết quả chạy thử với `DRYRUN`, không phải MSSV thật. Sẽ tạo lại khi chạy bằng MSSV thật.
+- Trước khi commit, mình đã khôi phục `backend/database.sqlite` (bị thay đổi do backend seed lại DB khi chạy test), nên commit không chứa file này.
+- Các cảnh báo LF → CRLF của git trên Windows là vô hại.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (3)</summary>
+
+1. `Bash: Preview files that would be staged`
+2. `Bash: Create two commits for audit skill and Playwright scaffold`
+3. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-8"></a>
+## Interaction 8
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:05:38+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:06:21+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+MSSV của tui là 23120354
+```
+
+### Output của AI
+
+```text
+Update README commands too, then run a quick check.
+
+Mình đã lưu MSSV **23120354** để mọi báo cáo HTML tự ghi `Run by: 23120354`. Chạy lại smoke trên Chromium: pass 3/3, dòng setup ghi `23120354 | Smoke — kiểm tra môi trường | chromium | 2026-11-17T03:05:58.014Z`.
+
+- **[student.json](hw04/automation/student.json)** chứa MSSV. [run-context.ts](hw04/automation/run-context.ts) và [run-all.mjs](hw04/automation/scripts/run-all.mjs) đọc MSSV từ file này, nên từ giờ chỉ cần chạy `npm run test:all`. Biến môi trường `STUDENT_ID` vẫn dùng được nếu muốn ghi đè.
+- **[README.md](hw04/automation/README.md)**: đã bỏ `STUDENT_ID=<MSSV>` khỏi các lệnh ví dụ.
+- Mình cũng ghi nhớ MSSV và phạm vi HW04 (FR-05/07/19) để dùng cho các phiên sau.
+
+Các thay đổi này **chưa commit**. Trong danh sách thay đổi còn có các file trong `hw04/ai-audit/`, vì hook tự cập nhật log mỗi lượt chat. Nên gom log vào cùng lúc commit code.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (9)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\student.json`
+3. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\run-context.ts`
+4. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\run-context.ts`
+5. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\scripts\run-all.mjs`
+6. `Bash: Update README, typecheck, run smoke with real ID`
+7. `Write: C:\Users\Minh Thang\.claude\projects\D--HCMUS-Nam-4-Testing-HW-HW4-eshop-sut\memory\student-id-and-hw04.md`
+8. `Bash: Index memory and check git status`
+9. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-9"></a>
+## Interaction 9
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:09:35+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:11:40+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bắt đầu FR-05
+```
+
+### Output của AI
+
+```text
+Có một kết quả lạ: tìm "phím" trả về 0 sản phẩm, dù DB có "Bàn phím cơ Keychron Q1". Mình kiểm tra lại bằng Python để loại trừ lỗi encoding của shell.
+
+Bước 1 (thiết kế test) của FR-05 đã xong, file để bạn duyệt: [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md). Theo đúng yêu cầu "dẫn AI từng bước" của đề, mình **chưa viết script**. Bạn duyệt bảng test case trước, rồi mình mới sinh file JSON và spec.
+
+## Cách mình làm
+1. **Tách 7 quy tắc (R1–R7)** từ đặc tả FR-05: lưới đủ sản phẩm, alt, giá ₫, tìm theo tên, hiển thị từ khóa an toàn, loading, empty state, một `<h1>`.
+2. **Khảo sát SUT**: đọc `Home.jsx` và gọi API tìm kiếm với 15 từ khóa. Những điểm đáng chú ý:
+   - `o'` → **HTTP 500**, lộ lỗi SQLite.
+   - `%`, `_`, `' OR '1'='1` → trả về **cả 5** sản phẩm (ký tự đại diện / SQL injection).
+   - `BÀN PHÍM` → 0 kết quả, dù `bàn phím` có kết quả. Lý do: `LIKE` của SQLite chỉ không phân biệt hoa thường với chữ ASCII.
+   - Code: ảnh có `alt=""`, giá ghi "VND", từ khóa được render như HTML, có 2 thẻ `<h1>`, không có loading lẫn empty state.
+3. **11 lớp tương đương** cho từ khóa. **BVA theo số kết quả** (0 / 1 / nhiều / tất cả), vì đặc tả không quy định độ dài từ khóa nên mình không tự đặt biên.
+
+## Kết quả: 17 test case
+Gồm 5 positive, 4 negative, 8 edge, vượt mức tối thiểu 12. Theo khảo sát, khoảng **10 case sẽ fail do lỗi thật của SUT**, đủ làm nguồn cho bug report và GitHub Issue. Có 4 điểm đặc tả mơ hồ ("alt mô tả", "tỷ lệ chuẩn", câu chữ của empty state, dạng của loading), mình đã ghi rõ trong mục 7 để đưa vào phần "không tự động hóa được hoàn toàn".
+
+## Cần bạn quyết định
+Hai nhóm case dựa trên **giả định**, không có chữ nào trong đặc tả nói rõ:
+- **FR05-09 / FR05-11**: tìm kiếm không phân biệt hoa thường, kể cả chữ có dấu.
+- **FR05-16**: ký tự `%` phải được coi là chữ thường.
+
+Mình đề xuất **giữ cả 17 case**, vì đây là kỳ vọng hợp lý của người dùng và giúp bộ test phát hiện lỗi thật. Nếu bỏ 3 case này thì vẫn còn 14, vẫn đủ mức tối thiểu 12.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (12)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: List web frontend source files`
+3. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\frontend-web\src\pages\Home.jsx`
+4. `Bash: Read App routes and HW03 bugs about search`
+5. `Bash: Probe search API behavior with sample inputs`
+6. `Bash: Probe Vietnamese search via Python with proper encoding`
+7. `PowerShell: Stop the probe backend and restore DB file`
+8. `mcp__ccd_turn__update_plan`
+9. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+10. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+11. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+12. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-10"></a>
+## Interaction 10
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:13:58+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:14:19+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bạn có dựa vào testcase đã làm ở HW2 không hay là tự làm lại
+```
+
+### Output của AI
+
+```text
+Có một nhánh `origin/HW2_THMTHANG` chưa được merge vào nhánh hiện tại. Mình kiểm tra xem bài HW02 hoàn chỉnh có nằm ở đó không.
+
+Mình **tự làm lại, không dựa vào test case của HW02**. Lý do là trong repo không có test case HW02 nào. Mình đã kiểm tra:
+
+- [hw02/submission/HW02_Main_Report.md](hw02/submission/HW02_Main_Report.md) trên nhánh hiện tại: các bảng test case đều trống, có 22 chỗ ghi "_Chưa điền_" hoặc "_Chưa chạy_".
+- Nhánh `origin/HW2_THMTHANG` trên GitHub: cũng chỉ có khung báo cáo (17 chỗ "_Chưa điền_"). Ba commit HW02 chỉ thêm khung báo cáo và 2 skill (`domain-testing`, `ai-audit-log`).
+- Không có file test case HW02 nào khác (Excel, CSV…) trong repo.
+
+Vì vậy bộ 17 case FR-05 được dựng từ **đặc tả FR-05**, **code thật** của `Home.jsx`, **kết quả gọi API thật**, cùng các bug liên quan đã ghi ở HW03 (BUG-02, BUG-13, BUG-17). Cách làm theo Domain Testing + BVA giống skill `domain-testing` của HW02, nhưng nội dung là mới.
+
+**Điều này ảnh hưởng tới bài nộp.** Đề HW04 yêu cầu dùng lại 3 tính năng của HW02, và "chuyển test case thành script". Có 2 khả năng:
+
+1. **Bạn đã làm test case HW02 ở chỗ khác** (Excel, Google Sheets, Word, bản nộp Moodle…): gửi mình đường dẫn file. Mình sẽ đối chiếu với bộ 17 case này, giữ đúng mã TC của HW02 và chỉ bổ sung những case còn thiếu. Như vậy sẽ chặt chẽ nhất khi chấm.
+2. **HW02 thật sự chưa có test case:** giữ bộ thiết kế mới. Trong báo cáo chính, mình sẽ thêm một mục ghi rõ: *"Test case HW02 không có sẵn (báo cáo HW02 chỉ có khung), nên test case cho HW04 được thiết kế lại từ đặc tả theo Domain Testing/BVA"*. Đề cũng cho phép tự khai báo khi HW02 không có sẵn, miễn nêu rõ lý do.
+
+Bạn thuộc trường hợp nào? Trong lúc chờ, câu hỏi về 2 nhóm case dựa trên giả định (FR05-09/11 và FR05-16) vẫn còn mở.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+1. `Bash: Search all branches for HW02 test cases`
+2. `Bash: Inspect HW02 branch for completed test cases`
+
+</details>
+
+---
+
+<a id="interaction-11"></a>
+## Interaction 11
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:15:59+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:17:23+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Tui mới khôi phục lại toàn bộ thư mục hw2 bạn đọc lại thử và gitignore cái hw2
+```
+
+### Output của AI
+
+```text
+HW02 thật ra **có đầy đủ test case**: FR-05 gồm 7 case trong minimum set và 8 case BVA, đã chạy và có GitHub Issues. Mình xem tiếp bảng bug tổng hợp để lấy link issue.
+
+Mình đã đọc lại hw02. Lần trước mình kết luận "HW02 không có test case" là **sai**: lúc đó repo chỉ có khung báo cáo, còn bản đầy đủ là bản bạn vừa khôi phục.
+
+## HW02 có gì (FR-05)
+Theo [hw02/Main_Report.md](hw02/Main_Report.md):
+- **15 test case**: 7 case minimum set (TC-FR05-01 → 07) và 8 case BVA (BVA-FR05-01 → 08).
+- Đã chạy tay: **3 pass, 12 fail**. Có 7 bug, ghi lên GitHub Issues **#1–#5**, ảnh nằm trong `hw02/bug-evidence/`.
+- FR-07 có 16 case, FR-19 có 19 case. Hai tính năng này cũng sẽ lấy từ HW02.
+
+## Đã sửa thiết kế FR-05
+Mình viết lại [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md):
+- **Giữ nguyên 15 case HW02**: đúng mã, đúng Expected Output, ghi kèm kết quả HW02 và số Issue. Mỗi case có thêm cột **cách dựng dữ liệu khi tự động hóa**:
+  - Seed thật cho các case tìm kiếm thông thường.
+  - `page.route` làm chậm, chặn hoặc trả dữ liệu giả cho loading, lỗi API và bản ghi thiếu ảnh.
+  - Fixture DB tạm thời cho các case BVA cần sản phẩm tên `a` / `ab`, khôi phục lại sau khi chạy.
+- **Bổ sung 3 case mới**, những lớp HW02 chưa phủ:
+  - Từ khóa chỉ có trong mô tả (`Điện thoại`).
+  - Dấu nháy `o'` làm lộ lỗi SQL.
+  - Ký tự `%` trả về cả 5 sản phẩm.
+- **Bỏ** 2 case hoa/thường mình đề xuất lần trước, để nhất quán với HW02 (HW02 đã chủ động không suy ra quy tắc hoa/thường vì đặc tả không nói). Câu hỏi đang mở ở lượt trước vì vậy không còn cần trả lời.
+- Tổng **18 case**. 7 case exploratory sẽ có tag `@exploratory` trong báo cáo, giống cách HW02 phân biệt.
+
+## Về `.gitignore`
+Mình đã thêm `hw02/` vào [.gitignore](.gitignore), nên các file mới khôi phục không còn hiện trong git. Tuy nhiên **11 file hw02 cũ** (khung báo cáo, 2 skill) đã được commit từ trước. Git vẫn theo dõi chúng và báo đã sửa/xoá. Muốn git bỏ qua hẳn thì phải gỡ chúng khỏi git bằng `git rm --cached`: file trên máy giữ nguyên, nhưng ở commit tiếp theo chúng sẽ biến mất khỏi nhánh `HW4_THMTHANG`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (11)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: List restored hw02 files and git status`
+3. `Bash: Outline HW02 main report`
+4. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw02\Main_Report.md`
+5. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw02\Main_Report.md`
+6. `Bash: Read HW02 FR-05 demo notes and root gitignore`
+7. `Bash: Add hw02 to gitignore and check tracked files`
+8. `mcp__ccd_turn__update_plan`
+9. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+10. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+11. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-12"></a>
+## Interaction 12
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:19:18+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:21:10+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bạn ghi lại đầy đủ trong test_design không chỉ ghi là từ HW02 ghi vì tui chỉ nộp folder HW4 mà nếu vậy thì làm sao TC có thể biết
+```
+
+### Output của AI
+
+```text
+Bạn nói đúng: chỉ ghi "lấy từ HW02" thì người chấm không biết test case là gì. Mình đã viết lại [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md) để **đọc riêng vẫn hiểu**, không cần thư mục hw02.
+
+## Nội dung bây giờ có đủ
+1. **Căn cứ đặc tả:** 7 quy tắc FR-05, kèm yêu cầu chung liên quan (FR-21: `₫` và 1 `<h1>`; FR-24: empty state có icon/hình, alt không rỗng; API 3.1) và bảng 5 sản phẩm seed.
+2. **Domain Testing của HW02, chép lại đầy đủ:**
+   - Bảng biến Input/Output.
+   - 10 lớp tương đương EC01–EC10 kèm Expected Output.
+   - Giải thích nhóm exploratory và output checkpoint.
+   - Bảng test phủ từng EC và bộ tối thiểu 7 test.
+3. **BVA của HW02:** bảng biến có biên (LB/UB, điểm biên, lý do), cách dựng fixture có kiểm soát, và 8 case BVA-FR05-01 → 08.
+4. **Kết quả chạy tay HW02:** Actual Output của cả 15 case (3 PASS, 12 FAIL) và 7 bug, mỗi bug có **link đầy đủ tới GitHub Issue #1–#5** và ảnh bằng chứng.
+5. **Bổ sung HW04:** kết quả khảo sát API và 3 case mới (TC-FR05-08 → 10). Có giải thích vì sao không thêm case hoa/thường.
+6. **Cách tự động hóa từng case trong 18 case:** dùng seed thật, `page.route` hay fixture DB; tag `@exploratory`; các kiểu assertion; những điểm không tự động hóa được hoàn toàn.
+
+## Ảnh bằng chứng
+Mình đã chép 5 ảnh bug FR-05 của HW02 vào [hw04/design/evidence-hw02/](hw04/design/evidence-hw02/). Đã kiểm tra: mọi link ảnh đều mở được, và tài liệu không còn link nào trỏ ra ngoài thư mục `hw04`.
+
+Khi làm FR-07 và FR-19, mình sẽ viết tài liệu thiết kế theo đúng cách này.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (7)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Copy FR-05 evidence; read FR-21 and API 3.1`
+3. `Bash: Read FR-24 feedback requirements`
+4. `mcp__ccd_turn__update_plan`
+5. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\design\FR-05_test_design.md`
+6. `Bash: Verify no links leave hw04 and images exist`
+7. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-13"></a>
+## Interaction 13
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:23:20+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T10:34:07+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Duyệt, sinh script
+```
+
+### Output của AI
+
+```text
+18 case đã nằm trong file JSON, chia thành 8 nhóm theo kiểu kịch bản. Giờ mình viết Page Object, helper fixture DB và bộ đọc dữ liệu theo nhóm.
+
+Nhật ký review đã viết xong. Bộ FR-05 đang chạy trên 3 trình duyệt (mất khoảng 8 phút); khi chạy xong mình sẽ báo kết quả.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (20)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\data\fr05.json`
+3. `mcp__ccd_turn__update_plan`
+4. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\utils\data.ts`
+5. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\utils\db.ts`
+6. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\HomePage.ts`
+7. `mcp__ccd_turn__update_plan`
+8. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+9. `Bash: Typecheck and list FR-05 tests`
+10. `Bash: Snapshot AI draft, run FR-05 on Chromium`
+11. `Bash: Summarize each FR-05 test's errors`
+12. `mcp__ccd_turn__update_plan`
+13. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+14. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+15. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+16. `Bash: Rerun FR-05 on Chromium after script fixes`
+17. `Bash: List all TC-FR05-01 error lines`
+18. `mcp__ccd_turn__update_plan`
+19. `Bash: Run FR-05 on all three browsers`
+20. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-05_ai_review.md`
+
+</details>
+
+---
+
+<a id="interaction-14"></a>
+## Interaction 14
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T10:41:08+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T11:01:37+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Chạy xong rồi báo kết quả cho tui
+```
+
+### Output của AI
+
+```text
+Đã sửa xong, typecheck pass. Lượt chạy hiện tại (đang ở WebKit) vẫn dùng code cũ. Khi lượt này xong, mình sẽ chạy lại cả 3 trình duyệt bằng code mới để 3 báo cáo nhất quán, rồi báo kết quả cho bạn.
+
+Lượt chạy cũ đã xong. Giờ mình chạy lại cả 3 trình duyệt bằng code đã sửa.
+
+Cả 3 trình duyệt giờ **cho kết quả giống hệt nhau**, và không còn lỗi do harness hay timeout. Mình cập nhật nhật ký review với 2 lỗi vừa phát hiện trên Firefox.
+
+FR-05 đã chạy xong trên cả 3 trình duyệt. **Mỗi trình duyệt 3 pass / 15 fail**, giống nhau hoàn toàn, không còn lỗi do script hay timeout.
+
+| Trình duyệt | Run at (ISO 8601) | Pass | Fail | Thời gian | Báo cáo |
+|---|---|---|---|---|---|
+| Chromium | 2026-11-17T03:52:17.781Z | 3 | 15 | 156 s | `reports/fr05-chromium/index.html` |
+| Firefox | 2026-11-17T03:54:55.461Z | 3 | 15 | 216 s | `reports/fr05-firefox/index.html` |
+| WebKit | 2026-11-17T03:58:32.542Z | 3 | 15 | 148 s | `reports/fr05-webkit/index.html` |
+
+**Ba case pass** (TC-FR05-02, BVA-FR05-02, BVA-FR05-03) đúng bằng ba case PASS khi chạy tay ở HW02. **15 case fail đều do lỗi thật của SUT** hoặc do kỳ vọng exploratory chưa được đáp ứng: không có loading/empty state, `alt=""`, giá "VND", 2 thẻ `<h1>`, từ khóa bị render HTML, `%` trả về cả 5 sản phẩm, `o'` gây HTTP 500 lộ lỗi SQLite…
+
+## Đã sinh
+- **[data/fr05.json](hw04/automation/data/fr05.json):** 18 case chia thành 8 nhóm kịch bản. Script không chứa dữ liệu viết cứng.
+- **[pages/HomePage.ts](hw04/automation/pages/HomePage.ts):** Page Object dùng locator theo vai trò và chữ hiển thị, không phụ thuộc class Tailwind.
+- **[utils/db.ts](hw04/automation/utils/db.ts):** fixture DB tạm thời cho các case BVA, luôn khôi phục dữ liệu sau khi chạy.
+- **[tests/fr05-product-search.spec.ts](hw04/automation/tests/fr05-product-search.spec.ts):** dùng 6 kiểu assertion (`toHaveCount`, `toHaveText`/`toMatch` regex, `toBeVisible`/`toBeHidden`, kiểm tra status và dữ liệu API, `expect.soft`, `toHaveAttribute`). Mỗi test có tag `@exploratory`/`@hw02`/`@hw04` và link Issue trong báo cáo.
+
+## 5 lỗi của script AI sinh đã được sửa
+Chi tiết trong [hw04/review/FR-05_ai_review.md](hw04/review/FR-05_ai_review.md). Bản AI sinh nguyên gốc được lưu ở `hw04/review/ai-draft-fr05/` để so sánh:
+1. **Soft assertion có retry** làm TC-FR05-01 chạm timeout 30 s, nên kiểm tra `<h1>` không bao giờ chạy.
+2. **Poll `naturalWidth`** để kiểm tra ảnh: chậm và dễ flaky.
+3. **Test loading không kiểm tra route làm chậm** có thật sự bắt được request hay không.
+4. **Firefox giữ HTTP cache** giữa các test, backend trả 304 không có body, làm fail BVA-FR05-02/03.
+5. **`fill()` trên Firefox không kích hoạt React**, nên app luôn tìm với từ khóa rỗng: TC-FR05-09 **pass sai**, TC-FR05-02 pass "ăn may". Lỗi này phát hiện được nhờ so sánh kết quả giữa 3 trình duyệt. Đây là ví dụ rất tốt để kể trong video.
+
+## Còn lại cho FR-05
+- **Tạo 2 GitHub Issue mới:** `%` trả về toàn bộ sản phẩm (TC-FR05-10), `o'` lộ lỗi SQL (TC-FR05-09). Mình sẽ soạn nội dung và ảnh; bạn đồng ý thì mình mới tạo.
+- **Bạn tự review code** và điền vào bảng "Sinh viên tự review" ở cuối file review. Đề chấm phần này là review của con người.
+- Báo cáo HTML cuối cùng nên chạy lại một lần nữa ngay trước khi nộp, cùng FR-07 và FR-19, để có đủ 9 báo cáo.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (14)</summary>
+
+1. `Bash: Check FR-05 three-browser run progress`
+2. `Bash: Read Firefox errors for BVA fixture cases`
+3. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\fixtures\base.ts`
+4. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+5. `Bash: Typecheck fix and check run status`
+6. `Bash: Rerun FR-05 on three browsers with fixes`
+7. `Bash: Probe how Firefox and Chromium send o' search`
+8. `Bash: Probe Firefox o' search with request logging`
+9. `Bash: Compare fill vs typing for quotes in Firefox`
+10. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\pages\HomePage.ts`
+11. `Bash: Rerun FR-05 on all browsers with input fix`
+12. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-05_ai_review.md`
+13. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-05_ai_review.md`
+14. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-15"></a>
+## Interaction 15
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T10:41:53+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+<task-notification>
+<task-id>bddh2itc4</task-id>
+<tool-use-id>toolu_016UqgdEc78hBeZfmRxPCB6r</tool-use-id>
+<output-file>C:\Users\MINHTH~1\AppData\Local\Temp\claude\26e342ffe24a6f29\0c967723-8194-408c-bda6-1ff235a5b3bc\tasks\bddh2itc4.output</output-file>
+<status>completed</status>
+<summary>Background command "Run FR-05 on all three browsers" completed (exit code 0)</summary>
+</task-notification>
 ```
 
 ### Output của AI

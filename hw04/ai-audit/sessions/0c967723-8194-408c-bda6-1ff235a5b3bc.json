@@ -1,7 +1,7 @@
 {
   "session_id": "0c967723-8194-408c-bda6-1ff235a5b3bc",
   "transcript": "C:\\Users\\Minh Thang\\.claude\\projects\\D--HCMUS-Nam-4-Testing-HW-HW4-eshop-sut\\0c967723-8194-408c-bda6-1ff235a5b3bc.jsonl",
-  "updated": "2026-11-17T10:04:44+07:00",
+  "updated": "2026-11-17T11:01:41+07:00",
   "turns": [
     {
       "uuid": "a63cfe2c-8230-4f6e-b5e5-41757cff5c9e",
@@ -115,6 +115,164 @@
         "mcp__ccd_turn__wrap_up"
       ],
       "end_time": "2026-11-17T10:04:40+07:00"
+    },
+    {
+      "uuid": "61b6c624-85d1-46bb-bfbe-5fe4ca8da19d",
+      "time": "2026-11-17T10:05:08+07:00",
+      "prompt": "Commit the working tree changes with a sensible message.",
+      "model": "claude-opus-5-5",
+      "output": "Mình đã commit thành 2 commit trên nhánh `HW4_THMTHANG`, **chưa push**:\n\n1. `2d13d80` **chore(hw04): add assignment brief and AI audit-log skill with hooks**: đề HW04, AI Templates, skill `ai-audit-log` và hook trong `.claude/`, cùng log audit hiện có trong `hw04/ai-audit/`.\n2. `d166885` **test(hw04): scaffold Playwright suite for 3 browsers with Run-by reports**: toàn bộ `hw04/automation/`. Commit này có sửa `smoke.spec.ts` nên **được tính** vào mốc ≥8 commit có sửa test script mà đề yêu cầu.\n\nNgoài 2 commit này:\n- **Không commit** `hw04/automation/reports/summary.*`: đó là kết quả chạy thử với `DRYRUN`, không phải MSSV thật. Sẽ tạo lại khi chạy bằng MSSV thật.\n- Trước khi commit, mình đã khôi phục `backend/database.sqlite` (bị thay đổi do backend seed lại DB khi chạy test), nên commit không chứa file này.\n- Các cảnh báo LF → CRLF của git trên Windows là vô hại.",
+      "actions": [
+        "Bash: Preview files that would be staged",
+        "Bash: Create two commits for audit skill and Playwright scaffold",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T10:05:29+07:00"
+    },
+    {
+      "uuid": "a47299d4-b027-4877-8761-0eace3623ee8",
+      "time": "2026-11-17T10:05:38+07:00",
+      "prompt": "MSSV của tui là 23120354",
+      "model": "claude-opus-5-5",
+      "output": "Update README commands too, then run a quick check.\n\nMình đã lưu MSSV **23120354** để mọi báo cáo HTML tự ghi `Run by: 23120354`. Chạy lại smoke trên Chromium: pass 3/3, dòng setup ghi `23120354 | Smoke — kiểm tra môi trường | chromium | 2026-11-17T03:05:58.014Z`.\n\n- **[student.json](hw04/automation/student.json)** chứa MSSV. [run-context.ts](hw04/automation/run-context.ts) và [run-all.mjs](hw04/automation/scripts/run-all.mjs) đọc MSSV từ file này, nên từ giờ chỉ cần chạy `npm run test:all`. Biến môi trường `STUDENT_ID` vẫn dùng được nếu muốn ghi đè.\n- **[README.md](hw04/automation/README.md)**: đã bỏ `STUDENT_ID=<MSSV>` khỏi các lệnh ví dụ.\n- Mình cũng ghi nhớ MSSV và phạm vi HW04 (FR-05/07/19) để dùng cho các phiên sau.\n\nCác thay đổi này **chưa commit**. Trong danh sách thay đổi còn có các file trong `hw04/ai-audit/`, vì hook tự cập nhật log mỗi lượt chat. Nên gom log vào cùng lúc commit code.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\student.json",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\run-context.ts",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\run-context.ts",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\scripts\\run-all.mjs",
+        "Bash: Update README, typecheck, run smoke with real ID",
+        "Write: C:\\Users\\Minh Thang\\.claude\\projects\\D--HCMUS-Nam-4-Testing-HW-HW4-eshop-sut\\memory\\student-id-and-hw04.md",
+        "Bash: Index memory and check git status",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T10:06:21+07:00"
+    },
+    {
+      "uuid": "310f47e1-dc6a-4227-8a42-9f3bf7c154d6",
+      "time": "2026-11-17T10:09:35+07:00",
+      "prompt": "Bắt đầu FR-05",
+      "model": "claude-opus-5-5",
+      "output": "Có một kết quả lạ: tìm \"phím\" trả về 0 sản phẩm, dù DB có \"Bàn phím cơ Keychron Q1\". Mình kiểm tra lại bằng Python để loại trừ lỗi encoding của shell.\n\nBước 1 (thiết kế test) của FR-05 đã xong, file để bạn duyệt: [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md). Theo đúng yêu cầu \"dẫn AI từng bước\" của đề, mình **chưa viết script**. Bạn duyệt bảng test case trước, rồi mình mới sinh file JSON và spec.\n\n## Cách mình làm\n1. **Tách 7 quy tắc (R1–R7)** từ đặc tả FR-05: lưới đủ sản phẩm, alt, giá ₫, tìm theo tên, hiển thị từ khóa an toàn, loading, empty state, một `<h1>`.\n2. **Khảo sát SUT**: đọc `Home.jsx` và gọi API tìm kiếm với 15 từ khóa. Những điểm đáng chú ý:\n   - `o'` → **HTTP 500**, lộ lỗi SQLite.\n   - `%`, `_`, `' OR '1'='1` → trả về **cả 5** sản phẩm (ký tự đại diện / SQL injection).\n   - `BÀN PHÍM` → 0 kết quả, dù `bàn phím` có kết quả. Lý do: `LIKE` của SQLite chỉ không phân biệt hoa thường với chữ ASCII.\n   - Code: ảnh có `alt=\"\"`, giá ghi \"VND\", từ khóa được render như HTML, có 2 thẻ `<h1>`, không có loading lẫn empty state.\n3. **11 lớp tương đương** cho từ khóa. **BVA theo số kết quả** (0 / 1 / nhiều / tất cả), vì đặc tả không quy định độ dài từ khóa nên mình không tự đặt biên.\n\n## Kết quả: 17 test case\nGồm 5 positive, 4 negative, 8 edge, vượt mức tối thiểu 12. Theo khảo sát, khoảng **10 case sẽ fail do lỗi thật của SUT**, đủ làm nguồn cho bug report và GitHub Issue. Có 4 điểm đặc tả mơ hồ (\"alt mô tả\", \"tỷ lệ chuẩn\", câu chữ của empty state, dạng của loading), mình đã ghi rõ trong mục 7 để đưa vào phần \"không tự động hóa được hoàn toàn\".\n\n## Cần bạn quyết định\nHai nhóm case dựa trên **giả định**, không có chữ nào trong đặc tả nói rõ:\n- **FR05-09 / FR05-11**: tìm kiếm không phân biệt hoa thường, kể cả chữ có dấu.\n- **FR05-16**: ký tự `%` phải được coi là chữ thường.\n\nMình đề xuất **giữ cả 17 case**, vì đây là kỳ vọng hợp lý của người dùng và giúp bộ test phát hiện lỗi thật. Nếu bỏ 3 case này thì vẫn còn 14, vẫn đủ mức tối thiểu 12.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Bash: List web frontend source files",
+        "Read: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\frontend-web\\src\\pages\\Home.jsx",
+        "Bash: Read App routes and HW03 bugs about search",
+        "Bash: Probe search API behavior with sample inputs",
+        "Bash: Probe Vietnamese search via Python with proper encoding",
+        "PowerShell: Stop the probe backend and restore DB file",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T10:11:40+07:00"
+    },
+    {
+      "uuid": "a5e28586-cbe7-480b-ac31-68e642184c34",
+      "time": "2026-11-17T10:13:58+07:00",
+      "prompt": "Bạn có dựa vào testcase đã làm ở HW2 không hay là tự làm lại",
+      "model": "claude-opus-5-5",
+      "output": "Có một nhánh `origin/HW2_THMTHANG` chưa được merge vào nhánh hiện tại. Mình kiểm tra xem bài HW02 hoàn chỉnh có nằm ở đó không.\n\nMình **tự làm lại, không dựa vào test case của HW02**. Lý do là trong repo không có test case HW02 nào. Mình đã kiểm tra:\n\n- [hw02/submission/HW02_Main_Report.md](hw02/submission/HW02_Main_Report.md) trên nhánh hiện tại: các bảng test case đều trống, có 22 chỗ ghi \"_Chưa điền_\" hoặc \"_Chưa chạy_\".\n- Nhánh `origin/HW2_THMTHANG` trên GitHub: cũng chỉ có khung báo cáo (17 chỗ \"_Chưa điền_\"). Ba commit HW02 chỉ thêm khung báo cáo và 2 skill (`domain-testing`, `ai-audit-log`).\n- Không có file test case HW02 nào khác (Excel, CSV…) trong repo.\n\nVì vậy bộ 17 case FR-05 được dựng từ **đặc tả FR-05**, **code thật** của `Home.jsx`, **kết quả gọi API thật**, cùng các bug liên quan đã ghi ở HW03 (BUG-02, BUG-13, BUG-17). Cách làm theo Domain Testing + BVA giống skill `domain-testing` của HW02, nhưng nội dung là mới.\n\n**Điều này ảnh hưởng tới bài nộp.** Đề HW04 yêu cầu dùng lại 3 tính năng của HW02, và \"chuyển test case thành script\". Có 2 khả năng:\n\n1. **Bạn đã làm test case HW02 ở chỗ khác** (Excel, Google Sheets, Word, bản nộp Moodle…): gửi mình đường dẫn file. Mình sẽ đối chiếu với bộ 17 case này, giữ đúng mã TC của HW02 và chỉ bổ sung những case còn thiếu. Như vậy sẽ chặt chẽ nhất khi chấm.\n2. **HW02 thật sự chưa có test case:** giữ bộ thiết kế mới. Trong báo cáo chính, mình sẽ thêm một mục ghi rõ: *\"Test case HW02 không có sẵn (báo cáo HW02 chỉ có khung), nên test case cho HW04 được thiết kế lại từ đặc tả theo Domain Testing/BVA\"*. Đề cũng cho phép tự khai báo khi HW02 không có sẵn, miễn nêu rõ lý do.\n\nBạn thuộc trường hợp nào? Trong lúc chờ, câu hỏi về 2 nhóm case dựa trên giả định (FR05-09/11 và FR05-16) vẫn còn mở.",
+      "actions": [
+        "Bash: Search all branches for HW02 test cases",
+        "Bash: Inspect HW02 branch for completed test cases"
+      ],
+      "end_time": "2026-11-17T10:14:19+07:00"
+    },
+    {
+      "uuid": "24cb7056-f820-40fd-bf9e-62534b0259d4",
+      "time": "2026-11-17T10:15:59+07:00",
+      "prompt": "Tui mới khôi phục lại toàn bộ thư mục hw2 bạn đọc lại thử và gitignore cái hw2",
+      "model": "claude-opus-5-5",
+      "output": "HW02 thật ra **có đầy đủ test case**: FR-05 gồm 7 case trong minimum set và 8 case BVA, đã chạy và có GitHub Issues. Mình xem tiếp bảng bug tổng hợp để lấy link issue.\n\nMình đã đọc lại hw02. Lần trước mình kết luận \"HW02 không có test case\" là **sai**: lúc đó repo chỉ có khung báo cáo, còn bản đầy đủ là bản bạn vừa khôi phục.\n\n## HW02 có gì (FR-05)\nTheo [hw02/Main_Report.md](hw02/Main_Report.md):\n- **15 test case**: 7 case minimum set (TC-FR05-01 → 07) và 8 case BVA (BVA-FR05-01 → 08).\n- Đã chạy tay: **3 pass, 12 fail**. Có 7 bug, ghi lên GitHub Issues **#1–#5**, ảnh nằm trong `hw02/bug-evidence/`.\n- FR-07 có 16 case, FR-19 có 19 case. Hai tính năng này cũng sẽ lấy từ HW02.\n\n## Đã sửa thiết kế FR-05\nMình viết lại [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md):\n- **Giữ nguyên 15 case HW02**: đúng mã, đúng Expected Output, ghi kèm kết quả HW02 và số Issue. Mỗi case có thêm cột **cách dựng dữ liệu khi tự động hóa**:\n  - Seed thật cho các case tìm kiếm thông thường.\n  - `page.route` làm chậm, chặn hoặc trả dữ liệu giả cho loading, lỗi API và bản ghi thiếu ảnh.\n  - Fixture DB tạm thời cho các case BVA cần sản phẩm tên `a` / `ab`, khôi phục lại sau khi chạy.\n- **Bổ sung 3 case mới**, những lớp HW02 chưa phủ:\n  - Từ khóa chỉ có trong mô tả (`Điện thoại`).\n  - Dấu nháy `o'` làm lộ lỗi SQL.\n  - Ký tự `%` trả về cả 5 sản phẩm.\n- **Bỏ** 2 case hoa/thường mình đề xuất lần trước, để nhất quán với HW02 (HW02 đã chủ động không suy ra quy tắc hoa/thường vì đặc tả không nói). Câu hỏi đang mở ở lượt trước vì vậy không còn cần trả lời.\n- Tổng **18 case**. 7 case exploratory sẽ có tag `@exploratory` trong báo cáo, giống cách HW02 phân biệt.\n\n## Về `.gitignore`\nMình đã thêm `hw02/` vào [.gitignore](.gitignore), nên các file mới khôi phục không còn hiện trong git. Tuy nhiên **11 file hw02 cũ** (khung báo cáo, 2 skill) đã được commit từ trước. Git vẫn theo dõi chúng và báo đã sửa/xoá. Muốn git bỏ qua hẳn thì phải gỡ chúng khỏi git bằng `git rm --cached`: file trên máy giữ nguyên, nhưng ở commit tiếp theo chúng sẽ biến mất khỏi nhánh `HW4_THMTHANG`.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Bash: List restored hw02 files and git status",
+        "Bash: Outline HW02 main report",
+        "Read: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw02\\Main_Report.md",
+        "Read: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw02\\Main_Report.md",
+        "Bash: Read HW02 FR-05 demo notes and root gitignore",
+        "Bash: Add hw02 to gitignore and check tracked files",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T10:17:23+07:00"
+    },
+    {
+      "uuid": "a55099ec-a90a-4a46-95bf-06dfa3173fd9",
+      "time": "2026-11-17T10:19:18+07:00",
+      "prompt": "Bạn ghi lại đầy đủ trong test_design không chỉ ghi là từ HW02 ghi vì tui chỉ nộp folder HW4 mà nếu vậy thì làm sao TC có thể biết",
+      "model": "claude-opus-5-5",
+      "output": "Bạn nói đúng: chỉ ghi \"lấy từ HW02\" thì người chấm không biết test case là gì. Mình đã viết lại [hw04/design/FR-05_test_design.md](hw04/design/FR-05_test_design.md) để **đọc riêng vẫn hiểu**, không cần thư mục hw02.\n\n## Nội dung bây giờ có đủ\n1. **Căn cứ đặc tả:** 7 quy tắc FR-05, kèm yêu cầu chung liên quan (FR-21: `₫` và 1 `<h1>`; FR-24: empty state có icon/hình, alt không rỗng; API 3.1) và bảng 5 sản phẩm seed.\n2. **Domain Testing của HW02, chép lại đầy đủ:**\n   - Bảng biến Input/Output.\n   - 10 lớp tương đương EC01–EC10 kèm Expected Output.\n   - Giải thích nhóm exploratory và output checkpoint.\n   - Bảng test phủ từng EC và bộ tối thiểu 7 test.\n3. **BVA của HW02:** bảng biến có biên (LB/UB, điểm biên, lý do), cách dựng fixture có kiểm soát, và 8 case BVA-FR05-01 → 08.\n4. **Kết quả chạy tay HW02:** Actual Output của cả 15 case (3 PASS, 12 FAIL) và 7 bug, mỗi bug có **link đầy đủ tới GitHub Issue #1–#5** và ảnh bằng chứng.\n5. **Bổ sung HW04:** kết quả khảo sát API và 3 case mới (TC-FR05-08 → 10). Có giải thích vì sao không thêm case hoa/thường.\n6. **Cách tự động hóa từng case trong 18 case:** dùng seed thật, `page.route` hay fixture DB; tag `@exploratory`; các kiểu assertion; những điểm không tự động hóa được hoàn toàn.\n\n## Ảnh bằng chứng\nMình đã chép 5 ảnh bug FR-05 của HW02 vào [hw04/design/evidence-hw02/](hw04/design/evidence-hw02/). Đã kiểm tra: mọi link ảnh đều mở được, và tài liệu không còn link nào trỏ ra ngoài thư mục `hw04`.\n\nKhi làm FR-07 và FR-19, mình sẽ viết tài liệu thiết kế theo đúng cách này.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Bash: Copy FR-05 evidence; read FR-21 and API 3.1",
+        "Bash: Read FR-24 feedback requirements",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\design\\FR-05_test_design.md",
+        "Bash: Verify no links leave hw04 and images exist",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T10:21:10+07:00"
+    },
+    {
+      "uuid": "72525df3-bd61-46d6-9c2d-ff4a5dbfaf12",
+      "time": "2026-11-17T10:23:20+07:00",
+      "prompt": "Duyệt, sinh script",
+      "model": "claude-opus-5-5",
+      "output": "18 case đã nằm trong file JSON, chia thành 8 nhóm theo kiểu kịch bản. Giờ mình viết Page Object, helper fixture DB và bộ đọc dữ liệu theo nhóm.\n\nNhật ký review đã viết xong. Bộ FR-05 đang chạy trên 3 trình duyệt (mất khoảng 8 phút); khi chạy xong mình sẽ báo kết quả.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\data\\fr05.json",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\utils\\data.ts",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\utils\\db.ts",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\pages\\HomePage.ts",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\tests\\fr05-product-search.spec.ts",
+        "Bash: Typecheck and list FR-05 tests",
+        "Bash: Snapshot AI draft, run FR-05 on Chromium",
+        "Bash: Summarize each FR-05 test's errors",
+        "mcp__ccd_turn__update_plan",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\tests\\fr05-product-search.spec.ts",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\tests\\fr05-product-search.spec.ts",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\tests\\fr05-product-search.spec.ts",
+        "Bash: Rerun FR-05 on Chromium after script fixes",
+        "Bash: List all TC-FR05-01 error lines",
+        "mcp__ccd_turn__update_plan",
+        "Bash: Run FR-05 on all three browsers",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\review\\FR-05_ai_review.md"
+      ],
+      "end_time": "2026-11-17T10:34:07+07:00"
+    },
+    {
+      "uuid": "88b38cbf-5073-4b33-85e4-dd7308a727a2",
+      "time": "2026-11-17T10:41:08+07:00",
+      "prompt": "Chạy xong rồi báo kết quả cho tui",
+      "model": "claude-opus-5-5",
+      "output": "Đã sửa xong, typecheck pass. Lượt chạy hiện tại (đang ở WebKit) vẫn dùng code cũ. Khi lượt này xong, mình sẽ chạy lại cả 3 trình duyệt bằng code mới để 3 báo cáo nhất quán, rồi báo kết quả cho bạn.\n\nLượt chạy cũ đã xong. Giờ mình chạy lại cả 3 trình duyệt bằng code đã sửa.\n\nCả 3 trình duyệt giờ **cho kết quả giống hệt nhau**, và không còn lỗi do harness hay timeout. Mình cập nhật nhật ký review với 2 lỗi vừa phát hiện trên Firefox.\n\nFR-05 đã chạy xong trên cả 3 trình duyệt. **Mỗi trình duyệt 3 pass / 15 fail**, giống nhau hoàn toàn, không còn lỗi do script hay timeout.\n\n| Trình duyệt | Run at (ISO 8601) | Pass | Fail | Thời gian | Báo cáo |\n|---|---|---|---|---|---|\n| Chromium | 2026-11-17T03:52:17.781Z | 3 | 15 | 156 s | `reports/fr05-chromium/index.html` |\n| Firefox | 2026-11-17T03:54:55.461Z | 3 | 15 | 216 s | `reports/fr05-firefox/index.html` |\n| WebKit | 2026-11-17T03:58:32.542Z | 3 | 15 | 148 s | `reports/fr05-webkit/index.html` |\n\n**Ba case pass** (TC-FR05-02, BVA-FR05-02, BVA-FR05-03) đúng bằng ba case PASS khi chạy tay ở HW02. **15 case fail đều do lỗi thật của SUT** hoặc do kỳ vọng exploratory chưa được đáp ứng: không có loading/empty state, `alt=\"\"`, giá \"VND\", 2 thẻ `<h1>`, từ khóa bị render HTML, `%` trả về cả 5 sản phẩm, `o'` gây HTTP 500 lộ lỗi SQLite…\n\n## Đã sinh\n- **[data/fr05.json](hw04/automation/data/fr05.json):** 18 case chia thành 8 nhóm kịch bản. Script không chứa dữ liệu viết cứng.\n- **[pages/HomePage.ts](hw04/automation/pages/HomePage.ts):** Page Object dùng locator theo vai trò và chữ hiển thị, không phụ thuộc class Tailwind.\n- **[utils/db.ts](hw04/automation/utils/db.ts):** fixture DB tạm thời cho các case BVA, luôn khôi phục dữ liệu sau khi chạy.\n- **[tests/fr05-product-search.spec.ts](hw04/automation/tests/fr05-product-search.spec.ts):** dùng 6 kiểu assertion (`toHaveCount`, `toHaveText`/`toMatch` regex, `toBeVisible`/`toBeHidden`, kiểm tra status và dữ liệu API, `expect.soft`, `toHaveAttribute`). Mỗi test có tag `@exploratory`/`@hw02`/`@hw04` và link Issue trong báo cáo.\n\n## 5 lỗi của script AI sinh đã được sửa\nChi tiết trong [hw04/review/FR-05_ai_review.md](hw04/review/FR-05_ai_review.md). Bản AI sinh nguyên gốc được lưu ở `hw04/review/ai-draft-fr05/` để so sánh:\n1. **Soft assertion có retry** làm TC-FR05-01 chạm timeout 30 s, nên kiểm tra `<h1>` không bao giờ chạy.\n2. **Poll `naturalWidth`** để kiểm tra ảnh: chậm và dễ flaky.\n3. **Test loading không kiểm tra route làm chậm** có thật sự bắt được request hay không.\n4. **Firefox giữ HTTP cache** giữa các test, backend trả 304 không có body, làm fail BVA-FR05-02/03.\n5. **`fill()` trên Firefox không kích hoạt React**, nên app luôn tìm với từ khóa rỗng: TC-FR05-09 **pass sai**, TC-FR05-02 pass \"ăn may\". Lỗi này phát hiện được nhờ so sánh kết quả giữa 3 trình duyệt. Đây là ví dụ rất tốt để kể trong video.\n\n## Còn lại cho FR-05\n- **Tạo 2 GitHub Issue mới:** `%` trả về toàn bộ sản phẩm (TC-FR05-10), `o'` lộ lỗi SQL (TC-FR05-09). Mình sẽ soạn nội dung và ảnh; bạn đồng ý thì mình mới tạo.\n- **Bạn tự review code** và điền vào bảng \"Sinh viên tự review\" ở cuối file review. Đề chấm phần này là review của con người.\n- Báo cáo HTML cuối cùng nên chạy lại một lần nữa ngay trước khi nộp, cùng FR-07 và FR-19, để có đủ 9 báo cáo.",
+      "actions": [
+        "Bash: Check FR-05 three-browser run progress",
+        "Bash: Read Firefox errors for BVA fixture cases",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\fixtures\\base.ts",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\tests\\fr05-product-search.spec.ts",
+        "Bash: Typecheck fix and check run status",
+        "Bash: Rerun FR-05 on three browsers with fixes",
+        "Bash: Probe how Firefox and Chromium send o' search",
+        "Bash: Probe Firefox o' search with request logging",
+        "Bash: Compare fill vs typing for quotes in Firefox",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\automation\\pages\\HomePage.ts",
+        "Bash: Rerun FR-05 on all browsers with input fix",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\review\\FR-05_ai_review.md",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW4\\eshop-sut\\hw04\\review\\FR-05_ai_review.md",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-11-17T11:01:37+07:00"
     }
   ]
 }
