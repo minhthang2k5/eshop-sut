@@ -24,9 +24,16 @@ const browsers = args.filter((a) => ALL_BROWSERS.includes(a));
 const runFeatures = features.length ? features : ALL_FEATURES;
 const runBrowsers = browsers.length ? browsers : ALL_BROWSERS;
 
-const studentId = process.env.STUDENT_ID?.trim();
+let studentId = process.env.STUDENT_ID?.trim();
 if (!studentId) {
-  console.error('Thiếu STUDENT_ID. Ví dụ: STUDENT_ID=22120xxx node scripts/run-all.mjs');
+  try {
+    studentId = String(JSON.parse(fs.readFileSync(path.join(ROOT, 'student.json'), 'utf-8')).studentId ?? '').trim();
+  } catch {
+    studentId = '';
+  }
+}
+if (!studentId) {
+  console.error('Thiếu MSSV: điền "studentId" trong student.json hoặc đặt biến môi trường STUDENT_ID.');
   process.exit(2);
 }
 

@@ -3,7 +3,21 @@
  * Giá trị được đặt một lần ở tiến trình chính rồi truyền xuống worker qua biến môi trường,
  * nên mọi nơi (tiêu đề báo cáo, metadata, annotation của từng test) dùng cùng một timestamp.
  */
+import fs from 'node:fs';
 import os from 'node:os';
+import path from 'node:path';
+
+/** MSSV: lấy từ biến môi trường STUDENT_ID nếu có, nếu không thì từ student.json. */
+function readStudentId(): string {
+  const fromEnv = process.env.STUDENT_ID?.trim();
+  if (fromEnv) return fromEnv;
+  try {
+    const file = path.join(__dirname, 'student.json');
+    return String(JSON.parse(fs.readFileSync(file, 'utf-8')).studentId ?? '').trim();
+  } catch {
+    return '';
+  }
+}
 
 export const FEATURES = {
   smoke: 'Smoke — kiểm tra môi trường',
@@ -22,7 +36,7 @@ if (!(feature in FEATURES)) {
 }
 
 export const run = {
-  studentId: process.env.STUDENT_ID?.trim() || 'CHUA_NHAP_MSSV',
+  studentId: readStudentId() || 'CHUA_NHAP_MSSV',
   timestamp: process.env.RUN_TIMESTAMP,
   feature,
   featureTitle: FEATURES[feature],

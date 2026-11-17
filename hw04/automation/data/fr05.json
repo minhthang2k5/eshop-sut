@@ -1,0 +1,163 @@
+{
+  "_doc": "Dữ liệu test FR-05. Thiết kế chi tiết: hw04/design/FR-05_test_design.md. Mỗi nhóm (listing, searchFound, ...) ứng với một mẫu test trong tests/fr05-product-search.spec.ts.",
+  "patterns": {
+    "price": "^\\d{1,3}(\\.\\d{3})* ₫$",
+    "emptyState": "không tìm thấy|không có (sản phẩm|kết quả)|chưa có sản phẩm",
+    "loading": "đang tải",
+    "errorState": "lỗi|không thể tải|thử lại|mất kết nối",
+    "askKeyword": "nhập từ khóa|vui lòng nhập",
+    "technicalError": "database error|sqlite|syntax error|stack"
+  },
+  "fixtureImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='%23ccc'/></svg>",
+
+  "listing": [
+    {
+      "id": "TC-FR05-01", "type": "positive", "source": "HW02",
+      "title": "Trang chủ có loading, đủ 5 thẻ đúng định dạng và đúng một h1",
+      "partitions": "EC01, EC07, EC09",
+      "delayMs": 1500, "expectLoading": true, "expectedCount": 5, "checkCards": true, "expectedH1": 1,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/4"
+    },
+    {
+      "id": "BVA-FR05-07", "type": "edge", "source": "HW02",
+      "title": "Biên số thẻ h1 = 1 khi trang có dữ liệu",
+      "partitions": "Output checkpoint (LB = UB = 1)",
+      "delayMs": 0, "expectLoading": false, "expectedCount": 5, "checkCards": false, "expectedH1": 1,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/4"
+    }
+  ],
+
+  "searchFound": [
+    {
+      "id": "TC-FR05-02", "type": "positive", "source": "HW02",
+      "title": "Tìm 'iPhone' trả kết quả theo tên",
+      "partitions": "EC02, EC05, EC07, EC09",
+      "query": "iPhone", "mustInclude": ["iPhone 15 Pro Max"]
+    }
+  ],
+
+  "searchNoResult": [
+    {
+      "id": "TC-FR05-03", "type": "negative", "source": "HW02",
+      "title": "Từ khóa có HTML không khớp: empty state và hiển thị từ khóa dạng chữ",
+      "partitions": "EC02, EC06, EC07",
+      "query": "<b>ZZZ-no-match</b>", "checkKeywordEcho": true,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/1"
+    },
+    {
+      "id": "BVA-FR05-04", "type": "edge", "source": "HW02",
+      "title": "Biên |R| = 0: tìm 'not-found' hiện empty state",
+      "partitions": "EC02, EC06",
+      "query": "not-found", "checkKeywordEcho": false,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/1"
+    },
+    {
+      "id": "BVA-FR05-08", "type": "edge", "source": "HW02",
+      "title": "Biên độ dài 10.000 ký tự: UI không vỡ, có empty state, từ khóa dạng chữ",
+      "partitions": "EC02, EC06, EC07",
+      "queryRepeat": { "char": "x", "count": 10000 }, "checkKeywordEcho": true,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/1"
+    },
+    {
+      "id": "TC-FR05-08", "type": "negative", "source": "HW04",
+      "title": "Từ khóa chỉ có trong mô tả ('Điện thoại') không trả kết quả",
+      "partitions": "R3 (chỉ tìm theo tên), R6",
+      "query": "Điện thoại", "checkKeywordEcho": false
+    },
+    {
+      "id": "TC-FR05-10", "type": "edge", "source": "HW04", "exploratory": true,
+      "title": "Ký tự '%' được coi là chữ thường, không khớp sản phẩm nào",
+      "partitions": "R3, R6",
+      "query": "%", "checkKeywordEcho": false
+    }
+  ],
+
+  "invalidQuery": [
+    {
+      "id": "TC-FR05-04", "type": "negative", "source": "HW02", "exploratory": true,
+      "title": "Gửi từ khóa rỗng: yêu cầu nhập từ khóa",
+      "partitions": "EC03",
+      "query": "",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/2"
+    },
+    {
+      "id": "TC-FR05-05", "type": "negative", "source": "HW02", "exploratory": true,
+      "title": "Gửi từ khóa chỉ có khoảng trắng: xử lý như rỗng",
+      "partitions": "EC04",
+      "query": "   ",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/2"
+    },
+    {
+      "id": "BVA-FR05-01", "type": "edge", "source": "HW02", "exploratory": true,
+      "title": "Biên len(trim(q)) = 0: không tìm kiếm rỗng",
+      "partitions": "EC03 (LB − 1)",
+      "query": "",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/2"
+    }
+  ],
+
+  "apiFailure": [
+    {
+      "id": "TC-FR05-06", "type": "negative", "source": "HW02", "exploratory": true,
+      "title": "API tìm kiếm lỗi mạng: có thông báo lỗi, không hiện empty state",
+      "partitions": "EC02, EC08",
+      "query": "iPhone", "failure": "abort",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/3"
+    }
+  ],
+
+  "malformedData": [
+    {
+      "id": "TC-FR05-07", "type": "edge", "source": "HW02", "exploratory": true,
+      "title": "Bản ghi thiếu imageUrl: UI không vỡ, bỏ qua bản ghi hoặc có ảnh thay thế",
+      "partitions": "EC01, EC07, EC10",
+      "mockProducts": [
+        { "id": 901, "name": "Sản phẩm đủ dữ liệu", "price": 1500000, "description": "fixture", "imageUrl": "@fixtureImage", "category_id": 1 },
+        { "id": 902, "name": "Sản phẩm thiếu ảnh", "price": 2500000, "description": "fixture", "imageUrl": null, "category_id": 1 }
+      ],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/5"
+    }
+  ],
+
+  "sqlRobustness": [
+    {
+      "id": "TC-FR05-09", "type": "negative", "source": "HW04", "exploratory": true,
+      "title": "Từ khóa có dấu nháy đơn không làm lộ lỗi kỹ thuật",
+      "partitions": "Ký tự đặc biệt SQL",
+      "query": "o'"
+    }
+  ],
+
+  "dbFixture": [
+    {
+      "id": "BVA-FR05-02", "type": "edge", "source": "HW02",
+      "title": "Biên len(q) = 1: fixture 1 sản phẩm 'a', tìm 'a' ra đúng 1 thẻ",
+      "partitions": "EC02, EC05",
+      "products": [ { "name": "a", "price": 1000 } ],
+      "query": "a", "expectedCount": 1, "checkCards": false
+    },
+    {
+      "id": "BVA-FR05-03", "type": "edge", "source": "HW02",
+      "title": "Biên len(q) = 2: fixture 1 sản phẩm 'ab', tìm 'ab' ra đúng 1 thẻ",
+      "partitions": "EC02, EC05",
+      "products": [ { "name": "ab", "price": 1000 } ],
+      "query": "ab", "expectedCount": 1, "checkCards": false
+    },
+    {
+      "id": "BVA-FR05-05", "type": "edge", "source": "HW02",
+      "title": "Biên |R| = 1: thẻ duy nhất có ảnh, alt, tên, giá đúng định dạng",
+      "partitions": "EC02, EC05, EC09",
+      "products": [ { "name": "a", "price": 1000 } ],
+      "query": "a", "expectedCount": 1, "checkCards": true,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/4"
+    },
+    {
+      "id": "BVA-FR05-06", "type": "edge", "source": "HW02",
+      "title": "Biên |R| = 2: hai sản phẩm cùng tên 'a' ra đúng 2 thẻ đúng định dạng",
+      "partitions": "EC02, EC05, EC09",
+      "products": [ { "name": "a", "price": 1000 }, { "name": "a", "price": 2000 } ],
+      "query": "a", "expectedCount": 2, "checkCards": true,
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/4"
+    }
+  ]
+}

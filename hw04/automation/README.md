@@ -16,13 +16,15 @@ Trên máy khác có thể dùng bản của Playwright: `npx playwright install
 
 ## Chạy
 
+MSSV lấy từ `student.json` (23120354), có thể ghi đè bằng biến môi trường `STUDENT_ID`.
+
 Không cần tự bật server: Playwright tự bật backend (3000), web (5173), admin (5174). Backend seed lại DB mỗi lần
 khởi động nên mỗi lượt chạy đều bắt đầu từ dữ liệu sạch.
 
 ```bash
-STUDENT_ID=<MSSV> npm run test:all                     # 3 tính năng × 3 trình duyệt = 9 lượt, 9 báo cáo HTML
-STUDENT_ID=<MSSV> node scripts/run-all.mjs fr05 webkit  # một phần ma trận
-STUDENT_ID=<MSSV> npm run test:smoke -- --project=chromium
+npm run test:all                                       # 3 tính năng × 3 trình duyệt = 9 lượt, 9 báo cáo HTML
+node scripts/run-all.mjs fr05 webkit                    # một phần ma trận
+npm run test:smoke -- --project=chromium
 npx playwright show-report reports/fr05-chromium        # mở một báo cáo
 ```
 
