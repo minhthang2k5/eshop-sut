@@ -58,3 +58,83 @@ export async function replaceProducts(rows: ProductRow[]): Promise<() => Promise
     await close(restoreDb);
   };
 }
+
+// ---------------------------------------------------------------- FR-19: bảng users
+
+export interface UserRow {
+  id?: number;
+  name: string;
+  email: string;
+  password: string;
+  role: 'admin' | 'user' | string;
+  phone?: string | null;
+  shipping_address?: string | null;
+}
+
+async function insertRows(db: any, table: string, rows: Record<string, unknown>[]): Promise<void> {
+  for (const r of rows) {
+    const cols = Object.keys(r).filter((k) => r[k] !== undefined);
+    await run(db, `INSERT INTO ${table} (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`, cols.map((k) => r[k]));
+  }
+}
+
+/**
+ * Giữ lại các user có id trong `keepIds` (ví dụ Admin đang đăng nhập), xóa các user khác và chèn `rows`.
+ * Trả về hàm khôi phục toàn bộ bảng users như trước (giữ nguyên id, số lần đăng nhập sai...).
+ */
+export async function replaceUsers(rows: UserRow[], keepIds: number[]): Promise<() => Promise<void>> {
+  const db = open();
+  const backup = await all(db, 'SELECT * FROM users ORDER BY id');
+  await run(db, 'BEGIN');
+  await run(db, `DELETE FROM users WHERE id NOT IN (${keepIds.map(() => '?').join(', ') || 'NULL'})`, keepIds);
+  await insertRows(db, 'users', rows as unknown as Record<string, unknown>[]);
+  await run(db, 'COMMIT');
+  await close(db);
+  return async () => {
+    const r = open();
+    await run(r, 'BEGIN');
+    await run(r, 'DELETE FROM users');
+    await insertRows(r, 'users', backup);
+    await run(r, 'COMMIT');
+    await close(r);
+  };
+}
+
+/** Đọc bảng users trực tiếp từ DB (oracle độc lập với API đang kiểm thử). */
+export async function readUsers(): Promise<{ id: number; email: string; role: string }[]> {
+  const db = open();
+  const rows = await all(db, 'SELECT id, email, role FROM users ORDER BY id');
+  await close(db);
+  return rows;
+}
+
+/**
+ * Lỗi DB thật cho thao tác xóa: trigger chặn DELETE user có email `email` (SQLite RAISE ABORT).
+ * Trả về hàm gỡ trigger.
+ */
+export async function blockUserDelete(email: string): Promise<() => Promise<void>> {
+  const db = open();
+  const safe = email.replace(/'/g, "''");
+  await run(db, `CREATE TRIGGER fr19_block_delete BEFORE DELETE ON users WHEN OLD.email = '${safe}' BEGIN SELECT RAISE(ABORT, 'fr19 fixture: delete blocked'); END`);
+  await close(db);
+  return async () => {
+    const r = open();
+    await run(r, 'DROP TRIGGER IF EXISTS fr19_block_delete');
+    await close(r);
+  };
+}
+
+/**
+ * Lỗi DB thật cho thao tác đọc: tạm đổi tên bảng users nên mọi truy vấn users đều lỗi.
+ * Trả về hàm đổi tên lại. Chỉ gọi sau khi đã lấy token (đăng nhập cũng đọc bảng users).
+ */
+export async function breakUsersTable(): Promise<() => Promise<void>> {
+  const db = open();
+  await run(db, 'ALTER TABLE users RENAME TO users_fr19_broken');
+  await close(db);
+  return async () => {
+    const r = open();
+    await run(r, 'ALTER TABLE users_fr19_broken RENAME TO users');
+    await close(r);
+  };
+}

@@ -1,0 +1,188 @@
+{
+  "_doc": "Dữ liệu test FR-19. Thiết kế: hw04/design/FR-19_test_design.md. Mỗi nhóm ứng với một describe trong tests/fr19-admin-users.spec.ts. User fixture được nạp vào DB (giữ Admin seed id 1) trước mỗi test và khôi phục sau test.",
+  "adminId": 1,
+  "patterns": {
+    "errorFeedback": "lỗi|không thể|thất bại|error|failed",
+    "deletedClaim": "deleted|đã xóa|xóa thành công"
+  },
+  "englishLabels": ["Dashboard", "Role", "admin", "user"],
+  "red": { "minR": 180, "maxG": 120, "maxB": 120 },
+  "invalidToken": "invalid.token.value",
+  "missingUserId": 999999,
+  "users": {
+    "U1": { "name": "FR19 User 1", "email": "fr19-u1@example.test", "password": "Fr19-Pass1!", "role": "user" },
+    "U2": { "name": "FR19 User 2", "email": "fr19-u2@example.test", "password": "Fr19-Pass2!", "role": "user" },
+    "XSS": { "name": "FR19 XSS", "email": "fr19-xss<img src=x onerror=alert(1)>@example.test", "password": "Fr19-Xss!", "role": "user" }
+  },
+
+  "listView": [
+    {
+      "id": "TC-FR19-01", "type": "positive", "source": "HW02", "hw02Result": "FAIL",
+      "title": "Danh sách đủ user, không lộ mật khẩu, đạt các checkpoint giao diện FR-21",
+      "partitions": "EC01, EC05, EC08, EC09, EC10, EC11, EC17, EC18",
+      "fixture": ["U1", "U2"],
+      "checks": ["completeness", "noPassword", "redButton", "vietnamese", "singleH1", "tabOrder"],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/11"
+    },
+    {
+      "id": "TC-FR19-02", "type": "positive", "source": "HW02", "hw02Result": "PASS",
+      "title": "Chỉ có Admin (K = 0): đúng một dòng Admin",
+      "partitions": "EC01, EC04, EC08, EC10",
+      "fixture": [], "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-01", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Biên K = 0 (LB): 1 dòng",
+      "partitions": "K = 0 (LB, 8*); EC01, EC04, EC08, EC10",
+      "fixture": [], "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-02", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Biên K = 1 (LB+1): 2 dòng",
+      "partitions": "K = 1 (LB+1); EC01, EC05, EC08, EC10",
+      "fixture": ["U1"], "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-03", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "K = 2: 3 dòng",
+      "partitions": "K = 2; EC01, EC05, EC08, EC10",
+      "fixture": ["U1", "U2"], "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-04", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Giá trị danh nghĩa K = 10: 11 dòng",
+      "partitions": "K = 10 (nominal); EC01, EC05, EC08, EC10",
+      "generate": { "count": 10, "emailPattern": "fr19-k{i}@example.test", "passwordPattern": "Fr19-K{i}!" },
+      "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-05", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Dữ liệu cực trị K = 1.000: 1.001 dòng",
+      "partitions": "K = 1.000 (9*, không phải UB); EC01, EC05, EC08, EC10",
+      "generate": { "count": 1000, "emailPattern": "fr19-k{i}@example.test", "passwordPattern": "Fr19-K{i}!" },
+      "checks": ["completeness", "noPassword"]
+    },
+    {
+      "id": "BVA-FR19-06", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Biên H = 1: trang có đúng một thẻ h1",
+      "partitions": "H = 1 (LB = UB); EC17, EC18",
+      "fixture": ["U1"], "checks": ["singleH1"]
+    },
+    {
+      "id": "BVA-FR19-07", "type": "edge", "source": "HW02", "hw02Result": "PASS",
+      "title": "Biên P = 0: không lộ trường hay giá trị mật khẩu",
+      "partitions": "P = 0 (LB = UB); EC10, EC11",
+      "fixture": ["U1", "U2"], "checks": ["noPassword"]
+    }
+  ],
+
+  "safeRendering": [
+    {
+      "id": "TC-FR19-09", "type": "negative", "source": "HW02", "hw02Result": "PASS",
+      "title": "Email chứa markup được hiển thị như chữ, không chạy script",
+      "partitions": "EC01, EC05, EC15, EC16",
+      "fixture": ["U1", "XSS"], "payloadUser": "XSS"
+    }
+  ],
+
+  "uiDelete": [
+    {
+      "id": "TC-FR19-03", "type": "positive", "source": "HW02", "hw02Result": "PASS",
+      "title": "Xóa U1: chỉ U1 biến mất, còn Admin và U2",
+      "partitions": "EC01, EC05, EC06, EC12",
+      "fixture": ["U1", "U2"], "target": "U1", "remaining": ["A", "U2"], "reload": false
+    },
+    {
+      "id": "TC-FR19-13", "type": "positive", "source": "HW04",
+      "title": "Xóa U1, tải lại trang: U1 vẫn không còn và không đăng nhập được",
+      "partitions": "EC06, EC12 (state transition)",
+      "fixture": ["U1"], "target": "U1", "remaining": ["A"], "reload": true, "loginAfter": true
+    }
+  ],
+
+  "selfDeleteUi": [
+    {
+      "id": "TC-FR19-15", "type": "negative", "source": "HW04",
+      "title": "Bấm Xóa trên dòng của chính Admin: Admin không bị xóa",
+      "partitions": "EC07, EC13 (mức giao diện)",
+      "fixture": ["U1"],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/12"
+    }
+  ],
+
+  "apiAccess": [
+    {
+      "id": "TC-FR19-04", "type": "negative", "source": "HW02", "hw02Result": "FAIL",
+      "title": "Admin gọi DELETE chính mình bị từ chối, Admin vẫn còn",
+      "partitions": "EC01, EC07, EC13",
+      "fixture": ["U1"], "as": "admin", "method": "DELETE", "target": "A",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/12"
+    },
+    {
+      "id": "TC-FR19-05", "type": "negative", "source": "HW02", "hw02Result": "FAIL",
+      "title": "Token role user gọi GET danh sách bị từ chối",
+      "partitions": "EC02, EC14",
+      "fixture": ["U1", "U2"], "as": "U1", "method": "GET",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/13"
+    },
+    {
+      "id": "TC-FR19-06", "type": "negative", "source": "HW02", "hw02Result": "FAIL",
+      "title": "Token role user gọi DELETE bị từ chối, dữ liệu không đổi",
+      "partitions": "EC02, EC14",
+      "fixture": ["U1", "U2"], "as": "U1", "method": "DELETE", "target": "U2",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/13"
+    },
+    {
+      "id": "TC-FR19-07", "type": "negative", "source": "HW02", "hw02Result": "PASS",
+      "title": "Thiếu token gọi GET danh sách bị từ chối",
+      "partitions": "EC03, EC14",
+      "fixture": ["U1"], "as": "none", "method": "GET"
+    },
+    {
+      "id": "TC-FR19-08", "type": "negative", "source": "HW02", "hw02Result": "PASS",
+      "title": "Token sai gọi DELETE bị từ chối, U1 vẫn còn",
+      "partitions": "EC03, EC14",
+      "fixture": ["U1"], "as": "invalid", "method": "DELETE", "target": "U1"
+    }
+  ],
+
+  "deleteMissing": [
+    {
+      "id": "TC-FR19-10", "type": "negative", "source": "HW02", "hw02Result": "FAIL", "exploratory": true,
+      "title": "Xóa ID không tồn tại: không xóa nhầm, không báo thành công sai",
+      "partitions": "Baseline: targetId không tồn tại",
+      "fixture": ["U1"],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/15"
+    }
+  ],
+
+  "loadFailure": [
+    {
+      "id": "TC-FR19-11", "type": "negative", "source": "HW02", "hw02Result": "FAIL", "exploratory": true,
+      "title": "Lỗi DB khi tải danh sách: UI không vỡ và có thông báo lỗi",
+      "partitions": "Baseline: lỗi tải danh sách",
+      "fixture": ["U1"],
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/14"
+    }
+  ],
+
+  "deleteFailure": [
+    {
+      "id": "TC-FR19-12", "type": "negative", "source": "HW02", "hw02Result": "FAIL", "exploratory": true,
+      "title": "Lỗi DB khi xóa: U1 còn nguyên và UI báo lỗi",
+      "partitions": "Baseline: lỗi xóa",
+      "fixture": ["U1"], "target": "U1",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/15"
+    }
+  ],
+
+  "roleGuardUi": [
+    {
+      "id": "TC-FR19-14", "type": "negative", "source": "HW04",
+      "title": "Token role user không vào được phân hệ Admin",
+      "partitions": "EC02, EC14 (mức giao diện, FR-12)",
+      "fixture": ["U1"], "as": "U1",
+      "knownBug": "https://github.com/minhthang2k5/eshop-sut/issues/13"
+    }
+  ]
+}
