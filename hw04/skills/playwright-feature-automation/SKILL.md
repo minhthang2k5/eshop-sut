@@ -5,7 +5,7 @@ description: Quy trình tự động hóa một tính năng web bằng Playwrigh
 
 # Playwright feature automation
 
-Skill này đóng gói quy trình đã dùng cho FR-05 và FR-07 của HW04 (repo eshop-sut), cùng **10 mẫu lỗi** rút ra từ các lỗi AI đã mắc trong hai lần đó. Mục tiêu: lần sau AI sinh script đúng ngay từ đầu, và mọi lỗi còn lại được phát hiện bằng bằng chứng (so với kết quả chạy tay, so giữa các trình duyệt) chứ không bằng cảm tính.
+Skill này đóng gói quy trình đã dùng cho FR-05 và FR-07 của HW04 (repo eshop-sut), cùng **12 mẫu lỗi** rút ra từ các lỗi AI đã mắc (P1–P10 từ FR-05/FR-07, P11–P12 từ FR-19). Mục tiêu: lần sau AI sinh script đúng ngay từ đầu, và mọi lỗi còn lại được phát hiện bằng bằng chứng (so với kết quả chạy tay, so giữa các trình duyệt) chứ không bằng cảm tính.
 
 ## Đầu vào cần có
 
@@ -48,9 +48,10 @@ Theo `references/conventions.md` và `templates/`:
 1. Chạy Chromium (`references/conventions.md` có lệnh). Sau mỗi lượt: `git restore backend/database.sqlite`.
 2. Tóm tắt: `node .claude/skills/playwright-feature-automation/scripts/summarize.mjs frxx`.
    Script đánh dấu: lệch so với HW02, khác giữa trình duyệt, chạy chậm gần timeout, lỗi harness (strict mode, timeout, điều kiện tiên quyết).
-3. Với **mỗi** cờ đỏ, điều tra trước khi tin kết quả. Một case pass khi HW02 fail là nghi vấn **pass sai** cho tới khi chứng minh được SUT đã đổi. Dùng script dò tạm (spec `frxx-zz-probe.spec.ts`, xóa sau khi dùng) để xem trạng thái thật.
-4. Sửa script, ghi chú `Sửa sau review:` ngay tại chỗ sửa, chạy lại.
-5. Khi Chromium ổn, chạy Firefox rồi WebKit. Kết quả phải **giống nhau** giữa 3 trình duyệt; nếu khác, đó là lỗi harness cho tới khi chứng minh ngược lại.
+3. Đọc mục "Lỗi chính của các case fail" và so **từng lý do** với cột Actual Output của HW02 (script chỉ so kết luận cấp case; lỗi ở assertion con phải bắt bằng cách này, xem P11, P12).
+4. Với **mỗi** cờ đỏ và mỗi lý do lệch, điều tra trước khi tin kết quả. Một case pass khi HW02 fail là nghi vấn **pass sai** cho tới khi chứng minh được SUT đã đổi. Dùng script dò tạm (spec `frxx-zz-probe.spec.ts`, xóa sau khi dùng) để xem trạng thái thật.
+5. Sửa script, ghi chú `Sửa sau review:` ngay tại chỗ sửa, chạy lại.
+6. Khi Chromium ổn, chạy Firefox rồi WebKit. Kết quả phải **giống nhau** giữa 3 trình duyệt; nếu khác, đó là lỗi harness cho tới khi chứng minh ngược lại.
 
 ### Bước 5. Review và báo cáo → **DỪNG, chờ người dùng**
 1. Viết `hw04/review/FR-xx_ai_review.md` theo `templates/review.md`: mỗi lỗi AI có *bản AI sinh / hậu quả / cách sửa / vì sao AI sai*, bảng kết quả trước–sau theo trình duyệt (kèm timestamp ISO), phân loại case fail → bug/Issue, điểm còn yếu, bảng trống cho sinh viên tự review.
@@ -68,7 +69,7 @@ Theo `references/conventions.md` và `templates/`:
 
 ## Tài liệu kèm theo
 
-- `references/pitfalls.md`: 10 mẫu lỗi rút ra từ FR-05/FR-07, dấu hiệu nhận biết và cách sửa. **Đọc trước khi sinh script.**
+- `references/pitfalls.md`: 12 mẫu lỗi rút ra từ FR-05/FR-07/FR-19, dấu hiệu nhận biết và cách sửa. **Đọc trước khi sinh script.**
 - `references/conventions.md`: cấu trúc thư mục, schema JSON, tag/annotation, lệnh chạy, kiểu assertion.
 - `templates/test_design.md`, `templates/data.json`, `templates/spec.ts`, `templates/review.md`: khung để điền.
 - `scripts/summarize.mjs`: tóm tắt kết quả 3 trình duyệt và gắn cờ đỏ.

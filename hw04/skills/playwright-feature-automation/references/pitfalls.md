@@ -59,8 +59,18 @@ Mỗi lỗi ghi: dấu hiệu khi chạy, cách sửa, và gốc rễ. Nguồn c
 - **Ví dụ:** giỏ API lưu trong RAM theo user; đăng ký user mới làm lệch số user mà FR-19 và `global-setup` kiểm tra.
 - **Sửa:** fixture có hàm khôi phục; tài khoản/bản ghi chỉ một test dùng; assert điều kiện tiên quyết ("giỏ đang rỗng", "user tồn tại") ở đầu test. Với thao tác xóa/sửa dữ liệu seed: tạo bản ghi riêng rồi xóa bản ghi đó, không đụng seed; backend seed lại mỗi lần khởi động.
 
-## Cách phát hiện lỗi mới (đã hiệu quả ở FR-05/07)
+## P11. So thứ tự bằng tọa độ pixel (FR-19 #1)
+- **Dấu hiệu:** kiểm tra tab order/thứ tự hiển thị fail ở các phần tử cùng hàng nhưng khác chiều cao (nút cao hơn checkbox).
+- **Sửa:** so theo vị trí logic (`rowIndex`/`cellIndex` của bảng, thứ tự trong DOM), không so `top/left` thô. Nếu bắt buộc dùng hình học thì so **tâm** phần tử và chấp nhận sai số theo chiều cao.
+
+## P12. Assertion dương pass trên trạng thái thoáng qua (FR-19 #2)
+- **Dấu hiệu:** báo cáo nói "vẫn hiển thị" trong khi người kiểm thử thấy trang trắng/đổi trạng thái ngay sau đó; lý do fail khác Actual Output của HW02.
+- **Ví dụ:** `expect(heading).toBeVisible()` ngay sau `goto`, pass ở khung hình đầu, trước khi dữ liệu lỗi làm React sập.
+- **Sửa:** khi điều cần kiểm tra là **trạng thái sau cùng**, chờ sự kiện kết thúc tải (response cụ thể, hoặc `waitForLoadState('networkidle')` nếu không có tín hiệu nào khác) rồi đọc một lần, không dùng assertion có retry.
+
+## Cách phát hiện lỗi mới (đã hiệu quả ở FR-05/07/19)
 1. **So với kết quả chạy tay HW02.** Lệch là cờ đỏ (P2, P4 phát hiện được nhờ đây).
 2. **So giữa 3 trình duyệt.** Khác nhau là cờ đỏ (P4, P5, P9).
 3. **Thời gian chạy.** > 20 s là cờ đỏ (P1).
 4. **Script dò tạm** in ra trạng thái thật (giá trị input, nội dung `main`, request đã gửi) thay vì đoán.
+5. **Đọc lý do fail, không chỉ kết luận pass/fail.** So từng lý do với cột Actual Output của HW02: case vẫn FAIL đúng nhưng một assertion con báo sai (P11, P12 ở FR-19) không bị `summarize.mjs` gắn cờ.

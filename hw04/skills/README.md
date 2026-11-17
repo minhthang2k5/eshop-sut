@@ -16,7 +16,7 @@ Hai skill cho Claude Code, viết trong quá trình làm HW04. Bản đang dùng
 ## `playwright-feature-automation` gồm
 
 - `SKILL.md`: quy trình 5 bước, 2 điểm dừng chờ sinh viên duyệt (thiết kế; kết quả/commit), quy tắc bắt buộc.
-- `references/pitfalls.md`: 10 mẫu lỗi rút ra từ FR-05 và FR-07 (dấu hiệu, cách sửa, gốc rễ) và bảng rà soát trước khi chạy.
+- `references/pitfalls.md`: 12 mẫu lỗi rút ra từ FR-05, FR-07, FR-19 (dấu hiệu, cách sửa, gốc rễ) và bảng rà soát trước khi chạy.
 - `references/conventions.md`: cấu trúc thư mục, schema JSON, lệnh chạy, quy tắc Page Object và assertion.
 - `templates/`: khung thiết kế, dữ liệu, spec, review.
 - `scripts/summarize.mjs`: tóm tắt kết quả 3 trình duyệt và gắn cờ đỏ **LỆCH-HW02**, **KHÁC-TRÌNH-DUYỆT**, **CHẬM**, **HARNESS**.
@@ -28,7 +28,8 @@ node .claude/skills/playwright-feature-automation/scripts/summarize.mjs fr07
 ## Skill đã giúp gì (bằng chứng)
 
 - **Ngay lần chạy đầu tiên của `summarize.mjs`** (17/11/2026) trên báo cáo FR-05 đã có, script gắn cờ CHẬM cho TC-FR05-03 (22 s trên cả 3 trình duyệt). Đó là lỗi P1 còn sót lại từ lần sửa trước; xem dòng 6 trong `review/FR-05_ai_review.md`.
-- FR-19 là tính năng đầu tiên làm **với** skill; so sánh số lỗi AI trước/sau ở `review/FR-19_ai_review.md`.
+- **FR-19 là tính năng đầu tiên làm với skill:** bản AI sinh chỉ có 2 lỗi, cả hai ở assertion con, không lỗi nào làm sai kết luận pass/fail của case. FR-05 (không có skill) có 6 lỗi, FR-07 có 4 lỗi, mỗi tính năng 3 lỗi làm sai kết luận (pass sai, timeout, lỗi riêng một trình duyệt). 7 mẫu lỗi đã biết được chặn ngay từ bản nháp. Chi tiết: `review/FR-19_ai_review.md`.
+- Hai lỗi mới ở FR-19 được bổ sung vào `pitfalls.md` (P11, P12), tức skill tiếp tục học sau mỗi tính năng.
 
 ## Đồng bộ trước khi nộp
 
