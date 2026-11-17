@@ -6,9 +6,13 @@
     "loading": "đang tải",
     "errorState": "lỗi|không thể tải|thử lại|mất kết nối",
     "askKeyword": "nhập từ khóa|vui lòng nhập",
-    "technicalError": "database error|sqlite|syntax error|stack"
+    "technicalError": "database error|sqlite|syntax error|stack",
+    "_priceDigitSeparator": "Dấu ngăn nhóm 3 chữ số khi tìm ô giá theo số tiền API trả về. Nhận cả dấu chấm, dấu phẩy và khoảng trắng để vẫn tìm được ô giá khi SUT định dạng sai; đúng hay sai định dạng do pattern price kiểm tra.",
+    "priceDigitSeparator": "[., \u00a0\u202f]?"
   },
   "fixtureImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='%23ccc'/></svg>",
+  "_noRequestWindowMs": "Khoảng thời gian (ms) quan sát sau khi bấm Tìm với từ khóa rỗng để kết luận 'không có request tìm kiếm'. Chứng minh 'không có' chỉ làm được bằng một cửa sổ thời gian; app gửi request ngay khi submit nên 2 s là đủ rộng.",
+  "noRequestWindowMs": 2000,
 
   "listing": [
     {

@@ -19,8 +19,9 @@ interface MalformedCase extends BaseCase { mockProducts: ProductRow[] }
 interface DbFixtureCase extends BaseCase { products: ProductRow[]; query: string; expectedCount: number; checkCards: boolean }
 
 interface Fr05Suite extends Record<string, unknown> {
-  patterns: Record<'price' | 'emptyState' | 'loading' | 'errorState' | 'askKeyword' | 'technicalError', string>;
+  patterns: Record<'price' | 'priceDigitSeparator' | 'emptyState' | 'loading' | 'errorState' | 'askKeyword' | 'technicalError', string>;
   fixtureImage: string;
+  noRequestWindowMs: number;
   listing: ListingCase[];
   searchFound: FoundCase[];
   searchNoResult: NoResultCase[];
@@ -50,6 +51,15 @@ const details = (c: BaseCase) => ({ tag: tagsOf('FR-05', c), annotation: annotat
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
+ * Regex tìm ô giá theo số tiền API trả về, ví dụ 34990000 khớp "34.990.000 ₫" lẫn "34,990,000 VND".
+ * Chỉ dùng để định vị phần tử; định dạng đúng hay sai do P.price kiểm tra.
+ */
+function priceValueRegex(price: number): RegExp {
+  const groups = String(Math.trunc(price)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ').split(' ');
+  return new RegExp(`(^|\\D)${groups.join(P.priceDigitSeparator)}(\\D|$)`);
+}
+
+/**
  * Kiểm tra từng thẻ theo R2: tên khớp API, ảnh tải được, alt mô tả, giá dạng "1.000 ₫".
  * Sửa sau review: bản AI sinh dùng expect.soft có retry (7 s/lần) cho giá trị tĩnh, nên khi SUT sai
  * thì 10 lần chờ làm test chạm timeout 30 s và các kiểm tra phía sau không chạy. Nay đọc giá trị
@@ -63,7 +73,12 @@ async function expectCardsWellFormed(home: HomePage, products: ApiProduct[]) {
     const img = card.locator('img');
     const shownName = (await card.getByRole('heading', { level: 2 }).textContent())?.trim();
     const alt = (await img.getAttribute('alt')) ?? '';
-    const price = (await card.locator('p').first().textContent())?.trim() ?? '';
+    // Sửa sau review: bản trước lấy giá bằng card.locator('p').first(), phụ thuộc thẻ <p> và thứ tự của nó.
+    // Nay tìm phần tử theo chữ chứa đúng số tiền API trả về, rồi yêu cầu khớp đúng một phần tử
+    // (không dùng .first() để che việc khớp nhiều phần tử).
+    const priceTexts = (await card.getByText(priceValueRegex(products[i].price)).allTextContents()).map((t) => t.trim());
+    expect.soft(priceTexts, `Thẻ "${name}" phải hiện đúng một giá ${products[i].price} (FR-05 R2)`).toHaveLength(1);
+    const price = priceTexts[0] ?? '';
     // Chờ đúng sự kiện load/error của ảnh thay vì poll naturalWidth.
     const naturalWidth = await img.evaluate((el: HTMLImageElement) =>
       el.complete
@@ -165,10 +180,18 @@ test.describe('FR-05 — Danh sách & tìm kiếm sản phẩm', () => {
     for (const c of data.invalidQuery) {
       test(`${c.id}: ${c.title}`, details(c), async () => {
         await home.open();
-        const response = await home.search(c.query, 2_000);
-        await expect.soft(home.textMatching(P.askKeyword), 'Phải yêu cầu nhập từ khóa').toBeVisible();
-        expect.soft(response, 'Không được gửi request tìm kiếm rỗng').toBeNull();
-        await expect.soft(home.keywordEcho, 'Không hiện dòng kết quả cho từ khóa rỗng').toBeHidden();
+        const response = await home.search(c.query, data.noRequestWindowMs);
+        // Sửa sau review: bản trước kiểm tra toBeHidden ngay, nên có thể pass chỉ vì React chưa kịp
+        // render lại. Nay neo dương trước: ô tìm kiếm đã nhận đúng từ khóa, và nếu app vẫn gửi request
+        // thì danh sách đã render xong theo response đó. Sau đó mới đọc các điều kiện phủ định một lần.
+        await expect(home.searchInput, 'Điều kiện: ô tìm kiếm nhận đúng từ khóa đã nhập').toHaveValue(c.query);
+        if (response) {
+          const products: ApiProduct[] = await response.json();
+          await expect(home.cards, 'Điều kiện: trang đã render xong kết quả của request vừa gửi').toHaveCount(products.length);
+        }
+        await expect.soft(home.textMatching(P.askKeyword), 'Exploratory (EC03, EC04): phải yêu cầu nhập từ khóa').toBeVisible();
+        expect.soft(response, 'Exploratory (EC03, EC04): không được gửi request tìm kiếm rỗng').toBeNull();
+        expect.soft(await home.keywordEcho.count(), 'Exploratory (EC03, EC04): không hiện dòng kết quả cho từ khóa rỗng').toBe(0);
       });
     }
   });
@@ -178,9 +201,17 @@ test.describe('FR-05 — Danh sách & tìm kiếm sản phẩm', () => {
       test(`${c.id}: ${c.title}`, details(c), async ({ page }) => {
         await home.open();
         await page.route((url) => url.pathname === '/api/products' && url.searchParams.get('search') !== '', (route) => route.abort('failed'));
-        await home.search(c.query, 3_000);
-        await expect.soft(home.errorMessage(P.errorState), 'Phải có thông báo lỗi dễ hiểu').toBeVisible();
-        await expect.soft(home.textMatching(P.emptyState), 'Không được thay lỗi bằng empty state').toBeHidden();
+        // Sửa sau review: bản trước chờ response (luôn null vì request bị abort) rồi kiểm tra toBeHidden
+        // cho empty state; assertion này pass ngay cả khi trang chưa xử lý xong lỗi. Nay neo dương vào sự
+        // kiện requestfailed của đúng request tìm kiếm (chứng minh nhánh lỗi đã chạy), chờ thông báo lỗi
+        // (có retry), rồi mới đọc empty state một lần.
+        const failed = page.waitForEvent('requestfailed', (r) =>
+          home.isProductsRequest(r.url(), true) && new URL(r.url()).searchParams.get('search') === c.query);
+        await home.typeQuery(c.query);
+        await home.searchButton.click();
+        await failed;
+        await expect.soft(home.errorMessage(P.errorState), 'Exploratory (EC08): phải có thông báo lỗi dễ hiểu').toBeVisible();
+        expect.soft(await home.textMatching(P.emptyState).count(), 'Exploratory (EC08): không được thay lỗi bằng empty state').toBe(0);
         await expect(home.searchInput, 'UI không vỡ').toBeVisible();
       });
     }
