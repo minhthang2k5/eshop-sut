@@ -23,6 +23,27 @@ export class HomePage {
     this.keywordEcho = page.getByText('Kết quả tìm kiếm cho:');
   }
 
+  /** Thẻ sản phẩm có tên đúng bằng `name` (so khớp chính xác để "A" không khớp nhầm "Xóa"). */
+  card(name: string): Locator {
+    return this.cards.filter({ has: this.page.getByRole('heading', { level: 2, name, exact: true }) });
+  }
+
+  /** FR-07: bấm "Thêm vào giỏ" trên thẻ ở trang chủ (thêm số lượng 1). */
+  async addToCartFromHome(name: string): Promise<void> {
+    await this.card(name).getByRole('button', { name: 'Thêm vào giỏ', exact: true }).click();
+  }
+
+  /**
+   * FR-07: mở trang chi tiết bằng link trong app (không goto, để giữ state giỏ của React).
+   * Sửa sau review: chờ trang chi tiết render xong (có ô số lượng). Bản AI sinh chỉ bấm link; trên WebKit
+   * assertion tiếp theo chạy khi trang chủ còn hiển thị, gặp 2 thẻ <h1> của trang chủ và lỗi strict mode.
+   */
+  async openDetail(name: string): Promise<void> {
+    await this.card(name).getByRole('link', { name: 'Xem chi tiết' }).click();
+    await this.page.waitForURL(/\/product\/\d+$/);
+    await this.page.getByRole('spinbutton').waitFor({ state: 'visible' });
+  }
+
   /** Locator theo regex lấy từ data JSON (empty state, loading, lỗi...). */
   textMatching(pattern: string): Locator {
     return this.page.getByRole('main').getByText(new RegExp(pattern, 'i'));

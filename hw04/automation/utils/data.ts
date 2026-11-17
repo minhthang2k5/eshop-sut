@@ -72,3 +72,8 @@ export function annotationsOf(c: BaseCase): { type: string; description: string 
   if (c.knownBug) list.push({ type: 'issue', description: c.knownBug });
   return list;
 }
+
+/** Đọc một file JSON bất kỳ trong data/ (ví dụ env.json chứa tài khoản seed). */
+export function loadJson<T = any>(file: string): T {
+  return readJson(file) as T;
+}
