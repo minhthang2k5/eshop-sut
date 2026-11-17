@@ -1,0 +1,5 @@
+node_modules/
+test-results/
+# Báo cáo smoke và các lượt chạy thử chỉ dùng khi phát triển, không nộp
+reports/smoke-*/
+reports/all-*/

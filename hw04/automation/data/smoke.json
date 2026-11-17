@@ -1,0 +1,8 @@
+{
+  "_note": "Smoke test môi trường, không tính vào 12 test case của mỗi tính năng.",
+  "cases": [
+    { "id": "SMK-01", "title": "Trang chủ Web mở được và có tiêu đề trang", "type": "positive", "app": "web", "path": "/" },
+    { "id": "SMK-02", "title": "Trang Admin mở được", "type": "positive", "app": "admin", "path": "/" },
+    { "id": "SMK-03", "title": "API trả về danh sách sản phẩm seed", "type": "positive", "app": "api", "path": "/api/products" }
+  ]
+}
