@@ -8,6 +8,8 @@
   },
   "columns": ["Sản phẩm", "Đơn giá", "Số lượng", "Thành tiền", "Thao tác"],
   "fixtureImage": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='%23ccc'/></svg>",
+  "_feedbackTimeoutMs": "Thời gian tối đa (ms) chờ phản hồi sau khi thêm vào giỏ (FR-06, FR-24). Bắt đầu theo dõi TRƯỚC khi bấm nên toast thoáng qua vẫn bắt được; 5 s đủ cho toast hiện chậm trên WebKit/Firefox mà không kéo dài test khi SUT không có phản hồi.",
+  "feedbackTimeoutMs": 5000,
   "products": {
     "A": { "id": 101, "name": "A", "price": 10000, "description": "Sản phẩm fixture A" },
     "B": { "id": 102, "name": "B", "price": 20000, "description": "Sản phẩm fixture B" }

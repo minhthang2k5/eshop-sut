@@ -42,6 +42,7 @@ interface Fr07Suite extends Record<string, unknown> {
   patterns: Record<'price' | 'emptyCart' | 'addedFeedback' | 'totalLabel', string>;
   columns: string[];
   fixtureImage: string;
+  feedbackTimeoutMs: number;
   products: Record<Key, ProductRow>;
   emptyCart: EmptyCase[];
   addFromDetail: DetailCase[];
@@ -142,10 +143,18 @@ test.describe('FR-07 — Giỏ hàng', () => {
         await home.openDetail(name);
         await expect(detail.heading).toHaveText(name);
         await detail.setQuantity(c.quantity);
+        // Sửa sau review: bản trước chỉ bắt đầu chờ toast SAU khi bấm xong, với timeout 3 s viết cứng.
+        // Toast hiện chậm hơn 3 s bị báo thiếu, còn toast ngắn có thể biến mất trước khi kịp kiểm tra.
+        // Nay xác nhận chưa có phản hồi nào trước khi bấm (để phần tử có sẵn không làm pass sai), bắt đầu
+        // theo dõi trước khi bấm, timeout lấy từ data. .first() giữ lại có chủ đích: toast và badge có thể
+        // cùng hiện, và chỉ cần một trong hai.
+        const feedback = detail.feedback(P.addedFeedback);
+        expect(await feedback.count(), 'Điều kiện: chưa có phản hồi nào trước khi thêm').toBe(0);
+        const feedbackSeen = feedback.first()
+          .waitFor({ state: 'visible', timeout: data.feedbackTimeoutMs })
+          .then(() => true, () => false);
         await detail.add(c.clicks);
-        // Toast là phần tử thoáng qua nên vẫn chờ (có retry), nhưng giới hạn 3 s.
-        await expect.soft(detail.feedback(P.addedFeedback).first(), 'FR-06, FR-24: có phản hồi (toast/badge) sau khi thêm')
-          .toBeVisible({ timeout: 3_000 });
+        expect.soft(await feedbackSeen, `FR-06, FR-24: có phản hồi (toast/badge) trong ${data.feedbackTimeoutMs} ms sau khi thêm`).toBe(true);
 
         await cart.open();
         await expectRow(cart, name, c.expected);
@@ -229,8 +238,13 @@ test.describe('FR-07 — Giỏ hàng', () => {
     for (const c of data.navigation) {
       test(`${c.id}: ${c.title}`, details(c), async ({ page }) => {
         await cart.open();
-        await cart.continueShopping.first().click();
-        await expect(page).toHaveURL((url) => url.pathname === c.expectedPath);
+        // Sửa sau review: bản trước bấm continueShopping.first(), nên nếu trang có nhiều nút
+        // "Tiếp tục mua sắm" thì test vẫn chạy và không biết đã bấm nút nào. Giỏ trống phải có đúng
+        // một nút; kiểm tra số lượng trước rồi bấm không qua .first().
+        await expect(cart.emptyState, 'Điều kiện: giỏ trống đã render').toBeVisible();
+        await expect(cart.continueShopping, 'R4: có đúng một nút "Tiếp tục mua sắm"').toHaveCount(1);
+        await cart.continueShopping.click();
+        await expect(page, 'R4: quay về trang chủ').toHaveURL((url) => url.pathname === c.expectedPath);
         await expect(home.cards).toHaveCount(fixtureProducts.length);
       });
     }
