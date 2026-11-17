@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T14:41:24+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-17T15:02:39+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -38,7 +38,13 @@ Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên 
 | [26](#interaction-26) | 2026-11-17T14:10:11+07:00 | Claude Code (claude-opus-5-5) | Có cách nào thêm plugin vào mà khi claude desktop hoàn thành hoặc hỏi câu hỏi th… | xong |
 | [27](#interaction-27) | 2026-11-17T14:11:18+07:00 | Claude Code (claude-opus-5-5) | tui muốn bật nháy taskbar luôn | xong |
 | [28](#interaction-28) | 2026-11-17T14:12:20+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
-| [29](#interaction-29) | 2026-11-17T14:41:24+07:00 | Claude Code | Commit FR-07 | đang chờ |
+| [29](#interaction-29) | 2026-11-17T14:41:24+07:00 | Claude Code (claude-opus-5-5) | Commit FR-07 | xong |
+| [30](#interaction-30) | 2026-11-17T14:42:11+07:00 | Claude Code (claude-opus-5-5) | Ủa mà kết quả của Hw2 và cái mới của FR-07 có giống nhau không | xong |
+| [31](#interaction-31) | 2026-11-17T14:44:31+07:00 | Claude Code (claude-opus-5-5) | Tui có nên tạo AI-skill cho phần này rồi dựa vào đó mới làm FR-19 không hay là l… | xong |
+| [32](#interaction-32) | 2026-11-17T14:50:00+07:00 | Claude Code (claude-opus-5-5) | Triển khai phần skill này cho tui để tui áp dụng vào FR-19 | xong |
+| [33](#interaction-33) | 2026-11-17T15:00:59+07:00 | Claude Code (claude-opus-5-5) | Bạn chạy xong chưa | xong |
+| [34](#interaction-34) | 2026-11-17T15:01:05+07:00 | Claude Code | <task-notification> <task-id>bwr6labwv</task-id> <tool-use-id>toolu_015UdzuvdiWN… | đang chờ |
+| [35](#interaction-35) | 2026-11-17T15:02:39+07:00 | Claude Code | Commit | đang chờ |
 
 ---
 
@@ -1939,14 +1945,270 @@ Lỗi 1 và lỗi 4 là ví dụ tốt để kể trong video và AI Critique: c
 <a id="interaction-29"></a>
 ## Interaction 29
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-11-17T14:41:24+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:41:36+07:00
 - **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
 
 ### Prompt
 
 ```text
 Commit FR-07
+```
+
+### Output của AI
+
+```text
+Đã commit FR-07 trên nhánh `HW4_THMTHANG`:
+
+- **`871207d` docs(hw04):** thiết kế FR-07, file review 4 lỗi cùng bản nháp AI sinh, ảnh bằng chứng HW02, và AI audit log.
+- **`41fe78d` test(hw04):** `fr07.json`, `CartPage.ts`, `ProductDetailPage.ts`, `HomePage.ts`, `data.ts` và `fr07-cart.spec.ts`.
+
+Hiện có **3/8 commit** sửa file `.spec`. Thư mục `reports/` vẫn cố ý để ngoài git.
+
+Bạn nói "Bắt đầu FR-19" thì mình làm tiếp phần quản lý người dùng bên Admin, cũng theo các bước: viết thiết kế từ HW02, đưa bạn duyệt, rồi sinh script.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+1. `Bash: Commit FR-07 docs and automation`
+2. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-30"></a>
+## Interaction 30
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:42:11+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:42:26+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Ủa mà kết quả của Hw2 và cái mới của FR-07 có giống nhau không
+```
+
+### Output của AI
+
+```text
+Có. **Với 16 case lấy từ HW02, kết quả automation giống hệt lúc bạn chạy tay ở HW02: 1 pass / 15 fail**, và từng case cũng fail cùng lý do.
+
+| Test ID | HW02 (chạy tay) | HW04 (automation, cả 3 trình duyệt) | Lý do fail có khớp không |
+|---|---|---|---|
+| TC-FR07-01 | FAIL | FAIL | ✔ Thiếu hình minh họa, `<h1>`, breadcrumb |
+| TC-FR07-02 | FAIL | FAIL | ✔ Bấm "Thêm vào giỏ hàng" một lần không thêm gì, không có toast/badge |
+| TC-FR07-03 | FAIL | FAIL | ✔ Thêm lại cùng sản phẩm tạo dòng thứ hai |
+| TC-FR07-04 | FAIL | FAIL | ✔ `q = 0` vẫn được thêm |
+| TC-FR07-05 | FAIL | FAIL | ✔ `1.5` vẫn được thêm |
+| TC-FR07-06 | FAIL | FAIL | ✔ Không có dialog; bấm Xóa là mất dòng ngay |
+| TC-FR07-07 | FAIL | FAIL | ✔ Xóa được nhưng không có dialog xác nhận |
+| **TC-FR07-08** | **PASS** | **PASS** | ✔ Tiếp tục mua sắm về đúng trang chủ |
+| BVA-FR07-01 | FAIL | FAIL | ✔ `q = 0` được thêm |
+| BVA-FR07-02…05 | FAIL | FAIL | ✔ Bấm lần đầu không thêm gì |
+| BVA-FR07-06 | FAIL | FAIL | ✔ Như TC-FR07-01 |
+| BVA-FR07-07, 08 | FAIL | FAIL | ✔ Tiền tính đúng, nhưng cột "Giá", nhãn "Tổng tạm tính", thiếu `+/-`, breadcrumb, badge, `<h1>` |
+
+**3 case mới của HW04** không có trong HW02 nên không so được: TC-FR07-09 pass, TC-FR07-10 fail (bug mới), TC-FR07-11 pass. Vì vậy tổng của HW04 là 3 pass / 16 fail.
+
+**Vài điểm khác nhỏ, nên ghi vào báo cáo:**
+- **Dữ liệu khác nhau:** HW02 chạy tay với sản phẩm seed (iPhone 30.000.000 ₫), còn automation dùng đúng fixture A (10.000 ₫) và B (20.000 ₫) như bảng thiết kế. Số tiền khác nhau nhưng kết luận giống nhau.
+- **Phần `+/-` của TC-FR07-02 chưa được kiểm tra:** HW02 tự xác định được là giỏ không có nút `+/-`. Còn automation dừng ở bước "không có dòng A" vì lỗi bấm lần đầu, nên chưa tới bước bấm `+/-`. Việc thiếu nút `+/-` vẫn được ghi nhận ở BVA-FR07-07/08.
+- **Badge trên giỏ trống:** HW02 có nhắc thiếu badge ở TC-FR07-01. Automation không kiểm tra badge khi giỏ trống, vì đặc tả không nói giỏ rỗng thì badge phải hiện gì.
+
+Kết quả khớp như vậy cũng là bằng chứng rằng script đã sửa xong không còn pass sai. Bản nháp AI sinh ban đầu cho tới 6 pass, lệch so với HW02. Chính độ lệch đó giúp phát hiện lỗi chờ trang render.
+```
+
+---
+
+<a id="interaction-31"></a>
+## Interaction 31
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:44:31+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:44:44+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Tui có nên tạo AI-skill cho phần này rồi dựa vào đó mới làm FR-19 không hay là làm lun FR-19
+```
+
+### Output của AI
+
+```text
+Mình khuyên **tạo skill trước, rồi dùng skill đó để làm FR-19**, vì ba lý do:
+
+1. **Đề bắt buộc có Agent Skill**, nên sớm muộn gì cũng phải làm. Làm bây giờ thì skill có nội dung thật, rút từ 9 lỗi AI đã gặp ở FR-05 và FR-07. Viết cuối kỳ thì dễ thành tài liệu chung chung.
+2. **Có số liệu để chứng minh skill có tác dụng.** FR-05 và FR-07 là hai lần "chưa có skill", FR-19 sẽ là lần "có skill". Bạn so sánh được số lỗi AI sinh ra trước và sau. Như ở FR-07, lỗi soft assertion có retry lặp lại y hệt FR-05 vì AI không tự rút kinh nghiệm. Nếu FR-19 không còn lỗi đó thì đó là bằng chứng rõ ràng, rất có giá trị cho AI Critique, file review và video.
+3. **Bài học còn mới:** các lỗi đều đang nằm sẵn trong 2 file review, chép sang skill rất nhanh.
+
+**Skill dự kiến gồm:**
+- **Quy trình:** đọc HW02, viết thiết kế đọc được độc lập, chờ duyệt, sinh JSON và Page Object, chụp lại bản nháp, chạy Chromium, so kết quả với HW02, sửa, chạy 3 trình duyệt, viết review.
+- **Checklist chống lỗi đã gặp:**
+  - Với ứng dụng SPA, chờ trang render xong chứ không chỉ chờ URL đổi.
+  - Assertion phủ định phải có điểm neo, tức kiểm tra thứ gì đó đã hiện ra trước.
+  - Dữ liệu tĩnh thì đọc một lần, không dùng soft assertion có retry.
+  - Firefox: `fill()` không kích hoạt React, và trình duyệt trả 304 do cache.
+  - Kiểm tra điều kiện tiên quyết, ví dụ request gửi đi có đúng input không.
+  - Nếu kết quả lệch so với HW02 thì phải điều tra trước khi tin.
+  - Đề phòng WebKit lộ lỗi strict mode.
+- **Mẫu file:** khung file thiết kế, khung JSON, khung file review.
+
+**Chi phí:** khoảng một lượt làm việc, không có code mới, chỉ hệ thống lại những gì đã có.
+
+Lý do duy nhất để làm FR-19 ngay là khi bạn đang gấp thời hạn. Còn không thì nên làm skill trước, vì phần so sánh "trước và sau khi có skill" sẽ làm báo cáo mạnh hơn nhiều.
+```
+
+---
+
+<a id="interaction-32"></a>
+## Interaction 32
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T14:50:00+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T14:54:44+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Triển khai phần skill này cho tui để tui áp dụng vào FR-19
+```
+
+### Output của AI
+
+```text
+Cấu hình đã có sẵn FR-19. Giờ mình viết các template và script tóm tắt kết quả.
+
+Skill đã sẵn sàng. Mình đang đợi lượt chạy lại FR-05 trên 3 trình duyệt hoàn tất (khoảng 9 phút) để kiểm tra kết quả bằng `summarize.mjs`, rồi mới báo tổng kết.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (24)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Inspect existing skill and hw04 layout`
+3. `Bash: Find Agent Skill requirement in brief`
+4. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\SKILL.md`
+5. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+6. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\conventions.md`
+7. `Bash: Verify feature config and run-all args`
+8. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\templates\test_design.md`
+9. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\templates\data.json`
+10. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\templates\spec.ts`
+11. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\templates\review.md`
+12. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\scripts\summarize.mjs`
+13. `Bash: Add hw02Result to data and test summarize script`
+14. `Bash: Run summarize on FR-05 reports`
+15. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\automation\tests\fr05-product-search.spec.ts`
+16. `Bash: Verify FR-05 no-result group after fix`
+17. `Bash: Check errors of BVA-FR05-04 and 08 after fix`
+18. `Bash: Rerun FR-05 on 3 browsers in background`
+19. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\review\FR-05_ai_review.md`
+20. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+21. `Bash: Copy both skills into hw04/skills for submission`
+22. `mcp__ccd_turn__update_plan`
+23. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\skills\README.md`
+24. `Bash: Fix pitfall count wording and resync copy`
+
+</details>
+
+---
+
+<a id="interaction-33"></a>
+## Interaction 33
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-17T15:00:59+07:00
+- **Ngày giờ (kết thúc):** 2026-11-17T15:01:25+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Bạn chạy xong chưa
+```
+
+### Output của AI
+
+```text
+Chạy xong rồi. FR-05 trên 3 trình duyệt vẫn **3 pass / 15 fail**, khớp với HW02, và `summarize.mjs` báo **không còn cờ đỏ nào**.
+
+| Trình duyệt | Run at (ISO 8601) | Pass | Fail | Thời gian (trước → sau sửa) |
+|---|---|---|---|---|
+| Chromium | 2026-11-17T07:54:03.183Z | 3 | 15 | 190 s → 114 s |
+| Firefox | 2026-11-17T07:55:58.081Z | 3 | 15 | 216 s → 190 s |
+| WebKit | 2026-11-17T07:59:09.445Z | 3 | 15 | 148 s → 110 s |
+
+TC-FR05-03 giảm từ khoảng 22 s xuống còn 0,6–3,9 s, vẫn báo đủ 3 lỗi của SUT. Báo cáo HTML của FR-05 giờ đã khớp với code mới, và báo cáo Chromium đủ 18 test, không còn là bản 1 test bị ghi đè lúc trước.
+
+## Skill đã tạo
+Skill đặt ở `.claude/skills/playwright-feature-automation/` để Claude Code tự dùng, và có bản chép ở [hw04/skills/](hw04/skills/README.md) để nộp, kèm cả skill `ai-audit-log`.
+- **[SKILL.md](.claude/skills/playwright-feature-automation/SKILL.md):** quy trình 5 bước, có 2 lần dừng chờ bạn duyệt (sau khi có thiết kế, và trước khi commit hoặc tạo Issue).
+- **[pitfalls.md](.claude/skills/playwright-feature-automation/references/pitfalls.md):** 10 mẫu lỗi rút từ FR-05 và FR-07, kèm bảng rà soát bản nháp trước khi chạy.
+- **[conventions.md](.claude/skills/playwright-feature-automation/references/conventions.md):** cấu trúc thư mục, schema JSON và các lệnh chạy.
+- **`templates/`:** khung cho thiết kế, dữ liệu, spec và review.
+- **[summarize.mjs](.claude/skills/playwright-feature-automation/scripts/summarize.mjs):** so kết quả 3 trình duyệt với HW02 và gắn cờ đỏ khi kết quả lệch HW02, khác nhau giữa các trình duyệt, chạy quá chậm, hoặc do lỗi của chính script.
+
+## Bằng chứng skill có tác dụng
+Lần chạy `summarize.mjs` đầu tiên đã bắt được TC-FR05-03 chậm 22 s. Đây là lỗi soft assertion có retry còn sót lại sau lần sửa trước: lần đó chỉ sửa đúng hàm gây timeout, không rà các chỗ khác cùng kiểu. Phát hiện này đã được ghi thành dòng 6 trong [FR-05_ai_review.md](hw04/review/FR-05_ai_review.md). Đồng thời mình bổ sung vào pitfalls lưu ý "khi sửa phải tìm mọi chỗ cùng kiểu".
+
+Để `summarize.mjs` so được với HW02, mình đã thêm trường `hw02Result` cho các case HW02 trong `fr05.json` và `fr07.json`.
+
+## Áp dụng cho FR-19
+Bạn chỉ cần nói **"Bắt đầu FR-19"**, skill sẽ tự được dùng. Nên quay video từ lúc gõ lệnh này, vì đề yêu cầu video demo dùng skill trọn vẹn trên một tính năng. Cuối cùng, file review FR-19 sẽ ghi rõ lỗi nào skill đã chặn được từ đầu và lỗi nào mới phát sinh.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (3)</summary>
+
+1. `Bash: Check FR-05 rerun progress`
+2. `Bash: Summarize FR-05 rerun and show status`
+3. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-34"></a>
+## Interaction 34
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T15:01:05+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+<task-notification>
+<task-id>bwr6labwv</task-id>
+<tool-use-id>toolu_015UdzuvdiWNVBEqq6xARTmq</tool-use-id>
+<output-file>C:\Users\MINHTH~1\AppData\Local\Temp\claude\26e342ffe24a6f29\0c967723-8194-408c-bda6-1ff235a5b3bc\tasks\bwr6labwv.output</output-file>
+<status>completed</status>
+<summary>Background command "Rerun FR-05 on 3 browsers in background" completed (exit code 0)</summary>
+</task-notification>
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-35"></a>
+## Interaction 35
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-17T15:02:39+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Commit
 ```
 
 ### Output của AI

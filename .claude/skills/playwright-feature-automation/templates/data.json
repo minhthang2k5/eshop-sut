@@ -1,0 +1,28 @@
+{
+  "_doc": "Dữ liệu test FR-xx. Thiết kế: hw04/design/FR-xx_test_design.md. Mỗi nhóm ứng với một describe trong tests/frxx-<tên>.spec.ts.",
+  "patterns": {
+    "emptyState": "không có|chưa có|trống",
+    "errorState": "lỗi|không thể|thử lại"
+  },
+
+  "scenarioGroupA": [
+    {
+      "id": "TC-FRxx-01", "type": "positive", "source": "HW02", "hw02Result": "FAIL",
+      "title": "Mô tả ngắn hành vi mong đợi",
+      "partitions": "EC01, EC03",
+      "input": "...",
+      "expected": { "...": "..." },
+      "knownBug": "https://github.com/<owner>/<repo>/issues/N"
+    }
+  ],
+
+  "scenarioGroupB": [
+    {
+      "id": "TC-FRxx-10", "type": "negative", "source": "HW04", "exploratory": true,
+      "title": "Case bổ sung ở HW04",
+      "partitions": "EC07",
+      "input": "...",
+      "expected": { "...": "..." }
+    }
+  ]
+}
