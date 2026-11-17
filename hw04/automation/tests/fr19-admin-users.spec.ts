@@ -3,7 +3,7 @@
  * 22 test case (19 từ HW02 + 3 bổ sung ở HW04), dữ liệu trong data/fr19.json.
  * Thiết kế: hw04/design/FR-19_test_design.md. Sinh bằng skill playwright-feature-automation.
  */
-import type { APIRequestContext, Dialog, Page } from '@playwright/test';
+import type { APIRequestContext, Dialog, Page, Response } from '@playwright/test';
 import { test, expect, API_URL } from '../fixtures/base';
 import { AdminUsersPage } from '../pages/AdminUsersPage';
 import { loadSuite, loadJson, tagsOf, annotationsOf, type BaseCase } from '../utils/data';
@@ -30,6 +30,7 @@ interface Fr19Suite extends Record<string, unknown> {
   red: { minR: number; maxG: number; maxB: number };
   invalidToken: string;
   missingUserId: number;
+  loadFailureSettleMs: number;
   users: Record<string, UserRow>;
   listView: ListCase[];
   safeRendering: XssCase[];
@@ -288,15 +289,22 @@ test.describe('FR-19 — Quản lý người dùng (Admin)', () => {
         // Lỗi DB thật, gây SAU khi đã lấy token (đăng nhập cũng đọc bảng users).
         const unbreak = await breakUsersTable();
         try {
-          await admin.goto();
           // Sửa sau review: bản AI sinh kiểm tra heading ngay (toBeVisible có retry), nên pass ở khung hình đầu
-          // tiên, trước khi dữ liệu lỗi về và React sập trắng trang (pass sai). Nay chờ mọi request tải dữ liệu
-          // kết thúc rồi đọc trạng thái cuối một lần.
-          await page.waitForLoadState('networkidle');
+          // tiên, trước khi dữ liệu lỗi về và React sập trắng trang (pass sai). Bản sửa lần 1 dùng
+          // networkidle: chờ 500 ms không có request nào, không gắn với sự kiện nào của test. Nay:
+          // (1) neo vào response của đúng request danh sách user. Request này gửi từ useEffect, tức là sau
+          //     khi khung Admin đã render, nên khi có response thì trạng thái ban đầu chắc chắn đã qua;
+          // (2) chờ trang có phản ứng quan sát được: thông báo lỗi / alert / dialog, hoặc khung Admin biến mất.
+          //     Nếu hết thời gian mà không có gì, SUT đã lờ lỗi đi: đó chính là FAIL "không có phản hồi lỗi".
+          const errorFeedback = page.getByText(new RegExp(P.errorFeedback, 'i')).or(page.getByRole('alert'));
+          const usersResponse = page.waitForResponse((r) => admin.isUsersListRequest(r));
+          await admin.goto();
+          await usersResponse;
+          await expect.poll(async () => dialogs.length > 0 || (await errorFeedback.count()) > 0 || !(await admin.brandHeading.isVisible()),
+            { message: 'FR-19 (exploratory): trang phải phản ứng với lỗi tải danh sách (thông báo lỗi hoặc thay đổi giao diện)', timeout: data.loadFailureSettleMs },
+          ).toBe(true);
           expect.soft(await admin.brandHeading.isVisible(), 'UI không vỡ: khung Admin vẫn hiển thị sau khi tải dữ liệu').toBe(true);
-          const errorText = await page.getByText(new RegExp(P.errorFeedback, 'i')).count();
-          const alerts = await page.getByRole('alert').count();
-          expect(errorText + alerts + dialogs.length, 'Có phản hồi lỗi quan sát được').toBeGreaterThan(0);
+          expect((await errorFeedback.count()) + dialogs.length, 'Có phản hồi lỗi quan sát được').toBeGreaterThan(0);
         } finally {
           await unbreak();
         }
@@ -333,13 +341,30 @@ test.describe('FR-19 — Quản lý người dùng (Admin)', () => {
         await setup(c, request, page);
         const userToken = await login(request, data.users[c.as].email, data.users[c.as].password);
         await admin.useToken(userToken);
+        // Sửa sau review: bản trước chờ request danh sách SAU khi bấm tab, với .catch(() => null). App gọi API
+        // này ngay khi tải trang (useEffect), nên lời chờ thường hết 3 s rồi trả null, test vẫn đếm dòng và có
+        // thể kết luận "0 dòng" khi danh sách chưa kịp render (pass sai). Nay ghi lại response từ trước khi mở
+        // trang; nếu khung Admin hiện ra thì bắt buộc phải có response, và bảng phải render xong theo response
+        // đó trước khi đếm dòng.
+        const listResponses: Response[] = [];
+        page.on('response', (r) => { if (admin.isUsersListRequest(r)) listResponses.push(r); });
         await admin.goto();
         // Neo dương: trang đã render một trong hai trạng thái (form đăng nhập hoặc khung Admin).
+        // .first() vì .or() có thể khớp cả hai trong lúc chuyển trạng thái; chỉ cần một trong hai.
         await expect(admin.loginEmail.or(admin.brandHeading).first()).toBeVisible();
         if (await admin.usersTab.isVisible()) {
-          await admin.usersTab.click();
-          await admin.heading.waitFor({ state: 'visible' });
-          await page.waitForResponse((r) => admin.isUsersListRequest(r), { timeout: 3_000 }).catch(() => null);
+          await expect.poll(() => listResponses.length, 'Điều kiện: khung Admin đã hiện nên app phải đã gọi API danh sách user').toBeGreaterThan(0);
+          const listResponse = listResponses[0];
+          if (listResponse.ok()) {
+            const users: unknown = await listResponse.json();
+            await admin.usersTab.click();
+            await admin.heading.waitFor({ state: 'visible' });
+            if (Array.isArray(users)) {
+              await expect(admin.rows, 'Điều kiện: bảng đã render xong theo response danh sách').toHaveCount(users.length);
+            }
+          } else {
+            await expect(admin.brandHeading, `FR-12: API từ chối (${listResponse.status()}) thì phải rời khỏi phân hệ Admin`).toBeHidden();
+          }
         }
         const panelShown = await admin.brandHeading.isVisible();
         const listedRows = (await admin.table.count()) > 0 ? await admin.rows.count() : 0;

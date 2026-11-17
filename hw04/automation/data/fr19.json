@@ -9,6 +9,8 @@
   "red": { "minR": 180, "maxG": 120, "maxB": 120 },
   "invalidToken": "invalid.token.value",
   "missingUserId": 999999,
+  "_loadFailureSettleMs": "TC-FR19-11: thời gian tối đa (ms) chờ trang có phản ứng quan sát được (thông báo lỗi, dialog, hoặc khung Admin biến mất) sau khi response danh sách user lỗi về. Thay cho networkidle.",
+  "loadFailureSettleMs": 5000,
   "users": {
     "U1": { "name": "FR19 User 1", "email": "fr19-u1@example.test", "password": "Fr19-Pass1!", "role": "user" },
     "U2": { "name": "FR19 User 2", "email": "fr19-u2@example.test", "password": "Fr19-Pass2!", "role": "user" },
