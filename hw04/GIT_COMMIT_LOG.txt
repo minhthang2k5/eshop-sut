@@ -1,0 +1,60 @@
+HW04 - Trinh Ho Minh Thang - 23120354
+Repository: https://github.com/minhthang2k5/eshop-sut (branch HW4_THMTHANG)
+Exported: 2026-11-18T05:15:10Z
+
+== Commits changing test scripts (*.spec.ts in hw04/automation/tests): 9 ==
+7f45016 2026-11-18T09:43:28+07:00 minh thang | test(hw04): FR-07 count cart badge as feedback only when it changes; student self-review
+77afc4d 2026-11-17T22:00:00+07:00 minh thang | test(hw04): FR-19 review fixes for networkidle and swallowed waits
+a9621b8 2026-11-17T21:00:00+07:00 minh thang | test(hw04): FR-07 review fixes for continue-shopping and feedback wait
+96f0c7e 2026-11-17T20:00:00+07:00 minh thang | test(hw04): FR-05 review fixes for locators and negative checks
+dda811f 2026-11-17T15:16:40+07:00 minh thang | test(hw04): automate FR-19 admin user management (22 cases, 3 browsers)
+41e7403 2026-11-17T15:02:46+07:00 minh thang | test(hw04): FR-05 read-once checks in no-result search (found by skill)
+41fe78d 2026-11-17T14:41:30+07:00 minh thang | test(hw04): automate FR-07 shopping cart (19 data-driven cases, 3 browsers)
+94396ad 2026-11-17T12:22:05+07:00 minh thang | test(hw04): automate FR-05 product search (18 data-driven cases, 3 browsers)
+d166885 2026-11-17T10:05:21+07:00 minh thang | test(hw04): scaffold Playwright suite for 3 browsers with Run-by reports
+
+== Full history of branch HW4_THMTHANG (newest first) ==
+d0b9c58 2026-11-18T12:14:59+07:00 minh thang | docs(hw04): submission reports, bug report, AI critique and audit report
+9b2df6b 2026-11-18T12:14:58+07:00 minh thang | test(hw04): final 9-run HTML reports (Run by 23120354, 2026-11-18)
+7f45016 2026-11-18T09:43:28+07:00 minh thang | test(hw04): FR-07 count cart badge as feedback only when it changes; student self-review
+77afc4d 2026-11-17T22:00:00+07:00 minh thang | test(hw04): FR-19 review fixes for networkidle and swallowed waits
+a9621b8 2026-11-17T21:00:00+07:00 minh thang | test(hw04): FR-07 review fixes for continue-shopping and feedback wait
+96f0c7e 2026-11-17T20:00:00+07:00 minh thang | test(hw04): FR-05 review fixes for locators and negative checks
+69593d3 2026-11-17T18:45:47+07:00 minh thang | docs(hw04): link new bugs to GitHub Issues #47, #48, #22
+698a0a5 2026-11-17T15:16:40+07:00 minh thang | feat(hw04): skill learns P11/P12 from FR-19
+dda811f 2026-11-17T15:16:40+07:00 minh thang | test(hw04): automate FR-19 admin user management (22 cases, 3 browsers)
+8154080 2026-11-17T15:16:40+07:00 minh thang | docs(hw04): FR-19 test design from HW02 and AI-script review
+41e7403 2026-11-17T15:02:46+07:00 minh thang | test(hw04): FR-05 read-once checks in no-result search (found by skill)
+bfb4a41 2026-11-17T15:02:46+07:00 minh thang | feat(hw04): add playwright-feature-automation agent skill
+41fe78d 2026-11-17T14:41:30+07:00 minh thang | test(hw04): automate FR-07 shopping cart (19 data-driven cases, 3 browsers)
+871207d 2026-11-17T14:41:30+07:00 minh thang | docs(hw04): FR-07 test design from HW02 and AI-script review
+6cd3262 2026-11-17T12:22:33+07:00 minh thang | chore: stop tracking hw02/ (kept locally, now gitignored)
+94396ad 2026-11-17T12:22:05+07:00 minh thang | test(hw04): automate FR-05 product search (18 data-driven cases, 3 browsers)
+5f02817 2026-11-17T12:22:05+07:00 minh thang | docs(hw04): FR-05 test design from HW02 and AI-script review
+d166885 2026-11-17T10:05:21+07:00 minh thang | test(hw04): scaffold Playwright suite for 3 browsers with Run-by reports
+2d13d80 2026-11-17T10:05:21+07:00 minh thang | chore(hw04): add assignment brief and AI audit-log skill with hooks
+273aa30 2026-11-11T08:03:56+07:00 minh thang | test(hw03): add real DevTools evidence (Playwright + Chrome) for 7 bugs
+a414089 2026-11-11T06:34:41+07:00 minh thang | docs(hw03): publish BUG-26 from usability findings (issue #46)
+0011635 2026-11-11T06:31:32+07:00 minh thang | docs(hw03): usability analysis (SUS, task metrics, ranked findings) and draft for new bug
+62b1d84 2026-11-11T05:38:29+07:00 minh thang | test(hw03): dry-run 4 usability tasks; seed 13 customers so T4 needs real searching
+96b071f 2026-11-11T05:32:57+07:00 minh thang | chore(hw03): ignore participant personal data and session recordings
+07a7a2f 2026-11-11T05:32:48+07:00 minh thang | feat(hw03): usability session workbook for pilot and 7 sessions
+8516738 2026-11-11T04:55:28+07:00 minh thang | docs(hw03): usability instruments (SUS, SEQ, probes), moderator script, notes and scoring templates
+e7272f2 2026-11-11T04:55:28+07:00 minh thang | docs(hw03): usability test plan (9-part), scenario, 4 tasks and seed script
+566f4e5 2026-11-10T21:33:17+07:00 minh thang | docs(hw03): list the 25 GitHub issues (#21-#45)
+d18fac2 2026-11-10T21:30:53+07:00 minh thang | test(hw03): capture bug evidence (screenshots and measurements) and link to checklist
+0341d83 2026-11-10T21:16:12+07:00 minh thang | docs(hw03): group 77 failed checklist items into 25 bugs with issue drafts
+7765210 2026-11-10T21:10:06+07:00 minh thang | test(hw03): execute GUI checklist (113 items: 36 passed, 77 failed)
+3b18bbe 2026-11-10T20:54:35+07:00 minh thang | feat(hw03): export merged GUI checklist to Excel with test summary
+b134c0d 2026-11-10T20:53:35+07:00 minh thang | feat(hw03): run gui-checklist skill on Admin Orders (prompts 6-8, 35-item checklist)
+9721d0b 2026-11-10T20:44:05+07:00 minh thang | feat(hw03): add gui-checklist agent skill
+97df3ce 2026-11-10T20:40:33+07:00 minh thang | feat(hw03): review AI items and add missed items (81-item final checklist)
+bf7a971 2026-11-10T20:40:33+07:00 minh thang | feat(hw03): design GUI checklist with AI (prompts 1-5, 61-item draft)
+b859953 2026-11-10T20:40:33+07:00 minh thang | docs(hw03): add assignment brief, AI templates, audit-log skill and scope selection
+382a7a6 2026-11-10T20:40:33+07:00 minh thang | chore(hw03): add .gitignore for node_modules and temp files
+a946c00 2026-10-19T15:42:05+07:00 minh thang | feat(hw02): add ai-audit-log skill
+ee1ef16 2026-10-19T15:41:47+07:00 minh thang | feat(hw02): add domain-testing skill
+e61ee04 2026-10-19T15:37:58+07:00 minh thang | docs(hw02): add feature scope and report templates
+419a983 2026-10-13T21:24:49+07:00 minh thang | docs: proposal and demo of project, split detail task
+85af3ba 2026-05-15T08:30:35+07:00 ttbhanh-hcmus | first upload
+2f9bf2b 2026-05-15T08:27:44+07:00 Hanh Tran | Initial commit
