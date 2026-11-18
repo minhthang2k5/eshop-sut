@@ -36,3 +36,7 @@ node .claude/skills/playwright-feature-automation/scripts/summarize.mjs fr07
 ```bash
 cp -r .claude/skills/playwright-feature-automation .claude/skills/ai-audit-log hw04/skills/
 ```
+
+## Video demo
+
+Demo skill `playwright-feature-automation` trên một tính năng trọn vẹn: https://youtu.be/aMrJyrehb7M

@@ -1,4 +1,4 @@
 HW04 - Trịnh Hồ Minh Thắng - 23120354
 
-Video demo automation (Task 2, YouTube unlisted): <điền link>
-Video demo Agent Skill playwright-feature-automation (YouTube unlisted): <điền link>
+Video demo automation (Task 2, YouTube unlisted): https://youtu.be/MM4ysT7P_n0
+Video demo Agent Skill playwright-feature-automation (YouTube unlisted): https://youtu.be/aMrJyrehb7M

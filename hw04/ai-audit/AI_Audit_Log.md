@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-18T12:13:50+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-18T12:43:13+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -103,6 +103,12 @@ Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên 
 | [91](#interaction-91) | 2026-11-18T11:59:00+07:00 | Claude Code (claude-opus-5-5) | Viết các file báo cáo cho tui | xong |
 | [92](#interaction-92) | 2026-11-18T12:13:21+07:00 | Claude Code | <task-notification> <task-id>bf66i286t</task-id> <tool-use-id>toolu_017F9brZo5zf… | đang chờ |
 | [93](#interaction-93) | 2026-11-18T12:13:50+07:00 | Claude Code | Triển khai phần sinh automation test cho FR19 User management (admin) và làm tro… | đang chờ |
+| [94](#interaction-94) | 2026-11-18T12:17:17+07:00 | Claude Code (claude-opus-5-5) | Giờ bạn tạo ra một câu prompt để tui có thể demo được cái skill với | xong |
+| [95](#interaction-95) | 2026-11-18T12:18:36+07:00 | Claude Code (claude-opus-5-5) | Có cách nào ghi ngắn gọn không tui tưởng có skill rồi claude nó tự dùng | xong |
+| [96](#interaction-96) | 2026-11-18T12:20:24+07:00 | Claude Code (claude-opus-5-5) | Bắt đầu FR-19, làm trong thư mục demo/ (không đụng hw04/) | xong |
+| [97](#interaction-97) | 2026-11-18T12:24:19+07:00 | Claude Code (claude-opus-5-5) | Duyệt, sinh script | xong |
+| [98](#interaction-98) | 2026-11-18T12:24:57+07:00 | Claude Code | <task-notification> <task-id>bu2pdlhgq</task-id> <tool-use-id>toolu_01UW8VunAXzU… | đang chờ |
+| [99](#interaction-99) | 2026-11-18T12:42:56+07:00 | Claude Code | Đây là link 2 video demo bạn thêm vào cho tui demo skill: https://youtu.be/aMrJy… | đang chờ |
 
 ---
 
@@ -7447,7 +7453,7 @@ Lượt chạy cuối 9 lượt vẫn đang chạy nền. Trong lúc đó mình 
 
 - **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-11-18T11:59:00+07:00
-- **Ngày giờ (kết thúc):** 2026-11-18T12:05:15+07:00
+- **Ngày giờ (kết thúc):** 2026-11-18T12:15:32+07:00
 - **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
 
 ### Prompt
@@ -7458,7 +7464,7 @@ Viết các file báo cáo cho tui
 
 ### Output của AI
 
-```text
+````text
 Đã viết xong `Main_Report.md`, `Bug_Report.md` và `AI_Critique.md` (297 từ). Giờ mình viết AI Audit Report, README và script điền số liệu, xuất PDF.
 
 Đã có bản nháp các báo cáo và script xuất PDF. Giờ mình kiểm tra nội dung PDF, đợi lượt chạy cuối xong để điền số liệu.
@@ -7481,9 +7487,53 @@ Khi lượt chạy xong, mình sẽ:
 1. Chạy `build-docs.mjs` để điền kết quả 9 lượt vào báo cáo, rồi dựng `AI_Audit_Report.md` từ nhật ký.
 2. Xuất 4 file PDF.
 3. Commit tài liệu và báo cáo HTML, rồi xuất `GIT_COMMIT_LOG.txt`.
-```
 
-<details><summary>Thao tác công cụ AI đã chạy (23)</summary>
+Lượt chạy cuối xong: 9/9 lượt, 57 pass / 120 fail, kết quả giống nhau trên 3 trình duyệt và không có cờ đỏ. Giờ mình điền số liệu và xuất PDF.
+
+Mình đã viết xong toàn bộ báo cáo nộp, lấy số liệu từ lượt chạy cuối, và commit thành 3 commit trên nhánh `HW4_THMTHANG`. Nhánh **chưa push** lên GitHub.
+
+## Lượt chạy cuối (Run by 23120354, 18/11/2026)
+- Chạy đủ 9 lượt từ 04:55:29Z đến 05:12:48Z: **57 pass / 120 fail** trên tổng 177 lượt thực thi (59 case × 3 trình duyệt).
+- Mỗi tính năng cho kết quả **giống nhau trên cả 3 trình duyệt**: FR-05 3/15, FR-07 3/16, FR-19 13/9.
+- `summarize.mjs` không gắn cờ đỏ nào. Cả 50 case lấy từ HW02 đều cùng kết luận với kết quả chạy tay.
+
+## Các file trong `hw04/`
+
+| File | Nội dung |
+|---|---|
+| [Main_Report.md](hw04/Main_Report.md) + PDF | Phạm vi, cách tổ chức data-driven, 7 mẫu assertion, ma trận 9 lượt, kết quả 59 case theo trình duyệt, so sánh với HW02, gap analysis lỗi AI theo nhóm đề yêu cầu, tự review, skill, giới hạn |
+| [Bug_Report.md](hw04/Bug_Report.md) + PDF | 18 Issue liên quan và 40 case fail, ảnh bằng chứng cho #47 và #48 |
+| [AI_Critique.md](hw04/AI_Critique.md) + PDF | 297 từ |
+| [AI_Audit_Report.md](hw04/AI_Audit_Report.md) + PDF | Câu khai báo, cách ghi log, toàn bộ 84 lượt tương tác của 3 phiên chat |
+| [README.md](hw04/README.md) | Test summary, cách chạy lại, danh sách tài liệu, link Issues, bảng tự đánh giá 100/100 |
+| [GIT_COMMIT_LOG.txt](hw04/GIT_COMMIT_LOG.txt) | 9 commit chạm `.spec` và toàn bộ lịch sử nhánh |
+| `bug-evidence/github-issues/` | Ảnh chụp 18 trang GitHub Issues |
+| `automation/reports/` | 9 báo cáo HTML của lượt chạy cuối |
+| `tools/` | `build-docs.mjs` điền bảng số liệu từ `results.json`; `export-pdf.mjs` xuất PDF |
+
+## Bạn cần làm thêm trước khi nén
+
+1. **Link video:** điền vào [Link_video_demo.txt](hw04/Link_video_demo.txt) và bảng "Video demo" trong [README.md](hw04/README.md).
+2. **Push nhánh:** cần bạn đồng ý, vì đề yêu cầu link repo public có script và báo cáo HTML.
+3. **Ảnh cho Issue #47 và #48:** đề yêu cầu "attaching a screenshot to each issue". Ảnh đã có sẵn ở `hw04/bug-evidence/bug-47-search-percent.png` và `bug-48-cart-api-no-merge.png`. Cách nhanh nhất là bạn mở từng Issue trên GitHub rồi kéo thả ảnh vào một comment.
+4. **Cập nhật lần cuối:** AI Audit Report và git log sẽ thiếu các lượt chat và commit sau thời điểm này. Ngay trước khi nén, chạy lại:
+   ```bash
+   python .claude/skills/ai-audit-log/scripts/audit_hook.py render
+   ```
+   ```bash
+   node hw04/tools/build-docs.mjs
+   ```
+   ```bash
+   node hw04/tools/export-pdf.mjs
+   ```
+5. **Nén** thư mục `hw04/` thành `23120354_HW04_AI_Automation_100.zip`, hoặc đổi số điểm nếu bạn tự đánh giá khác.
+
+**Lưu ý:**
+- Bug thiếu chỉ báo loading ở trang chủ (TC-FR05-01) vẫn chưa có Issue. Bug Report ghi rõ là "phát hiện chưa có Issue", vì đề yêu cầu mọi bug thật đều phải có Issue.
+- Thư mục `demo/` ở gốc repo không phải do mình tạo nên mình không commit.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (47)</summary>
 
 1. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\Main_Report.md`
 2. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\Bug_Report.md`
@@ -7508,6 +7558,30 @@ Khi lượt chạy xong, mình sẽ:
 21. `Bash: Check which runs have started`
 22. `Bash: Check report folder sizes`
 23. `Bash: Size of each report folder`
+24. `Bash: Read final summary and check red flags`
+25. `mcp__ccd_turn__update_plan`
+26. `Bash: Fill docs with final run data`
+27. `Bash: Verify cross-browser and HW02 consistency`
+28. `Bash: Show the mixed rows`
+29. `Bash: Start backend server for evidence`
+30. `Bash: Start web frontend for evidence`
+31. `Bash: Capture evidence screenshots for issues 47, 48`
+32. `Bash: Rerun evidence capture without URI decode`
+33. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\bug-evidence\bug-47-search-percent.png`
+34. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\bug-evidence\bug-48-cart-api-no-merge.png`
+35. `TaskStop`
+36. `TaskStop`
+37. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\Bug_Report.md`
+38. `Bash: Export all four PDFs`
+39. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\hw04\tools\export-pdf.mjs`
+40. `Bash: Re-export Bug Report with images`
+41. `Bash: Review working tree before commit`
+42. `Bash: Commit reports and submission docs`
+43. `Bash: Verify the two new commits`
+44. `mcp__ccd_turn__update_plan`
+45. `Bash: Export git commit log to text file`
+46. `Bash: Commit the git log export`
+47. `mcp__ccd_turn__wrap_up`
 
 </details>
 
@@ -7549,6 +7623,376 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ```text
 Triển khai phần sinh automation test cho FR19 User management (admin) và làm trong thư mục demo
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-94"></a>
+## Interaction 94
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-18T12:17:17+07:00
+- **Ngày giờ (kết thúc):** 2026-11-18T12:17:57+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Giờ bạn tạo ra một câu prompt để tui có thể demo được cái skill với
+```
+
+### Output của AI
+
+````text
+Bạn đã chuẩn bị sẵn thư mục `demo/` gồm bộ khung automation trống (chưa có test, Page Object, `db.ts`) và bản thiết kế FR-19. Vì vậy prompt dưới đây cho skill **làm lại FR-19 trọn vẹn trong `demo/`**, không đụng tới bài nộp ở `hw04/`.
+
+## Chuẩn bị trước khi quay (không cần quay)
+
+```bash
+cd demo/automation
+```
+```bash
+npm ci
+```
+Lệnh này cài sẵn thư viện để khi quay không phải chờ.
+
+## Prompt 1: bắt đầu (dán vào Claude Code)
+
+```text
+Dùng skill playwright-feature-automation để tự động hóa trọn vẹn tính năng FR-19 (Quản lý người dùng – Admin), nhưng làm trong thư mục demo/ thay vì hw04/:
+- Bộ khung automation: demo/automation (đã có config 3 trình duyệt, fixtures, run-context, utils/data.ts; CHƯA có Page Object, utils/db.ts, data/fr19.json và spec).
+- Thiết kế: demo/design/FR-19_test_design.md đã có. Hãy đọc lại, đối chiếu với HW02 (hw02/Main_Report.md, hw02/Bug_Report.md) và đặc tả (README.md, api_specification.md), chỉ bổ sung chỗ còn thiếu.
+- Bản nháp AI lưu vào demo/review/ai-draft-fr19/ trước lần chạy đầu; bản review ghi vào demo/review/FR-19_ai_review.md.
+- MSSV 23120354 (demo/automation/student.json).
+Làm đúng quy trình 5 bước của skill. Trước khi sinh script, rà bản nháp theo bảng "kiểm tra trước khi chạy" trong references/pitfalls.md và nói rõ mẫu lỗi nào đã được chặn. Dừng ở 2 điểm duyệt để tui xác nhận. Không sửa gì trong hw04/.
+```
+
+## Các prompt tiếp theo (ở mỗi điểm dừng)
+
+Sau khi skill trình bày thiết kế (điểm dừng 1):
+```text
+Duyệt, sinh script
+```
+
+Khi skill chạy xong Chromium và tóm tắt kết quả:
+```text
+Chạy tiếp Firefox và WebKit, rồi tóm tắt cả 3 trình duyệt bằng summarize.mjs (--root demo/automation) và so từng lý do fail với Actual Output của HW02
+```
+
+Sau khi skill viết review (điểm dừng 2):
+```text
+Mở báo cáo HTML fr19-chromium để tui xem "Run by" và một case fail
+```
+
+## Những điểm nên chỉ ra khi quay
+
+| Lúc | Nói gì |
+|---|---|
+| Skill đọc HW02 và đặc tả | "Skill bắt đầu từ test case HW02 đã có, không tự thiết kế lại." |
+| Điểm dừng 1 | "Skill dừng chờ em duyệt thiết kế. Em là người chịu trách nhiệm cuối." |
+| Rà `pitfalls.md` | "Skill tự kiểm tra 12 mẫu lỗi AI từng mắc trước khi chạy, ví dụ P1 soft assertion có retry, P2 assertion phủ định không neo." |
+| Bản nháp vào `ai-draft-fr19/` | "Bản AI sinh được lưu lại trước khi chạy, làm bằng chứng cho phần review." |
+| `summarize.mjs` | "Script so với HW02 và gắn cờ LỆCH-HW02, KHÁC-TRÌNH-DUYỆT, CHẬM, HARNESS." |
+| Kết quả 3 trình duyệt | "Kết quả giống nhau trên cả 3 trình duyệt và khớp HW02." |
+| Review | "Lỗi mới được bổ sung vào `pitfalls.md`, nên skill học thêm sau mỗi tính năng." |
+
+## Lưu ý
+
+- Cả quy trình mất khoảng **20–30 phút**. Bạn có thể quay rồi tua nhanh đoạn chờ AI viết code và chạy test.
+- Khi chạy, script tự bật server ở cổng 3000, 5173, 5174. Nhớ tắt mọi server khác đang chạy trước khi quay.
+- Lượt chạy demo cũng dùng `backend/database.sqlite`. Quay xong thì chạy lệnh dưới đây, và **không commit** thư mục `demo/`:
+  ```bash
+  git restore backend/database.sqlite
+  ```
+- Kết quả demo có thể khác bài nộp đôi chút vì AI sinh lại code. Đó là điều bình thường, và chính là thứ skill giúp phát hiện và sửa. Nếu có lệch, bạn cứ để skill điều tra trong video, đoạn đó còn có giá trị hơn.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+1. `Bash: Inspect demo folder and candidate features`
+2. `Bash: Inspect demo sandbox contents`
+3. `Bash: Check summarize path handling and demo config`
+4. `Bash: Read summarize argument handling`
+
+</details>
+
+---
+
+<a id="interaction-95"></a>
+## Interaction 95
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-18T12:18:36+07:00
+- **Ngày giờ (kết thúc):** 2026-11-18T12:18:41+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Có cách nào ghi ngắn gọn không tui tưởng có skill rồi claude nó tự dùng
+```
+
+### Output của AI
+
+````text
+Đúng vậy. Skill tự kích hoạt khi câu lệnh khớp với mô tả của nó, ví dụ "bắt đầu FR-xx" hay "automate FR-xx", nên không cần dặn quy trình. Bạn chỉ cần nói **tính năng nào** và **làm ở đâu**, vì mặc định skill làm trong `hw04/`.
+
+**Prompt ngắn:**
+```text
+Bắt đầu FR-19, làm trong thư mục demo/ (không đụng hw04/)
+```
+
+Sau đó ở mỗi điểm dừng, bạn chỉ cần trả lời:
+```text
+Duyệt, sinh script
+```
+```text
+Chạy đủ 3 trình duyệt
+```
+
+Mọi việc còn lại skill tự làm theo `SKILL.md`: đọc HW02, rà `pitfalls.md`, lưu bản nháp vào `ai-draft`, chạy `summarize.mjs`, viết review.
+
+**Mẹo khi quay:** ngay sau khi gửi prompt, chỉ vào dòng Claude Code báo đang dùng skill `playwright-feature-automation`. Đó là bằng chứng skill tự kích hoạt, rất nên có trong video.
+````
+
+---
+
+<a id="interaction-96"></a>
+## Interaction 96
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-18T12:20:24+07:00
+- **Ngày giờ (kết thúc):** 2026-11-18T12:24:03+07:00
+- **Session:** `ce92aba5-4ac5-4dfa-89b1-373e71202de5`
+
+### Prompt
+
+```text
+Bắt đầu FR-19, làm trong thư mục demo/ (không đụng hw04/)
+```
+
+### Output của AI
+
+```text
+Đã đọc xong mục FR-19 của HW02 và đặc tả; giờ đọc mã nguồn SUT (Admin FE + route backend) để khảo sát.
+
+Đang bật tạm backend để dò thật vài hành vi của API Admin (chỉ đọc + xóa trên bản ghi tạm), sau đó khôi phục DB.
+
+Đã viết xong bản thiết kế; sửa lại dòng phân loại cho gọn rồi chờ bạn duyệt.
+
+Tôi đã xong bước 1–2 của skill cho FR-19, làm hoàn toàn trong `demo/`. Bản thiết kế ở [demo/design/FR-19_test_design.md](demo/design/FR-19_test_design.md). Tôi chưa sinh dữ liệu hay script nào, vì skill yêu cầu dừng ở đây chờ bạn duyệt.
+
+**Nội dung thiết kế**
+- Chép đầy đủ phần FR-19 của HW02 (biến I/O, EC01–EC18, Minimum set, BVA, kết quả chạy tay, 5 bug), để file đọc được mà không cần mở HW02. Năm ảnh bằng chứng đã chép sang `demo/design/evidence-hw02/`.
+- Thêm 3 case mới, tổng cộng **22 case**:
+  - **TC-FR19-13:** tự xóa Admin bằng nút trên giao diện. HW02 mới thử việc này qua API.
+  - **TC-FR19-14:** xóa một user khác, tải lại trang, kiểm tra user đó bị xóa thật trong dữ liệu chứ không chỉ biến mất khỏi màn hình.
+  - **TC-FR19-15:** tài khoản role `user` đăng nhập vào trang Admin phải bị chặn (theo FR-12).
+- **Dự đoán: 14 PASS / 8 FAIL.** 19 case cũ dự kiến giữ đúng kết quả HW02 (12 PASS / 7 FAIL), case mới TC-13 sẽ FAIL.
+
+**Khảo sát SUT**
+- Bật tạm backend, gọi thử API rồi `git restore backend/database.sqlite`. Bốn lỗi API của HW02 vẫn còn:
+  - token role `user` vẫn lấy được danh sách (200);
+  - token role `user` vẫn xóa được user (200);
+  - xóa ID `999999` không tồn tại vẫn báo `User deleted`;
+  - thiếu token bị chặn đúng (401), token sai bị chặn đúng (403).
+- Hai điều chỉ biết qua đọc mã nguồn, chưa chạy thử:
+  - Nút Xóa không có hộp xác nhận và không chặn dòng của chính Admin.
+  - Đăng nhập sai mật khẩu sẽ khóa tài khoản seed 3 phút, nên test không được thử đăng nhập sai bằng tài khoản seed.
+
+**Cách tôi định làm phần automation**
+- **Bộ khung `demo/automation/`:** chép phần dùng chung từ `hw04/automation/` (config 3 trình duyệt, fixtures, utils, run-context), còn mọi file riêng của FR-19 sẽ sinh mới. Không sửa gì trong `hw04/`.
+- **TC-11 và TC-12:** gây lỗi trực tiếp ở SQLite, giống cách HW02 đã làm. Tôi không dùng `page.route` vì nó cho ra luồng lỗi khác và không tái hiện được kết quả chạy tay của HW02.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (22)</summary>
+
+1. `Skill: playwright-feature-automation`
+2. `mcp__ccd_turn__update_plan`
+3. `Bash: List repo, demo, hw04 and skill files`
+4. `Bash: Read skill conventions, pitfalls, design template`
+5. `Bash: Locate FR-19 sections in HW02 report and README`
+6. `Bash: Read HW02 FR-19 section and rest of GUI spec`
+7. `mcp__ccd_turn__update_plan`
+8. `Bash: Survey admin FE and backend admin routes`
+9. `Bash: Read backend setup, auth, user routes; grep admin FE`
+10. `Bash: Read admin FE state, sidebar, users tab, DB seed`
+11. `Bash: Inspect existing automation skeleton helpers`
+12. `Bash: Check whether SUT servers are running`
+13. `Bash: Check backend deps and startup seeding`
+14. `Bash: Start backend temporarily for probing`
+15. `Bash: Probe admin user API with various tokens`
+16. `TaskStop`
+17. `Bash: Restore DB and get student info`
+18. `Bash: Copy FR-19 HW02 evidence images into demo`
+19. `mcp__ccd_turn__update_plan`
+20. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\design\FR-19_test_design.md`
+21. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\design\FR-19_test_design.md`
+22. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-97"></a>
+## Interaction 97
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-18T12:24:19+07:00
+- **Ngày giờ (kết thúc):** 2026-11-18T12:39:11+07:00
+- **Session:** `ce92aba5-4ac5-4dfa-89b1-373e71202de5`
+
+### Prompt
+
+```text
+Duyệt, sinh script
+```
+
+### Output của AI
+
+```text
+Đang cài thư viện cho `demo/automation`; trong lúc chờ, tôi đọc template spec/data rồi sinh dữ liệu FR-19.
+
+Đã sinh xong `fr19.json`, helper DB và Page Object; giờ viết spec FR-19.
+
+Rà bản nháp theo bảng pitfalls trước khi chạy: còn URL Admin viết cứng ở 2 chỗ và một tham số thừa — sửa rồi chạy `tsc`.
+
+Snapshot bản nháp AI vào `demo/review/ai-draft-fr19/` trước lần chạy đầu.
+
+Chạy Chromium lần đầu.
+
+Cổng 5173 đang có một dev server `frontend-web` của bạn chạy sẵn; FR-19 không cần web khách nên tôi bỏ server đó khỏi config demo (không tắt tiến trình của bạn).
+
+Chromium giờ đã khớp HW02 cả ở từng lý do fail. Chạy Firefox rồi WebKit.
+
+Cả 3 trình duyệt giờ giống nhau (14 pass / 8 fail), khớp HW02 cho 19 case cũ, không còn cờ đỏ. Viết review.
+
+Cập nhật `pitfalls.md` của skill với 2 lỗi mới và ghi chú cho P2.
+
+FR-19 đã chạy được trên cả 3 trình duyệt và kết quả giống nhau: **14 pass / 8 fail**. 19 case lấy từ HW02 cho cùng kết luận với lần chạy tay, và từng lý do fail cũng khớp cột Actual Output. Ba case mới ra đúng dự đoán: TC-13 fail, TC-14 và TC-15 pass. `summarize.mjs` không còn cờ đỏ.
+
+| Trình duyệt | Pass / Fail | Run at (Run by 23120354) |
+|---|---|---|
+| Chromium | 14 / 8 | 2026-11-18T05:34:49.188Z |
+| Firefox | 14 / 8 | 2026-11-18T05:35:14.519Z |
+| WebKit | 14 / 8 | 2026-11-18T05:37:00.580Z |
+
+**8 case fail đều do lỗi SUT đã có Issue, không có bug mới cần tạo:**
+- **#11** (TC-01): giao diện còn nhãn tiếng Anh.
+- **#12** (TC-04, TC-13): Admin xóa được chính mình. TC-13 là đường tái hiện mới qua nút trên giao diện; nên thêm bước này vào Issue.
+- **#13** (TC-05, TC-06): tài khoản role `user` gọi được API Admin.
+- **#14** (TC-11): lỗi tải danh sách làm trang trắng.
+- **#15** (TC-10, TC-12): API báo xóa thành công dù không xóa gì.
+
+**Script AI sinh có 4 lỗi, đã sửa** (chi tiết trong [demo/review/FR-19_ai_review.md](demo/review/FR-19_ai_review.md)):
+1. **Tab order:** vòng lặp nhấn Tab không dừng khi focus quay lại đầu trang, nên TC-01 báo thêm một lý do sai. Kết luận case vẫn khớp HW02 nên `summarize.mjs` không bắt được; tôi phát hiện khi so từng lý do fail với HW02.
+2. **Firefox:** `postDataJSON()` trả `undefined`, làm TC-15 lỗi ngay ở bước kiểm tra điều kiện tiên quyết. Đã chuyển sang kiểm tra email trong response của server.
+3. **TC-15 kiểm tra phủ định quá sớm:** test chỉ chờ mạng yên rồi kiểm tra "không có token". Ở lượt WebKit đầu, dialog từ chối chưa kịp hiện lúc kiểm tra. Đây là lỗi P2 lặp lại; giờ test chờ phản hồi của giao diện trước.
+4. **Config:** cổng 5173 đang có một dev server `frontend-web` của bạn chạy sẵn. Tôi bỏ server đó khỏi config demo vì FR-19 không cần, và không tắt tiến trình của bạn.
+
+Skill có 8 mẫu lỗi đã được chặn từ đầu (P1, P3, P5, P6, P8, P10, P11, P12). Hai lỗi mới đã thêm vào [pitfalls.md](.claude/skills/playwright-feature-automation/references/pitfalls.md) thành **P13** và **P14**; số mẫu trong `SKILL.md` đổi từ 12 thành 14.
+
+**Thay đổi ngoài `demo/`:**
+- `hw04/` không bị sửa. Riêng các file trong `hw04/ai-audit/` có thay đổi do hook ghi audit log tự ghi, không phải tôi.
+- `backend/database.sqlite` đã được khôi phục sau mỗi lượt chạy.
+
+Script ở [demo/automation/tests/fr19-admin-users.spec.ts](demo/automation/tests/fr19-admin-users.spec.ts). Bản AI sinh gốc, chép lại trước lần chạy đầu, nằm ở `demo/review/ai-draft-fr19/`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (46)</summary>
+
+1. `mcp__ccd_turn__update_plan`
+2. `Bash: Read generic automation infra files to copy`
+3. `Bash: Copy generic infra into demo/automation`
+4. `Bash: Trim copied infra to FR-19 only`
+5. `Bash: Install automation dependencies in demo`
+6. `mcp__ccd_turn__update_plan`
+7. `Bash: Read data and spec templates`
+8. `Bash: Get git remote for issue links`
+9. `Bash: Read login form, dashboard, orders query, npm result`
+10. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\data\fr19.json`
+11. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\utils\db.ts`
+12. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\pages\AdminUsersPage.ts`
+13. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\data\fr19.json`
+14. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\pages\AdminUsersPage.ts`
+15. `mcp__ccd_turn__update_plan`
+16. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-admin-users.spec.ts`
+17. `Bash: Fix hardcoded URLs and run typecheck`
+18. `mcp__ccd_turn__update_plan`
+19. `Bash: Snapshot AI draft and peek summarize script`
+20. `mcp__ccd_turn__update_plan`
+21. `Bash: Run FR-19 on Chromium and summarize`
+22. `PowerShell: Find processes listening on SUT ports`
+23. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\playwright.config.ts`
+24. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\playwright.config.ts`
+25. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\playwright.config.ts`
+26. `Bash: Run FR-19 on Chromium and summarize`
+27. `Bash: Inspect annotations and errors of key cases`
+28. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-admin-users.spec.ts`
+29. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-admin-users.spec.ts`
+30. `Bash: Re-run Chromium after tab-order fix`
+31. `mcp__ccd_turn__update_plan`
+32. `Bash: Run Firefox and WebKit, summarize 3 browsers`
+33. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-zz-probe.spec.ts`
+34. `Bash: Run TC-15 probe on all 3 browsers`
+35. `Bash: Repeat TC-15 on WebKit to check dialog capture`
+36. `Read: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-admin-users.spec.ts`
+37. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\automation\tests\fr19-admin-users.spec.ts`
+38. `Bash: Remove probe, rerun all 3 browsers`
+39. `mcp__ccd_turn__update_plan`
+40. `Bash: Read review template and check git state`
+41. `Write: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\demo\review\FR-19_ai_review.md`
+42. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+43. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+44. `Edit: D:\HCMUS\Nam_4\Testing\HW\HW4\eshop-sut\.claude\skills\playwright-feature-automation\references\pitfalls.md`
+45. `Bash: Update skill pitfall count and check git state`
+46. `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+<a id="interaction-98"></a>
+## Interaction 98
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-18T12:24:57+07:00
+- **Session:** `ce92aba5-4ac5-4dfa-89b1-373e71202de5`
+
+### Prompt
+
+```text
+<task-notification>
+<task-id>bu2pdlhgq</task-id>
+<tool-use-id>toolu_01UW8VunAXzU3CvHW1Cbof84</tool-use-id>
+<output-file>C:\Users\MINHTH~1\AppData\Local\Temp\claude\26e342ffe24a6f29\ce92aba5-4ac5-4dfa-89b1-373e71202de5\tasks\bu2pdlhgq.output</output-file>
+<status>completed</status>
+<summary>Background command "Install automation dependencies in demo" completed (exit code 0)</summary>
+</task-notification>
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+<a id="interaction-99"></a>
+## Interaction 99
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-18T12:42:56+07:00
+- **Session:** `0c967723-8194-408c-bda6-1ff235a5b3bc`
+
+### Prompt
+
+```text
+Đây là link 2 video demo bạn thêm vào cho tui demo skill: https://youtu.be/aMrJyrehb7M
+Demo video: https://youtu.be/MM4ysT7P_n0
 ```
 
 ### Output của AI

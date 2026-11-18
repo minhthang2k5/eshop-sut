@@ -278,6 +278,8 @@ Hai skill nộp kèm trong [`skills/`](skills/README.md), bản đang dùng nằ
 - Lần chạy đầu của `summarize.mjs` bắt được lỗi P1 còn sót ở FR-05 (TC-FR05-03 chạy 22 s).
 - FR-19, tính năng đầu tiên làm với skill, có 7 mẫu lỗi đã biết được chặn ngay từ bản nháp. Chỉ còn 2 lỗi mới, và cả hai đã được bổ sung vào skill.
 
+**Video demo skill trên một tính năng trọn vẹn:** https://youtu.be/aMrJyrehb7M
+
 ## 6. Giới hạn
 
 - **"Toàn bộ giao diện tiếng Việt" (FR-21):** chỉ dò được danh sách nhãn tiếng Anh đã biết trong JSON; nhãn tiếng Anh mới sẽ không bị phát hiện.
@@ -298,4 +300,5 @@ Hai skill nộp kèm trong [`skills/`](skills/README.md), bản đang dùng nằ
 | AI Audit Report | [`AI_Audit_Report.md`](AI_Audit_Report.md), log đầy đủ ở [`ai-audit/AI_Audit_Log.md`](ai-audit/AI_Audit_Log.md) |
 | Báo cáo HTML | `automation/reports/<fr>-<browser>/index.html`, tổng hợp ở `automation/reports/summary.md` |
 | Git commit log | [`GIT_COMMIT_LOG.txt`](GIT_COMMIT_LOG.txt) |
-| Video demo | [`Link_video_demo.txt`](Link_video_demo.txt) |
+| Video demo automation (Task 2) | https://youtu.be/MM4ysT7P_n0 |
+| Video demo Agent Skill | https://youtu.be/aMrJyrehb7M |

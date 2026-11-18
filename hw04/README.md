@@ -63,8 +63,8 @@ npx playwright show-report reports/fr19-chromium
 
 | Video | Link |
 |---|---|
-| Demo chạy automation trên 3 trình duyệt và báo cáo HTML (≥ 5 phút, tiếng Việt) | _điền link YouTube (unlisted)_ |
-| Demo Agent Skill `playwright-feature-automation` trên một tính năng trọn vẹn | _điền link YouTube (unlisted)_ |
+| Demo chạy automation trên 3 trình duyệt và báo cáo HTML (≥ 5 phút, tiếng Việt) | https://youtu.be/MM4ysT7P_n0 |
+| Demo Agent Skill `playwright-feature-automation` trên một tính năng trọn vẹn | https://youtu.be/aMrJyrehb7M |
 
 ## GitHub Issues
 
