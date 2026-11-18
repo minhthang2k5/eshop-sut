@@ -1,6 +1,6 @@
 HW04 - Trinh Ho Minh Thang - 23120354
 Repository: https://github.com/minhthang2k5/eshop-sut (branch HW4_THMTHANG)
-Exported: 2026-11-18T05:15:10Z
+Exported: 2026-11-18T05:43:27Z
 
 == Commits changing test scripts (*.spec.ts in hw04/automation/tests): 9 ==
 7f45016 2026-11-18T09:43:28+07:00 minh thang | test(hw04): FR-07 count cart badge as feedback only when it changes; student self-review
@@ -14,6 +14,8 @@ dda811f 2026-11-17T15:16:40+07:00 minh thang | test(hw04): automate FR-19 admin 
 d166885 2026-11-17T10:05:21+07:00 minh thang | test(hw04): scaffold Playwright suite for 3 browsers with Run-by reports
 
 == Full history of branch HW4_THMTHANG (newest first) ==
+4e6a14b 2026-11-18T12:43:27+07:00 minh thang | docs(hw04): add demo video links; refresh audit report and PDFs
+6e708b8 2026-11-18T12:15:15+07:00 minh thang | docs(hw04): add git commit log export
 d0b9c58 2026-11-18T12:14:59+07:00 minh thang | docs(hw04): submission reports, bug report, AI critique and audit report
 9b2df6b 2026-11-18T12:14:58+07:00 minh thang | test(hw04): final 9-run HTML reports (Run by 23120354, 2026-11-18)
 7f45016 2026-11-18T09:43:28+07:00 minh thang | test(hw04): FR-07 count cart badge as feedback only when it changes; student self-review
