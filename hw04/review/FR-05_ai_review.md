@@ -58,4 +58,6 @@
 
 | # | Phát hiện | Đã sửa? | Ghi chú |
 |---|---|---|---|
-| | | | |
+| 1 | `expectCardsWellFormed` lấy giá bằng `card.locator('p').first()`: dựa vào tag `<p>` và thứ tự thẻ, vi phạm quy ước locator. | Có (96f0c7e) | Tìm phần tử theo chữ chứa đúng số tiền API trả về (dấu ngăn nhóm lấy từ `fr05.json`), yêu cầu khớp đúng một phần tử. Vẫn fail đúng lý do: SUT hiện `2.000 VND` thay vì `₫`. |
+| 2 | Nhóm từ khóa rỗng: `toBeNull` và `toBeHidden` chạy ngay sau khi bấm Tìm, có thể pass vì React chưa render lại (P2). Timeout 2 s viết cứng. Thông điệp ghi R3/R4 trong khi case là exploratory. | Có (96f0c7e) | Hai nhánh: (a) app có gửi request (SUT hiện tại) thì neo dương vào response: danh sách phải render đủ số thẻ của response rồi mới đọc điều kiện phủ định; (b) app không gửi request thì bằng chứng "không có" là cửa sổ quan sát `noRequestWindowMs` đã trôi qua trong `search()`, không có điểm neo dương nào khác. Kiểm tra `toHaveValue` của ô tìm kiếm chỉ xác nhận input đúng (đúng cả trước khi bấm), không phải neo. Sau đó đọc điều kiện phủ định một lần. `noRequestWindowMs` chuyển vào JSON; thông điệp ghi `Exploratory (EC03, EC04)`. |
+| 3 | TC-FR05-06: chờ response (luôn null vì request bị abort) rồi `toBeHidden` empty state, nên pass ngay cả khi trang chưa xử lý xong lỗi. | Có (96f0c7e) | Chờ sự kiện `requestfailed` của đúng request tìm kiếm, chờ thông báo lỗi (có retry), rồi mới đếm empty state. Lưu ý: SUT vẫn không có empty state nên assertion này chỉ có ý nghĩa khi SUT có empty state (đã ghi ở mục 3). |

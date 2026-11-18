@@ -60,7 +60,7 @@ Không có bug mới: hai case HW04 fail (TC-FR19-14, 15) là biểu hiện ở 
 
 ## 3. Điểm còn yếu, chưa sửa
 
-- **`networkidle` ở TC-FR19-11:** Playwright khuyên hạn chế dùng; ở đây chấp nhận vì cần trạng thái **sau cùng** của trang khi mọi request tải dữ liệu đã xong, và SUT không có phần tử nào báo "đã tải xong".
+- **~~`networkidle` ở TC-FR19-11~~:** đã thay bằng neo vào response danh sách user và chờ trang phản ứng (xem mục 4, dòng 1).
 - **Nhãn tiếng Anh:** chỉ dò danh sách nhãn đã biết trong JSON; nhãn tiếng Anh mới sẽ không bị phát hiện.
 - **Tab order:** chỉ kiểm tra trong bảng người dùng, không toàn trang.
 - **Lỗi DB thật:** đổi tên bảng và trigger tác động trực tiếp lên `backend/database.sqlite`; nếu lượt chạy bị ngắt giữa chừng, cần khởi động lại backend để seed lại.
@@ -70,4 +70,6 @@ Không có bug mới: hai case HW04 fail (TC-FR19-14, 15) là biểu hiện ở 
 
 | # | Phát hiện | Đã sửa? | Ghi chú |
 |---|---|---|---|
-| | | | |
+| 1 | TC-FR19-11 dùng `networkidle` (500 ms không có request), không gắn với sự kiện nào của test. | Có (77afc4d) | Neo vào response của request danh sách user (gửi từ `useEffect` nên khung Admin chắc chắn đã render), rồi `expect.poll` đến khi trang phản ứng (thông báo lỗi, alert, dialog hoặc khung Admin biến mất), thời gian chờ `loadFailureSettleMs` trong JSON. Kết quả không đổi: trang trắng, không có thông báo lỗi. |
+| 2 | TC-FR19-14: chờ request danh sách sau khi bấm tab với `.catch(() => null)`. App gọi API này lúc tải trang nên lời chờ thường hết 3 s rồi trả null, test đếm dòng khi bảng có thể chưa render (có thể pass sai "0 dòng"). | Có (77afc4d) | Ghi response từ trước khi mở trang; khung Admin hiện thì bắt buộc có response, bảng phải render đủ số dòng của response rồi mới kiểm tra FR-12. Nếu API từ chối thì khung Admin phải biến mất. |
+| 3 | Tab order chỉ kiểm tra trong bảng, không toàn trang. | Không | Giữ nguyên có chủ đích: thiết kế (mục giới hạn) và kết quả HW02 của TC-FR19-01 chấm "Tab order theo bảng". Mở rộng ra toàn trang là đổi oracle so với HW02, nên chỉ ghi lại là giới hạn. |

@@ -148,8 +148,10 @@ test.describe('FR-07 — Giỏ hàng', () => {
         // Nay xác nhận chưa có phản hồi nào trước khi bấm (để phần tử có sẵn không làm pass sai), bắt đầu
         // theo dõi trước khi bấm, timeout lấy từ data. .first() giữ lại có chủ đích: toast và badge có thể
         // cùng hiện, và chỉ cần một trong hai.
-        const feedback = detail.feedback(P.addedFeedback);
-        expect(await feedback.count(), 'Điều kiện: chưa có phản hồi nào trước khi thêm').toBe(0);
+        // Sửa sau review (sinh viên): điều kiện "chưa có phản hồi" chỉ áp cho toast/alert/chữ. Badge có sẵn
+        // (ví dụ "Giỏ hàng (0)") không làm test dừng; badge chỉ tính là phản hồi khi chữ của nó đổi sau khi bấm.
+        expect(await detail.transientFeedback(P.addedFeedback).count(), 'Điều kiện: chưa có toast/thông báo nào trước khi thêm').toBe(0);
+        const feedback = await detail.feedbackSince(P.addedFeedback);
         const feedbackSeen = feedback.first()
           .waitFor({ state: 'visible', timeout: data.feedbackTimeoutMs })
           .then(() => true, () => false);

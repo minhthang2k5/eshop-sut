@@ -53,4 +53,6 @@ Ba case pass: TC-FR07-08 (giống PASS duy nhất của HW02), TC-FR07-09 và TC
 
 | # | Phát hiện | Đã sửa? | Ghi chú |
 |---|---|---|---|
-| | | | |
+| 1 | TC-FR07-08: `continueShopping.first()` che việc locator có thể khớp nhiều nút, không biết đang bấm nút nào. | Có (a9621b8) | Chờ empty state, yêu cầu đúng một nút "Tiếp tục mua sắm" (R4) rồi bấm không qua `.first()`. Giỏ trống của SUT chỉ có một link nên test vẫn PASS như HW02. |
+| 2 | Phản hồi sau khi thêm: chỉ bắt đầu chờ sau khi bấm xong, timeout 3 s viết cứng. Toast chậm bị báo thiếu, toast ngắn có thể biến mất trước khi kiểm tra. | Có (a9621b8) | Kiểm tra chưa có phản hồi trước khi bấm (tránh phần tử có sẵn làm pass sai), bắt đầu theo dõi trước khi bấm, timeout `feedbackTimeoutMs` lấy từ JSON. Giữ `.first()` có chủ đích vì toast và badge có thể cùng hiện. |
+| 3 | Lần sửa ở dòng 2 tạo lỗi mới: điều kiện "chưa có phản hồi" là `expect` cứng và tính cả badge số trên link Giỏ hàng. Nếu SUT hiện sẵn "Giỏ hàng (0)", test dừng trước khi thêm hàng (fail sai). SUT hiện tại không có badge nên chưa lộ. | Có (commit này) | `ProductDetailPage`: tách `transientFeedback()` (toast/alert/chữ) và `feedbackSince()` (badge chỉ tính khi chữ đổi so với trước khi bấm). Điều kiện tiên quyết chỉ áp cho toast/alert/chữ. Chạy lại 3 trình duyệt: vẫn 3 pass / 16 fail, cùng lý do. |
