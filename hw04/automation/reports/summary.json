@@ -1,0 +1,104 @@
+{
+  "studentId": "23120354",
+  "results": [
+    {
+      "feature": "fr05",
+      "browser": "chromium",
+      "timestamp": "2026-11-18T04:55:29.488Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 15,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 110
+    },
+    {
+      "feature": "fr05",
+      "browser": "firefox",
+      "timestamp": "2026-11-18T04:57:21.264Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 15,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 175
+    },
+    {
+      "feature": "fr05",
+      "browser": "webkit",
+      "timestamp": "2026-11-18T05:00:17.804Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 15,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 99
+    },
+    {
+      "feature": "fr07",
+      "browser": "chromium",
+      "timestamp": "2026-11-18T05:01:58.549Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 16,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 145
+    },
+    {
+      "feature": "fr07",
+      "browser": "firefox",
+      "timestamp": "2026-11-18T05:04:25.890Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 16,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 223
+    },
+    {
+      "feature": "fr07",
+      "browser": "webkit",
+      "timestamp": "2026-11-18T05:08:10.642Z",
+      "exitCode": 1,
+      "passed": 3,
+      "failed": 16,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 143
+    },
+    {
+      "feature": "fr19",
+      "browser": "chromium",
+      "timestamp": "2026-11-18T05:10:35.608Z",
+      "exitCode": 1,
+      "passed": 13,
+      "failed": 9,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 22
+    },
+    {
+      "feature": "fr19",
+      "browser": "firefox",
+      "timestamp": "2026-11-18T05:10:59.366Z",
+      "exitCode": 1,
+      "passed": 13,
+      "failed": 9,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 108
+    },
+    {
+      "feature": "fr19",
+      "browser": "webkit",
+      "timestamp": "2026-11-18T05:12:48.424Z",
+      "exitCode": 1,
+      "passed": 13,
+      "failed": 9,
+      "flaky": 0,
+      "skipped": 0,
+      "durationSec": 31
+    }
+  ]
+}
