@@ -8,7 +8,7 @@ stop      Stop hook: re-parse the session transcript, save its turns, re-render 
 backfill  Rebuild one or more sessions from transcript files:  backfill <transcript.jsonl>...
 render    Re-render AI_Audit_Log.md from the saved data only.
 
-Output (default <project>/hw04/ai-audit, override with env AUDIT_LOG_DIR):
+Output (default <repo>/<newest hwNN folder>/ai-audit, override with env AUDIT_LOG_DIR):
   prompts.jsonl           raw prompt captured at submit time (append-only evidence)
   sessions/<id>.json      parsed turns per session (prompt, time, model, output, tool actions)
   AI_Audit_Log.md         readable report for the AI Audit appendix
@@ -33,27 +33,42 @@ TOOL_NAME = "Claude Code"
 INJECTED_PREFIXES = (
     "<command-name>", "<command-message>", "<local-command-", "<task-notification>",
     "<side-sessions-event>", "<ci-monitor-event>", "Caveat:", "[Artifact comment",
+    "[Request interrupted by user",
 )
 REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 
 
 # ---------------------------------------------------------------- paths
+# The repo root is where this script lives (<repo>/.claude/skills/ai-audit-log/scripts/),
+# so the hook works even when Claude Code is opened in a parent folder of the repo.
+REPO_ROOT = Path(__file__).resolve().parents[4]
+HW_DIR_RE = re.compile(r"^hw(\d+)$", re.I)
+
+
 def project_dir(payload: dict | None = None) -> Path:
-    env = os.environ.get("CLAUDE_PROJECT_DIR")
-    if env:
-        return Path(env)
-    if payload and payload.get("cwd"):
-        return Path(payload["cwd"])
-    return Path.cwd()
+    return REPO_ROOT
+
+
+def current_hw_dir() -> Path:
+    """Newest homework folder (hw03, hw04, hw05, ...) in the repo — no number to set by hand."""
+    dirs = [d for d in REPO_ROOT.iterdir() if d.is_dir() and HW_DIR_RE.match(d.name)]
+    if not dirs:
+        return REPO_ROOT / "ai-audit-root"
+    return max(dirs, key=lambda d: int(HW_DIR_RE.match(d.name).group(1)))
 
 
 def out_dir(payload: dict | None = None) -> Path:
     custom = os.environ.get("AUDIT_LOG_DIR")
-    base = Path(custom) if custom else project_dir(payload) / "hw04" / "ai-audit"
+    base = Path(custom) if custom else current_hw_dir() / "ai-audit"
     if not base.is_absolute():
-        base = project_dir(payload) / base
+        base = REPO_ROOT / base
     (base / "sessions").mkdir(parents=True, exist_ok=True)
     return base
+
+
+def hw_label(base: Path) -> str:
+    m = HW_DIR_RE.match(base.parent.name)
+    return f"HW{int(m.group(1)):02d}" if m else base.parent.name
 
 
 # ---------------------------------------------------------------- helpers
@@ -199,7 +214,7 @@ def render(base: Path) -> Path:
     rows.sort(key=lambda r: r.get("time", ""))
 
     out = [
-        "# AI Audit Log — HW04 Automation Testing",
+        f"# AI Audit Log — {hw_label(base)}",
         "",
         "> I use AI tools for the following tasks.",
         "",
@@ -209,24 +224,12 @@ def render(base: Path) -> Path:
         "Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** "
         "(toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.",
         "",
-        "## Tổng hợp",
-        "",
-        "| # | Ngày giờ | Công cụ AI | Prompt (rút gọn) | Trạng thái |",
-        "|---|---|---|---|---|",
     ]
-    for i, r in enumerate(rows, 1):
-        short = " ".join(r["prompt"].split())
-        short = (short[:80] + "…") if len(short) > 80 else short
-        short = short.replace("|", "\\|")
-        status = "đang chờ" if r.get("pending") or not r.get("output") else "xong"
-        out.append(f"| [{i}](#interaction-{i}) | {r.get('time','')} | {model_label(r.get('model',''))} | {short} | {status} |")
-    out.append("")
-    for i, r in enumerate(rows, 1):
+    for r in rows:
         out += [
             "---",
             "",
-            f'<a id="interaction-{i}"></a>',
-            f"## Interaction {i}",
+            f"## {r.get('time','').replace('T', ' ')}",
             "",
             f"- **Công cụ AI:** {model_label(r.get('model',''))}",
             f"- **Ngày giờ (prompt):** {r.get('time','')}",
@@ -240,7 +243,7 @@ def render(base: Path) -> Path:
         if r.get("actions"):
             out += ["<details><summary>Thao tác công cụ AI đã chạy "
                     f"({len(r['actions'])})</summary>", ""]
-            out += [f"{n}. `{a.replace('`', "'")}`" for n, a in enumerate(r["actions"], 1)]
+            out += [f"- `{a.replace('`', "'")}`" for a in r["actions"]]
             out += ["", "</details>", ""]
     md = base / "AI_Audit_Log.md"
     md.write_text("\n".join(out), encoding="utf-8")
