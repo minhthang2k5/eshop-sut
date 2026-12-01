@@ -102,7 +102,7 @@ Mỗi lần chạy bằng `run_scenario.ps1` (DB sạch, có file CPU/RAM theo g
 ### GĐ 9 — Demo skill trên nhóm endpoint khác 🤖 · 🙋 quay video
 - [ ] 🙋 Hỏi nhóm để chọn một nhóm endpoint không trùng (ví dụ category hoặc product admin).
 - [ ] Chạy skill trọn từ bước 1 tới bước 6 cho nhóm endpoint đó, quay video có thuyết minh, đưa link vào README.
-- [ ] Cập nhật skill với các bài học rút ra từ WF3 và lần demo; chép skill sang `hw05/skills/`.
+- [x] Cập nhật skill (pitfall C9–C12, E1–E3, `perf_gate.py`) và chép sang `hw05/skills/` (2026-12-02). Còn lại: 🙋 quay video demo.
 - Commit: `feat(hw05): skill lessons from WF3` + `docs(hw05): skill demo`
 
 ### GĐ 10 — Bonus k6 (nếu còn thời gian) 🤖

@@ -1,0 +1,13 @@
+{
+  "type": "spike",
+  "listener": "tree",
+  "start": 10,
+  "stages": [
+    {"duration": "1m", "target": 10},
+    {"duration": "10s", "target": 200},
+    {"duration": "1m", "target": 200},
+    {"duration": "10s", "target": 10},
+    {"duration": "2m", "target": 10}
+  ],
+  "rationale": "Slides 7/8/13: low baseline -> near-instant jump (10s) to ~20x -> short burst (1m) -> drop -> stay at baseline to measure RECOVERY time. Assert no dropped requests and quick recovery."
+}

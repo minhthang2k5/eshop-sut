@@ -80,6 +80,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scri
 ### Bước 7 — TUNE và học thêm
 - Không tự sửa SUT trừ khi được yêu cầu; nếu sửa thì chạy lại và so với baseline.
 - Thêm bài học mới vào `references/ai-pitfalls.md` (ghi ngày, nguồn), commit riêng.
+- **Gắn vào CI (tùy chọn):** `scripts/perf_gate.py should-run <file đổi>` quyết định có chạy test hay không; `compare --baseline … --candidate …` gắn cờ p95 regression (sàn 3 ms, 30%, xác nhận 2/3 lượt, đo cùng máy); `drift` kiểm tra Soak. Ngưỡng phải hiệu chỉnh lại trên máy mới (xem `hw05/ci-proposal/calibrate_gate.py` làm mẫu).
 
 ## Script
 
@@ -89,6 +90,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scri
 | `scripts/run_scenario.ps1` | chạy trọn một kịch bản và giữ mọi bằng chứng |
 | `scripts/monitor_process.ps1` | CPU/RAM của backend và JMeter mỗi giây → CSV |
 | `scripts/jtl_stats.py` | số liệu gốc từ `.jtl` + biểu đồ; `--gate` trả mã lỗi khi vi phạm SLO (dùng cho CI) |
+| `scripts/perf_gate.py` | cổng CI: `should-run` (bộ lọc đường dẫn), `compare` (p95 từng endpoint, baseline vs candidate), `drift` (Soak). Mã thoát 0 PASS / 1 WARN / 2 FAIL |
 | `scripts/sut_state.js` | xem / reset khóa tài khoản của EShop |
 | `templates/jmeter-user.properties` | `.jtl` dạng CSV gọn (~110 byte/mẫu), không lưu body; `run_scenario.ps1` dùng mặc định |
 | `examples/catalog_cart.spec.json` | spec ví dụ nhỏ để tự kiểm tra skill; kết quả ở `examples/SELFTEST.md` |

@@ -1,0 +1,15 @@
+{
+  "type": "stress",
+  "listener": "summary",
+  "stages": [
+    {"duration": "1m", "target": 50},
+    {"duration": "2m", "target": 100},
+    {"duration": "2m", "target": 200},
+    {"duration": "2m", "target": 300},
+    {"duration": "2m", "target": 400},
+    {"duration": "30s", "target": 50},
+    {"duration": "2m", "target": 50},
+    {"duration": "30s", "target": 0}
+  ],
+  "rationale": "Slides 8/12: keep climbing PAST the expected peak with no safe hold until errors climb (find the knee and the failure mode). Then drop back to the normal level (50) and hold 2m to check RECOVERY: do latency and errors return to baseline once load drops?"
+}

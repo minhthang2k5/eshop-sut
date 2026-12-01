@@ -44,6 +44,10 @@ Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi
 | C6 | Coi phản hồi nghiệp vụ hợp lệ (4xx đúng kỳ vọng) là lỗi, hoặc ngược lại | Xem cột `success` và `failureMessage`, không chỉ `responseCode` |
 | C7 | Percentile khác giữa Aggregate Report và HTML dashboard → kết luận số "sai" | Hai cách tính khác nhau; `jtl_stats.py --method nearest` để so với Aggregate Report |
 | C8 | Đề xuất tối ưu **không áp dụng được** cho SUT (connection pool cho SQLite một kết nối, thêm Redis cho bảng 5 dòng…) | Kiểm tra code/kiến trúc; ghi feasible / hallucinated kèm lý do |
+| C9 | Nêu một **thống kê không tái hiện được** (ví dụ "tự tương quan 0,82 ở lag 23 s" nhưng tính lại ra 0,31; các lag 20–22 chỉ 0,33–0,36) (thêm 2026-12-02, Task 2 HW05) | Tính lại bằng script riêng trên `.jtl` thô, ghi cả phương pháp; số không khớp thì ghi "không tái hiện được" |
+| C10 | Giải thích triệu chứng bằng **cơ chế không có trong SUT** (WAL checkpoint khi SUT dùng journal mặc định; session lưu trong RAM khi SUT dùng JWT không trạng thái) khi AI chưa thấy mã nguồn | Đọc code: `grep -i pragma`, danh sách thư viện trong `package.json`, tìm biến trạng thái ở cấp module |
+| C11 | Gợi ý cách kiểm tra **không làm được** với SUT ("khởi động lại server nhưng giữ DB" khi `initDatabase()` DROP mọi bảng lúc khởi động) | Kiểm tra vòng đời dữ liệu của SUT trước khi tin quy trình AI đưa |
+| C12 | Coi **knee là hằng số** của hệ thống dù nó phụ thuộc độ dốc ramp (SUT này: ≈ 1.990 VU với ramp 1 phút/bậc, ≈ 1.450 VU với 2 phút/bậc) | Ghi kèm hình dạng ramp; nếu cần so sánh, dùng cùng profile |
 
 ## D. Lỗi môi trường chạy (thêm 2026-12-01, từ lần tự kiểm tra skill)
 
@@ -55,3 +59,11 @@ Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi
 | D4 | Đặt `jmeter.save.saveservice.timestamp_format=ms` trong file properties → HTML dashboard hiện Start/End Time sai (`4019`, kiểu mmss) dù số liệu đúng (thêm 2026-12-02, phát hiện khi chụp ảnh dashboard lần Load thử) | Bỏ dòng đó: `ms` đã là mặc định của `.jtl` |
 | D5 | Lưu test plan từ JMeter GUI (hỏi Save khi đóng) → file `.jmx` bị viết lại, khác bản sinh từ spec | Chọn No khi đóng; nếu lỡ lưu thì sinh lại bằng `build_jmx.py` |
 | D6 | Xuất bảng trạng thái bằng `console.table` rồi `Out-File` trong Windows PowerShell 5.1 → ký tự khung bảng bị lỗi mã hóa trong log | `sut_state.js status --plain` in `key=value` ASCII cho log |
+
+## E. Lỗi của chính công cụ phân tích (thêm 2026-12-02, phát hiện khi đối chiếu với AI ở Task 2)
+
+| Mã | Lỗi | Sửa |
+|---|---|---|
+| E1 | Dò knee bằng "throughput không tăng giữa hai nhóm VU kề nhau" trên ramp liên tục → knee giả (các nhóm là trung bình theo thời gian, nhiễu) | `jtl_stats.py` chỉ coi là plateau khi **throughput mỗi VU** giảm dưới 85% so với nền |
+| E2 | Báo throughput đỉnh bằng **trung bình của nhóm VU** (940 req/s) trong khi cửa sổ 10 s thật là 1.037,7 req/s | Báo thêm đỉnh theo cửa sổ 10 s và 1 s; số theo nhóm VU chỉ để so mức tải |
+| E3 | Báo động giả của cổng CI khi dùng "p95 tăng > 10%" (p95 = 4 ms nên +1 ms = +25%) | Sàn tuyệt đối (3 ms) cộng ngưỡng tương đối; xem `perf_gate.py` |

@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T05:41:29+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T05:45:55+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -8479,7 +8479,7 @@ Cổng p95 và quy tắc quyết định có chạy test đã xong, đã hiệu 
 
 - **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T05:38:12+07:00
-- **Ngày giờ (kết thúc):** 2026-12-02T05:38:21+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T05:44:16+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -8500,11 +8500,48 @@ Chạy tới đâu rồi
 Mỗi lần mất khoảng 3 phút, nên còn khoảng 4–5 phút. `backend/server.js` hiện vẫn sạch. Bản chèn trễ chỉ được áp ngay trước lần 3 và tự hoàn tác sau đó. `backend/database.sqlite` là file được Git theo dõi nên bị đổi mỗi lần chạy; mình sẽ khôi phục nó trước khi commit.
 
 Khi xong, mình chạy cổng so sánh cho hai ứng viên, ghi kết quả vào bản đề xuất rồi commit.
+
+Task 3 đã xong và đã commit (`a7b6a3b`, chưa push). Cổng p95 đã chạy thật trên dữ liệu của bài và trên ba lượt smoke trên SUT. Workflow GitHub Actions chỉ là bản phác chưa chạy, và mình chưa render thử sơ đồ Mermaid. Bản đề xuất là [Continuous_Perf_Testing.md](hw05/ci-proposal/Continuous_Perf_Testing.md).
+
+## Mô hình đề xuất
+- **Có chạy test hay không:** dựa trên file đổi trong commit. Sửa `server.js`, `database.js`, `package*.json` hoặc test plan thì chạy. Chỉ sửa docs, frontend hay kết quả thì bỏ qua. Có thể ép chạy hoặc bỏ qua bằng label `perf:run` / `perf:skip`.
+- **Cổng p95 cho mỗi PR:** chạy 3 lượt xen kẽ giữa `main` và commit đang xét trên cùng máy, mỗi lượt 50 VU trong 2 phút. Flag regression khi p95 của một endpoint tăng ít nhất `max(3 ms, 30% baseline)`, tính cả trung vị lẫn ít nhất 2 trong 3 lượt. Chỉ một lượt vượt thì WARN và chạy lại; vượt tiếp thì FAIL.
+- **Nightly:** chạy Stress và Soak, flag nếu p95 hai phút cuối của Soak vượt 1,5 lần hai phút đầu.
+
+## Bằng chứng trên số liệu thật
+- **Báo động giả:** quy tắc ngây thơ "p95 tăng hơn 10%" báo nhầm 21–27% khi không đổi gì, vì p95 chỉ 4 ms nên nhích 1 ms đã là +25%. Cổng này báo nhầm 0 lần trong 210 cặp thử 1 lượt vs 1 lượt (so lượt đơn) và 0 trong 455 cặp thử 3 vs 3. Nhiễu lớn nhất giữa hai đoạn không đổi code chỉ +1 ms, nên sàn 3 ms có biên an toàn gấp 3 lần.
+- **Ba lượt smoke thật:** code không đổi thì PASS với lệch tối đa +1 ms. Khi chèn trễ 8 ms vào Apply coupon, cổng bắt đúng endpoint đó (+8 ms), FAIL ở chế độ 3 vs 3 và WARN ở chế độ 1 vs 1.
+- **Soak:** nightly báo FAIL đúng (p95 5 → 19 ms) và Load báo PASS.
+
+## Điều chưa đẹp, đã ghi trong tài liệu
+- Vòng chờ 8 ms chặn event loop nên Checkout (+5 ms) và Product detail A (+4 ms) cũng bị flag. Kết quả được xếp theo mức tăng giảm dần để thủ phạm lên đầu.
+- Một lần WARN trên code không đổi (+1 ms) khi chia 3 cửa sổ 30 giây. Đây là cái giá của độ nhạy +3 ms.
+- Smoke 2 phút không thấy được suy giảm chậm của Soak (p95 phẳng ở 5 ms trong 4 phút đầu), nên bắt buộc phải có nightly.
+- Mỗi bên chỉ có một lượt chạy thật, nên 3 vs 3 là chia 3 cửa sổ của một lượt chạy.
+
+## Dọn dẹp
+Bản chèn trễ chỉ áp tạm vào `server.js` và đã hoàn tác. Backend sạch, `database.sqlite` đã khôi phục, và mình đã tắt backend còn chạy ở cổng 3000.
+
+Phần còn lại của bài là Agent Skill kèm video demo trên nhóm endpoint khác, rồi báo cáo tổng hợp và README.
 ```
 
-<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+<details><summary>Thao tác công cụ AI đã chạy (15)</summary>
 
 - `Bash: Check CI demo progress and backend cleanliness`
+- `Bash: Run the gate on the three real CI-smoke results`
+- `Bash: Restore tracked DB, rank suspects, and run demo gate in 1v1 and 3v3 modes`
+- `Bash: Check result sizes and what listens on port 3000`
+- `Bash: Stop leftover backend, restore tracked DB, drop bulky HTML dashboards`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\ci-proposal\Continuous_Perf_Testing.md`
+- `Bash: Make Mermaid line breaks portable and fix a figure; view PLAN task 3 lines`
+- `Bash: Check line break replacement in Mermaid block`
+- `Bash: Repair Mermaid block line structure`
+- `Bash: Replace literal backslash-n in Mermaid labels with HTML breaks`
+- `Bash: Tick Task 3 in PLAN and review pending changes`
+- `Bash: Commit Task 3 deliverables`
+- `mcp__ccd_turn__update_plan`
+- `mcp__ccd_turn__wrap_up`
 
 </details>
 
@@ -8526,6 +8563,24 @@ Khi xong, mình chạy cổng so sánh cho hai ứng viên, ghi kết quả vào
 <status>completed</status>
 <summary>Background command "Run the three CI-smoke scenarios in the background" completed (exit code 0)</summary>
 </task-notification>
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 05:45:55+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T05:45:55+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa phần Agen skill đã làm rồi mà
 ```
 
 ### Output của AI
