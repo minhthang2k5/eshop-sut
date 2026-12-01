@@ -47,14 +47,16 @@ Phần chung bắt buộc (thiếu là 0 điểm): Main Report (MD + PDF), AI Cr
 
 > **Đổi kế hoạch (2026-12-01):** xây Agent Skill `jmeter-perf-testing` trước, rồi dùng chính skill đó để làm WF3. Skill có điểm dừng để bạn duyệt ở từng bước, nên vẫn đúng yêu cầu "dẫn AI từng bước" và "human review". Sau mỗi lần dùng, lỗi mới phát hiện được thêm vào checklist của skill.
 
-### GĐ 2 — Xây Agent Skill `jmeter-perf-testing` 🤖 viết · 🙋 duyệt
+### GĐ 2 — Xây Agent Skill `jmeter-perf-testing` ✅ (2026-12-01) · 🙋 duyệt
 Vị trí dùng thật: `.claude/skills/jmeter-perf-testing/` (Claude Code tự nhận). Cuối bài chép sang `hw05/skills/` để nộp.
-- [ ] `SKILL.md`: quy trình 6 bước (phạm vi → dữ liệu → thiết kế spec → **dừng duyệt** → sinh `.jmx` + smoke → chạy → **dừng duyệt** → phân tích), quy tắc đặt tên, chỗ lưu bản nháp AI.
-- [ ] `scripts/build_jmx.py`: sinh `.jmx` từ file mô tả luồng (JSON) + hồ sơ tải (Load/Stress/Spike/Soak/Smoke), không cần plugin JMeter.
-- [ ] `scripts/run_scenario.ps1`: khởi động lại backend, chạy JMeter non-GUI, ghi CPU/RAM của process backend mỗi giây, xuất `.jtl` + HTML đúng tên.
-- [ ] `scripts/monitor_process.ps1`, `scripts/jtl_stats.py` (p50/p90/p95/p99, error %, RPS theo label và theo giây, RAM đỉnh), `scripts/sut_state.js`.
-- [ ] `references/ai-pitfalls.md` (checklist lỗi AI hay mắc), `references/scenario-profiles.md`, `references/spec-format.md`, `templates/`.
-- [ ] Chạy thử skill bằng spec ví dụ (smoke) để chắc builder và script chạy được.
+- [x] `SKILL.md`: quy trình 6 bước (phạm vi → dữ liệu → thiết kế spec → **dừng duyệt** → sinh `.jmx` + smoke → chạy → **dừng duyệt** → phân tích), quy tắc đặt tên, chỗ lưu bản nháp AI.
+- [x] `scripts/build_jmx.py`: sinh `.jmx` từ file mô tả luồng (JSON) + hồ sơ tải (Load/Stress/Spike/Soak/Smoke), không cần plugin JMeter.
+- [x] `scripts/run_scenario.ps1`: khởi động lại backend, chạy JMeter non-GUI, ghi CPU/RAM của process backend mỗi giây, xuất `.jtl` + HTML đúng tên.
+- [x] `scripts/monitor_process.ps1`, `scripts/jtl_stats.py` (p50/p90/p95/p99, error %, RPS theo label và theo giây, RAM đỉnh), `scripts/sut_state.js`.
+- [x] `references/ai-pitfalls.md` (checklist lỗi AI hay mắc), `references/scenario-profiles.md`, `references/spec-format.md`, `templates/`.
+- [x] Chạy thử skill bằng spec ví dụ (smoke) để chắc builder và script chạy được.
+- [x] Bám theo slide môn học (vòng lặp Model → Script → Baseline → Run → Analyze → Tune, SLO, hình dạng stages kiểu k6): `references/theory-map.md`.
+- Kết quả tự kiểm tra: `.claude/skills/jmeter-perf-testing/examples/SELFTEST.md`.
 - Commit: `feat(hw05): jmeter-perf-testing agent skill`
 
 ### GĐ 3 — Dùng skill thiết kế test plan cho WF3 🤖 · 🙋 duyệt

@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:37:49+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:50:37+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -730,14 +730,202 @@ GĐ 0 đã đánh dấu xong, chỉ còn thiếu ảnh dxdiag do bạn chụp.
 
 ## 2026-12-01 18:37:49+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-12-01T18:37:49+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T18:40:51+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Sang GĐ 1
+```
+
+### Output của AI
+
+```text
+Đã chốt đủ payload từ code, spec API và frontend. Giờ mình viết `scope.md` và sinh dữ liệu CSV.
+
+Dữ liệu đã sinh xong. Giờ mình viết script xem và reset trạng thái khóa tài khoản.
+
+Đã xong GĐ 1: phạm vi, dữ liệu CSV và các script hỗ trợ đều có. Mình đã chạy thử cả luồng WF3 trên DB sạch, mọi bước trả về đúng như mong đợi. Đã commit local `ec67e97`, chưa push.
+
+**Các file đã tạo trong `hw05/`:**
+- [scope.md](hw05/scope.md):
+  - Luồng 10 bước, mỗi bước ghi nhóm endpoint, FR và dữ liệu vào/ra.
+  - Giải thích vì sao luồng phủ đủ 3 nhóm endpoint.
+  - Bảng so với bản đề xuất của nhóm: bước "sửa/xóa món" được thay bằng `GET /api/cart` vì không có API sửa hay xóa.
+  - 9 đặc tính của SUT ảnh hưởng tới thiết kế test.
+- **Dữ liệu CSV** trong [data/](hw05/data/README.md):
+  - 1000 user mua hàng và 20 tài khoản chỉ dùng để thử đăng nhập sai.
+  - Từ khóa tìm kiếm (có tiếng Việt và một từ khóa không có kết quả), cặp sản phẩm cho giỏ hàng, địa chỉ giao hàng.
+  - Danh sách coupon có cột kết quả kỳ vọng.
+  - Sinh lại được bằng [gen_data.py](hw05/scripts/gen_data.py).
+- [sut_state.js](hw05/scripts/sut_state.js): xem số user, số tài khoản bị khóa, số đơn hàng, và reset khóa tài khoản giữa các lần chạy Stress/Spike.
+- [flow_check.js](hw05/scripts/flow_check.js): chạy thử cả luồng với dữ liệu CSV trước mỗi lần chạy tải. Kết quả lưu ở [flow_check_2026-12-01.txt](hw05/evidence/flow_check_2026-12-01.txt).
+
+**Lần chạy thử xác nhận 4 điểm:**
+- **Lockout đến sớm hơn đặc tả:** lần sai thứ 2 đã khóa tài khoản, nên lần thử thứ 3 bị trả 403. Đặc tả là khóa sau 3 lần sai. Mình đã sửa lại câu mô tả trong `scope.md` cho đúng.
+- **`SAVE10` tính sai:** giỏ 62.000.000đ thành **620.000.000đ** sau khi áp mã.
+- **Giới hạn lượt dùng coupon hoạt động:** dùng `SAVE10` lần thứ 2 bị trả 400 "đã đạt giới hạn".
+- **`price` trả dạng chuỗi** với sản phẩm id chẵn (2 và 4).
+
+**Một điều chỉnh so với kế hoạch:** mình bỏ trường hợp "đơn chưa đủ giá trị tối thiểu" khỏi CSV. Mọi sản phẩm đều từ 4.000.000đ trở lên, nên luồng mua thật không thể tạo ra đơn dưới mức tối thiểu của coupon.
+
+Hook AI log giờ đã tự ghi các lượt mới vào `hw05/ai-audit/`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (21)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Read cart shape, checkout payload, orders schema, auth`
+- `Bash: Check who uses cart API and spec`
+- `Bash: Read cart/checkout/coupon API spec`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scope.md`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scripts\gen_data.py`
+- `Bash: Generate CSV data files and preview`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scripts\sut_state.js`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scripts\flow_check.js`
+- `Bash: Start backend, run flow check and state script`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scope.md`
+- `PowerShell: Re-run flow check on clean DB and save evidence`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\data\README.md`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\PLAN.md`
+- `Bash: Commit GĐ1 scope, data and scripts`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-01 18:45:37+07:00
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T18:45:37+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T18:46:06+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ tui muốn đổi kế hoạch tui muốn bạn tạo skill trước rồi dùng skill đó để hoàn thành được không, ban nghĩ sao và tui nên tạo skill ở mục nào và làm gì á
+```
+
+### Output của AI
+
+````text
+Mình thấy làm skill trước là hợp lý, và nó có lợi cho điểm. Có 3 điều kiện cần giữ để không bị trừ điểm.
+
+## Vì sao nên làm skill trước
+
+- **Mục Agent Skill (10đ) chắc điểm hơn.** Skill được dùng thật để làm cả bài, nên lúc quay video demo sẽ có lịch sử sử dụng thật, không phải làm cho có ở cuối.
+- **Bài làm đồng bộ hơn.** Cả 3 kịch bản (Load, Stress, Spike) và lần soak đều chạy theo cùng một quy trình, cùng script, cùng cách đặt tên file.
+- **Đúng tinh thần HW04.** Ở HW04 bạn đã làm theo hướng này với skill `playwright-feature-automation`, kể cả việc skill "học" thêm quy tắc sau mỗi lần dùng. TA đã quen với cách làm đó.
+
+## 3 điều kiện để không bị trừ điểm
+
+1. **Skill phải dừng lại ở từng bước, không làm hết một lèo.** Đề yêu cầu dẫn AI từng bước và có human review. Vì vậy skill phải chia thành các bước có điểm dừng: thiết kế → **dừng để bạn duyệt** → chạy → **dừng để bạn duyệt** → phân tích. Bản nháp AI sinh ra vẫn phải được lưu vào `ai-draft/` trước khi sửa.
+2. **Video demo skill nên dùng một nhóm endpoint khác WF3.** Đề muốn chứng minh skill dùng lại được cho endpoint mới, ví dụ category hoặc quản lý sản phẩm (admin). Nhóm endpoint này nhớ hỏi nhóm trước để tránh trùng.
+3. **Skill phải được cập nhật sau mỗi lần dùng.** Lỗi nào phát hiện khi chạy WF3 thì thêm vào checklist của skill, và ghi lại trong commit. Đây là bằng chứng tốt cho mức Collaborate (G9.4).
+
+## Đặt skill ở đâu
+
+- **Bản dùng thật:** `eshop-sut/.claude/skills/jmeter-perf-testing/`, cùng chỗ với `ai-audit-log`, để Claude Code tự nhận ra skill.
+- **Bản nộp:** cuối bài chép sang `hw05/skills/jmeter-perf-testing/`, giống cách HW04 đã làm với `hw04/skills/`.
+
+## Skill gồm những gì
+
+```
+jmeter-perf-testing/
+├── SKILL.md                  quy trình 6 bước, mỗi bước có điểm dừng để duyệt
+├── scripts/
+│   ├── gen_data.py           sinh CSV (tổng quát hóa từ script của GĐ 1)
+│   ├── build_jmx.py          sinh .jmx từ file mô tả luồng + tham số kịch bản
+│   ├── flow_check.js         chạy thử luồng một user trước khi chạy tải
+│   ├── sut_state.js          xem / reset lockout
+│   ├── run_scenario.ps1      khởi động lại backend, chạy JMeter non-GUI, ghi CPU/RAM
+│   │                         của process node mỗi giây ra CSV, đặt tên file đúng quy tắc
+│   └── jtl_stats.py          tính p50/p90/p95/p99, error %, RPS theo label và theo giây
+├── templates/                khung Thread Group, listener, assertion, mẫu báo cáo
+└── references/
+    ├── ai-pitfalls.md        checklist lỗi AI hay mắc (lockout, coupon, think-time…)
+    └── scenario-profiles.md  hình dạng tải cho Load / Stress / Spike / Soak
+```
+
+Các file của GĐ 1 (`gen_data.py`, `flow_check.js`, `sut_state.js`, `scope.md`) không bỏ đi. Chúng sẽ được tổng quát hóa thành script của skill, còn `scope.md` trở thành kết quả bước 1 của skill khi chạy cho WF3.
+
+Riêng script ghi CPU/RAM của process `node` theo từng giây là điểm cộng lớn: soak test sẽ có số liệu RAM đỉnh thật, không chỉ dựa vào ảnh chụp Task Manager.
+
+## Kế hoạch sau khi đổi
+
+| GĐ | Việc |
+|---|---|
+| 0–1 | ✅ Đã xong |
+| **2 (mới)** | Xây skill: SKILL.md + scripts + checklist; thử nhanh trên WF3 |
+| 3 | Dùng skill cho WF3: thiết kế → bạn duyệt → sinh 3 file `.jmx` |
+| 4–5 | Dùng skill chạy Load / Stress / Spike / Soak (bạn quay video) |
+| 6 | Bug report |
+| 7 | Task 2: phân tích bằng skill (`jtl_stats.py`) + săn lỗi AI |
+| 8 | Task 3: đề xuất CI |
+| 9 | Demo skill trên một nhóm endpoint khác + quay video |
+| 10–12 | k6 bonus, peer review, báo cáo và đóng gói |
+
+Nếu bạn đồng ý, mình cập nhật `PLAN.md` theo bảng trên rồi bắt đầu xây skill luôn nhé?
+````
+
+---
+
+## 2026-12-01 18:47:26+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T18:47:26+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ok cập nhật PLAN cho tui
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-01 18:47:35+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T18:47:35+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ok cập nhật PLAN rồi xây skill luôn
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-01 18:50:37+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T18:50:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn có thể dựa vào slide EN.Performance & Stress Testing AI-First (Redesigned).pdf để sinh cho đúng với lý thuyết tui học hơn
 ```
 
 ### Output của AI

@@ -1,0 +1,53 @@
+# Checklist lỗi AI hay mắc khi thiết kế và phân tích performance test
+
+Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi mục có mã để trích dẫn trong báo cáo review. Thêm mục mới ở cuối, ghi ngày và nguồn.
+
+## A. Đặc tính SUT mà AI thường không biết (phải đọc code)
+
+| Mã | Lỗi | Cách kiểm tra / sửa |
+|---|---|---|
+| A1 | Bỏ qua cơ chế **khóa tài khoản**; hoặc tin đặc tả "khóa sau 3 lần sai" mà không đọc code | Đọc đoạn xử lý login; thử sai mật khẩu nhiều lần với một tài khoản riêng. Tách tài khoản nhận lượt sai khỏi tài khoản người mua; reset giữa các lần chạy |
+| A2 | Không biết **giới hạn theo user** (lượt dùng coupon, số đơn, rate limit) → lỗi 4xx hàng loạt bị tính là lỗi hệ thống | Pool user lớn; chấp nhận phản hồi nghiệp vụ hợp lệ (ví dụ "đã đạt giới hạn") bằng `expect_status` + `assert` |
+| A3 | Giả định **kiểu dữ liệu** đúng như spec (ví dụ `price` là số) | Gọi thật từng endpoint; ép kiểu trước khi tính toán |
+| A4 | Không biết **trạng thái giữ trong RAM** (giỏ hàng, cache) → không theo dõi bộ nhớ ở soak | Đọc code; bật `monitor_process.ps1`; xem độ dốc RAM |
+| A5 | Không biết **DB seed lại khi khởi động** → user đăng ký ở lần trước không còn | setUp Thread Group tạo lại dữ liệu mỗi lần chạy |
+| A6 | Dùng endpoint **không tồn tại** (ví dụ sửa/xóa món trong giỏ khi API chỉ có GET/POST) | Đối chiếu từng request với route trong code |
+| A7 | Từ khóa có ký tự đặc biệt làm vỡ câu SQL ghép chuỗi → lỗi 500 trả HTML | Assertion yêu cầu JSON; dữ liệu không chứa dấu nháy (ghi nhận bug riêng) |
+
+## B. Lỗi thiết kế test plan
+
+| Mã | Lỗi | Sửa |
+|---|---|---|
+| B1 | Mọi VU dùng **chung một tài khoản** | CSV nhiều user |
+| B2 | **Không có think-time** hoặc think-time cố định | Uniform random 1–3 s (slide 18) |
+| B3 | **Assertion chỉ kiểm tra HTTP 200** | Kiểm tra nội dung nghiệp vụ (token có, danh sách không rỗng, tổng tiền hợp lý…) |
+| B4 | **Không truyền token** giữa các bước (thiếu correlation) | JSON Extractor + header `Authorization` |
+| B5 | Ramp-up tức thì cho Load, **không có chặng hold**, không warm-up | Ramp → hold → ramp-down; SLO đo trên chặng hold |
+| B6 | Stress hạ về 0 VU → **không đo được hồi phục** | Hạ về mức tải thường và giữ ≥ 2 m |
+| B7 | Spike tăng chậm (vài phút) → thực chất là load test | Nhảy trong ≤ 10 s |
+| B8 | Con số VU chép từ ví dụ (500, 3000…) **không hợp với phần cứng** | Chọn theo máy + ghi giả định |
+| B9 | **View Results Tree** bật đầy đủ trong lần chạy tải | Chỉ ghi lỗi, chạy non-GUI; mở `.jtl` bằng GUI sau khi chạy |
+| B10 | Mẫu của **setUp** lẫn vào số liệu | Label `SETUP…`, lọc khỏi HTML report và `jtl_stats.py` |
+| B11 | Chạy JMeter **chung máy** với SUT mà không ghi nhận | Theo dõi cả process JMeter; ghi rõ trong báo cáo |
+| B12 | CSV có dấu phẩy trong giá trị nhưng không bật quoted data | `"quoted": true` |
+| B13 | Tính tổng tiền từ **toàn bộ giỏ** khi giỏ không bao giờ được xóa | Tính từ các món của vòng lặp hiện tại |
+
+## C. Lỗi khi AI đọc kết quả
+
+| Mã | Lỗi | Cách bắt |
+|---|---|---|
+| C1 | Lấy **Average** thay cho p95/p99, hoặc nhầm cột | So với bảng per-label của `jtl_stats.py` |
+| C2 | Lấy throughput **cả lần chạy** (gồm ramp) làm throughput ổn định | Dùng bảng theo chặng (hold) |
+| C3 | Cộng/trung bình **error % của các label** thay vì tính trên tổng mẫu | Tính lại: tổng lỗi / tổng mẫu |
+| C4 | Nhầm **ms và s**, hoặc % và tỉ lệ | Kiểm tra đơn vị trong header `.jtl` (elapsed = ms) |
+| C5 | Gán nguyên nhân (DB, network) **không có bằng chứng** tài nguyên | Đối chiếu file monitor và code |
+| C6 | Coi phản hồi nghiệp vụ hợp lệ (4xx đúng kỳ vọng) là lỗi, hoặc ngược lại | Xem cột `success` và `failureMessage`, không chỉ `responseCode` |
+| C7 | Percentile khác giữa Aggregate Report và HTML dashboard → kết luận số "sai" | Hai cách tính khác nhau; `jtl_stats.py --method nearest` để so với Aggregate Report |
+| C8 | Đề xuất tối ưu **không áp dụng được** cho SUT (connection pool cho SQLite một kết nối, thêm Redis cho bảng 5 dòng…) | Kiểm tra code/kiến trúc; ghi feasible / hallucinated kèm lý do |
+
+## D. Lỗi môi trường chạy (thêm 2026-12-01, từ lần tự kiểm tra skill)
+
+| Mã | Lỗi | Sửa |
+|---|---|---|
+| D1 | Chạy JMeter 5.6.x trên Java 22+ → mọi JSR223/Groovy lỗi "Unsupported class file major version" (mẫu fail hàng loạt dù SUT đúng) | Dùng Java 8–21 cho JMeter (`run_scenario.ps1` tự chọn) |
+| D2 | Sửa file UTF-8 bằng `Get-Content`/`Set-Content` của Windows PowerShell 5.1 → chữ tiếng Việt trong assertion bị hỏng, assertion fail sai | Sửa bằng editor hoặc Python; luôn ghi UTF-8 |

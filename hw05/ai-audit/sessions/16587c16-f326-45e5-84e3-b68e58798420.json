@@ -1,7 +1,7 @@
 {
   "session_id": "16587c16-f326-45e5-84e3-b68e58798420",
   "transcript": "C:\\Users\\Minh Thang\\.claude\\projects\\D--HCMUS-Nam-4-Testing-HW-HW5\\16587c16-f326-45e5-84e3-b68e58798420.jsonl",
-  "updated": "2026-12-01T18:32:01+07:00",
+  "updated": "2026-12-01T18:46:06+07:00",
   "turns": [
     {
       "uuid": "21e3c1a0-bca8-41c3-8605-9e744628ad8f",
@@ -205,6 +205,46 @@
         "mcp__ccd_turn__wrap_up"
       ],
       "end_time": "2026-12-01T18:32:01+07:00"
+    },
+    {
+      "uuid": "01e81e1d-ba41-4623-9875-122f8fe1c59c",
+      "time": "2026-12-01T18:37:49+07:00",
+      "prompt": "Sang GĐ 1",
+      "model": "claude-opus-5-5",
+      "output": "Đã chốt đủ payload từ code, spec API và frontend. Giờ mình viết `scope.md` và sinh dữ liệu CSV.\n\nDữ liệu đã sinh xong. Giờ mình viết script xem và reset trạng thái khóa tài khoản.\n\nĐã xong GĐ 1: phạm vi, dữ liệu CSV và các script hỗ trợ đều có. Mình đã chạy thử cả luồng WF3 trên DB sạch, mọi bước trả về đúng như mong đợi. Đã commit local `ec67e97`, chưa push.\n\n**Các file đã tạo trong `hw05/`:**\n- [scope.md](hw05/scope.md):\n  - Luồng 10 bước, mỗi bước ghi nhóm endpoint, FR và dữ liệu vào/ra.\n  - Giải thích vì sao luồng phủ đủ 3 nhóm endpoint.\n  - Bảng so với bản đề xuất của nhóm: bước \"sửa/xóa món\" được thay bằng `GET /api/cart` vì không có API sửa hay xóa.\n  - 9 đặc tính của SUT ảnh hưởng tới thiết kế test.\n- **Dữ liệu CSV** trong [data/](hw05/data/README.md):\n  - 1000 user mua hàng và 20 tài khoản chỉ dùng để thử đăng nhập sai.\n  - Từ khóa tìm kiếm (có tiếng Việt và một từ khóa không có kết quả), cặp sản phẩm cho giỏ hàng, địa chỉ giao hàng.\n  - Danh sách coupon có cột kết quả kỳ vọng.\n  - Sinh lại được bằng [gen_data.py](hw05/scripts/gen_data.py).\n- [sut_state.js](hw05/scripts/sut_state.js): xem số user, số tài khoản bị khóa, số đơn hàng, và reset khóa tài khoản giữa các lần chạy Stress/Spike.\n- [flow_check.js](hw05/scripts/flow_check.js): chạy thử cả luồng với dữ liệu CSV trước mỗi lần chạy tải. Kết quả lưu ở [flow_check_2026-12-01.txt](hw05/evidence/flow_check_2026-12-01.txt).\n\n**Lần chạy thử xác nhận 4 điểm:**\n- **Lockout đến sớm hơn đặc tả:** lần sai thứ 2 đã khóa tài khoản, nên lần thử thứ 3 bị trả 403. Đặc tả là khóa sau 3 lần sai. Mình đã sửa lại câu mô tả trong `scope.md` cho đúng.\n- **`SAVE10` tính sai:** giỏ 62.000.000đ thành **620.000.000đ** sau khi áp mã.\n- **Giới hạn lượt dùng coupon hoạt động:** dùng `SAVE10` lần thứ 2 bị trả 400 \"đã đạt giới hạn\".\n- **`price` trả dạng chuỗi** với sản phẩm id chẵn (2 và 4).\n\n**Một điều chỉnh so với kế hoạch:** mình bỏ trường hợp \"đơn chưa đủ giá trị tối thiểu\" khỏi CSV. Mọi sản phẩm đều từ 4.000.000đ trở lên, nên luồng mua thật không thể tạo ra đơn dưới mức tối thiểu của coupon.\n\nHook AI log giờ đã tự ghi các lượt mới vào `hw05/ai-audit/`.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Bash: Read cart shape, checkout payload, orders schema, auth",
+        "Bash: Check who uses cart API and spec",
+        "Bash: Read cart/checkout/coupon API spec",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\scope.md",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\scripts\\gen_data.py",
+        "Bash: Generate CSV data files and preview",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\scripts\\sut_state.js",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\scripts\\flow_check.js",
+        "Bash: Start backend, run flow check and state script",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\scope.md",
+        "PowerShell: Re-run flow check on clean DB and save evidence",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\data\\README.md",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\PLAN.md",
+        "Bash: Commit GĐ1 scope, data and scripts",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-12-01T18:40:51+07:00"
+    },
+    {
+      "uuid": "337435e8-eb5c-4414-8286-6c1d9b4a6c49",
+      "time": "2026-12-01T18:45:37+07:00",
+      "prompt": "Giờ tui muốn đổi kế hoạch tui muốn bạn tạo skill trước rồi dùng skill đó để hoàn thành được không, ban nghĩ sao và tui nên tạo skill ở mục nào và làm gì á",
+      "model": "claude-opus-5-5",
+      "output": "Mình thấy làm skill trước là hợp lý, và nó có lợi cho điểm. Có 3 điều kiện cần giữ để không bị trừ điểm.\n\n## Vì sao nên làm skill trước\n\n- **Mục Agent Skill (10đ) chắc điểm hơn.** Skill được dùng thật để làm cả bài, nên lúc quay video demo sẽ có lịch sử sử dụng thật, không phải làm cho có ở cuối.\n- **Bài làm đồng bộ hơn.** Cả 3 kịch bản (Load, Stress, Spike) và lần soak đều chạy theo cùng một quy trình, cùng script, cùng cách đặt tên file.\n- **Đúng tinh thần HW04.** Ở HW04 bạn đã làm theo hướng này với skill `playwright-feature-automation`, kể cả việc skill \"học\" thêm quy tắc sau mỗi lần dùng. TA đã quen với cách làm đó.\n\n## 3 điều kiện để không bị trừ điểm\n\n1. **Skill phải dừng lại ở từng bước, không làm hết một lèo.** Đề yêu cầu dẫn AI từng bước và có human review. Vì vậy skill phải chia thành các bước có điểm dừng: thiết kế → **dừng để bạn duyệt** → chạy → **dừng để bạn duyệt** → phân tích. Bản nháp AI sinh ra vẫn phải được lưu vào `ai-draft/` trước khi sửa.\n2. **Video demo skill nên dùng một nhóm endpoint khác WF3.** Đề muốn chứng minh skill dùng lại được cho endpoint mới, ví dụ category hoặc quản lý sản phẩm (admin). Nhóm endpoint này nhớ hỏi nhóm trước để tránh trùng.\n3. **Skill phải được cập nhật sau mỗi lần dùng.** Lỗi nào phát hiện khi chạy WF3 thì thêm vào checklist của skill, và ghi lại trong commit. Đây là bằng chứng tốt cho mức Collaborate (G9.4).\n\n## Đặt skill ở đâu\n\n- **Bản dùng thật:** `eshop-sut/.claude/skills/jmeter-perf-testing/`, cùng chỗ với `ai-audit-log`, để Claude Code tự nhận ra skill.\n- **Bản nộp:** cuối bài chép sang `hw05/skills/jmeter-perf-testing/`, giống cách HW04 đã làm với `hw04/skills/`.\n\n## Skill gồm những gì\n\n```\njmeter-perf-testing/\n├── SKILL.md                  quy trình 6 bước, mỗi bước có điểm dừng để duyệt\n├── scripts/\n│   ├── gen_data.py           sinh CSV (tổng quát hóa từ script của GĐ 1)\n│   ├── build_jmx.py          sinh .jmx từ file mô tả luồng + tham số kịch bản\n│   ├── flow_check.js         chạy thử luồng một user trước khi chạy tải\n│   ├── sut_state.js          xem / reset lockout\n│   ├── run_scenario.ps1      khởi động lại backend, chạy JMeter non-GUI, ghi CPU/RAM\n│   │                         của process node mỗi giây ra CSV, đặt tên file đúng quy tắc\n│   └── jtl_stats.py          tính p50/p90/p95/p99, error %, RPS theo label và theo giây\n├── templates/                khung Thread Group, listener, assertion, mẫu báo cáo\n└── references/\n    ├── ai-pitfalls.md        checklist lỗi AI hay mắc (lockout, coupon, think-time…)\n    └── scenario-profiles.md  hình dạng tải cho Load / Stress / Spike / Soak\n```\n\nCác file của GĐ 1 (`gen_data.py`, `flow_check.js`, `sut_state.js`, `scope.md`) không bỏ đi. Chúng sẽ được tổng quát hóa thành script của skill, còn `scope.md` trở thành kết quả bước 1 của skill khi chạy cho WF3.\n\nRiêng script ghi CPU/RAM của process `node` theo từng giây là điểm cộng lớn: soak test sẽ có số liệu RAM đỉnh thật, không chỉ dựa vào ảnh chụp Task Manager.\n\n## Kế hoạch sau khi đổi\n\n| GĐ | Việc |\n|---|---|\n| 0–1 | ✅ Đã xong |\n| **2 (mới)** | Xây skill: SKILL.md + scripts + checklist; thử nhanh trên WF3 |\n| 3 | Dùng skill cho WF3: thiết kế → bạn duyệt → sinh 3 file `.jmx` |\n| 4–5 | Dùng skill chạy Load / Stress / Spike / Soak (bạn quay video) |\n| 6 | Bug report |\n| 7 | Task 2: phân tích bằng skill (`jtl_stats.py`) + săn lỗi AI |\n| 8 | Task 3: đề xuất CI |\n| 9 | Demo skill trên một nhóm endpoint khác + quay video |\n| 10–12 | k6 bonus, peer review, báo cáo và đóng gói |\n\nNếu bạn đồng ý, mình cập nhật `PLAN.md` theo bảng trên rồi bắt đầu xây skill luôn nhé?",
+      "actions": [],
+      "end_time": "2026-12-01T18:46:06+07:00"
     }
   ]
 }

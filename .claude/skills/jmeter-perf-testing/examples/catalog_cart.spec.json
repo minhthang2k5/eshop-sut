@@ -1,0 +1,44 @@
+{
+  "name": "Example catalog+cart",
+  "description": "Small example used to self-test the skill (login -> search -> detail -> add to cart -> read cart) on the seeded account.",
+  "server": {"protocol": "http", "host": "localhost", "port": 3000},
+  "data_dir": "data",
+  "token_var": "token",
+  "think_time_ms": {"min": 500, "max": 1500},
+  "slo": {"p95_ms": 500, "error_rate": 0.01},
+  "csv": [
+    {"file": "accounts.csv", "vars": ["email", "password"]},
+    {"file": "keywords.csv", "vars": ["keyword", "min_results"]}
+  ],
+  "steps": [
+    {
+      "label": "01 Login", "group": "auth",
+      "method": "POST", "path": "/api/login",
+      "body": {"email": "${email}", "password": "${password}"},
+      "extract": [{"var": "token", "path": "$.token"}],
+      "assert": "if (!json?.token) fail('no token in response')"
+    },
+    {
+      "label": "02 Search", "group": "read",
+      "method": "GET", "path": "/api/products", "params": {"search": "${keyword}"},
+      "assert": "if (!(json instanceof List)) fail('not a list'); else if (json.size() < (vars.get('min_results') as int)) fail('only ' + json.size() + ' results')"
+    },
+    {
+      "label": "03 Product detail", "group": "read",
+      "method": "GET", "path": "/api/products/1",
+      "extract": [{"var": "p_name", "path": "$.name"}, {"var": "p_price", "path": "$.price"}],
+      "assert": "if (!(json?.price instanceof Number)) fail('price is ' + json?.price?.getClass()?.simpleName)"
+    },
+    {
+      "label": "04 Add to cart", "group": "transactional",
+      "method": "POST", "path": "/api/cart", "auth": true,
+      "body": "{\"id\": 1, \"name\": \"${p_name}\", \"price\": ${p_price}, \"quantity\": 1}",
+      "assert": "if (json?.message != 'Added to cart') fail('unexpected message ' + json?.message)"
+    },
+    {
+      "label": "05 Read cart", "group": "transactional",
+      "method": "GET", "path": "/api/cart", "auth": true,
+      "assert": "if (!(json instanceof List) || json.isEmpty()) fail('cart empty')"
+    }
+  ]
+}

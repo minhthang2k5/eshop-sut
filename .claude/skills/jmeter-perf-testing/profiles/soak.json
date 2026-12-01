@@ -1,0 +1,10 @@
+{
+  "type": "soak",
+  "listener": "aggregate",
+  "stages": [
+    {"duration": "1m", "target": 35},
+    {"duration": "12m", "target": 35},
+    {"duration": "1m", "target": 0}
+  ],
+  "rationale": "Slides 7/13: MODERATE load (about 70% of the knee found by stress) held for a long time; watch memory/latency DRIFT. Course examples hold for hours; the assignment asks for 10-15 minutes."
+}

@@ -1,0 +1,10 @@
+{
+  "type": "load",
+  "listener": "aggregate",
+  "stages": [
+    {"duration": "2m", "target": 50},
+    {"duration": "5m", "target": 50},
+    {"duration": "2m", "target": 0}
+  ],
+  "rationale": "Slides 8/11: ramp to the EXPECTED peak (2m), HOLD (5m), ramp down (2m). Assert p95 and error rate on the hold window. Replace 50 with the expected peak for the SUT."
+}
