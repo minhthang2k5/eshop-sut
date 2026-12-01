@@ -79,3 +79,10 @@
 {"time": "2026-12-02T01:45:50+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà bạn đã commit cái Load test chưa"}
 {"time": "2026-12-02T01:46:42+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Vậy giờ tạo các tài khoảng riêng cho stress test là hơp lý hả"}
 {"time": "2026-12-02T01:47:14+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Bạn làm giúp tui"}
+{"time": "2026-12-02T01:57:41+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Giờ đưa tui kịch bản demo cho video"}
+{"time": "2026-12-02T02:00:07+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Cái Avg và Err là thời gian chạy trung bình với tỷ lệ lỗi hả"}
+{"time": "2026-12-02T02:08:20+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa sao tui chạy mà thấy nó không tăng đều 400 --> 800 vậy"}
+{"time": "2026-12-02T02:10:19+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa nếu muốn tăng +400 chứ không tăng lên ngưỡng thì có hợp lý k"}
+{"time": "2026-12-02T02:12:20+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Tui muốn giư cách cũ những mà có cách nào tăng tốc độ lên không chứ nó lâu quá"}
+{"time": "2026-12-02T02:13:23+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa nhưng mà nếu chạy lên cao nhưng nó không thấy err thì có phải tăng thêm k"}
+{"time": "2026-12-02T02:19:50+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Tui chạy xong Stress rồi bạn check thử các kết quả"}

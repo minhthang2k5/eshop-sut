@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:47:14+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:19:50+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -5277,14 +5277,521 @@ Bạn muốn mình làm luôn toàn bộ việc trên (đổi Stress lên 2.200 
 
 ## 2026-12-02 01:47:14+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T01:47:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:52:15+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Bạn làm giúp tui
+```
+
+### Output của AI
+
+```text
+Dữ liệu Load không bị đụng (chỉ có hai file Stress mới). Giờ mình tạo spec Stress và hồ sơ 2.200 VU rồi sinh lại plan.
+
+Bản thử chạy được: JMeter dựng đủ 2.200 luồng, **0 lỗi**. Mình đọc phần tài nguyên để biết còn dư bao nhiêu.
+
+Giờ mình viết lại `Stress_Intro.md` với số mới và cập nhật hướng dẫn chạy.
+
+Mình đã nâng Stress lên 2.200 VU và chuẩn bị xong để bạn quay. Commit local `26d5e70`, chưa push.
+
+## Đã làm
+- **Dữ liệu riêng cho Stress:** `users_stress.csv` (32.000 user, email `stressNNNNN@…`) và `lockout_users_stress.csv` (1.000 tài khoản). Dữ liệu Load/Spike/Soak **giữ nguyên**, nên bài Load đã quay vẫn tái tạo được.
+- **Spec riêng:** `design/wf3.stress.spec.json`, cùng luồng WF3, chỉ đổi tên hai file CSV.
+- **Hồ sơ Stress mới:** 100 → 400 → 800 → 1.200 → 1.600 → 2.200 VU (mỗi bậc 2 phút), sau đó hạ về 100 VU giữ 2 phút để đo hồi phục. Tổng khoảng 15 phút cộng khoảng 50 giây setUp.
+- **Sinh lại plan:** `23120354_Stress_20261201.jmx` (36 nhóm luồng, đỉnh đúng 2.200 VU).
+- **Cập nhật tài liệu:** [Stress_Intro.md](hw05/presentation/Stress_Intro.md) và [RUN_GUIDE.md](hw05/RUN_GUIDE.md) (lệnh chạy đã dùng spec Stress và bộ nhớ 4 GB).
+- **Sửa nhỏ bộ dò knee** trong `jtl_stats.py`: bản thử cho thấy một nhóm số ngắn có thể báo knee giả, nên giờ một triệu chứng phải kéo dài qua hai mức tải liên tiếp mới tính là knee.
+
+## Chạy thử trước khi giao bạn (80 giây ở 2.200 VU, không tính là kết quả)
+| Kiểm tra | Kết quả |
+|---|---|
+| JMeter dựng đủ 2.200 luồng | ✅ Có |
+| Lỗi | **0** |
+| Throughput ở đỉnh | khoảng **1.080 req/giây** |
+| p95 ở đỉnh | khoảng **76 ms** (so với 4 ms ở 100 VU: **đã bắt đầu tăng**) |
+| RAM của JMeter | đỉnh khoảng **1,4 GB** (mặc định 1 GB sẽ hết bộ nhớ, nên 4 GB là cần thiết) |
+| Backend | CPU đỉnh khoảng 137% của một nhân; RAM 60 → 139 MB |
+
+Bản thử chỉ có 40 giây tăng tải, nên đây mới là dấu hiệu sớm: backend **chưa gãy** nhưng thời gian phản hồi đã bắt đầu tăng. Lần chạy đầy đủ (mỗi bậc 2 phút) mới cho kết quả đáng tin. Nếu đến 2.200 VU vẫn chưa gãy, kết quả vẫn có giá trị ("trần cao hơn 2.200"), và mình sẽ chỉnh tải mạnh hơn rồi chạy lại.
+
+## Cần chú ý khi chạy
+1. **Chạy hai dòng trong cùng một cửa sổ PowerShell:** dòng `$env:HEAP = "-Xms1g -Xmx4g …"` trước, rồi lệnh Stress. Nếu quên dòng HEAP, JMeter có thể báo `OutOfMemoryError`.
+2. **File `.jtl` của Stress dự kiến 50–80 MB**, vượt giới hạn 20 MB mỗi file của Moodle. Cách xử lý là nén zip hoặc split-zip khi nộp, **không cắt dòng**. Mình sẽ nhắc lại lúc đóng gói.
+3. **Theo dõi cả `java.exe`:** ở 2.200 luồng, JMeter có thể thành điểm nghẽn thay cho backend. Nếu `java.exe` chạm trần CPU, hãy nói rõ trong video.
+4. **Sau khi chạy xong:** reset lockout (3 ảnh: status trước, reset, status sau) và chụp Summary Report trong JMeter GUI cùng Task Manager.
+
+Bạn xóa kết quả cũ nếu có (hiện chưa có kết quả Stress nào), mở OBS, xếp PowerShell cạnh Task Manager rồi làm theo lệnh Stress trong RUN_GUIDE.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (14)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Read data generator before extending it`
+- `Bash: Extend generator with stress mode and create stress data`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Create stress spec and 2200 VU profile; rebuild plan`
+- `Bash: Build a short 2200 VU pre-check plan`
+- `PowerShell: Run 2200 VU pre-check with 4 GB heap`
+- `Bash: Read pre-check resource usage and per-level metrics`
+- `Bash: Print resources and per-concurrency stats (ASCII)`
+- `Bash: Clean temp, tweak knee detector, document stress data`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Update Stress intro and run guide for 2200 VU`
+- `Bash: Update plan and commit the 2200 VU Stress setup`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 01:57:41+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:57:41+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:58:22+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ đưa tui kịch bản demo cho video
+```
+
+### Output của AI
+
+````text
+Đây là kịch bản demo cho Stress, cùng khuôn với Load. Chỗ có `[...]` là số bạn đọc trực tiếp từ màn hình, đừng đọc trước. Lời thoại chỉ để gợi ý, bạn nói lại theo giọng của mình.
+
+## Chuẩn bị trước khi bấm quay
+- PowerShell nửa trái, Task Manager (tab Details, đã bật cột CPU và Memory) nửa phải, kéo rộng cột Memory để không bị cắt chữ. Phóng to chữ trong PowerShell.
+- Mở sẵn [Stress_Intro.md](hw05/presentation/Stress_Intro.md) ở một cửa sổ khác để giới thiệu.
+- Đang ở thư mục `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`.
+
+## Phần 1: Giới thiệu (khoảng 2 phút, chưa chạy)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Mở `Stress_Intro.md`, mục 1 | "Đây là video Stress test của bài HW05, trên máy LAPTOP-M79V9ABJ. Stress test khác Load: Load kiểm tra hệ thống có đạt mục tiêu ở mức tải bình thường không, còn Stress đẩy tải vượt mức bình thường cho đến khi hệ thống hỏng, để biết trần của nó ở đâu, nó hỏng theo cách nào, và có hồi phục không." |
+| Sơ đồ luồng (mục 2) | "Em dùng lại đúng luồng mua hàng WF3 như bài Load, chỉ đổi hình dạng tải. Như vậy kết quả hai bài so sánh công bằng được." |
+| Gantt (mục 3) | "Em tăng tải theo sáu bậc, mỗi bậc hai phút: 100, 400, 800, 1.200, 1.600 rồi 2.200 người dùng ảo. Không có chặng giữ để nghỉ. Sau đó em hạ về 100 người dùng và giữ hai phút để xem hệ thống có hồi phục không." |
+| Mục 4 | "Mức kỳ vọng ở Load là 100 người dùng, nên 2.200 là gấp 22 lần. Em chọn con số này vì mỗi người dùng chỉ gửi khoảng nửa request mỗi giây do có thời gian suy nghĩ, nên 800 người dùng chỉ tạo khoảng 400 request mỗi giây, chưa đủ để thấy hỏng. 2.200 người dùng tạo khoảng một nghìn request mỗi giây." |
+| Mục 4, bảng dấu hiệu | "Stress không có mục tiêu đạt hay không. Em tìm điểm knee: lúc thời gian phản hồi tăng vọt, lỗi xuất hiện, hoặc throughput ngừng tăng dù thêm người dùng." |
+| Cuối phần giới thiệu | "Em cần nhiều tài khoản hơn, 32.000, vì mỗi mã giảm giá chỉ dùng được một đến hai lần cho mỗi người, và bộ nhớ của JMeter em tăng lên 4 GB." |
+
+## Phần 2: Bấm chạy
+
+Dán hai dòng này **trong cùng cửa sổ PowerShell**, dòng đầu trước:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
+```
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Backend up` | "Script khởi động lại backend để database sạch. Em theo dõi hai tiến trình: node.exe là backend, java.exe là JMeter, và hai tiến trình này chạy chung một máy." |
+| setUp (50 giây đầu, `node.exe` bận) | "Đang là giai đoạn setUp, JMeter đăng ký 33.000 tài khoản. Giai đoạn này không tính vào số liệu." |
+
+## Phần 3: Trong lúc chạy (khoảng 15 phút)
+
+Mốc thời gian tính từ lúc bấm chạy (cộng thêm khoảng 50 giây setUp):
+
+| Thời điểm | Chặng | Bạn nhìn gì | Gợi ý lời nói |
+|---|---|---|---|
+| ~0:50 – 2:50 | Bậc 1: 0 → 100 VU | `Active` tăng | "Bậc đầu là mức bình thường, 100 người dùng, giống bài Load. Thời gian phản hồi trung bình khoảng [...] ms, lỗi [...]." |
+| ~2:50 – 6:50 | Bậc 2, 3: → 400, → 800 | `Avg`, `Err`, CPU `node.exe` | "Đã [...] người dùng. Throughput khoảng [...] request mỗi giây. CPU của node là [...]. Hệ thống [vẫn ổn / bắt đầu chậm]." |
+| ~6:50 – 10:50 | Bậc 4, 5: → 1.200, → 1.600 | `Avg` có tăng không, `Err` | "Em chú ý thời gian phản hồi: lúc nãy là [...] ms, bây giờ là [...] ms. Tỉ lệ lỗi [...]. Nếu thấy dấu hiệu hỏng, em ghi lại ở mức [...] người dùng." |
+| ~10:50 – 12:50 | **Bậc 6: → 2.200 VU** | `Active` gần 2.200, `java.exe` | "Đây là bậc cao nhất, gấp 22 lần mức bình thường. Throughput [...] request mỗi giây. JMeter đang dùng [...] phần trăm CPU và [...] MB bộ nhớ, em lưu ý JMeter có thể tranh CPU với backend." |
+| ~12:50 – 13:20 | Hạ nhanh về 100 | `Active` giảm | "Em hạ về mức bình thường để xem hồi phục." |
+| ~13:20 – 15:20 | **Hồi phục** ở 100 VU | `Avg`, `Err` | "Thời gian phản hồi bây giờ là [...] ms, so với [...] ms ở bậc đầu. Hệ thống [đã hồi phục / chưa hồi phục]." |
+| ~15:20 – 15:50 | Hạ về 0 | `Active` về 0 | "Kết thúc." |
+
+**Đọc số trên màn hình mỗi khi sang một bậc mới.** Nếu có lỗi (`Err` khác 0), nói ngay mức tải và loại lỗi (xem phần "Nếu có lỗi"). Nói thưa, không cần nói liên tục.
+
+### Nếu có lỗi hoặc hệ thống chậm bất thường
+> "Lỗi bắt đầu xuất hiện ở khoảng [...] người dùng, tỉ lệ [...] phần trăm. Đây có thể là điểm knee. Em sẽ xác định chính xác bằng bảng phân tích theo mức tải sau khi chạy xong."
+
+### Nếu đến 2.200 mà vẫn không lỗi
+> "Hệ thống chưa gãy ở 2.200 người dùng, thời gian phản hồi chỉ tăng nhẹ. Nghĩa là trần cao hơn mức em thử. Kết quả này vẫn có ích: em biết hệ thống chịu được ít nhất khoảng [...] request mỗi giây. Em sẽ cân nhắc chạy lại với thời gian suy nghĩ ngắn hơn."
+
+## Phần 4: Sau khi chạy xong (khoảng 4–5 phút)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Done. jtl: …` | "Lần chạy đã xong. Script đã tạo file log thô, báo cáo HTML, file CPU và RAM theo giây, và bảng phân tích." |
+| Mở `hw05/results/analysis/23120354_Stress_20261201.md`, mục **Response time theo mức tải** | "Đây là bảng theo mức tải. Em thấy knee là khoảng [...] người dùng, vì [...]. Ở mức này throughput là [...] và p95 là [...] ms." |
+| Mục **Hồi phục** | "Sau khi hạ tải, hệ thống hồi phục sau [...] giây." |
+| Mục **Tài nguyên** | "CPU đỉnh của backend là [...], bộ nhớ đỉnh [...] MB. Của JMeter là [...] và [...] MB." |
+| Chạy 3 lệnh reset lockout (bên dưới), chụp ảnh từng bước | "Stress làm nhiều tài khoản bị khóa do nhập sai mật khẩu. Em xem trạng thái, mở khóa, rồi xem lại." |
+| Mở JMeter GUI, chọn **Summary Report**, nạp file `.jtl` | "Đây là Summary Report của JMeter. Nó không có percentile, chỉ có trung bình, min, max, tỉ lệ lỗi và throughput. Dòng TOTAL tính cả setUp nên em dùng bảng phân tích để lấy số chính thức." |
+| Kết thúc | "Đây là kết quả Stress: trần của hệ thống là khoảng [...], kiểu hỏng là [...], và hệ thống [có/chưa] hồi phục." |
+
+Lệnh reset lockout (chạy từng dòng, chụp ảnh sau mỗi dòng):
+
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status
+```
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout
+```
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status
+```
+
+Lệnh mở JMeter GUI:
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Stress_20261201.jmx
+```
+Nhớ chọn **No** khi JMeter hỏi *Save?* lúc đóng.
+
+## Nếu không muốn quay hết 15 phút
+Đề không bắt quay liên tục. Bạn có thể quay **giới thiệu, bậc 1, bậc 3, bậc 6, hồi phục, phần kết quả**, khoảng 8–10 phút tổng cộng. Nói rõ trong video "em quay các đoạn chính của lần chạy 15 phút" và đừng tua hay cắt ghép làm mất mạch thời gian.
+
+## Ảnh cần chụp cho lần Stress
+| Tên file | Lưu vào | Lúc nào |
+|---|---|---|
+| `Stress_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | Đang chạy, bậc 6 (khoảng 2.200 VU), thấy `node.exe` và `java.exe` |
+| `Stress_terminal_taskmgr.png` | `hw05/evidence/runs/` | PowerShell cuối lần chạy + Task Manager |
+| `Stress_jmeter_summary.png` | `hw05/evidence/runs/` | JMeter GUI Summary Report đã nạp `.jtl` |
+| `Stress_html_dashboard.png`, `Stress_html_statistics.png` | `hw05/evidence/runs/` | HTML report |
+| `Stress_status_before.png`, `Stress_reset.png`, `Stress_status_after.png` | `hw05/evidence/lockout-reset/` | 3 lệnh reset lockout |
+
+Bạn dán ảnh vào chat, mình sẽ lưu và commit như lần Load.
+````
+
+---
+
+## 2026-12-02 02:00:07+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:00:07+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:00:16+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Cái Avg và Err là thời gian chạy trung bình với tỷ lệ lỗi hả
+```
+
+### Output của AI
+
+````text
+**Đúng**, nhưng có vài chi tiết cần nói chính xác để không nói sai trong video.
+
+## Avg
+
+- **Avg = thời gian phản hồi trung bình của các request**, tính bằng **mili-giây (ms)**. Nó đo từ lúc JMeter gửi request đến lúc nhận xong phản hồi từ backend.
+- Đây **không phải thời gian chạy của cả bài test**, và không phải thời gian "một vòng mua hàng".
+- Ví dụ `Avg: 12` nghĩa là trung bình mỗi request mất 12 ms.
+
+## Err
+
+- **Err = số request lỗi**, và số trong ngoặc là **phần trăm** so với tổng số request trong cùng khoảng đó.
+- Ví dụ `Err: 3 (0.01%)` nghĩa là có 3 request lỗi, chiếm 0,01% số request.
+- Request được tính là lỗi khi **assertion fail** (phản hồi không đúng nội dung mình kiểm tra), hoặc timeout, hoặc backend trả lỗi không nằm trong danh sách hợp lệ. Các phản hồi hợp lệ như 401 khi đăng nhập sai hoặc 400 "đã đạt giới hạn" **không tính là lỗi**.
+
+## Cách đọc một dòng `summary +`
+
+Lấy ví dụ từ Load của bạn:
+
+```
+summary + 1500 in 00:00:30 = 50.0/s Avg: 1 Min: 0 Max: 9 Err: 0 (0.00%) Active: 100 Started: 100 Finished: 0
+```
+
+| Phần | Ý nghĩa |
+|---|---|
+| `1500 in 00:00:30` | 1.500 request trong **30 giây gần nhất** |
+| `= 50.0/s` | Tốc độ: **50 request mỗi giây** (throughput) |
+| `Avg: 1` | Thời gian phản hồi **trung bình**: 1 ms |
+| `Min: 0`, `Max: 9` | Nhanh nhất 0 ms, chậm nhất 9 ms |
+| `Err: 0 (0.00%)` | Không có lỗi |
+| `Active: 100` | 100 người dùng ảo **đang chạy** |
+| `Started` / `Finished` | Tổng số đã bắt đầu / đã dừng |
+
+## Hai điều dễ nhầm
+
+1. **Dòng `summary +`** chỉ tính **30 giây gần nhất**, còn **dòng `summary =`** tính **tích lũy từ đầu đến giờ**. Khi nói về "đang xảy ra lúc này", hãy đọc dòng `+`. Dòng `=` bị kéo bởi cả giai đoạn setUp lúc đầu nên số có thể khác (ví dụ ở Load, `=` cao hơn `+` vì setUp chậm hơn).
+2. **Avg che mất các request chậm nhất.** Đó là lý do bài của bạn dùng **p95** (95% request nhanh hơn mức này) để đánh giá, không dùng Avg. Trong video, bạn dùng Avg và Err để theo dõi "trực tiếp lúc đang chạy", còn các con số chính thức đọc ở bảng phân tích sau khi chạy xong.
+
+Câu nói gọn trong video:
+
+> "Avg là thời gian phản hồi trung bình của mỗi request tính bằng mili-giây, còn Err là số request lỗi cùng tỉ lệ phần trăm."
+````
+
+---
+
+## 2026-12-02 02:08:20+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:08:20+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:08:52+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao tui chạy mà thấy nó không tăng đều 400 --> 800 vậy
+[image attached]
+```
+
+### Output của AI
+
+```text
+Nó **đang tăng đều**, chỉ là **mỗi bậc có độ dốc khác nhau**, nên nhìn thoáng qua dễ tưởng không đều. Mình đối chiếu số trong màn hình của bạn với thiết kế.
+
+## Số `Active` bạn quay được
+
+| Thời điểm (kể từ lúc bấm chạy) | `Active` | Tăng thêm trong 30 giây | Đang ở bậc |
+|---|---:|---:|---|
+| 1:21 | 32 | | Bậc 1 (0 → 100) |
+| 1:51 | 57 | +25 | Bậc 1 |
+| 2:21 | 81 | +24 | Bậc 1 |
+| 2:51 | 120 | +39 | Sang bậc 2 |
+| 3:21 | 195 | **+75** | Bậc 2 (100 → 400) |
+| 3:51 | 270 | **+75** | Bậc 2 |
+| 4:21 | 345 | **+75** | Bậc 2 |
+| 4:51 | 429 | +84 | Sang bậc 3 |
+| 5:21 | 525 | **+96** | Bậc 3 (400 → 800) |
+| 5:51 | 626 | **+101** | Bậc 3 |
+
+## Vì sao độ dốc khác nhau
+
+Mỗi bậc kéo dài **2 phút** nhưng khoảng cách giữa hai mốc VU khác nhau, nên tốc độ tăng cũng khác:
+
+| Bậc | Từ → đến | Tăng trong 2 phút | Tốc độ tăng |
+|---|---|---:|---|
+| 1 | 0 → 100 | 100 | khoảng 25 VU mỗi 30 giây |
+| 2 | 100 → 400 | 300 | khoảng 75 VU mỗi 30 giây |
+| 3 | 400 → 800 | 400 | khoảng **100 VU mỗi 30 giây** |
+| 4 | 800 → 1.200 | 400 | khoảng 100 VU mỗi 30 giây |
+| 5 | 1.200 → 1.600 | 400 | khoảng 100 VU mỗi 30 giây |
+| 6 | 1.600 → 2.200 | 600 | khoảng 150 VU mỗi 30 giây |
+
+Ở bậc 400 → 800, bạn thấy +96 rồi +101 mỗi 30 giây, **đúng như thiết kế** (khoảng 100). Chuỗi 429 → 525 → 626 chính là đường dốc thẳng đó.
+
+## Hai điều dễ gây hiểu nhầm
+
+1. **Đây là đường dốc liên tục, không phải các bậc thang.** Plan không "nhảy lên 400 rồi giữ", mà tăng thẳng từ 100 lên 400 trong 2 phút. Nên số `Active` không dừng ở 400 mà đi qua 345, 429, 525… liên tục.
+2. **Số `Active` là ảnh chụp tại cuối mỗi cửa sổ 30 giây**, không trùng đúng mốc 400 hay 800. Cửa sổ nào nằm ngang ranh giới giữa hai bậc (ví dụ 2:51 và 4:51) sẽ có mức tăng trung gian (+39, +84), vì nửa cửa sổ thuộc bậc cũ và nửa thuộc bậc mới.
+
+Ngoài ra, vì JMeter xấp xỉ đường cong bằng các nhóm luồng xuất phát thành từng đợt, số VU có thể lệch vài đơn vị so với đường lý tưởng (ví dụ 120 thay vì 100 ở 2:51). Đó là hệ quả của cách xấp xỉ, không phải lỗi.
+
+## Kết quả đến lúc này (rất tốt)
+- **`Err: 0`** ở mọi dòng.
+- `Avg` chỉ **1 ms** ở dòng `+`, và throughput đã tăng từ 9 req/giây (cửa sổ đầu) lên **287 req/giây** ở khoảng 626 VU, đúng theo tỉ lệ khoảng 0,5 req/giây mỗi VU.
+
+Bạn cứ để nó chạy tiếp; điểm thú vị nằm ở các bậc 1.200 VU trở lên. Nếu muốn nói trong video: "Độ dốc tăng khác nhau ở mỗi bậc vì mỗi bậc cách nhau một khoảng VU khác nhau trong cùng hai phút."
+```
+
+---
+
+## 2026-12-02 02:08:20+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T02:08:20+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao tui chạy mà thấy nó không tăng đều 400 --> 800 vậy
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 02:10:19+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:10:19+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:10:36+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa nếu muốn tăng +400 chứ không tăng lên ngưỡng thì có hợp lý k
+```
+
+### Output của AI
+
+```text
+**Hợp lý**, và đó là một cách thiết kế Stress hoàn toàn chính đáng. Nhưng mình khuyên **giữ nguyên lần chạy đang diễn ra**, và chỉ cân nhắc đổi nếu lần này không cho kết quả rõ.
+
+## Hai cách tăng tải
+
+| | **Hiện tại: theo mốc** | **Bạn đề xuất: tăng đều +400** |
+|---|---|---|
+| Các mốc | 100, 400, 800, 1.200, 1.600, 2.200 | 400, 800, 1.200, 1.600, 2.000, 2.400 |
+| Mức tăng mỗi bậc | không đều: +300, +400, +400, +400, +600 | **đều**: +400 mỗi bậc |
+| Độ dốc | khác nhau giữa các bậc (25, 75, 100, 150 VU mỗi 30 giây) | **bằng nhau** (khoảng 100 VU mỗi 30 giây) |
+| Dễ giải thích | Phải nhớ các mốc lệch nhau | **Dễ nói hơn**: "mỗi bậc thêm 400 người" |
+| Dễ so sánh giữa các bậc | Bậc đầu và bậc cuối khác "kích thước" | **Công bằng** hơn |
+
+Điểm mạnh của cách +400: các bậc **cùng kích thước**, nên khi p95 tăng vọt ở một bậc, bạn kết luận "thêm 400 người ở mức này làm hệ thống chậm đi", không bị lẫn với việc bậc đó vốn nhảy nhiều hơn các bậc khác.
+
+## Một điểm cần để ý: đường dốc hay đi theo bậc thang
+
+Dù tăng đều +400, bạn vẫn chọn một trong hai kiểu:
+
+| Kiểu | Mô tả | Slide môn học |
+|---|---|---|
+| **Dốc liên tục** (đang dùng) | VU tăng thẳng, không dừng ở mốc nào | Ví dụ Stress trong slide dùng cách này ("keep climbing", không có chặng giữ an toàn) |
+| **Bậc thang có giữ** | Tăng 400, **giữ 2 phút**, tăng tiếp 400, giữ… | Không phải ví dụ trong slide, nhưng cho số liệu **sạch hơn** ở từng mức (mỗi mức đo trong trạng thái ổn định) |
+
+Với dốc liên tục, số liệu ở mỗi mức bị trộn với giai đoạn "đang tăng". Script phân tích của mình đã xử lý bằng cách nhóm mẫu theo số VU đang chạy nên vẫn đọc được, nhưng bậc thang có giữ vẫn cho độ chính xác tốt hơn khi tìm knee.
+
+## Mình khuyên
+
+1. **Để lần chạy hiện tại chạy hết.** Nó đã chạy một phần, kết quả theo thiết kế được duyệt, và đủ để có bảng theo mức tải, knee (nếu có), hồi phục. Dừng giữa chừng sẽ mất cả phần đã quay.
+2. **Nếu kết quả chưa rõ knee** (ví dụ đến 2.200 vẫn chưa gãy), lần chạy kế tiếp mình sẽ đề xuất: **bậc thang +400, mỗi bậc giữ 2 phút, kèm giảm think-time**. Lúc đó việc "đều +400" mới thật sự phát huy.
+3. Nếu bạn muốn đổi **ngay** thì phải dừng lần chạy này, và chạy lại mất khoảng 15 phút nữa. Mình không khuyên trừ khi bạn thấy lần này có vấn đề.
+
+Bạn cứ chờ kết quả lần này, rồi quyết định có cần chạy lại không dựa trên số liệu thật.
+```
+
+---
+
+## 2026-12-02 02:12:20+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:12:20+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:12:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui muốn giư cách cũ những mà có cách nào tăng tốc độ lên không chứ nó lâu quá
+```
+
+### Output của AI
+
+```text
+Có, nhưng muốn chạy nhanh hơn thì **chỉ có cách rút ngắn thời gian của mỗi bậc**. Không có cách nào làm JMeter "chạy nhanh hơn" mà giữ nguyên thời lượng thiết kế, vì thời gian là một phần của kịch bản.
+
+## Các cách rút ngắn (vẫn giữ nguyên các mốc VU)
+
+| Cách | Tổng thời gian (chưa tính setUp ~50 giây) | Đánh đổi |
+|---|---|---|
+| **Giữ nguyên** (mỗi bậc 2 phút, hồi phục 2 phút) | ≈ 15 phút | Số liệu mỗi bậc nhiều nhất |
+| **Mỗi bậc 1 phút**, hồi phục 1 phút | ≈ **8 phút** | Mỗi bậc có ít mẫu hơn (vẫn hàng nghìn mẫu), độ dốc tăng gấp đôi (khoảng 200 VU mỗi 30 giây) |
+| Mỗi bậc 1 phút 30 giây, hồi phục 1 phút | ≈ 11 phút | Cân bằng giữa hai cách trên |
+| Bỏ bậc đầu 0 → 100 (đã có baseline từ Load) | giảm thêm 1–2 phút | Mất bằng chứng "mức bình thường trong chính lần Stress" |
+
+Cách thứ hai cho tiết kiệm nhiều nhất mà vẫn giữ nguyên cả sáu mốc (100, 400, 800, 1.200, 1.600, 2.200) và vẫn có đoạn hồi phục. Slide dùng mỗi bậc 2–3 phút nhưng đó là ví dụ, không phải quy định cứng; mỗi bậc 1 phút vẫn đủ để thấy xu hướng, chỉ là điểm knee sẽ kém sắc nét hơn chút.
+
+## Hai cách mình **không** khuyên
+
+- **Giảm think-time để cần ít VU hơn:** đổi bản chất bài test, không còn giữ "cách cũ" như bạn muốn.
+- **Tăng số luồng đăng ký trong setUp:** backend chỉ xử lý một luồng nên không nhanh hơn đáng kể, tiết kiệm chưa tới 10 giây.
+
+## Việc đang chạy
+
+Lần chạy hiện tại đã đi được khoảng 7 phút trên tổng 15 phút. Bạn có hai lựa chọn:
+
+| Lựa chọn | Nên khi |
+|---|---|
+| **Để nó chạy hết** (còn khoảng 8 phút) | Bạn chịu được thêm 8 phút. Kết quả theo thiết kế gốc và có bậc 2 phút đầy đủ |
+| **Dừng bây giờ (Ctrl + C), đổi sang bản 1 phút mỗi bậc, chạy lại** (mất khoảng 9 phút) | Chỉ khi bạn chắc muốn bản ngắn. Phần đã chạy sẽ bị bỏ, nên **thực ra không tiết kiệm được** so với việc chờ nốt (8 phút so với 9 phút) |
+
+Vì đã chạy được nửa đường, **chờ hết lần này là hợp lý hơn**. Bản 1 phút mỗi bậc nên dùng cho **lần chạy lại (nếu cần)** hoặc cho các kịch bản sau.
+
+## Mẹo giảm cảm giác lâu khi quay
+
+Đề không bắt quay liên tục từng giây. Trong lúc chờ, bạn chỉ cần quay các đoạn chính: giới thiệu, bậc đầu, bậc giữa (khoảng 800), bậc cuối (2.200), hồi phục, phần kết quả. Nói rõ trong video là đã quay "các đoạn chính của lần chạy" và đừng tua nhanh hay cắt ghép làm mất mạch thời gian.
+
+Nếu bạn muốn dùng bản 1 phút mỗi bậc cho những lần chạy sau, mình sẽ tạo hồ sơ `stress_fast` song song với hồ sơ hiện tại, không đổi file đã chạy. Bạn muốn vậy không?
+```
+
+---
+
+## 2026-12-02 02:13:22+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:13:22+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:13:41+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa nhưng mà nếu chạy lên cao nhưng nó không thấy err thì có phải tăng thêm k
+```
+
+### Output của AI
+
+```text
+Đúng, nhưng **lỗi (`Err`) không phải dấu hiệu duy nhất** để biết hệ thống đã chạm trần. Bạn nên xem ba dấu hiệu trước khi quyết định có tăng thêm hay không.
+
+## Ba dấu hiệu "chạm trần"
+
+| Dấu hiệu | Ý nghĩa | Xem ở đâu |
+|---|---|---|
+| **p95 tăng vọt** (ví dụ vượt SLO 2.000 ms của bài Load, hoặc gấp đôi mức nền) | Hệ thống chậm rõ rệt dù chưa lỗi | Bảng "Response time theo mức tải" |
+| **Throughput ngừng tăng** dù thêm VU | Đã đạt công suất tối đa, thêm người chỉ làm hàng đợi dài ra | Cùng bảng đó |
+| **Lỗi** vượt 1% hoặc có timeout | Hỏng hẳn | Cột `Err` |
+
+Với backend Node + SQLite, hệ thống thường **chậm dần** trước khi lỗi, vì các request xếp hàng chờ chứ không bị từ chối ngay. Nên có thể p95 đã lên rất cao mà `Err` vẫn bằng 0. Dấu hiệu này vẫn tính là "đã tới trần".
+
+Quy ước dễ bảo vệ: **trần = mức tải đầu tiên mà p95 vượt 2.000 ms hoặc lỗi vượt 1%** (chính là SLO bạn đặt ở bài Load).
+
+## Nếu lên tới 2.200 mà không có dấu hiệu nào
+
+Khi đó chưa tìm được trần, và nên tăng thêm. Có hai cách:
+
+| Cách | Mô tả | Ưu | Nhược |
+|---|---|---|---|
+| **Giảm think-time** (khuyên dùng) | Giữ số VU, rút think-time từ 1–3 giây xuống khoảng 0,2–0,6 giây | Mỗi VU gửi nhiều hơn khoảng 5 lần, nên **cùng 800–1.000 VU đã tạo 2.000–3.000 req/giây**, ít tốn RAM của JMeter hơn tăng VU | Không còn giống "người thật suy nghĩ", phải ghi rõ trong báo cáo |
+| **Tăng thêm VU** | Lên 3.000–4.000 VU | Giữ nguyên mô hình người dùng | Tốn RAM JMeter (có thể chạm 4 GB), JMeter dễ thành điểm nghẽn |
+
+## Giới hạn hợp lý khi tăng
+
+Đừng tăng vô hạn. Hai điều ngăn lại:
+
+1. **JMeter và backend chạy chung máy.** Đến một mức, `java.exe` hết CPU trước `node.exe`; khi đó bạn đo giới hạn của JMeter, không phải của backend. Nếu thấy `java.exe` chạm trần, dừng tăng và ghi rõ.
+2. **Thời gian và dung lượng `.jtl`.** Tải càng cao thì file càng lớn (đã ở mức 50–80 MB).
+
+## Nếu cuối cùng vẫn không gãy
+
+Đó vẫn là **kết quả hợp lệ**, không phải thất bại:
+
+> "Hệ thống chịu được ít nhất khoảng [...] request mỗi giây với p95 dưới [...] ms trên máy này; chưa tìm thấy trần trong giới hạn công cụ."
+
+Slide cũng nói mục tiêu Stress là biết trần và cách hỏng, và một kết luận trung thực "trần cao hơn mức em thử" được chấp nhận. Với Soak, bạn dùng **khoảng 70% mức cao nhất đã thử ổn định** thay cho 70% của knee.
+
+## Quy trình mình đề xuất khi lần chạy này xong
+
+1. Đọc bảng theo mức tải: có mức nào p95 vượt 2 giây, hoặc throughput ngừng tăng không?
+2. **Có** → đó là trần, lấy số liệu, dùng cho Soak.
+3. **Không** → chạy thêm một lần với think-time ngắn hơn, ghi rõ khác biệt so với lần đầu.
+
+Bạn gửi mình kết quả khi chạy xong, mình đọc bảng và cho bạn biết cần chạy thêm không.
+```
+
+---
+
+## 2026-12-02 02:19:50+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T02:19:50+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui chạy xong Stress rồi bạn check thử các kết quả
 ```
 
 ### Output của AI

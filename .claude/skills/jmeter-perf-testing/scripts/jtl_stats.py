@@ -232,7 +232,7 @@ def analyse(a) -> tuple[str, dict, int]:
 
     # SLO
     gate_fail = 0
-    if slo:
+    if slo and profile.get("type") != "stress":  # Stress has no hard SLO: see the per-level SLO note instead
         holds = [p for p in phases if p["kind"] == "hold"]
         win = holds[0] if holds and profile.get("type") in ("load", "soak") else None
         sel = [r for r in rows if win["t0"] <= r["t"] < win["t1"]] if win else rows
@@ -312,12 +312,27 @@ def analyse(a) -> tuple[str, dict, int]:
         md.append("")
         if knee:
             md += [f"**Knee:** khoảng **{knee['vu']} VU** ({knee['reason']}).", ""]
+        solid = [l for l in levels if l["samples"] >= 1000]
+        if solid:
+            best = max(solid, key=lambda l: l["throughput"])
+            md += [f"**Throughput cao nhất đo được:** {best['throughput']:,.1f} req/s ở khoảng {best['vu']} VU "
+                   f"(p95 {best['p95']:,.0f} ms, lỗi {100 * best['error_rate']:.2f}%). Nhóm cuối thường chỉ là một phần của chặng hạ tải nên số của nó kém tin cậy.", ""]
+            summary["peak_throughput"] = {"rps": best["throughput"], "vu": best["vu"], "p95": best["p95"]}
+        if slo.get("p95_ms"):
+            over = next((l for l in levels if l["samples"] >= 30 and l["p95"] >= slo["p95_ms"]), None)
+            worst = max((l["p95"] for l in levels if l["samples"] >= 30), default=float("nan"))
+            md += [f"**SLO p95 < {slo['p95_ms']:,.0f} ms (của bài Load):** "
+                   + (f"vượt ở khoảng **{over['vu']} VU** (p95 {over['p95']:,.0f} ms)." if over
+                      else f"**không bị vượt ở mức tải nào** (p95 cao nhất theo mức tải: {worst:,.0f} ms)."), ""]
+            summary["slo_breach_vu"] = over["vu"] if over else None
         summary["concurrency_levels"] = levels
         summary["knee"] = knee
 
     # recovery (spike, stress)
     rec_phase = next((p for p in phases if p["kind"] == "recovery"), None)
     base_phase = next((p for p in phases if p["kind"] in ("baseline", "hold")), None)
+    if base_phase is None and profile.get("type") == "stress":  # baseline = the first (normal-load) phase
+        base_phase = next((p for p in phases if p.get("stats", {}).get("samples")), None)
     if rec_phase and base_phase and base_phase.get("stats", {}).get("samples"):
         b95 = base_phase["stats"]["p95"]
         limit = max(b95 * 1.2, b95 + 20)
