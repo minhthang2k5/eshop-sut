@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:23:43+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:36:08+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6914,14 +6914,137 @@ Bạn gửi ảnh Spike còn thiếu, và nói mình "chuẩn bị Soak" khi s�
 
 ## 2026-12-02 03:23:43+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T03:23:43+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:24:04+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Chưa spike tui mới test thui giờ bạn xóa những gì của spike để tui chạy lại và quay video
+```
+
+### Output của AI
+
+````text
+Mình đã xóa sạch lần Spike thử và commit local `e96b368` ("remove trial Spike run…"), chưa push. Backend đã tắt, database đã khôi phục.
+
+## Đã xóa (chỉ phần Spike)
+- Kết quả: `.jtl`, thư mục HTML report, file CPU/RAM, bảng phân tích `.md` và `.json`, hai biểu đồ, bốn file log.
+- Ảnh: `Spike_jmeter_tree.png`.
+- Không cần reset lockout, vì database đã được khôi phục và mỗi lần chạy khởi động lại backend sạch.
+
+## Giữ nguyên
+Load và Stress (kết quả và ảnh), test plan Spike (50 → 2.000 VU), dữ liệu, hồ sơ, `Spike_Intro.md` và hướng dẫn.
+
+## Lần quay chính thức
+Bật OBS, xếp PowerShell cạnh Task Manager (tab Details, bật cột CPU và Memory, kéo rộng cột Memory), rồi chạy hai dòng trong **cùng một cửa sổ PowerShell**:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Spike_20261201.jmx -Profile hw05/design/profiles/spike.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+Thời gian: khoảng **4,5 phút** cộng 20 giây setUp. Mốc cần nhớ: nền đến giây 80, **nhảy ở giây 80–90** (nói trước khi nhảy), bùng nổ giây 90–150, rơi, rồi hồi phục đến khoảng 4:40. Kịch bản thuyết minh nằm ở lượt trước và trong [Spike_Intro.md](hw05/presentation/Spike_Intro.md).
+
+## Từ lần thử trước, bạn biết trước kết quả sẽ khoảng này
+Không lỗi, throughput khoảng 1.000 req/giây lúc bùng nổ, p95 vài chục ms, hồi phục ngay. Nên bạn nói chuyện chắc tay hơn, nhưng vẫn **đọc số trực tiếp từ màn hình**, vì số có thể khác nhẹ.
+
+## 6 ảnh cần chụp
+`Spike_taskmgr_peak.png` (lúc bùng nổ), `Spike_terminal_taskmgr.png`, `Spike_jmeter_tree.png`, `Spike_html_dashboard.png`, `Spike_html_statistics.png`, và `Spike_reset.png` (một lệnh `reset-lockout`). Bạn dán vào chat, mình lưu và commit như lần Load và Stress.
+
+Nếu lần này cần chạy lại nữa, bạn cứ báo mình, mình xóa và reset như vừa rồi.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `PowerShell: Stop backend, delete Spike results and evidence, commit removal`
+
+</details>
+
+---
+
+## 2026-12-02 03:32:44+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:32:44+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:33:11+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+ủa sao tui chạy cái nó có 1 đoạn tăng lên 1000 rồi mới lên 2000 vậy
+[image attached]
+```
+
+### Output của AI
+
+````text
+Đó là **ảnh chụp tình cờ đúng giữa lúc nhảy**, không phải một bậc riêng trong kịch bản.
+
+## Vì sao ra 1.025
+
+Cú nhảy từ 50 lên 2.000 VU kéo dài **10 giây**, tăng đều khoảng 195 VU mỗi giây. JMeter in một dòng `summary +` **mỗi 30 giây**, và con số `Active` là **số VU tại đúng lúc in dòng đó**, không phải trung bình.
+
+Dòng ở mốc 1:23 tình cờ rơi vào **giữa cú nhảy**. Lúc đó VU đang ở nửa đường:
+
+```
+(50 + 2000) ÷ 2 = 1.025
+```
+
+Đúng bằng con số bạn thấy. Dòng tiếp theo (1:53) đã in lúc cú nhảy xong nên hiện `Active: 2000`.
+
+Trong test plan **không có bậc nào ở 1.000 VU**; chỉ có một đường dốc thẳng 50 → 2.000 trong 10 giây. Trong lần chạy thử trước, số liệu từng giây cũng cho đúng con số này: giây thứ 4 của cú nhảy có 1.025 VU. Vậy lần chạy của bạn khớp với thiết kế.
+
+## Cách nói trong video
+> "Dòng này JMeter in mỗi 30 giây nên nó chụp đúng lúc tải đang tăng giữa chừng, khoảng 1.000 người dùng. Cú nhảy từ 50 lên 2.000 chỉ kéo dài 10 giây nên chỉ lọt vào đúng một dòng như vậy."
+
+## Kết quả lần chạy này (đã tốt)
+| Dòng | Ý nghĩa |
+|---|---|
+| Nền 50 VU | `Avg` 1 ms, `Err` 0 |
+| Giữa lúc nhảy (`Active: 1025`) | `Avg` 2 ms, `Err` 0 |
+| **Bùng nổ (`Active: 2000`)** | **932–995 req/giây**, `Avg` 5–8 ms, `Err` 0 |
+| Rơi về 50 VU (`Finished: 1950`) | `Avg` 17 ms (có hàng đợi tạm thời), `Err` 0 |
+| Hồi phục | `Avg` 1 ms, `Err` 0 |
+
+Lần chạy tổng cộng 284 giây, không lỗi. Việc còn lại là chụp ảnh và chạy `reset-lockout` (một lệnh) rồi gửi mình.
+````
+
+---
+
+## 2026-12-02 03:32:44+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:32:44+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+ủa sao tui chạy cái nó có 1 đoạn tăng lên 1000 rồi mới lên 2000 vậy
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 03:36:08+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:36:08+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn kiểm tra xem đủ các ảnh chưa
 ```
 
 ### Output của AI
