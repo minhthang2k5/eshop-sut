@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:28:37+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:56:30+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7754,8 +7754,9 @@ Nếu trình duyệt trong ứng dụng không cho đăng nhập GitHub, bạn c
 
 ## 2026-12-02 04:26:45+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T04:26:45+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:28:22+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -7766,20 +7767,191 @@ Tui đăng nhập rồi á bạn đăng giúp tui
 
 ### Output của AI
 
-_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+```text
+Đã đăng nhập (tài khoản `minhthang2k5`). Mình đăng thử Issue đầu tiên bằng cách điền sẵn nội dung qua đường dẫn, kiểm tra rồi mới đăng tiếp.
+
+Cách đó bị trình duyệt chặn, nên mình điền trực tiếp từng Issue. Mình đọc nội dung các file còn lại.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (14)</summary>
+
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Build prefilled new-issue URLs for all 16 issues`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?title=BUG-HW05-B01%20%E2%80%94%20M%C3%A3%20gi%E1%BA%A3m%20gi%C3%A1%20theo%20%25%20t%...`
+- `mcp__Claude_Browser__computer`
+- `mcp__Claude_Browser__find: Create button`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Serve issue texts locally for the browser to fetch`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Print issue texts B02-B05`
+- `Bash: Print JS-ready JSON for B02-B05`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+
+</details>
 
 ---
 
 ## 2026-12-02 04:28:37+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T04:28:37+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:37:09+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Ủa sao bạn không đăng ảnh lên cái issue lun á
+```
+
+### Output của AI
+
+```text
+Form đã điền đúng; nút tên "Create(…)" nên bộ chọn lần trước không khớp. Mình bấm đăng.
+
+#50 xong. Tiếp tục B03.
+
+#51 xong. Tiếp tục B04.
+
+#52 xong. Tiếp tục B05.
+
+#53 xong. Mình đọc nội dung nhóm tiếp theo (B06–B09).
+
+#54 đã đăng (chỉ chậm hơn thường lệ). Tiếp tục B07.
+
+#55 xong. Tiếp tục B08.
+
+#56 xong. Tiếp tục B09.
+
+#57 xong. Còn 7 Issue (B10–B14, P1, P2). Mình đọc nhóm tiếp theo.
+
+#58 xong. Tiếp tục B11.
+
+#59 xong. Tiếp tục B12.
+
+#60 xong. Tiếp tục B13.
+
+#61 xong. Tiếp tục B14.
+
+Còn 2 Issue hiệu năng (P1, P2). Mình đọc nội dung.
+
+#63 xong. Issue cuối: P2.
+
+Đã đăng đủ 16 Issue (#49–#64). Issue #49 (B01) đăng trước khi mình thêm khối kết quả chạy thật, nên mình bổ sung nó bằng một bình luận.
+
+Bình luận đã đăng, và Issue có nhãn `bug`. Giờ mình chụp trang danh sách Issue làm bằng chứng cho báo cáo.
+
+Khung xem hơi nhỏ nên mình phóng lớn để chụp được cả danh sách.
+
+Lệnh cập nhật liên kết bị lỗi cú pháp (phần chụp ảnh đã commit). Mình sửa lại.
+
+Mình đã đăng xong **16 Issue** lên `minhthang2k5/eshop-sut`, đánh số **#49 đến #64**, bằng tài khoản bạn đã đăng nhập. Đã commit local `8abc5f3`, chưa push.
+
+## Danh sách đã đăng
+| Issue | Mã | Nội dung |
+|---|---|---|
+| [#49](https://github.com/minhthang2k5/eshop-sut/issues/49) | B01 | Mã giảm giá theo % tính sai, số tiền gấp 10 lần (Critical) |
+| [#50](https://github.com/minhthang2k5/eshop-sut/issues/50) | B02 | Đơn đúng bằng mức tối thiểu bị từ chối |
+| [#51](https://github.com/minhthang2k5/eshop-sut/issues/51) | B03 | Vượt giới hạn lượt dùng mã theo user |
+| [#52](https://github.com/minhthang2k5/eshop-sut/issues/52) | B04 | `coupon-usage` nhận mã không tồn tại |
+| [#53](https://github.com/minhthang2k5/eshop-sut/issues/53) | B05 | Checkout nhận tổng tiền âm hoặc 0 |
+| [#54](https://github.com/minhthang2k5/eshop-sut/issues/54) | B06 | Giỏ hàng không rỗng sau checkout |
+| [#55](https://github.com/minhthang2k5/eshop-sut/issues/55) | B07 | Khóa sau 2 lần sai thay vì 3 |
+| [#56](https://github.com/minhthang2k5/eshop-sut/issues/56) | B08 | `price` là chuỗi với id chẵn; id lạ trả `200 {}` |
+| [#57](https://github.com/minhthang2k5/eshop-sut/issues/57) | B09 | Đăng nhập trả mật khẩu thô (Critical) |
+| [#58](https://github.com/minhthang2k5/eshop-sut/issues/58) | B10 | `GET /api/orders/:id` không cần token (Critical) |
+| [#59](https://github.com/minhthang2k5/eshop-sut/issues/59) | B11 | Tạo, sửa, xóa sản phẩm không cần đăng nhập (Critical) |
+| [#60](https://github.com/minhthang2k5/eshop-sut/issues/60) | B12 | Đăng ký trùng email |
+| [#61](https://github.com/minhthang2k5/eshop-sut/issues/61) | B13 | JWT không hết hạn, khóa bí mật viết cứng |
+| [#62](https://github.com/minhthang2k5/eshop-sut/issues/62) | B14 | `apply-coupon` không yêu cầu đăng nhập |
+| [#63](https://github.com/minhthang2k5/eshop-sut/issues/63) | P1 | Hiệu năng: chậm dần khi giữ tải ổn định (p95 5 → 20 ms) |
+| [#64](https://github.com/minhthang2k5/eshop-sut/issues/64) | P2 | Hiệu năng: backend bão hòa ở khoảng 760–1.000 req/giây |
+
+Mỗi Issue có nhãn `bug` và khối **kết quả chạy thật** của `bug_repro.js` (dạng văn bản). Riêng #49 đăng trước khi mình thêm khối này nên mình bổ sung bằng một bình luận. Link đã điền vào cột "Issue" của [Bug_Report.md](hw05/Bug_Report.md).
+
+## Về ảnh
+Đề yêu cầu ảnh chụp trang Issues, nên:
+- Mình đã chụp **trang danh sách 16 Issue** (hiện "16 results") và lưu vào `hw05/bug-evidence/github-issues/Issues_list_HW05_16_issues.jpg`. Ảnh hơi nhỏ, nên bạn có thể tự chụp lại một ảnh rõ hơn.
+- **Ảnh terminal từng bug (chưa đính vào Issue)**: mình không tự tạo ảnh terminal vì đề cấm bằng chứng làm giả. Nếu bạn muốn, chạy `node hw05/scripts/bug_repro.js http://localhost:3000 B01` (và các mã khác), chụp terminal rồi kéo vào ô bình luận của từng Issue. Ưu tiên 4 Issue Critical (#49, #57, #58, #59).
+- Bạn cũng nên **chụp trang chi tiết của vài Issue** (ví dụ #49, #57) vào `hw05/bug-evidence/github-issues/`.
+
+## Bước tiếp theo
+Task 1 và phần bug đã xong (chỉ còn video và ảnh bổ sung do bạn làm). Còn lại các phần chấm điểm: **Task 2** (AI phân tích và săn lỗi đọc sai), **Task 3** (Continuous Performance Testing), **Agent Skill** kèm video demo, và báo cáo cuối. Bạn muốn làm **Task 2** tiếp không?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (53)</summary>
+
+- `Bash: Append real script output to each issue text`
+- `Bash: Print JSON for issues B02-B05`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Print JSON for issues B06-B09`
+- `Bash: Print JSON for issues B06-B09`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Print JSON for issues B10-B14`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `Bash: Print JSON for performance issues P1 and P2`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/new?labels=bug`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues/49`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__get_page_text`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues?q=is%3Aissue+HW05`
+- `mcp__Claude_Browser__computer`
+- `mcp__Claude_Browser__resize_window`
+- `mcp__Claude_Browser__computer`
+- `mcp__Claude_Browser__resize_window`
+- `Bash: Link posted issues in the bug report, save screenshot, commit`
+- `Bash: Fill issue links in the bug report and commit`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 04:56:30+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:56:30+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Làm Task 2 tiếp đi
 ```
 
 ### Output của AI
