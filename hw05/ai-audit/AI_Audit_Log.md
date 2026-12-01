@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:19:59+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:23:43+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6752,6 +6752,68 @@ Load và Stress đã đủ ảnh, không cần chụp thêm. Hardware (dxdiag) �
 
 ## 2026-12-02 03:19:59+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:19:59+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:20:25+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa nó không có lỗi nên k hiện đúng k
+[image attached]
+```
+
+### Output của AI
+
+```text
+Đúng, rất có thể vậy. Mình kiểm tra lại số lỗi thực tế từ kết quả để chắc.
+
+**Đúng rồi**, cây trống chính vì **không có request nào lỗi**. Ô **Errors** đang được tích, nên View Results Tree chỉ hiện các request lỗi; không có lỗi nên không có gì để hiện.
+
+Mình xác nhận bằng cách đếm trực tiếp trong file `.jtl` của lần Spike: **83.906 mẫu (cả setUp), 0 mẫu lỗi**. Vì vậy ảnh của bạn là hợp lệ: thấy rõ listener View Results Tree, tên plan Spike, ô Filename trỏ đúng file `.jtl`, và dấu tích ở "Errors". Mình đã lưu nó thành `hw05/evidence/runs/Spike_jmeter_tree.png` và commit kết quả Spike (`3024b21`, local, chưa push).
+
+Khi nói trong video, bạn có thể dùng câu: "Cây này trống vì em lọc chỉ lỗi, và lần chạy không có request nào lỗi."
+
+## Kết quả Spike (từ bảng phân tích)
+| Chặng | p95 | Throughput | Lỗi |
+|---|---:|---:|---:|
+| Nền 50 VU | 5 ms | 25 req/s | 0 |
+| **Nhảy 50 → 2.000 VU** (10 giây) | 5 ms | 458 req/s | 0 |
+| **Bùng nổ 2.000 VU** (1 phút) | **23 ms** | **998 req/s** | 0 |
+| Rơi về 50 VU | 16 ms | 473 req/s | 0 |
+| Hồi phục 50 VU | 4 ms | 25 req/s | 0 |
+
+- **Kết luận:** hệ thống chịu được cú nhảy gấp 40 lần trong 10 giây mà **không rớt request nào**; p95 cao nhất chỉ khoảng 23 ms, và p95 về mức nền (4–5 ms) ngay sau khi tải rơi.
+- **Tài nguyên:** backend CPU đỉnh 10,9% máy, RAM 60 → 193 MB; JMeter RAM đỉnh 1,37 GB. `.jtl` chỉ 11,7 MB (dưới 20 MB).
+
+## Một điều trung thực cần ghi vào báo cáo
+Lần thử rút ngắn trước khi quay cho p95 lúc bùng nổ khoảng **215 ms**, còn lần chính thức chỉ **23 ms**, tức lệch gấp 9 lần. Đây là **biến động giữa các lần chạy** (mỗi cấu hình mới chỉ chạy một lần). Bạn nên nói rõ: "kết quả chỉ chạy một lần nên có biến động; p95 lúc bùng nổ nằm trong khoảng vài chục đến vài trăm ms". Mình cũng ghi nó vào danh sách hạn chế của báo cáo.
+
+## Còn lại với Spike
+| Ảnh | Trạng thái |
+|---|---|
+| `Spike_jmeter_tree.png` | ✅ Đã lưu |
+| `Spike_taskmgr_peak.png` (lúc bùng nổ) | ⏳ Gửi mình |
+| `Spike_terminal_taskmgr.png` | ⏳ Gửi mình |
+| `Spike_html_dashboard.png`, `Spike_html_statistics.png` | ⏳ Gửi mình |
+| `Spike_reset.png` (lệnh `reset-lockout`) | ⏳ Gửi mình |
+
+Backend vẫn đang chạy nên bạn vẫn reset lockout được; mình chưa tắt nó. Bạn dán các ảnh còn lại vào chat, mình lưu và hoàn tất commit Spike.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (3)</summary>
+
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Spike_20261201.md`
+- `Bash: Count failed samples in the Spike .jtl`
+- `PowerShell: Save tree screenshot and commit Spike results`
+
+</details>
+
+---
+
+## 2026-12-02 03:19:59+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T03:19:59+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -6760,6 +6822,106 @@ Load và Stress đã đủ ảnh, không cần chụp thêm. Hardware (dxdiag) �
 
 ```text
 Ủa nó không có lỗi nên k hiện đúng k
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 03:21:13+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:21:13+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:21:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui mới chạy xong hết rồi á bạn đánh giá thử kết quả xem coi nó như thế nào
+```
+
+### Output của AI
+
+```text
+Mình chưa thấy kết quả Soak (chỉ có Load, Stress, Spike), nên mình hiểu là bạn vừa xong Spike. Mình xem sâu hơn từng giây quanh cú nhảy để đánh giá cho kỹ.
+
+Spike đạt kết quả tốt và nhất quán với Stress. Mình đánh giá từ số liệu từng giây.
+
+## Kết quả Spike
+
+| Quan sát | Giá trị |
+|---|---|
+| Lỗi | **0 trên 83.906 mẫu** (cả setUp) |
+| Thời gian lên đủ 2.000 VU | **khoảng 9 giây** (nhảy bắt đầu ở giây 60, đạt 2.000 ở giây 69), đúng thiết kế "gần như tức thì" |
+| Throughput lúc bùng nổ | **khoảng 1.000 req/giây**, ổn định suốt 1 phút |
+| p95 theo từng giây lúc bùng nổ | phần lớn **4–18 ms**, giây tệ nhất khoảng **69 ms** (ở cuối chặng, lúc tải bắt đầu rơi) |
+| Request chậm nhất | **119 ms**; chỉ **6 trong 73.606** request vượt 100 ms (0,008%) |
+| Hồi phục | p95 về **3–5 ms** ngay khi tải rơi xuống 50 VU |
+| Backend | CPU đỉnh 10,9% máy; RAM 60 → 193 MB |
+| JMeter | CPU đỉnh 16,9%; RAM đỉnh 1,37 GB |
+| `.jtl` | 11,7 MB (dưới 20 MB) |
+
+**Kết luận:** hệ thống **chịu được cú nhảy gấp 40 lần trong 10 giây mà không rớt request nào**, chỉ có tăng nhẹ thời gian phản hồi ở vài giây cuối. Hệ thống đã làm việc ở khoảng 1.000 req/giây, **sát trần** mà Stress đo được (khoảng 940–1.000 req/giây), nên cú nhảy này đã ở mức mạnh nhất mà kịch bản có thể tạo ra với think-time hiện tại. Bạn không cần nâng thêm.
+
+## Hai điều đáng ghi vào báo cáo
+
+1. **Spike nhẹ hơn nhiều so với Stress ở cùng mức 2.000 VU.** Ở Stress, p95 ở khoảng 2.000 VU là hàng trăm mili-giây (lần thử đã thấy hơn 1 giây), còn ở Spike chỉ vài chục. Đây là **giả thuyết của mình, chưa kiểm chứng**: Stress đã chạy hơn 6 phút tăng tải trước đó nên dữ liệu và bộ nhớ trong hệ thống đã phình ra (14.700 đơn hàng, 33.000 người dùng), còn Spike mới có khoảng 6.000 đơn. Bài **Soak** (giữ tải lâu) sẽ cho biết thêm.
+2. **Biến động giữa các lần chạy:** lần thử rút ngắn trước đó cho p95 lúc bùng nổ khoảng 215 ms, lần chính thức chỉ khoảng 23 ms. Mỗi cấu hình chỉ chạy một lần nên nói "p95 lúc bùng nổ khoảng vài chục ms, có biến động giữa các lần chạy".
+
+## Về dòng "Hồi phục: 0 giây"
+Con số 0 giây nghĩa là ngay khi tải rơi về 50 VU, p95 đã nằm trong ngưỡng bình thường (≤ 25 ms) trong 10 giây liên tiếp. Không phải lỗi tính toán. Nhưng vì hệ thống **không bị suy giảm đáng kể**, bài "hồi phục" ở Spike không có nhiều điều để chứng minh; đừng nhấn mạnh quá.
+
+## Bằng chứng Spike còn thiếu
+Mình chỉ mới nhận ảnh View Results Tree (đã lưu và commit `3024b21`). Bạn gửi nốt các ảnh còn lại:
+
+| Ảnh | Trạng thái |
+|---|---|
+| `Spike_taskmgr_peak.png` (lúc bùng nổ) | ⏳ |
+| `Spike_terminal_taskmgr.png` | ⏳ |
+| `Spike_html_dashboard.png`, `Spike_html_statistics.png` | ⏳ |
+| `Spike_reset.png` (lệnh `reset-lockout`) | ⏳ |
+
+## Tổng quan 3 kịch bản đã có
+
+| Kịch bản | Kết quả chính | Trạng thái |
+|---|---|---|
+| **Load** (100 VU) | p95 4 ms, 0 lỗi, 50 req/s | ✅ Đủ bằng chứng |
+| **Stress** (tới 2.200 VU) | trần khoảng 940 req/s, knee khoảng 1.450–1.810 VU, 0 lỗi | ✅ Đủ bằng chứng |
+| **Spike** (50 → 2.000 VU) | 0 lỗi, p95 ≤ 69 ms, hồi phục ngay | ⏳ Còn 5 ảnh |
+| **Soak** (≥ 10–15 phút) | chưa chạy | ⏳ Chưa làm |
+
+## Bước tiếp theo: Soak
+Đây là phần quan trọng nhất còn lại, vì đề yêu cầu **ngưỡng chịu tải bền vững bằng số cụ thể** (RPS ổn định tối đa, mức RAM). Mình đề xuất:
+
+- **1.000 VU**, giữ **12 phút**: khoảng 70% knee thận trọng (lấy từ ước lượng 1.450 VU ở lần Stress bậc 2 phút).
+- Nâng bộ dữ liệu Stress lên khoảng **40.000 tài khoản** (cần khoảng 34.000).
+- `.jtl` khoảng 50–60 MB (nén còn vài MB). Tổng thời gian chạy khoảng 14 phút cộng 1 phút setUp.
+
+Bạn gửi ảnh Spike còn thiếu, và nói mình "chuẩn bị Soak" khi sẵn sàng nhé.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `Bash: List what results and evidence exist now`
+- `Bash: Per-second view of the Spike jump and burst`
+
+</details>
+
+---
+
+## 2026-12-02 03:23:43+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:23:43+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Chưa spike tui mới test thui giờ bạn xóa những gì của spike để tui chạy lại và quay video
 ```
 
 ### Output của AI
