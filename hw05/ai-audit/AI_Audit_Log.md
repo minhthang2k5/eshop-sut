@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:14:29+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:16:34+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7408,6 +7408,108 @@ Chúc bạn quay tốt. Chạy xong thì gửi ảnh, mình lưu, đọc kết q
 
 ---
 
+## 2026-12-02 04:14:28+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T04:14:28+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:16:11+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn kiểm tra các ảnh trả về xem đủ chưa và đánh giá kết quả
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+```
+
+### Output của AI
+
+```text
+Điểm đáng chú ý nhất là **p95 trôi từ 4–5 ms lên 19–20 ms** trong khi tải không đổi. Mình xem kỹ hơn: request nào chậm dần, và lỗi duy nhất xảy ra lúc nào.
+
+**Ảnh Soak đã đủ 6/6**, và kết quả cho một phát hiện thú vị: **thời gian phản hồi chậm dần theo thời gian**. Mình đã lưu ảnh và commit (`ccd0fc8`, local, chưa push). Backend đã tắt và database đã khôi phục.
+
+## Kiểm tra ảnh
+| Ảnh cần | Trạng thái |
+|---|---|
+| `Soak_taskmgr_peak.png` (khung từ video giữa chặng giữ: `node.exe` 161 MB, `java.exe` 1,29 GB, `Active: 1000`) | ✅ |
+| `Soak_terminal_taskmgr.png` (cuối lần chạy + Task Manager) | ✅ |
+| `Soak_jmeter_graph.png` (Response Time Graph đã vẽ) | ✅ |
+| `Soak_html_dashboard.png`, `Soak_html_statistics.png` | ✅ |
+| `Soak_html_errors.png` (mình lưu thêm, vì lần này có 1 lỗi) | ✅ |
+| `Soak_reset.png` (833 tài khoản được reset) | ✅ |
+
+Trong ảnh terminal có dòng đỏ "Results … already exist. Use -Force": bạn đã gõ lại lệnh chạy lần hai, và script **từ chối ghi đè** nên không mất dữ liệu. Không sao.
+
+## Kết quả Soak (chặng giữ 1.000 VU, 12 phút)
+
+| Chỉ số | Giá trị |
+|---|---|
+| Throughput | **499,6 req/giây** (dải theo từng giây 473–527; tối đa 541) |
+| Số mẫu | 389.166 (chặng giữ: 359.723) |
+| Lỗi | **1 trong 389.166** (0,0003%) |
+| p95 trung bình cả chặng | 10 ms (**SLO < 2.000 ms: đạt**) |
+| Số request mỗi phút | 29.930–30.008, gần như **phẳng tuyệt đối** |
+| Backend RAM | đầu chặng giữ **96,8 MB**, cuối **110,8 MB** (+14 MB, độ dốc 2,8 MB/phút); đỉnh 193 MB |
+| JMeter RAM | 1.150 → 1.284 MB (+134 MB), đỉnh 1,29 GB |
+
+## Phát hiện chính: thời gian phản hồi **chậm dần**
+p95 theo từng phút trong chặng giữ: **5, 5, 4, 5, 7, 7, 8, 9, 11, 13, 19, 20 ms**. Tải không đổi mà p95 tăng gấp 4 lần (độ dốc 1,37 ms/phút), và tăng nhanh hơn ở các phút cuối. Đây chính là loại vấn đề mà Soak được thiết kế để bắt.
+
+**Điểm đáng chú ý khi mình tách theo từng request** (p95, phút 1–2 so với phút 11–12):
+
+| Request | Đầu | Cuối |
+|---|---:|---:|
+| 03 Search (chỉ đọc bảng 5 sản phẩm) | 5 ms | 19 ms |
+| 06–08 Giỏ hàng (chỉ trong RAM, không chạm DB) | 2 ms | 7 ms |
+| 09 Apply coupon | 7 ms | 29 ms |
+| 10 Checkout | 6 ms | 20 ms |
+
+**Mọi request đều chậm đi xấp xỉ gấp 3–4 lần, kể cả những request không đụng vào bảng đang phình ra.** Nghĩa là nguyên nhân khó là một bảng cụ thể thiếu index, mà nhiều khả năng là **một nguyên nhân chung cho cả tiến trình**: ví dụ cùng một kết nối SQLite duy nhất bị nghẽn khi database lớn dần (6,8 MB, 35.591 đơn hàng và 28.405 lượt dùng mã), hoặc vòng lặp sự kiện của Node/bộ thu gom rác chậm đi khi bộ nhớ nhiều hơn. **Đây là giả thuyết, chưa kiểm chứng**; muốn chắc cần profiling. Cũng nên loại trừ khả năng **phía JMeter** chậm đi (bộ nhớ JMeter tăng 134 MB).
+
+## Còn về rò rỉ bộ nhớ
+Bộ nhớ backend tăng nhẹ (**+14 MB trong 12 phút**) và dao động giữa khoảng 100 và 190 MB. Không thấy rò rỉ rõ trong 12 phút. Bản thử 3 phút ban đầu cho thấy +17 MB/phút, nhưng đó là giai đoạn đầu sau setUp, không đại diện. Kết luận trung thực: "**chưa thấy rò rỉ trong 12 phút; chưa thể loại trừ rò rỉ chậm**".
+
+## Lỗi duy nhất
+1 lỗi `java.net.BindException: Address already in use: connect`, ở request `06 Add to cart A`, xảy ra ở giây thứ 750 (lúc đang có đủ 1.000 VU). Đây là lỗi **phía máy chạy JMeter** (Windows hết cổng tạm khi mở nhiều kết nối), **không phải backend hỏng**. Hiếm (0,0003%) và không ảnh hưởng SLO, nhưng nên ghi vào báo cáo như một giới hạn của môi trường (JMeter và backend chạy chung máy).
+
+## Ngưỡng chịu đựng (con số cho báo cáo)
+- **Throughput bền vững: khoảng 500 req/giây (1.000 VU)** trong 12 phút, 0 lỗi do backend, trong SLO.
+- **Nhưng độ trễ không phẳng:** p95 từ 5 lên 20 ms. Throughput ổn định, độ trễ chậm dần.
+- **Bộ nhớ trần:** backend khoảng 193 MB, JMeter khoảng 1,29 GB.
+
+## Hai lưu ý
+1. **HTML report Total lại lệch** (lần thứ ba): ảnh ghi p95 18, p99 30; tính từ `.jtl` là **p95 10, p99 20**. Hãy dùng bảng phân tích của mình hoặc dòng từng request.
+2. **`.jtl` Soak 59,7 MB**, nén zip còn **4,5 MB** (vượt giới hạn 20 MB, phải nén).
+
+## Tổng quan Task 1
+| Kịch bản | Trạng thái |
+|---|---|
+| Load, Stress, Spike | ✅ Đủ bằng chứng |
+| **Soak (ngưỡng bền vững)** | ✅ Đủ bằng chứng |
+| Video | ⏳ Bạn upload YouTube Unlisted, ghi link vào `hw05/Link_video_demo.txt` |
+
+## Bước tiếp theo
+Còn các phần chấm điểm khác: **GitHub Issues** (bug thật, mình soạn nội dung để bạn duyệt rồi đăng), **Task 2** (AI phân tích và săn lỗi đọc sai), **Task 3** (Continuous Performance Testing), **Agent Skill** kèm video demo, rồi báo cáo và đóng gói. Bạn muốn làm phần nào trước? Mình đề xuất **Bug report** trước, vì có nhiều bằng chứng đã sẵn.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+- `PowerShell: Save Soak screenshots and list result sizes`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Soak_20261201.md`
+- `Bash: Per-label p95 drift, error timing, DB size after Soak`
+- `PowerShell: Stop backend, restore DB, commit Soak results, test jtl zip size`
+
+</details>
+
+---
+
 ## 2026-12-02 04:14:29+07:00
 
 - **Công cụ AI:** Claude Code
@@ -7418,6 +7520,24 @@ Chúc bạn quay tốt. Chạy xong thì gửi ảnh, mình lưu, đọc kết q
 
 ```text
 Bạn kiểm tra các ảnh trả về xem đủ chưa và đánh giá kết quả
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 04:16:34+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:16:34+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Làm Bug report trước đi
 ```
 
 ### Output của AI

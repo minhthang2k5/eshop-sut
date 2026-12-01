@@ -1,0 +1,121 @@
+﻿EShop bug reproduction — target http://localhost:3000 — 2026-12-01T21:19:08.322Z
+
+=== B01 [Critical] apply-coupon: percentage discount is computed wrongly (final amount is 10x the order total)
+  POST /api/apply-coupon {code:"SAVE10", total_amount:1000000, user_id:3}  (SAVE10 = 10% off)
+  -> HTTP 200 {"success":true,"coupon_id":1,"discount_amount":-9000000,"final_amount":10000000,"message":"Áp dụng thành công! Giảm 10%"}
+  EXPECTED: discount_amount = 100000, final_amount = 900000
+  ACTUAL  : discount_amount = -9000000, final_amount = 10000000
+  >>> BUG CONFIRMED
+
+=== B02 [Major] apply-coupon: an order exactly equal to the minimum amount is rejected ('>' instead of '>=')
+  VIP100 has min_order_amount = 300000 ('minimum 300,000')
+  POST /api/apply-coupon {code:"VIP100", total_amount:300000} -> HTTP 400 {"error":"Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"}
+  POST /api/apply-coupon {code:"VIP100", total_amount:300001} -> HTTP 200
+  EXPECTED: total 300000 is accepted (it meets the minimum)
+  ACTUAL  : total 300000 -> HTTP 400 (Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này); total 300001 -> HTTP 200
+  >>> BUG CONFIRMED
+
+=== B03 [Major] apply-coupon: per-user usage limit can be bypassed (user_id is taken from the body, no authentication)
+  user 5 already used SAVE10 once (max_uses_per_user = 1): POST /api/coupon-usage -> HTTP 200
+  apply-coupon with user_id=5 -> HTTP 400 {"error":"Bạn đã sử dụng mã này 1 lần (đã đạt giới hạn)"}
+  apply-coupon WITHOUT user_id and WITHOUT token -> HTTP 200 success=true
+  apply-coupon with a made-up user_id=99999 -> HTTP 200 success=true
+  EXPECTED: the limit is enforced for the authenticated user (400); a request without a valid token is rejected (401)
+  ACTUAL  : limit enforced only when user_id is sent; without user_id the coupon is applied again (HTTP 200)
+  >>> BUG CONFIRMED
+
+=== B04 [Major] coupon-usage: accepts an unknown or missing coupon_id and records it
+  POST /api/coupon-usage {coupon_id:99999} -> HTTP 200 {"message":"Usage recorded"}
+  POST /api/coupon-usage {} -> HTTP 200 {"message":"Usage recorded"}
+  EXPECTED: 400/404 for a coupon that does not exist or a missing coupon_id
+  ACTUAL  : unknown coupon -> HTTP 200; empty body -> HTTP 200
+  >>> BUG CONFIRMED
+
+=== B05 [Major] checkout: accepts a negative total, an empty address, and trusts the client-supplied total
+  POST /api/checkout {total_amount:-5000, shipping_address:"1 Le Loi"} -> HTTP 200 {"message":"Checkout successful","orderId":1}
+  POST /api/checkout {total_amount:100000} (no address) -> HTTP 200 {"message":"Checkout successful","orderId":2}
+  POST /api/checkout {total_amount:0} -> HTTP 200 {"message":"Checkout successful","orderId":3}
+  EXPECTED: 400 for a negative/zero total or a missing shipping address; total computed server-side from the cart
+  ACTUAL  : negative total -> HTTP 200; missing address -> HTTP 200; zero total -> HTTP 200
+  >>> BUG CONFIRMED
+
+=== B06 [Minor] checkout: the cart is not emptied after a successful order
+  POST /api/cart (1 item), then POST /api/checkout -> HTTP 200 {"message":"Checkout successful","orderId":4}
+  GET /api/cart -> HTTP 200 [{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"quantity":1}]
+  EXPECTED: cart is empty after checkout
+  ACTUAL  : cart still has 1 item(s)
+  >>> BUG CONFIRMED
+
+=== B07 [Major] login: the account is locked after 2 failed attempts, not 3 (login_attempts += 2)
+  4 wrong-password logins in a row for bugmx579a6t6@eshop.test -> HTTP 401, 401, 403, 403
+  then the CORRECT password -> HTTP 403
+  EXPECTED: 3-fail lockout (assignment/FR-02): attempts 1-3 -> 401, the lock starts after the 3rd failure, attempt 4 -> 403
+  ACTUAL  : the 3rd attempt is already refused with 403 (locked after only 2 failures); even the correct password gets HTTP 403
+  >>> BUG CONFIRMED
+
+=== B08 [Minor] GET /api/products/:id: price is a string for even ids, and an unknown id returns 200 {}
+  GET /api/products/1 -> price 30000000 (number)
+  GET /api/products/2 -> price "28000000" (string)
+  GET /api/products/99999 -> HTTP 200 {}
+  EXPECTED: price is always a number; unknown id -> 404
+  ACTUAL  : id 1: number, id 2: string; unknown id -> HTTP 200 body {}
+  >>> BUG CONFIRMED
+
+=== B09 [Critical] login response leaks the plaintext password (and reset_token) of the user
+  POST /api/login for bugmx579a797@eshop.test -> user object keys: id, name, email, password, role, login_attempts, locked_until, reset_token, shipping_address, phone
+  user.password = "Bug@12345"
+  EXPECTED: the response never contains the password; passwords are stored hashed
+  ACTUAL  : user.password is returned in clear text ("Bug@12345")
+  >>> BUG CONFIRMED
+
+=== B10 [Critical] GET /api/orders/:id needs no token: any caller can read any order (IDOR)
+  user 11 creates order 5
+  GET /api/orders/5 WITHOUT any Authorization header -> HTTP 200 {"id":5,"user_id":11,"total_amount":123456,"status":"pending","shipping_address":"Private address 1","created_at":"2026-12-01 21:19:08"}
+  EXPECTED: 401 without a token; 403/404 for another user's order
+  ACTUAL  : HTTP 200 with the order's user_id and shipping_address
+  >>> BUG CONFIRMED
+
+=== B11 [Critical] product create/update/delete need no authentication
+  POST /api/products (no token) -> HTTP 200 {"message":"Product created","id":6}
+  PUT  /api/products/:id (no token) -> HTTP 200
+  DELETE /api/products/:id (no token) -> HTTP 200
+  EXPECTED: 401 without a token; 403 for a non-admin
+  ACTUAL  : create HTTP 200, update HTTP 200, delete HTTP 200 without any Authorization header
+  >>> BUG CONFIRMED
+
+=== B12 [Minor] register: the same e-mail can be registered many times
+  register bugmx579a829@eshop.test twice -> HTTP 200, HTTP 200
+  login with the 1st password -> HTTP 200; with the 2nd password -> HTTP 401
+  EXPECTED: second registration -> 409 (e-mail already used)
+  ACTUAL  : both registrations succeed (ids 12, 13); only the first account can log in
+  >>> BUG CONFIRMED
+
+=== B13 [Minor] JWT has no expiry (no exp claim) and uses a hard-coded secret
+  decoded token payload: {"id":14,"role":"user","iat":1796159948}
+  EXPECTED: token carries an exp claim (short lifetime)
+  ACTUAL  : payload keys: id, role, iat — no "exp"
+  >>> BUG CONFIRMED
+
+=== B14 [Minor] apply-coupon needs no authentication
+  POST /api/apply-coupon (no Authorization header) -> HTTP 200 {"success":true,"coupon_id":2,"discount_amount":50000,"final_amount":550000,"message":"Áp dụng thành công! Giảm 50,000 ₫"}
+  EXPECTED: 401 without a token (the other cart/checkout endpoints require one)
+  ACTUAL  : HTTP 200
+  >>> BUG CONFIRMED
+
+================ SUMMARY ================
+BUG    B01 [Critical] apply-coupon: percentage discount is computed wrongly (final amount is 10x the order total)
+BUG    B02 [Major] apply-coupon: an order exactly equal to the minimum amount is rejected ('>' instead of '>=')
+BUG    B03 [Major] apply-coupon: per-user usage limit can be bypassed (user_id is taken from the body, no authentication)
+BUG    B04 [Major] coupon-usage: accepts an unknown or missing coupon_id and records it
+BUG    B05 [Major] checkout: accepts a negative total, an empty address, and trusts the client-supplied total
+BUG    B06 [Minor] checkout: the cart is not emptied after a successful order
+BUG    B07 [Major] login: the account is locked after 2 failed attempts, not 3 (login_attempts += 2)
+BUG    B08 [Minor] GET /api/products/:id: price is a string for even ids, and an unknown id returns 200 {}
+BUG    B09 [Critical] login response leaks the plaintext password (and reset_token) of the user
+BUG    B10 [Critical] GET /api/orders/:id needs no token: any caller can read any order (IDOR)
+BUG    B11 [Critical] product create/update/delete need no authentication
+BUG    B12 [Minor] register: the same e-mail can be registered many times
+BUG    B13 [Minor] JWT has no expiry (no exp claim) and uses a hard-coded secret
+BUG    B14 [Minor] apply-coupon needs no authentication
+
+14 bug(s) confirmed out of 14 checks.
