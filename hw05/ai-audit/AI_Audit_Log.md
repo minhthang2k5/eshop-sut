@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T00:51:59+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:09:05+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -3637,16 +3637,550 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ---
 
-## 2026-12-02 00:51:59+07:00
+## 2026-12-02 00:51:58+07:00
 
-- **Công cụ AI:** Claude Code
-- **Ngày giờ (prompt):** 2026-12-02T00:51:59+07:00
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:51:58+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:52:36+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Tui mới chạy xong rồi á mà cái Active là cái số VU đúng k
+```
+
+### Output của AI
+
+```text
+Đúng, **`Active` là số VU (người dùng ảo) đang chạy** tại thời điểm in dòng đó. Mình đọc kết quả lần chạy của bạn luôn.
+
+Lần chạy đã tạo đủ file. Mình đọc lại phần phân tích bằng công cụ đọc file.
+
+Đúng rồi, **`Active` là số VU đang chạy** tại thời điểm in dòng đó. Còn `Started` là tổng số VU đã khởi động, và `Finished` là số VU đã dừng. Lần chạy Load của bạn đã xong và **mọi thứ đều tốt**; mình đã đọc kết quả và commit local `26c9b72`.
+
+## Kết quả Load (chặng hold 100 VU, từ giây 120 đến 420)
+
+| Chỉ số | Giá trị | SLO | Kết quả |
+|---|---|---|---|
+| p95 thời gian phản hồi | **4 ms** | < 2000 ms | ✅ ĐẠT |
+| Tỉ lệ lỗi | **0,00%** | < 1% | ✅ ĐẠT |
+| Throughput ổn định | **49,75 req/s** | – | Khớp ước tính trước (≈ 50) |
+| Số mẫu | 20.831 (không tính setUp) | – | Đúng ước tính ≈ 20.000 |
+
+Các con số khác đáng nhớ:
+- **~1.960 vòng mua hàng**, tạo **1.893 đơn** và ghi **1.502 lượt dùng mã** (khoảng 76% số vòng).
+- Đăng nhập sai: **97 lượt**, đúng khoảng 5%. Sau lần chạy có **8 tài khoản đang bị khóa** và 87 tài khoản có lượt sai.
+- File `.jtl` chỉ **3,9 MB**, thoải mái dưới giới hạn 20 MB.
+
+Nói trong video: kết quả "ĐẠT rất thoải mái", vì tải 100 VU còn nhẹ so với khả năng của hệ thống. Đây là baseline; Stress mới là nơi tìm giới hạn.
+
+## Một điều mình phải sửa lại cho bạn
+
+Mình đã nói "CPU của `node.exe` khó vượt khoảng 8%". **Số đo thực tế cho thấy mình nói chưa đúng:** CPU đỉnh của backend là **9,8% của cả máy (khoảng 117% của một nhân)**. Lý do là Node chạy JavaScript trên một luồng, nhưng **SQLite xử lý truy vấn ở các luồng nền riêng**, nên tổng có thể vượt một nhân.
+
+Nếu bạn đã lỡ nói "khoảng 8%, một nhân" trong video, bạn có thể bổ sung bằng một câu ở phần kết hoặc ghi vào báo cáo: "Số đo cho thấy backend dùng đỉnh khoảng 9,8%, nhỉnh hơn một nhân, do SQLite chạy ở các luồng nền." Lỗi nhỏ, nhưng đúng là chuyện mà phần "AI đọc sai" ở Task 2 cần để ý.
+
+## Tài nguyên
+
+| Process | CPU đỉnh | RAM đầu → đỉnh | Nhận xét |
+|---|---|---|---|
+| **backend (`node.exe`)** | 9,8% máy | 59,7 → **120,8 MB** | RAM **tăng khoảng 8 MB/phút**. Chưa kết luận rò rỉ vì phần tăng có thể do setUp đăng ký 10.300 tài khoản; Soak sẽ phân định |
+| **JMeter (`java.exe`)** | 19,0% máy | 745 → 864 MB | Tốn nhiều RAM hơn backend, và CPU đỉnh cao gấp đôi; cần ghi vào báo cáo vì chạy chung máy |
+
+## Còn lại với lần Load này (việc của bạn)
+
+1. **Chụp ảnh JMeter GUI + Task Manager:** mở GUI (lệnh trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md) mục 3), nạp file `hw05/results/jtl/23120354_Load_20261201.jtl` vào **Aggregate Report**, lưu ảnh vào `hw05/evidence/runs/Load_jmeter_taskmgr.png`.
+2. Chụp trang Dashboard của `hw05/results/html/23120354_Load_20261201/index.html`.
+3. Chụp Task Manager lúc tải đỉnh nếu video chưa thể hiện rõ (lưu `hw05/evidence/resource-monitor/`).
+
+Backend vẫn đang chạy (PID 9268) nên `backend/database.sqlite` đang bị sửa; **mình chưa tắt** để khỏi ảnh hưởng ảnh chụp của bạn. Khi xong thì tắt bằng lệnh `Get-NetTCPConnection…Stop-Process` rồi `git restore backend/database.sqlite`.
+
+## Một lỗi nhỏ mình thấy
+File `logs/..._state.log` bị lỗi hiển thị ký tự khung bảng (do PowerShell 5.1 ghi sai mã hóa). Số liệu vẫn đọc được, nhưng mình sẽ sửa script cho sạch trước lần chạy Stress, không ảnh hưởng gì đến kết quả.
+
+Bạn chụp ảnh xong thì qua **Stress** (≈ 13 phút). Đây mới là phần tìm giới hạn thật.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+- `Bash: Read Load run outputs and analysis`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Load_20261201.md`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\logs\23120354_Load_20261201_state.log`
+- `Bash: Commit Load run results`
+
+</details>
+
+---
+
+## 2026-12-02 00:53:25+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:53:25+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:53:38+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sau khi tải xong thì tui nên mở những kết quả nào trong video
+```
+
+### Output của AI
+
+```text
+Bạn mở theo thứ tự này, tổng khoảng **3–4 phút**. Thứ tự đi từ **dữ liệu thô** đến **tóm tắt**, để người xem thấy số liệu có nguồn gốc.
+
+| # | Mở gì | Mở bằng gì | Thời gian | Điều cần chỉ ra |
+|---|---|---|---|---|
+| 1 | **File `.jtl` thô** `hw05/results/jtl/23120354_Load_20261201.jtl` | VS Code (xem vài dòng đầu) | ~20 s | Mỗi dòng là một request: `elapsed` (ms), `label`, `responseCode`, `success`. "Đây là dữ liệu gốc, mọi con số đều tính từ đây" |
+| 2 | **Bảng phân tích** `hw05/results/analysis/23120354_Load_20261201.md` | VS Code, bấm `Ctrl+Shift+V` để xem dạng đọc | ~60 s | Bảng chặng hold, mục **Kiểm tra SLO** (p95 4 ms, lỗi 0%, ĐẠT), và mục **Tài nguyên** |
+| 3 | **Biểu đồ timeline** `…_timeline.png` | VS Code hoặc Windows Photos | ~30 s | Ba đồ thị: throughput, p95, số VU theo thời gian. Chỉ chặng tăng, giữ, giảm khớp với kế hoạch |
+| 4 | **Biểu đồ tài nguyên** `…_resources.png` | Như trên | ~30 s | CPU và RAM của `node` và `java` theo thời gian; chỉ RAM của backend tăng dần |
+| 5 | **HTML report** `hw05/results/html/23120354_Load_20261201/index.html` | Trình duyệt | ~40 s | Trang **Dashboard**: APDEX, bảng Statistics; nếu muốn, mở thêm tab **Charts** → "Response Times Over Time" |
+| 6 | **JMeter GUI → Aggregate Report** nạp file `.jtl` | JMeter GUI | ~40 s | Bảng theo từng request: số mẫu, median, p90/p95/p99, error %, throughput. "Đây là listener của kịch bản Load" |
+
+## Ý nên nói ở mỗi bước
+
+1. **`.jtl`:** "Đây là log thô JMeter ghi lại, mỗi dòng một request."
+2. **Phân tích:** "Ở chặng giữ ổn định 100 người dùng, p95 là 4 ms, so với mục tiêu 2000 ms thì đạt. Lỗi 0%. Throughput khoảng 50 request mỗi giây." Nhớ nói luôn mục tài nguyên: CPU đỉnh và RAM đầu/đỉnh của backend.
+3. **Timeline:** "Số người dùng tăng 2 phút, giữ 5 phút, giảm 2 phút, đúng thiết kế. Thời gian phản hồi gần như phẳng."
+4. **Tài nguyên:** "Bộ nhớ của backend từ khoảng 60 MB lên khoảng 120 MB. Em chưa kết luận rò rỉ vì một phần tăng có thể do đăng ký tài khoản lúc đầu, sẽ kiểm tra ở bài Soak."
+5. **Dashboard:** "Báo cáo HTML của JMeter cho cùng kết quả."
+6. **Aggregate Report:** "Mở cùng file jtl vào listener cho thấy cùng các số, các con số khớp nhau."
+
+## Lưu ý
+- **Cuối clip** nhắc: "Đây là baseline để so sánh với Stress, Spike và Soak."
+- Mỗi lần mở, **đọc đúng số trên màn hình**, đừng đọc từ trí nhớ.
+- Nếu muốn video gọn, bỏ bước 1 hoặc bước 5; bước **2, 4 và 6** là quan trọng nhất (số liệu, tài nguyên, listener theo đề).
+- Cần **Task Manager vẫn nằm cạnh** trong khung hình khi mở JMeter GUI (bước 6) để có ảnh chụp đúng yêu cầu "tool và resource monitor cùng khung".
+```
+
+---
+
+## 2026-12-02 00:55:00+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:55:00+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:55:09+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Cái html là đề tự sinh hả hay sao
+```
+
+### Output của AI
+
+````text
+Đúng, **HTML report do JMeter tự sinh**, không phải do mình hay bạn viết. Nó được tạo từ file `.jtl` ngay sau khi chạy xong.
+
+## Nó được tạo ra thế nào
+
+Trong lệnh JMeter mà script chạy có hai cờ:
+
+```
+jmeter -n -t <plan.jmx> -l <ket_qua.jtl> -e -o <thu_muc_html>
+```
+
+- `-e` nghĩa là "sau khi chạy xong, **xuất báo cáo HTML**".
+- `-o` chỉ định thư mục lưu báo cáo (ở bài này là `hw05/results/html/23120354_Load_20261201/`).
+
+JMeter đọc toàn bộ `.jtl`, tự tính các thống kê rồi sinh ra một trang web gồm: Dashboard (APDEX, bảng Statistics), các biểu đồ (Response Times Over Time, Throughput, Active Threads…) và thư mục `content/` chứa file CSS, JS và dữ liệu cho trang.
+
+## Điều đề yêu cầu
+
+Đề ghi: "Produce the raw `.jtl` logs **and the HTML report folders**". Tức là đề **muốn bạn nộp thư mục HTML do JMeter sinh ra**, không cần bạn tự làm. Vì vậy bạn không phải viết hay chỉnh gì, chỉ cần giữ nguyên thư mục đó.
+
+## Có phải "AI sinh" không
+
+Không. Đề cấm bằng chứng bị AI làm giả, nhưng HTML report này là **kết quả của công cụ JMeter xử lý dữ liệu thật** từ lần chạy của bạn. Nó khác với file `.md` phân tích mà `jtl_stats.py` (script của mình) tạo ra. Cả hai đều tính từ cùng một `.jtl`:
+
+| Báo cáo | Ai sinh | Dùng để |
+|---|---|---|
+| **HTML report** | **JMeter** (cờ `-e -o`) | Nộp theo đề, mở trong video để cho thấy kết quả "chính thống" của công cụ |
+| `analysis/*.md`, biểu đồ `.png` | Script `jtl_stats.py` | Phân tích sâu hơn (theo chặng, SLO, tài nguyên) và đối chiếu số liệu của AI ở Task 2 |
+
+## Lợi ích khi dùng cả hai
+
+Khi bạn so số liệu của hai nguồn (JMeter HTML và `jtl_stats.py`), nếu chúng **khớp nhau** thì đó là bằng chứng cho thấy số bạn nộp đáng tin. Hai nguồn có thể lệch nhẹ ở các percentile do cách tính khác nhau, mình đã chọn cách tính của JMeter dashboard cho `jtl_stats.py` để giảm lệch này.
+
+Bạn chỉ cần nhớ: trong video, khi mở HTML, nói đúng "đây là báo cáo JMeter tự động tạo từ file jtl".
+````
+
+---
+
+## 2026-12-02 00:55:35+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:55:35+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:55:46+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Mở vậy thì nhiều quá tui chỉ mở cái 6 thui được k
+```
+
+### Output của AI
+
+```text
+**Được.** Đề không yêu cầu mở từng loại kết quả trong video. Chỉ mở **mục 6 (JMeter GUI → Aggregate Report nạp file `.jtl`)** là đủ để đáp ứng yêu cầu của đề.
+
+## Vì sao mục 6 đủ
+
+- Đề yêu cầu video cho thấy **công cụ** và **resource monitor** trong cùng khung. Mục 6 là lúc bạn mở JMeter GUI, nên Task Manager vẫn nằm cạnh là đủ.
+- Đề cũng yêu cầu dùng listener (Aggregate Report cho Load) làm report view. Mục 6 chính là cái đó.
+- Các mục kia (file `.jtl`, bảng phân tích, biểu đồ, HTML) **vẫn nằm trong file nộp**. Chúng không bắt buộc phải xuất hiện trong video.
+
+## Khi chỉ mở mục 6, bạn nên nói gì (khoảng 1 phút)
+
+> "Em mở JMeter, nạp file jtl của lần chạy Load vào listener Aggregate Report. Đây là kết quả theo từng request: số mẫu, trung bình, median, p90, p95, p99, tỉ lệ lỗi và throughput. Ở dòng **TOTAL**, p95 là [...] ms, tỉ lệ lỗi là [...] phần trăm. Mục tiêu của em là p95 dưới 2000 ms và lỗi dưới 1 phần trăm, nên kết quả là [ĐẠT]. Đây là baseline để so với các kịch bản sau."
+
+Nhìn **dòng TOTAL** ở cuối bảng Aggregate Report cho p95 và error %. Lưu ý con số p95 của Aggregate Report có thể lệch nhẹ so với bảng phân tích (hơn kém 1 ms) do cách tính percentile khác nhau, nên bạn cứ đọc số trên màn hình lúc đó.
+
+## Cái bạn đánh đổi khi bỏ các mục còn lại
+
+- **Không cho người xem thấy số CPU/RAM tổng kết và biểu đồ** (mục 2, 3, 4). Nhưng bạn đã đọc CPU/RAM trực tiếp lúc chạy, nên phần đó có rồi.
+- **Không cho thấy báo cáo HTML.** Nó vẫn có trong file nộp.
+
+Nếu bạn muốn thêm một chút mà không dài, hãy mở **bảng phân tích (mục 2) khoảng 30 giây** để đọc phần "Kiểm tra SLO". Đây là chỗ nói rõ ĐẠT hay không, thuyết phục hơn chỉ đọc dòng TOTAL. Nhưng chỉ mục 6 thì vẫn ổn.
+```
+
+---
+
+## 2026-12-02 00:56:31+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:56:31+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:56:41+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà cái Aggregate Report không tự động sinh ra hả
+```
+
+### Output của AI
+
+```text
+Không, **Aggregate Report không tự hiện ra khi chạy non-GUI**. Nó có trong test plan nhưng chỉ là một "màn hình trống" chờ dữ liệu.
+
+## Vì sao không tự hiện
+
+- Aggregate Report là một **bảng trong giao diện JMeter**. Khi bạn chạy bằng dòng lệnh (`-n`), JMeter không mở giao diện, nên không có chỗ để vẽ bảng đó.
+- Dữ liệu vẫn được ghi, nhưng vào **file `.jtl`** (nhờ cờ `-l`), không phải vào bảng.
+- Plan của bạn có Aggregate Report nhưng **ô Filename để trống**, nên listener không tự lưu thêm file nào.
+
+Nói đơn giản: lúc chạy, JMeter ghi dữ liệu thô vào `.jtl`; còn Aggregate Report là cách **xem lại** dữ liệu đó, bạn phải tự nạp.
+
+## Cách làm cho nó hiện ra (cần làm một lần sau khi chạy)
+
+1. Mở JMeter GUI với plan (lệnh trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md) mục 3).
+2. Trong cây bên trái, tìm **Aggregate Report** (ở cuối cây, ngang cấp với các Thread Group).
+3. Bấm vào nó. Ở ô **Filename**, bấm **Browse…** và chọn `hw05/results/jtl/23120354_Load_20261201.jtl`.
+4. Bảng sẽ **điền đầy ngay** với số liệu của lần chạy.
+
+Bạn nhớ **không bấm nút Start** (mũi tên xanh). Việc nạp file chỉ là xem lại, không chạy test mới.
+
+## Còn "báo cáo tự sinh" nào không
+
+| Thứ | Tự sinh khi chạy non-GUI? |
+|---|---|
+| File `.jtl` | **Có** |
+| HTML report | **Có** (nhờ cờ `-e -o`) |
+| Bảng Aggregate Report, Summary Report, View Results Tree | **Không**, phải nạp `.jtl` vào |
+
+Đó là lý do bạn phải mở GUI nạp file để chụp ảnh listener, như đề yêu cầu "a screenshot of the tool" cho mỗi lần chạy.
+
+## Có thể xuất file Aggregate nếu cần
+
+Sau khi bảng hiện ra trong GUI, bạn bấm **Save Table Data** để lưu bảng ra file `.csv`. Không bắt buộc, vì số liệu đó đã có trong `analysis/*.md` và HTML report, nhưng nếu bạn muốn nộp thêm bảng đúng theo "bản nhìn của listener" thì làm cách này.
+```
+
+---
+
+## 2026-12-02 00:57:46+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:57:46+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:58:01+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ bạn hướng dẫn tui mở JMETER GUI đi
+```
+
+### Output của AI
+
+````text
+Làm theo thứ tự này, mất khoảng 2–3 phút.
+
+## Bước 1: mở JMeter GUI
+
+Mở PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut` và dán lệnh:
+
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Load_20261201.jmx
+```
+
+- Dòng đầu đặt **Java 8** lên đầu để JMeter dùng nó.
+- Cờ `-t` nạp sẵn test plan của Load. Chỉ **nạp ra xem**, không chạy.
+- Cửa sổ JMeter mất khoảng **10–30 giây** mới hiện vì plan khá lớn (24 nhóm luồng). Bạn cứ chờ.
+
+## Bước 2: tìm Aggregate Report
+
+Cây bên trái có dạng:
+
+```
+23120354_Load_20261201        (Test Plan)
+├── HTTP Request Defaults
+├── HTTP Header Manager
+├── setUp 1: users.csv ...
+├── setUp 2: lockout_users.csv ...
+├── WF3 cart + coupon batch 01 ... batch 24
+└── Aggregate Report          ← ở cuối danh sách
+```
+
+Cuộn xuống cuối cây, bấm vào **Aggregate Report**. Lúc này bảng bên phải còn **trống**, đó là bình thường.
+
+## Bước 3: nạp file kết quả
+
+1. Ở phần trên của bảng bên phải, ô **Write results to file / Read from file** có ô **Filename**.
+2. Bấm **Browse…**
+3. Chọn `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\jtl\23120354_Load_20261201.jtl`
+4. Bấm **Open**. Bảng sẽ hiện các dòng: từng request cùng một dòng **TOTAL** ở cuối.
+
+Các cột bạn sẽ thấy: `# Samples`, `Average`, `Median`, `90% Line`, `95% Line`, `99% Line`, `Min`, `Max`, `Error %`, `Throughput`, `Received KB/sec`, `Sent KB/sec`.
+
+## Bước 4: chụp ảnh và quay
+
+- Sắp xếp cửa sổ JMeter **cạnh Task Manager**, cuộn để thấy cả bảng lẫn dòng **TOTAL**.
+- Chụp ảnh: bảng Aggregate Report cùng Task Manager (tab Details, đã bật cột CPU và Memory) → lưu vào `hw05/evidence/runs/Load_jmeter_taskmgr.png`.
+- Nếu đang quay, đọc dòng TOTAL: p95 và error %.
+
+## Bước 5: đóng JMeter đúng cách
+
+Dùng **File → Exit** (hoặc nút X). Nếu JMeter hỏi *"Save changes?"*, chọn **No / Không lưu**. Bạn không muốn sửa test plan; nếu lưu, file `.jmx` có thể bị thay đổi và khác bản đã sinh từ spec.
+
+## Sự cố thường gặp
+
+| Hiện tượng | Xử lý |
+|---|---|
+| Cửa sổ không hiện sau 1 phút | Đợi thêm; hoặc xem PowerShell có báo lỗi gì không rồi dán cho mình |
+| Báo lỗi về Java | Kiểm tra lại dòng `$env:PATH = ...` đã dán đủ chưa |
+| Bảng vẫn trống sau khi chọn file | Chắc chắn đang đứng ở **Aggregate Report** (không phải một nút khác) và đã chọn đúng file `.jtl` |
+| Chữ nhỏ khó đọc khi quay | Menu **Options → Zoom In** (hoặc Ctrl + dấu `+`) để phóng to giao diện |
+
+Cho các kịch bản sau, bạn làm tương tự nhưng thay tên plan và listener:
+- Stress: `23120354_Stress_20261201.jmx` → **Summary Report**
+- Spike: `23120354_Spike_20261201.jmx` → **View Results Tree**
+````
+
+---
+
+## 2026-12-02 01:01:17+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:01:17+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:01:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái SAMPLES là gì á mà tại sao mỗi dòng lại khác nhau
+[image attached]
+```
+
+### Output của AI
+
+```text
+**`# Samples` là số lần request đó đã được gửi và ghi nhận** trong cả lần chạy. Ví dụ `01 Login` có 1.963 mẫu tức là JMeter đã gọi đăng nhập 1.963 lần. Mỗi lần gọi là một "mẫu" (sample), và đó cũng là một dòng trong file `.jtl`.
+
+## Vì sao mỗi dòng có số khác nhau
+
+Nếu mọi bước chạy ở mọi vòng thì số sẽ bằng nhau. Nhưng có hai lý do làm chúng lệch:
+
+| Lý do | Dòng bị ảnh hưởng | Con số trong ảnh của bạn |
+|---|---|---|
+| **Bước chỉ chạy ở một phần số vòng** | `02 Login wrong password` | **97**, bằng khoảng 5% của 1.963 vòng (≈ 98) đúng thiết kế |
+| | `11 Coupon usage` | **1.502**, chỉ chạy khi áp mã thành công, khoảng 79% số lần áp mã. Gần với tỉ lệ 80% mã hợp lệ trong `coupons.csv` |
+| **Các VU bị dừng giữa chừng lúc ramp-down** | Các bước từ 01 đến 12 | Số giảm dần từ **1.963** (bước 1) xuống **1.873** (bước 12). Chênh khoảng 90, xấp xỉ số VU (100) bị cắt khi đang ở giữa vòng |
+
+Lý do thứ hai dễ hiểu hơn nếu nghĩ thế này: ở chặng cuối, JMeter dừng từng nhóm VU vào những thời điểm đã định, nên VU nào đang đi giữa chừng một vòng thì không kịp làm hết các bước còn lại. Bước càng ở cuối luồng thì càng ít mẫu.
+
+## Hai điều cần để ý trong ảnh
+
+**1. Hai dòng `SETUP regist…` (10.000 và 300 mẫu)** là việc đăng ký tài khoản lúc chuẩn bị, **không phải tải thật**. Aggregate Report trong GUI đọc cả file `.jtl` nên hiện luôn chúng.
+
+**2. Dòng `TOTAL` trong ảnh gồm cả setUp:**
+
+| | Aggregate Report (GUI) | Bảng phân tích / HTML report |
+|---|---|---|
+| Số mẫu | 31.131 | 20.831 |
+| p95 | 17 ms | 4 ms |
+
+Chênh lệch là do 10.300 mẫu setUp chen vào (31.131 = 20.831 + 10.300). **Khi nói trong video, đừng đọc dòng TOTAL của GUI** như kết quả của bài Load. Hãy đọc **các dòng từng request** (từ `01 Login` đến `12 My orders`), hoặc nói rõ: "dòng TOTAL ở đây tính cả setUp nên cao hơn; số liệu chính thức em dùng là của bảng phân tích đã loại setUp".
+
+Số mẫu của các dòng từ `01 Login` đến `12 My orders` **khớp chính xác** với bảng phân tích của mình (1.963, 1.957, 1.947…), nên bạn có thể yên tâm dùng nó làm bằng chứng đối chiếu.
+```
+
+---
+
+## 2026-12-02 01:01:18+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:01:18+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái SAMPLES là gì á mà tại sao mỗi dòng lại khác nhau
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 01:03:10+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:03:10+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:03:27+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao cái total của UI và cái html khác nhau vậy
+```
+
+### Output của AI
+
+````text
+Để trả lời chính xác, mình kiểm tra số trong HTML report của bạn.
+
+Hai con số khác nhau vì **HTML report đã loại bỏ các mẫu setUp, còn Aggregate Report trong GUI thì không**. Cả hai đọc cùng một file `.jtl`, chỉ khác ở chỗ có lọc hay không.
+
+## Số liệu thật
+
+| | **Aggregate Report (GUI)** | **HTML report** | **Bảng phân tích (`jtl_stats.py`)** |
+|---|---|---|---|
+| Số mẫu TOTAL | 31.131 | **20.831** | **20.831** |
+| p95 | 17 ms | **4 ms** | **4 ms** |
+| Có tính setUp không | **Có** | Không | Không |
+
+Mình vừa mở `statistics.json` của HTML report để chắc: `Total samples 20831`, p95 `4.0`, p99 `6.0`, và **không có nhãn nào chứa chữ SETUP**. Con số này **khớp chính xác** với bảng phân tích.
+
+## Vì sao có sự khác biệt
+
+- Mỗi lần chạy, `run_scenario.ps1` tạo một file cấu hình nhỏ chứa dòng:
+
+  ```
+  jmeter.reportgenerator.sample_filter=^(?!SETUP).*
+  ```
+
+  Nghĩa là: khi sinh HTML report, **bỏ qua mọi mẫu có nhãn bắt đầu bằng "SETUP"**. Còn `jtl_stats.py` cũng loại chúng.
+- **Aggregate Report trong GUI không có chức năng lọc như vậy**, nó đọc toàn bộ file nên cộng luôn 10.300 mẫu đăng ký tài khoản vào.
+
+Phép tính kiểm tra: 20.831 + 10.000 + 300 = **31.131**, đúng bằng số TOTAL trong GUI.
+
+## Vì sao phải loại setUp
+
+SetUp chỉ là **bước chuẩn bị dữ liệu**, không phải tải đo. Nếu để lẫn vào, nó làm sai lệch kết quả:
+- p95 tăng từ 4 ms lên 17 ms (vì lúc setUp có 10 luồng đăng ký dồn dập nên chậm hơn).
+- Throughput bị kéo theo, vì setUp chạy ở tốc độ 655 mẫu/giây.
+
+Con số **đúng cho bài Load là 20.831 mẫu, p95 4 ms**.
+
+## Khi nói trong video và báo cáo
+
+- Kết quả chính thức: dùng số của **HTML report** hoặc **bảng phân tích** (đã loại setUp).
+- Khi mở **Aggregate Report** trong GUI, bạn nói rõ: "Dòng TOTAL ở đây tính cả setUp nên khác. Em đọc các dòng từng request, và các dòng đó khớp với báo cáo HTML."
+- Cả ba nguồn **đều khớp nhau ở từng dòng request** (ví dụ `01 Login` đều là 1.963 mẫu); chỉ dòng TOTAL là khác vì cách tính.
+
+Bạn cũng có thể ghi một câu trong báo cáo: "Số liệu chính thức loại trừ nhóm setUp; file `.jtl` thô vẫn chứa đầy đủ, nên TA có thể tự tính lại."
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `Bash: Read HTML report totals and filter property`
+
+</details>
+
+---
+
+## 2026-12-02 01:06:15+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:06:15+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:06:33+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ video ổn rồi giờ tui cần chụp những gì để bạn lưu lại
+```
+
+### Output của AI
+
+```text
+Bạn cần **4 ảnh cho lần Load** và **2 ảnh dxdiag** (làm một lần cho cả bài). Cách nhanh nhất: bấm **Win + Shift + S** để chụp, rồi **dán ảnh vào chat này**, mình sẽ lưu vào đúng thư mục với đúng tên. Hoặc bạn tự lưu theo bảng dưới.
+
+## Ảnh của lần Load
+
+| # | Tên file | Lưu vào | Trong khung phải có |
+|---|---|---|---|
+| 1 | `Load_jmeter_taskmgr.png` | `hw05/evidence/runs/` | **JMeter GUI** (Aggregate Report đã nạp `.jtl`, thấy các dòng request) **và Task Manager** (tab Details, có `node.exe` và `java.exe`) **cùng một khung**. Đây là ảnh quan trọng nhất theo đề |
+| 2 | `Load_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | Task Manager **lúc đang chạy ở chặng hold**, thấy CPU và Memory của `node.exe` và `java.exe`. Nếu lúc đó bạn chưa chụp, cắt một khung hình từ video đúng đoạn hold |
+| 3 | `Load_terminal.png` | `hw05/evidence/runs/` | PowerShell lúc chạy hoặc sau khi xong, thấy các dòng `summary +`, `Active`, `Err 0`, và dòng `Done. jtl: ...` |
+| 4 | `Load_html_dashboard.png` | `hw05/evidence/runs/` | Trang **Dashboard** của `hw05/results/html/23120354_Load_20261201/index.html` (APDEX và bảng Statistics) |
+
+## Ảnh làm một lần (chưa có)
+
+| Tên file | Lưu vào | Cách chụp |
+|---|---|---|
+| `dxdiag_system.png` | `hw05/evidence/hardware/` | **Win + R** → `dxdiag` → tab **System**, phải thấy dòng **Computer name: LAPTOP-M79V9ABJ** |
+| `dxdiag_display.png` | `hw05/evidence/hardware/` | Cùng cửa sổ dxdiag, tab **Display** (card đồ họa) |
+
+Đề yêu cầu hardware report có hostname khớp các bài trước, nên ảnh System phải thấy rõ tên máy.
+
+## Về ảnh bạn đã gửi trong chat
+
+- Ảnh terminal lúc đang chạy (có `Active: 70`, `Err 0`) dùng được làm **ảnh số 3** (mình lưu hộ nếu bạn bảo).
+- Ảnh Aggregate Report đã gửi **chưa đủ** làm ảnh số 1 vì **không có Task Manager trong khung**. Bạn chụp lại, kéo Task Manager vào cạnh JMeter rồi chụp.
+
+## Lưu ý khi chụp
+
+- Chụp **cả màn hình** hoặc cửa sổ đủ lớn để chữ đọc được; đừng cắt quá nhỏ.
+- Ảnh số 1 và số 2 đều cần thấy **`node.exe` và `java.exe`** cùng cột CPU và Memory đã bật.
+- Đừng để lộ thông tin cá nhân không liên quan (email, tab trình duyệt riêng tư) trong khung.
+
+Bạn dán ảnh vào chat từng ảnh một (hoặc nhiều ảnh cùng lúc), kèm lời nhắn ảnh nào là số mấy, mình sẽ lưu và commit.
+```
+
+---
+
+## 2026-12-02 01:09:05+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:09:05+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn lưu lại giúp tui còn thiếu ảnh đoạn hold đúng không
 ```
 
 ### Output của AI
