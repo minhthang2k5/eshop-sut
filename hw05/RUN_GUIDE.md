@@ -19,7 +19,7 @@ Tất cả lệnh chạy trong PowerShell, tại thư mục `D:\HCMUS\Nam_4\Test
 | 1 | **Load** | ≈ 9 phút + 30 s setUp | Baseline: kiểm tra SLO ở 100 VU | – |
 | 2 | **Stress** | ≈ 8,5 phút + 50 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
 | 3 | **Spike** | ≈ 4,5 phút + 20 s setUp | Chịu cú tăng đột ngột, đo hồi phục | Nếu Stress cho thấy knee thấp hơn 300 VU, báo mình để chỉnh biên độ |
-| 4 | **Soak** | ≈ 14 phút + 30 s | Ngưỡng bền vững, rò rỉ bộ nhớ | **Bắt buộc** chỉnh số VU = 70% knee từ Stress (mình làm cùng bạn) |
+| 4 | **Soak** | ≈ 14 phút + 40 s setUp | Ngưỡng bền vững, rò rỉ bộ nhớ | **Bắt buộc** chỉnh số VU = 70% knee từ Stress (mình làm cùng bạn) |
 
 Mỗi lần chạy **tự khởi động lại backend** (DB sạch) và tạo lại 10.300 tài khoản trong setUp (≈ 30 s đầu, chưa tính vào số liệu).
 
@@ -42,9 +42,10 @@ $env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Spike_20261201.jmx -Profile hw05/design/profiles/spike.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
 ```
 
-Soak (sau khi đã chỉnh VU):
+Soak (1.000 VU giữ 12 phút; đặt bộ nhớ JMeter 4 GB trước, trong cùng cửa sổ PowerShell; dùng spec và dữ liệu riêng của Soak):
 ```powershell
-powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Soak_20261201.jmx -Profile hw05/design/profiles/soak.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Soak_20261201.jmx -Profile hw05/design/profiles/soak.json -Spec hw05/design/wf3.soak.spec.json -ResultsDir hw05/results
 ```
 
 Kết quả tự ghi vào `hw05/results/`: `jtl/` (log thô), `html/` (dashboard), `monitor/` (CPU/RAM mỗi giây), `analysis/` (bảng số liệu + biểu đồ), `logs/` (log JMeter, trạng thái SUT trước/sau). Nếu chạy lại cùng tên thì thêm `-Force`.

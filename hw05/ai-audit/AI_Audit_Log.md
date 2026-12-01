@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:37:53+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:38:54+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7133,6 +7133,63 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 03:37:53+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:37:53+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:38:07+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+ảnh đó đây
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình đã lưu ảnh thành `hw05/evidence/runs/Spike_jmeter_tree.png` và commit local `3b08ede`, chưa push. **Bằng chứng Spike đã đủ 6/6.**
+
+Ảnh đạt yêu cầu: thấy tên plan Spike, listener View Results Tree, ô Filename trỏ đúng file `.jtl` của Spike, dấu tích ở **Errors**, và cây trống vì không có request lỗi nào.
+
+## Bằng chứng đã có cho cả 3 kịch bản
+
+| Loại | Load | Stress | Spike |
+|---|:-:|:-:|:-:|
+| Ảnh Task Manager lúc tải cao (`resource-monitor/`) | ✅ | ✅ | ✅ |
+| Ảnh terminal + Task Manager | ✅ | ✅ | ✅ |
+| Ảnh JMeter GUI (listener) | ✅ Aggregate | ✅ Summary | ✅ Tree |
+| Ảnh HTML dashboard và statistics | ✅ | ✅ | ✅ |
+| Ảnh reset lockout | – | ✅ | ✅ |
+| `.jtl` thô, HTML report, CPU/RAM, phân tích | ✅ | ✅ | ✅ |
+
+Hardware (`dxdiag_system.png`) cũng đã có. Ba kịch bản dùng ba loại listener khác nhau đúng như đề (Aggregate Report, Summary Report, View Results Tree).
+
+## Còn lại của Task 1
+1. **Soak** (kiểm tra độ bền 10–15 phút, tìm ngưỡng chịu tải bền vững bằng số cụ thể): chưa chạy.
+2. **Video:** upload lên YouTube (Unlisted) và ghi link vào `hw05/Link_video_demo.txt`. Tổng thời lượng các clip phải ≥ 6 phút, thấy cả tool lẫn Task Manager cùng khung, có giọng của bạn.
+3. **GitHub Issues** cho các bug (mình soạn nội dung, bạn duyệt rồi đăng).
+
+## Bước tiếp theo: Soak
+Mình sẽ chuẩn bị theo kế hoạch đã nói:
+- **1.000 VU**, giữ **12 phút** (khoảng 70% knee thận trọng).
+- Nâng bộ dữ liệu Stress lên khoảng **40.000 tài khoản** (cần khoảng 34.000).
+- Plan Soak dùng listener thứ tư (Response Time Graph), kèm tài liệu giới thiệu, lệnh chạy và kịch bản thuyết minh.
+- Soak cho phép đo **độ trôi của p95 và RAM theo thời gian**: đây là chỗ trả lời câu hỏi "bộ nhớ có rò rỉ không".
+
+Bạn muốn mình chuẩn bị Soak luôn không?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `PowerShell: Save tree screenshot, commit, list all evidence`
+
+</details>
+
+---
+
+## 2026-12-02 03:37:53+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T03:37:53+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -7141,6 +7198,24 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ```text
 ảnh đó đây
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 03:38:54+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:38:54+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Chuẩn bị Soak đi
 ```
 
 ### Output của AI

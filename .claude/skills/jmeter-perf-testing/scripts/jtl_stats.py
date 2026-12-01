@@ -365,6 +365,18 @@ def analyse(a) -> tuple[str, dict, int]:
         md += [f"| {m} | {fmt(v)} |" for m, v in zip(mins, p95m)]
         md += ["", f"- Độ dốc p95: **{fmt(sl, 2)} ms/phút** (gần 0 = ổn định, dương rõ rệt = suy giảm dần).", ""]
         summary["drift_p95_ms_per_min"] = sl
+        if hold:
+            hs = [r for r in rows if hold["t0"] <= r["t"] < hold["t1"]]
+            h = summarize(hs, hold["t1"] - hold["t0"])
+            per_sec = defaultdict(int)
+            for r in hs:
+                per_sec[int(r["t"])] += 1
+            rps = sorted(per_sec.values())
+            md += ["### Chặng giữ (soak) — ngưỡng bền vững đo được", "",
+                   f"- Chặng giữ: **{hold['name']}**, {hold['t1'] - hold['t0']} s, {h['samples']:,} mẫu, lỗi **{100 * h['error_rate']:.2f}%**.",
+                   f"- **Throughput ổn định:** trung bình **{h['throughput']:,.1f} req/s**; theo từng giây p5–p95 = {pct(rps, 5):,.0f}–{pct(rps, 95):,.0f} req/s, tối đa {max(rps):,} req/s.",
+                   f"- **Thời gian phản hồi:** p50 {h['p50']:,.0f} · p95 {h['p95']:,.0f} · p99 {h['p99']:,.0f} · max {h['max']:,.0f} ms.", ""]
+            summary["soak_hold"] = {"rps_avg": h["throughput"], "rps_max_1s": max(rps), "p95": h["p95"], "p99": h["p99"], "error_rate": h["error_rate"]}
 
     # resources
     if a.monitor:
@@ -387,6 +399,27 @@ def analyse(a) -> tuple[str, dict, int]:
             md.append(f"| {role} | {len(ms):,} | {fmt(res['cpu_avg'], 1)} | {fmt(res['cpu_max'], 1)} | {fmt(res['cpu_core_max'], 1)} | "
                       f"{fmt(res['mem_start'], 1)} | {fmt(res['mem_peak'], 1)} | {fmt(res['mem_end'], 1)} | {fmt(res['mem_slope_mb_min'], 2)} |")
         md.append("")
+        if profile.get("type") == "soak":
+            hold = next((p for p in phases if p["kind"] == "hold"), None)
+            if hold:
+                lo, hi = t0 + 1000 * hold["t0"], t0 + 1000 * hold["t1"]
+                md += ["### Tài nguyên trong chặng giữ (soak)", "",
+                       "RAM đầu/cuối là trung bình 60 giây đầu và 60 giây cuối của chặng giữ; độ dốc là hồi quy tuyến tính chỉ trong chặng giữ (không tính setUp và tăng tải).", "",
+                       "| Process | RAM đầu chặng giữ (MB) | RAM cuối chặng giữ (MB) | Chênh (MB) | Độ dốc (MB/phút) | RAM đỉnh trong chặng (MB) | CPU trung bình (% máy) |",
+                       "|---|---:|---:|---:|---:|---:|---:|"]
+                summary["soak_resources"] = {}
+                for role, ms in roles.items():
+                    w = [m for m in ms if lo <= m["epoch_ms"] < hi]
+                    if len(w) < 20:
+                        continue
+                    first = statistics.fmean(m["ws_mb"] for m in w if m["epoch_ms"] < lo + 60000)
+                    last = statistics.fmean(m["ws_mb"] for m in w if m["epoch_ms"] >= hi - 60000)
+                    sl2 = slope([(m["epoch_ms"] - lo) / 60000 for m in w], [m["ws_mb"] for m in w])
+                    summary["soak_resources"][role] = {"mem_first_min": first, "mem_last_min": last, "slope_mb_min": sl2,
+                                                       "mem_peak": max(m["ws_mb"] for m in w), "cpu_avg": statistics.fmean(m["cpu_pct"] for m in w)}
+                    md.append(f"| {role} | {fmt(first, 1)} | {fmt(last, 1)} | {fmt(last - first, 1)} | {fmt(sl2, 2)} | "
+                              f"{fmt(max(m['ws_mb'] for m in w), 1)} | {fmt(statistics.fmean(m['cpu_pct'] for m in w), 1)} |")
+                md.append("")
         summary["_monitor_rows"] = len(mon)
 
     # charts

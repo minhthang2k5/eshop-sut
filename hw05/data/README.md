@@ -40,3 +40,14 @@ Stress đỉnh 2.200 VU chạy khoảng 30.000 vòng nên dùng các file lớn 
 | `lockout_users_stress.csv` | 1000 | Tài khoản đăng nhập sai của Stress (`slockNNNN@eshop.test`) |
 
 Spec tương ứng: `design/wf3.stress.spec.json` (giống `wf3.spec.json`, chỉ đổi tên hai file CSV). setUp đăng ký 33.000 tài khoản mất khoảng 50 giây.
+
+## Dữ liệu riêng cho Soak (2026-12-02)
+
+Soak giữ 1.000 VU trong 12 phút (khoảng 35.000 vòng) nên dùng bộ riêng, sinh bằng `python hw05/scripts/gen_data.py --soak`. Các file khác không đổi.
+
+| File | Dòng | Dùng cho |
+|---|---:|---|
+| `users_soak.csv` | 40000 | Tài khoản người mua của Soak (`soakNNNNN@eshop.test`) |
+| `lockout_users_soak.csv` | 1000 | Tài khoản đăng nhập sai của Soak (`klockNNNN@eshop.test`) |
+
+Spec tương ứng: `design/wf3.soak.spec.json`. setUp đăng ký 41.000 tài khoản mất khoảng 40 giây.

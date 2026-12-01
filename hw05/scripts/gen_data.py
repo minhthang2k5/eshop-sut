@@ -2,6 +2,7 @@
 
 Usage:  python hw05/scripts/gen_data.py [--users 10000] [--lockout 300]   -> data used by Load/Spike/Soak
         python hw05/scripts/gen_data.py --stress [--users 32000] [--lockout 1000]   -> separate larger pools for Stress
+        python hw05/scripts/gen_data.py --soak [--users 40000] [--lockout 1000]   -> separate larger pools for Soak
 Output: hw05/data/*.csv  (UTF-8, header row, comma separated)
 
 All accounts are fake test accounts on the local SUT (domain eshop.test).
@@ -34,6 +35,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--users", type=int, default=10000)
     ap.add_argument("--lockout", type=int, default=None)
+    ap.add_argument("--soak", action="store_true",
+                    help="write only users_soak.csv / lockout_users_soak.csv (40,000 shoppers: 1,000 VU for 12 minutes)")
     ap.add_argument("--stress", action="store_true",
                     help="write only users_stress.csv / lockout_users_stress.csv (larger pools, different emails)")
     args = ap.parse_args()
@@ -50,6 +53,16 @@ def main() -> None:
               [[f"Stress User {i:05d}", f"stress{i:05d}@eshop.test", PASSWORD] for i in range(1, n_users + 1)])
         write("lockout_users_stress.csv", ["name", "email", "password", "wrong_password"],
               [[f"Stress Lockout {i:04d}", f"slock{i:04d}@eshop.test", PASSWORD, WRONG_PASSWORD]
+               for i in range(1, n_lock + 1)])
+        return
+    if args.soak:
+        # Soak holds 1,000 VU for 12 minutes: ~35,000 iterations, one fresh shopper each (coupon limit 1-2 per user).
+        n_users = args.users if args.users != 10000 else 40000
+        n_lock = args.lockout or 1000
+        write("users_soak.csv", ["name", "email", "password"],
+              [[f"Soak User {i:05d}", f"soak{i:05d}@eshop.test", PASSWORD] for i in range(1, n_users + 1)])
+        write("lockout_users_soak.csv", ["name", "email", "password", "wrong_password"],
+              [[f"Soak Lockout {i:04d}", f"klock{i:04d}@eshop.test", PASSWORD, WRONG_PASSWORD]
                for i in range(1, n_lock + 1)])
         return
     args.lockout = args.lockout or 300

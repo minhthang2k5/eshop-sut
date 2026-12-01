@@ -1,19 +1,20 @@
 {
   "type": "soak",
   "listener": "response_time_graph",
+  "max_groups": 24,
   "stages": [
     {
       "duration": "1m",
-      "target": 70
+      "target": 1000
     },
     {
       "duration": "12m",
-      "target": 70
+      "target": 1000
     },
     {
       "duration": "1m",
       "target": 0
     }
   ],
-  "rationale": "AI draft v1: 70 VU (about 70% of the expected peak) for 12 minutes to observe memory and latency drift. REVIEW: 70 VU is a placeholder. Recompute as ~70% of the knee found by Stress before the soak run."
+  "rationale": "Slides 7/13: MODERATE load held long to expose drift and leaks (memory, latency creep). Updated 2026-12-02 from Stress: the draft used 70 VU (a placeholder, ~35 req/s, far too light to reveal anything). Now 1,000 VU = about 70% of the conservative knee (~1,450 VU, trial run with 2-minute steps), ~500 req/s, i.e. roughly half of the measured ceiling (~940-1,000 req/s). Hold 12 minutes (assignment: 10-15). Assert: metrics flat over time, no creep. Uses the Soak data pools (40,000 shoppers, wf3.soak.spec.json). JMeter needs -Xmx4g. Reported thresholds: max stable RPS during the hold, p95/p99 range, backend memory at the start and end of the hold."
 }
