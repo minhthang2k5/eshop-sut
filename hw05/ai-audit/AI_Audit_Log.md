@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:16:34+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:21:37+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7528,16 +7528,96 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ---
 
-## 2026-12-02 04:16:34+07:00
+## 2026-12-02 04:16:33+07:00
 
-- **Công cụ AI:** Claude Code
-- **Ngày giờ (prompt):** 2026-12-02T04:16:34+07:00
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T04:16:33+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:20:41+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Làm Bug report trước đi
+```
+
+### Output của AI
+
+````text
+`gh` không kết nối được GitHub (tài khoản chưa đăng nhập và mạng chặn), nên mình đối chiếu với danh sách bug của các bài trước ngay trong repo.
+
+Cả 14 bug đều tái hiện được. Mình lấy số dòng code chính xác để ghi nguyên nhân gốc vào báo cáo.
+
+Mình đã viết xong bản nháp bug report. Commit local `5808182`, chưa push. **Chưa đăng Issue nào lên GitHub**, vì đăng là hành động công khai và cần bạn duyệt trước.
+
+## Kết quả: 16 mục
+| Nhóm | Số lượng | Các mục |
+|---|---:|---|
+| Chức năng và bảo mật | **14** | B01–B14 |
+| Hiệu năng | **2** | P1, P2 |
+
+Mỗi bug **tái hiện được bằng một lệnh**. Mình viết script [bug_repro.js](hw05/scripts/bug_repro.js) và chạy trên backend mới: **14/14 bug tái hiện được**. Kết quả lưu ở [bug_repro_output.txt](hw05/bug-evidence/bug_repro_output.txt). Chi tiết từng bug (các bước, kỳ vọng, thực tế, dòng code gây lỗi, gợi ý sửa) nằm trong [Bug_Report.md](hw05/Bug_Report.md); mỗi mục dùng được làm nội dung Issue luôn.
+
+## Các bug đáng chú ý nhất
+| Mức | Bug |
+|---|---|
+| **Critical** | **B01:** mã giảm giá theo phần trăm tính sai, `SAVE10` làm số tiền phải trả **gấp 10 lần** (`discount_amount = -9.000.000` cho đơn 1.000.000đ) |
+| **Critical** | **B09:** đăng nhập trả về **mật khẩu thô** và `reset_token` của người dùng |
+| **Critical** | **B10:** `GET /api/orders/:id` không cần đăng nhập, đọc được đơn hàng của bất kỳ ai |
+| **Critical** | **B11:** tạo, sửa, xóa sản phẩm không cần đăng nhập |
+| Major | B02 (đơn đúng bằng mức tối thiểu bị từ chối), B03 (vượt giới hạn lượt dùng mã), B04 (`coupon-usage` nhận mã không tồn tại), B05 (checkout nhận tổng tiền âm), B07 (khóa tài khoản sau 2 lần sai thay vì 3) |
+| Minor | B06, B08, B12, B13, B14 |
+
+## Hai vấn đề hiệu năng (khuyến khích ghi)
+- **P1:** khi giữ tải ổn định 12 phút, throughput phẳng nhưng **p95 tăng gấp 4 lần** (5 → 20 ms). Mọi endpoint chậm đi cùng tỉ lệ, kể cả endpoint không chạm database, nên nghi ngờ nguyên nhân chung (đây là giả thuyết, chưa kiểm chứng).
+- **P2:** backend đơn luồng bão hòa ở khoảng 760–1.000 req/giây; hỏng theo kiểu chậm dần, không có lỗi.
+
+## Đã kiểm tra trùng với Issue cũ
+Không đăng lại các bug đã có từ HW02–HW04: #13 (API admin không kiểm tra role), #22 và #47 (tìm kiếm ghép chuỗi SQL), #7 và #48 (giỏ hàng không gộp sản phẩm trùng), #21 (địa chỉ giao hàng render thành HTML). B11 khác #13 vì nói về `/api/products`, không phải `/api/admin/*`.
+
+**Lưu ý:** mình **không tra cứu được danh sách Issue trực tiếp trên GitHub** (kết nối bị chặn và tài khoản `gh` chưa đăng nhập). Trước khi đăng, bạn tìm nhanh trên trang Issues các từ khóa `coupon`, `checkout`, `lockout`, `orders`, `password` để chắc không trùng.
+
+## Việc của bạn
+1. **Duyệt** danh sách trong Bug_Report.md (bỏ bug nào bạn thấy không cần).
+2. **Chụp ảnh từng bug:** bật backend (`cd backend && node server.js`), chạy riêng từng bug, ví dụ:
+   ```powershell
+   node hw05/scripts/bug_repro.js http://localhost:3000 B01
+   ```
+   Chụp terminal (có dòng `>>> BUG CONFIRMED`), lưu vào `hw05/bug-evidence/`. Nhớ khởi động lại backend giữa các lần để database sạch.
+3. **Tự đăng Issue** lên https://github.com/minhthang2k5/eshop-sut/issues (copy từ Bug_Report.md, đính ảnh), rồi chụp trang Issue vào `hw05/bug-evidence/github-issues/`. Bạn gửi mình link hoặc ảnh, mình điền vào cột "Issue" của báo cáo.
+
+Nếu bạn muốn rút gọn số lượng Issue (ví dụ gộp B12, B13, B14 thành một "Lỗi xác thực nhỏ"), nói mình và mình sửa lại.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (12)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: List existing GitHub issues to avoid duplicates`
+- `Bash: Read earlier bug report for already-known issues`
+- `Bash: Search earlier bug docs for coupon/lockout/checkout items`
+- `Bash: Read HW03 issue titles to avoid duplicates`
+- `Bash: Check lockout spec and auth middleware on product/order routes`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scripts\bug_repro.js`
+- `PowerShell: Run the bug reproduction script against a fresh backend`
+- `Bash: Get exact line numbers of the buggy code`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\Bug_Report.md`
+- `Bash: Update plan and commit the bug report`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 04:21:37+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:21:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui duyệt và bạn đăng lên giúp tui luôn
 ```
 
 ### Output của AI
