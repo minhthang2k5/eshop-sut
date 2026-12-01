@@ -45,60 +45,62 @@ Phần chung bắt buộc (thiếu là 0 điểm): Main Report (MD + PDF), AI Cr
 - [x] `scripts/flow_check.js`: chạy thử cả luồng với dữ liệu CSV, kết quả ở `evidence/flow_check_2026-12-01.txt`.
 - Commit: `docs(hw05): scope and test data design`
 
-### GĐ 2 — AI thiết kế test plan từng bước 🤖
-Dẫn AI theo đúng trình tự đã học, **mỗi bước một prompt**, lưu nguyên bản nháp vào `ai-draft/`:
-1. Mô tả SUT + workflow → AI đề xuất cấu trúc plan (setUp, Thread Group, controller, extractor, assertion).
-2. AI đề xuất tham số từng kịch bản và lý do:
-   - Load: tải bình thường, giữ ổn định (dự kiến ~50 VU, ramp-up 60 s, think-time 1–3 s).
-   - Stress: tăng bậc thang cho đến khi gãy (dự kiến 50 → 100 → 200 → 300 → 400 VU, mỗi bậc 2 phút).
-   - Spike: nền thấp → tăng vọt trong vài giây → về nền (dự kiến 20 → 300 VU trong 5 s, giữ 1 phút, về 20).
-3. AI sinh `.jmx` cho từng kịch bản.
-- Con số trên chỉ là dự kiến; số cuối cùng lấy theo kết quả review và smoke run.
-- Commit riêng cho bản nháp của mỗi kịch bản.
+> **Đổi kế hoạch (2026-12-01):** xây Agent Skill `jmeter-perf-testing` trước, rồi dùng chính skill đó để làm WF3. Skill có điểm dừng để bạn duyệt ở từng bước, nên vẫn đúng yêu cầu "dẫn AI từng bước" và "human review". Sau mỗi lần dùng, lỗi mới phát hiện được thêm vào checklist của skill.
 
-### GĐ 3 — Human review và sửa 🤖 viết nháp · 🙋 duyệt
-- [ ] `review/AI_TestPlan_Review.md`: bảng "AI làm gì → sai ở đâu → vì sao AI sai (prompt / giới hạn model / đặc tính endpoint) → đã sửa thế nào".
-- Những điểm cần soi kỹ: lockout tăng 2 mỗi lần sai, giới hạn lượt dùng coupon, `price` trả dạng chuỗi, token phải trích ra rồi truyền tiếp, assertion chỉ kiểm tra mã 200, think-time và ramp-up thiếu thực tế, dùng chung một tài khoản, listener nặng khi chạy non-GUI.
-- [ ] Chốt 3 file `.jmx` đặt tên đúng quy tắc trong `test-plans/`.
-- Commit: mỗi plan đã sửa một commit + `docs(hw05): AI test plan review`.
+### GĐ 2 — Xây Agent Skill `jmeter-perf-testing` 🤖 viết · 🙋 duyệt
+Vị trí dùng thật: `.claude/skills/jmeter-perf-testing/` (Claude Code tự nhận). Cuối bài chép sang `hw05/skills/` để nộp.
+- [ ] `SKILL.md`: quy trình 6 bước (phạm vi → dữ liệu → thiết kế spec → **dừng duyệt** → sinh `.jmx` + smoke → chạy → **dừng duyệt** → phân tích), quy tắc đặt tên, chỗ lưu bản nháp AI.
+- [ ] `scripts/build_jmx.py`: sinh `.jmx` từ file mô tả luồng (JSON) + hồ sơ tải (Load/Stress/Spike/Soak/Smoke), không cần plugin JMeter.
+- [ ] `scripts/run_scenario.ps1`: khởi động lại backend, chạy JMeter non-GUI, ghi CPU/RAM của process backend mỗi giây, xuất `.jtl` + HTML đúng tên.
+- [ ] `scripts/monitor_process.ps1`, `scripts/jtl_stats.py` (p50/p90/p95/p99, error %, RPS theo label và theo giây, RAM đỉnh), `scripts/sut_state.js`.
+- [ ] `references/ai-pitfalls.md` (checklist lỗi AI hay mắc), `references/scenario-profiles.md`, `references/spec-format.md`, `templates/`.
+- [ ] Chạy thử skill bằng spec ví dụ (smoke) để chắc builder và script chạy được.
+- Commit: `feat(hw05): jmeter-perf-testing agent skill`
 
-### GĐ 4 — Chạy Load, Stress, Spike 🤖 chạy · 🙋 quay video và chụp ảnh
-Mỗi lần chạy:
-1. Khởi động lại backend (DB sạch), mở Task Manager lọc process `node`.
-2. 🙋 Bật quay màn hình: JMeter và Task Manager cùng khung, thuyết minh tiếng Việt.
-3. Chạy non-GUI: `jmeter -n -t <plan> -q tools/jmeter/user.properties -l results/jtl/<tên>.jtl -e -o results/html/<tên>/`.
-4. Mở `.jtl` bằng listener đã chọn trong GUI và chụp ảnh cùng Task Manager → `evidence/runs/`.
-5. Stress/Spike: ghi lại trạng thái lockout, các bước reset kèm ảnh → `evidence/lockout-reset/`.
-- Commit riêng cho kết quả của từng kịch bản.
+### GĐ 3 — Dùng skill thiết kế test plan cho WF3 🤖 · 🙋 duyệt
+Theo các bước của skill, **mỗi bước một prompt**, lưu nguyên bản nháp AI vào `ai-draft/`:
+1. AI đề xuất spec luồng WF3 (request, extractor, assertion, think-time, tỉ lệ đăng nhập sai) → lưu `ai-draft/`.
+2. AI đề xuất hồ sơ tải cho từng kịch bản và lý do (dự kiến: Load ~50 VU; Stress bậc thang 50 → 400 VU; Spike 20 → 300 VU trong 5 s) → lưu `ai-draft/`.
+3. 🙋 Duyệt theo `references/ai-pitfalls.md` → `review/AI_TestPlan_Review.md`: AI sai ở đâu, vì sao (prompt / giới hạn model / đặc tính endpoint), đã sửa thế nào.
+4. Sinh 3 file `test-plans/23120354_{Load,Stress,Spike}_<ngày>.jmx` + smoke 1 user để xác nhận.
+- Commit: bản nháp AI, bản review, từng plan đã chốt.
+
+### GĐ 4 — Dùng skill chạy Load, Stress, Spike 🤖 chạy · 🙋 quay video và chụp ảnh
+Mỗi lần chạy bằng `run_scenario.ps1` (DB sạch, có file CPU/RAM theo giây):
+1. 🙋 Mở Task Manager (lọc `node`) và cửa sổ JMeter cùng khung, bật quay, thuyết minh tiếng Việt.
+2. Chạy kịch bản → `results/jtl/`, `results/html/`, `evidence/resource-monitor/`.
+3. Mở `.jtl` bằng listener của kịch bản (Load: Aggregate Report, Stress: Summary Report, Spike: View Results Tree chỉ lỗi) và chụp ảnh cùng Task Manager → `evidence/runs/`.
+4. Stress/Spike: `sut_state.js status` trước và sau, reset lockout, chụp từng bước → `evidence/lockout-reset/`.
+- Commit riêng cho kết quả từng kịch bản.
 
 ### GĐ 5 — Soak và ngưỡng chịu tải 🤖 · 🙋 quay
-- [ ] Chạy 12 phút ở khoảng 70% điểm gãy tìm được từ Stress.
-- [ ] Ghi lại bằng số: RPS ổn định tối đa, p95, error %, RAM process `node` lúc đầu và lúc đỉnh (giỏ hàng lưu trong RAM không bao giờ được xóa → dự kiến RAM tăng dần).
+- [ ] Dùng hồ sơ Soak của skill: 12 phút ở khoảng 70% điểm gãy tìm được từ Stress.
+- [ ] Ghi bằng số: RPS ổn định tối đa, p95, error %, RAM process backend lúc đầu và lúc đỉnh (giỏ hàng trong RAM không bao giờ được xóa → dự kiến RAM tăng dần).
 - Commit: `test(hw05): soak run and endurance threshold`
 
 ### GĐ 6 — Bug và performance issue 🤖 soạn · 🙋 duyệt trước khi đăng
 - [ ] Đối chiếu với Issue cũ để không trùng, rồi đăng Issue mới có ảnh.
-- Ứng viên: giảm giá % tính sai (SAVE10 làm giá tăng gấp 10), điều kiện tối thiểu dùng `>` thay `>=`, bỏ `user_id` để vượt giới hạn coupon, `/api/coupon-usage` không kiểm tra, checkout tin `total_amount` của client, `price` dạng chuỗi, lockout +2, giỏ hàng rò rỉ bộ nhớ, và các vấn đề latency/lỗi phát hiện khi chạy tải.
+- Ứng viên: giảm giá % tính sai (SAVE10 làm giá tăng gấp 10), điều kiện tối thiểu dùng `>` thay `>=`, bỏ `user_id` để vượt giới hạn coupon, `/api/coupon-usage` không kiểm tra, checkout tin `total_amount` của client, `price` dạng chuỗi, lockout khóa sớm, giỏ hàng rò rỉ bộ nhớ, và các vấn đề latency/lỗi phát hiện khi chạy tải.
 - [ ] `Bug_Report.md` + ảnh trong `bug-evidence/`.
 - Commit: `docs(hw05): bug report`
 
 ### GĐ 7 — Task 2: AI phân tích và săn lỗi đọc sai 🤖
-- [ ] `scripts/jtl-stats`: tự tính p50/p90/p95/p99, error %, throughput theo từng label và theo từng giây từ `.jtl`.
 - [ ] Đưa `.jtl` cho AI phân tích và đề xuất ngưỡng; lưu nguyên output.
-- [ ] Bảng đối chiếu từng chỗ AI đọc sai, trích giá trị đúng từ `.jtl`.
+- [ ] Dùng `jtl_stats.py` của skill tính lại số liệu; bảng đối chiếu từng chỗ AI đọc sai, trích giá trị đúng từ `.jtl`.
 - [ ] Bảng đề xuất tối ưu: feasible hay hallucinated, kèm lý do dựa trên code (ví dụ bật WAL của SQLite là khả thi; connection pool không áp dụng được vì `sqlite3` chỉ có một kết nối).
 - Commit: `docs(hw05): AI analysis and misinterpretation hunt`
 
 ### GĐ 8 — Task 3: Continuous Performance Testing 🤖
-- [ ] `ci-proposal/Continuous_Perf_Testing.md`: theo dõi commit → lọc theo đường dẫn thay đổi → smoke perf ngắn → so p95 với baseline (ngưỡng % + chạy lại khi nghi ngờ) → gắn cờ regression.
+- [ ] `ci-proposal/Continuous_Perf_Testing.md`: theo dõi commit → lọc theo đường dẫn thay đổi → smoke perf ngắn (dùng hồ sơ Smoke của skill) → so p95 với baseline (ngưỡng % + chạy lại khi nghi ngờ) → gắn cờ regression.
 - [ ] Flow chart Mermaid, bảng trade-off (chi phí máy chạy, thời gian chờ, báo động giả và báo động sót).
 - [ ] Bonus nếu kịp: file workflow GitHub Actions mẫu.
 - Commit: `docs(hw05): continuous performance testing proposal`
 
-### GĐ 9 — Agent Skill 🤖 viết · 🙋 quay video demo
-- [ ] Skill `jmeter-perf-testing`: nhận nhóm endpoint → sinh CSV và `.jmx` → chạy → tính số liệu từ `.jtl` → xuất bảng và kiểm tra các lỗi AI hay mắc.
-- [ ] Demo trên một nhóm endpoint không trùng với nhóm (ví dụ category hoặc product admin), chạy trọn từ đầu tới cuối.
-- Commit: `feat(hw05): jmeter-perf-testing agent skill`
+### GĐ 9 — Demo skill trên nhóm endpoint khác 🤖 · 🙋 quay video
+- [ ] 🙋 Hỏi nhóm để chọn một nhóm endpoint không trùng (ví dụ category hoặc product admin).
+- [ ] Chạy skill trọn từ bước 1 tới bước 6 cho nhóm endpoint đó, quay video có thuyết minh, đưa link vào README.
+- [ ] Cập nhật skill với các bài học rút ra từ WF3 và lần demo; chép skill sang `hw05/skills/`.
+- Commit: `feat(hw05): skill lessons from WF3` + `docs(hw05): skill demo`
 
 ### GĐ 10 — Bonus k6 (nếu còn thời gian) 🤖
 - [ ] Viết lại kịch bản Load bằng k6, so p95 và error % với JMeter, giải thích chênh lệch.
@@ -107,7 +109,7 @@ Mỗi lần chạy:
 - [ ] Review test plan hoặc kết quả của 1–2 bạn trong nhóm, góp ý có tính xây dựng → `peer-review/`.
 
 ### GĐ 12 — Báo cáo và đóng gói 🤖 · 🙋 viết lại phần cá nhân
-- [ ] `Main_Report.md`: phạm vi, thiết kế, tham số, kết quả 3 kịch bản + soak, ngưỡng chịu tải, bug, Task 2, Task 3.
+- [ ] `Main_Report.md`: phạm vi, thiết kế, tham số, kết quả 3 kịch bản + soak, ngưỡng chịu tải, bug, Task 2, Task 3, Agent Skill.
 - [ ] 🙋 `AI_Critique.md` 200–300 từ, viết bằng giọng của bạn.
 - [ ] `AI_Audit_Report.md` từ `ai-audit/`, che thông tin nhạy cảm nếu có.
 - [ ] README: test summary + bảng tự đánh giá + link video.
@@ -118,10 +120,10 @@ Mỗi lần chạy:
 | Việc | Khi nào |
 |---|---|
 | Chụp dxdiag | GĐ 0 |
-| Duyệt bản sửa test plan | GĐ 3 |
+| Duyệt skill và bản sửa test plan | GĐ 2–3 |
 | Quay video chạy Load, Stress, Spike, Soak (tổng ≥ 6 phút) | GĐ 4–5 |
 | Duyệt và đăng GitHub Issues | GĐ 6 |
-| Quay video demo Agent Skill | GĐ 9 |
+| Chọn nhóm endpoint cho demo skill, quay video demo | GĐ 9 |
 | Peer review bạn trong nhóm | GĐ 11 |
 | Viết lại AI Critique, tự chấm điểm, nộp Moodle | GĐ 12 |
 | Chuẩn bị oral defense (giải thích được mọi con số và tham số) | Sau khi nộp |
