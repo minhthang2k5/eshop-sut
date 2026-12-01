@@ -1,12 +1,13 @@
 # Hardware report — máy chạy cả SUT và JMeter
 
-Thu thập ngày 2026-11-30 bằng PowerShell (`Get-CimInstance Win32_ComputerSystem / Win32_Processor / Win32_PhysicalMemory / Win32_VideoController`, `Get-PhysicalDisk`). Ảnh `dxdiag` đặt cùng thư mục này (`dxdiag_system.png`, `dxdiag_display.png`).
+Thu thập ngày 2026-11-30 bằng PowerShell (`Get-CimInstance Win32_ComputerSystem / Win32_Processor / Win32_PhysicalMemory / Win32_VideoController`, `Get-PhysicalDisk`). Ảnh `dxdiag` đặt cùng thư mục này: `dxdiag_system.png` (có Computer Name `LAPTOP-M79V9ABJ`) và ảnh các tab Display (`dxdiag_display1.png`, `dxdiag_display2.png`).
 
 | Thành phần | Thông số |
 |---|---|
 | **Hostname** | `LAPTOP-M79V9ABJ` (trùng với các HW trước) |
 | Máy | Acer Nitro AN515-57 |
-| Hệ điều hành | Windows 11 Home Single Language 10.0.26200 (build 26200) |
+| Hệ điều hành | Windows 11 Home Single Language 64-bit, build 26300 (theo dxdiag ngày 2026-12-01; lúc thu thập ban đầu 2026-11-30 là build 26200, máy đã cập nhật Windows giữa hai ngày) |
+| BIOS | V1.22 (dxdiag) |
 | CPU | Intel Core i5-11400H @ 2.70 GHz — 6 nhân / 12 luồng |
 | RAM | 15.8 GB khả dụng (2 × 8 GB DDR4-3200: Samsung + Team Group) |
 | GPU | NVIDIA GeForce RTX 3050 Laptop GPU; Intel UHD Graphics |

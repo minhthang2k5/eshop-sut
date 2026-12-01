@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:09:05+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:10:15+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4173,6 +4173,67 @@ Bạn dán ảnh vào chat từng ảnh một (hoặc nhiều ảnh cùng lúc),
 
 ## 2026-12-02 01:09:05+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:09:05+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:09:35+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn lưu lại giúp tui còn thiếu ảnh đoạn hold đúng không
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình đã lưu 6 ảnh vào `hw05/evidence/runs/` và commit local `37fe2d7`. Đúng, **ảnh Task Manager lúc đang chạy ở đoạn hold vẫn còn thiếu**.
+
+## Đã lưu
+
+| File | Ảnh |
+|---|---|
+| `Load_jmeter_taskmgr.png` | JMeter GUI (Aggregate Report) cạnh Task Manager trong cùng khung |
+| `Load_terminal.png` | PowerShell cuối lần chạy: `Active: 100`, `Err: 0`, `Done. jtl: …` |
+| `Load_terminal_rampup.png` | PowerShell lúc đang ramp-up (`Active` 10 → 70) |
+| `Load_html_dashboard.png` | HTML report: APDEX và Requests Summary (PASS 100%) |
+| `Load_html_statistics.png` | HTML report: bảng Statistics, Total 20.831 mẫu, p95 4 ms |
+| `Load_html_errors.png` | HTML report: mục Errors, trống |
+
+## Còn thiếu
+
+| Ảnh | Vì sao chưa đủ | Cách bổ sung |
+|---|---|---|
+| **`Load_taskmgr_peak.png`** (Task Manager lúc đang hold) | Ảnh Task Manager bạn gửi chụp **sau khi chạy xong**: cột CPU toàn `00`, nên chưa cho thấy backend chịu tải | **Cắt một khung hình từ video** đúng đoạn hold (khoảng phút 2:30–7:30, chọn lúc thấy `node.exe` và `java.exe` có CPU khác 0). Lưu vào `hw05/evidence/resource-monitor/Load_taskmgr_peak.png` rồi dán cho mình |
+
+Nếu video của bạn có đoạn hold với Task Manager nằm cạnh PowerShell thì cắt khung hình từ đó là hợp lệ; khung hình đó cũng là cách TA kiểm tra video khớp với ảnh.
+
+## Mình thấy một điểm lạ trong ảnh HTML
+
+Ở phần đầu của báo cáo, **Start Time hiện `4019` và End Time hiện `4929`**, thay vì ngày giờ. Có thể do cấu hình định dạng thời gian trong file properties của mình. Các con số thống kê (20.831 mẫu, p95 4 ms) vẫn đúng và khớp với bảng phân tích, nên **không ảnh hưởng kết quả**, nhưng biểu đồ "theo thời gian" trong HTML có thể có nhãn trục lạ. Mình sẽ kiểm tra và sửa trước lần chạy Stress, để HTML của các lần sau hiển thị đúng giờ.
+
+## Việc tiếp theo
+
+- Dán cho mình **ảnh Task Manager lúc hold** (khung cắt từ video) để mình lưu.
+- Chụp **dxdiag** (System và Display) nếu chưa chụp.
+- Sau đó qua **Stress** (≈ 13 phút). Trước đó mình sửa nốt hai chuyện nhỏ: định dạng giờ trong HTML và mã hóa file `state.log`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `PowerShell: Save Load screenshots into evidence and commit`
+
+</details>
+
+---
+
+## 2026-12-02 01:09:05+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T01:09:05+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -4181,6 +4242,24 @@ Bạn dán ảnh vào chat từng ảnh một (hoặc nhiều ảnh cùng lúc),
 
 ```text
 Bạn lưu lại giúp tui còn thiếu ảnh đoạn hold đúng không
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 01:10:15+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:10:15+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Đây dxxdiag
 ```
 
 ### Output của AI
