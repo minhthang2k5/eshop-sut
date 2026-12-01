@@ -42,3 +42,15 @@
 {"time": "2026-12-02T00:19:11+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà 100 VU nó có quá ít cho ứng dụng EShop là mua hàng ở mức tải bình thường không"}
 {"time": "2026-12-02T00:23:30+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Giờ bạn vẽ các luồng chạy ra md cùng với các thông số cho bài LOAD test này để tui quay giới thiệu cái này xong tui mới quay luồng chạy"}
 {"time": "2026-12-02T00:24:08+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Không cần vẽ hình đâu làm mermaid trong md á đưa mấy cái thông số vào md luôn"}
+{"time": "2026-12-02T00:27:45+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa cái 5% số vòng là sao vậy"}
+{"time": "2026-12-02T00:31:36+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà giờ cái task manager tui nó không có thể chọn node.js và java.js cùng 1 lúc được thì phải làm sao"}
+{"time": "2026-12-02T00:32:35+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà khi chạy xem hai cái đó ở những cột nào và tụi nó có tác dụng gì và tại sao lại cần theo dõi hai tụi nó"}
+{"time": "2026-12-02T00:34:26+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Rồi giờ đưa thử kịch bản demo cho tui để tui chạy thử load test"}
+{"time": "2026-12-02T00:39:44+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa cái file mà có các lệnh chạy là file nào á tui quên mất rồi"}
+{"time": "2026-12-02T00:42:34+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Này là nó đang chạy hả"}
+{"time": "2026-12-02T00:43:43+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa nó không in ra các chỉ dẫn mà cứ ghi in log ra thui hả"}
+{"time": "2026-12-02T00:46:10+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa đề có yêu cầu là quay từ đầu đến cuối lúc chạy không vậy tui thấy nó bị lâu á"}
+{"time": "2026-12-02T00:47:47+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa tui nên mô tả mấy cái node.exe và java.exe như thế nào trong lúc chạy"}
+{"time": "2026-12-02T00:48:28+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa sao CPU tui nó không có % và không có bộ nhớ"}
+{"time": "2026-12-02T00:50:03+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Chọn cái memory nào"}
+{"time": "2026-12-02T00:51:59+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Tui mới chạy xong rồi á mà cái Active là cái số VU đúng k"}

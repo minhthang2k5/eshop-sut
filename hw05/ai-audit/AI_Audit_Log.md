@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T00:24:08+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T00:51:59+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -2908,8 +2908,9 @@ Mình khuyên **chạy Load với 100 VU như cũ** (cách A) để có baseline
 
 ## 2026-12-02 00:23:30+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T00:23:30+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:23:47+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -2922,18 +2923,730 @@ Giờ bạn vẽ các luồng chạy ra md cùng với các thông số cho bài
 
 _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Draw load shape chart PNG`
+
+</details>
+
 ---
 
 ## 2026-12-02 00:24:08+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T00:24:08+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:24:52+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Không cần vẽ hình đâu làm mermaid trong md á đưa mấy cái thông số vào md luôn
+```
+
+### Output của AI
+
+```text
+Mình đã viết xong file giới thiệu Load test cho bạn quay: [Load_Intro.md](hw05/presentation/Load_Intro.md). Không có hình PNG, chỉ có Mermaid và bảng. Đã commit local `8ea94f2`, chưa push.
+
+## Nội dung 8 phần
+1. **Mục tiêu Load test:** câu hỏi bài này trả lời, và vì sao dùng p95 thay cho trung bình.
+2. **Luồng của một người dùng:** sơ đồ Mermaid 12 bước, tô ba màu theo nhóm endpoint (Auth xanh dương, Read xanh lá, Transactional cam), kèm hai nhánh rẽ (5% đăng nhập sai, chỉ gọi `coupon-usage` khi áp mã thành công). Có bảng giải thích vì sao luồng phủ đủ 3 nhóm.
+3. **Hình dạng tải:** biểu đồ Gantt Mermaid (setUp, tăng 2 phút, giữ 5 phút, giảm 2 phút) và bảng các chặng.
+4. **Thông số bài Load:** 100 VU, think-time 1–3 giây, tỉ lệ đăng nhập sai, phân bố mã giảm giá, timeout, listener, cộng bảng 6 file CSV.
+5. **SLO:** p95 < 2000 ms và lỗi < 1%, đo ở chặng hold.
+6. **Cách đo:** vì sao dùng non-GUI, khởi động lại backend, theo dõi CPU/RAM.
+7. **Ước tính trước khi chạy:** khoảng 50 request/giây, 1.700–1.900 vòng, `.jtl` khoảng 2–3 MB.
+8. **Điều cần quan sát khi chạy:** `node.exe` khoảng 8% CPU vì Node chạy một luồng, RAM có tăng dần không, `java.exe` tranh CPU với backend không.
+
+## Cách mở để quay
+- **VS Code** (bạn đang dùng): bấm `Ctrl + Shift + V` để xem bản xem trước. Mặc định VS Code **không hiển thị Mermaid**, bạn cần cài thêm tiện ích **"Markdown Preview Mermaid Support"** (của Matt Bierner).
+- **Cách khác:** mở file trên GitHub sau khi push, hoặc dán từng khối Mermaid vào trang https://mermaid.live để xem.
+
+Bạn nên **mở thử trước khi quay** để chắc sơ đồ hiện đúng. Nếu muốn bản đọc được ở mọi nơi mà không cần Mermaid, mình có thể chuyển thành sơ đồ chữ (ASCII).
+
+Quay xong phần giới thiệu này thì bạn qua phần chạy thật theo [RUN_GUIDE.md](hw05/RUN_GUIDE.md).
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (5)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\presentation\Load_Intro.md`
+- `Bash: Remove stray PNG if it was created`
+- `Bash: Commit the Load intro document`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 00:27:45+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:27:45+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:27:56+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái 5% số vòng là sao vậy
+```
+
+### Output của AI
+
+````text
+**"Vòng" là một lần chạy hết luồng 12 bước** của một người dùng ảo. Mỗi VU chạy xong bước 12 thì quay lại bước 1, đó là vòng tiếp theo. **"5% số vòng"** nghĩa là: cứ 100 vòng thì có khoảng 5 vòng chạy thêm **bước 2: đăng nhập sai mật khẩu**.
+
+## Hoạt động thế nào
+
+Trong sơ đồ, đó là nhánh rẽ sau bước 1:
+
+```
+Bước 1: đăng nhập đúng  ──►  [5% số vòng?]
+                               ├─ có (≈5 vòng/100): bước 2 đăng nhập SAI, rồi sang bước 3
+                               └─ không (≈95 vòng/100): đi thẳng sang bước 3
+```
+
+Trong JMeter, nhánh này làm bằng **Throughput Controller** (cấu hình "Percent Executions = 5"): mỗi lần tới đó, nó tự quyết định có chạy bước 2 hay không theo tỉ lệ 5%.
+
+## Hai điểm dễ nhầm
+
+1. **Bước 2 là request thêm vào, không thay thế bước 1.** Người dùng vẫn đăng nhập đúng ở bước 1 để đi mua hàng như bình thường. Ở những vòng đó, họ chỉ có thêm một lần nhập sai.
+2. **Đăng nhập sai dùng tài khoản khác**, lấy từ `lockout_users.csv` (300 tài khoản), không phải tài khoản của người đang mua. Nhờ vậy việc nhập sai không khóa nhầm người mua.
+
+## Vì sao cần bước này
+
+Đề nói rõ phải "tính đến hành vi **khóa tài khoản**" cho nhóm auth-heavy. SUT khóa tài khoản sau vài lần nhập sai mật khẩu, nên test phải thật sự chạm vào cơ chế đó, và cách an toàn là dùng tài khoản riêng.
+
+## Con số cụ thể ở bài Load
+
+- Khoảng 1.800 vòng, nên có khoảng **90 lần** đăng nhập sai.
+- Lỗi của SUT (`login_attempts` tăng 2 thay vì 1 mỗi lần sai) khiến mỗi tài khoản bị khóa ngay sau **2 lần sai**. Vì vậy mình dự phòng 300 tài khoản: mỗi tài khoản đều còn "lượt 401" trước khi bị khóa.
+- Lần đăng nhập sai trả **401** hoặc **403** (nếu tài khoản đã bị khóa). Cả hai đều là kết quả đúng, **không tính vào tỉ lệ lỗi**.
+
+Con số 5% là một **giả định** của mình: ngoài đời, đa số lần đăng nhập đều đúng, chỉ một phần nhỏ nhập sai. Bạn có thể nói với TA: "em chọn 5% để chạm vào cơ chế khóa tài khoản mà vẫn giữ luồng chính là mua hàng."
+````
+
+---
+
+## 2026-12-02 00:31:35+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:31:35+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:31:54+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà giờ cái task manager tui nó không có thể chọn node.js và java.js cùng 1 lúc được thì phải làm sao
+```
+
+### Output của AI
+
+````text
+Đúng, Task Manager không có bộ lọc nhiều process cùng lúc, nên có ba cách thay thế, theo thứ tự mình khuyên dùng.
+
+## Cách 1: sắp xếp theo CPU, không cần lọc (dùng cho video)
+
+1. Vào tab **Details**.
+2. Bấm vào tiêu đề cột **CPU** để sắp xếp **giảm dần**.
+3. **Kéo cửa sổ Task Manager cao lên** để thấy khoảng 15–20 dòng đầu.
+
+Khi test đang chạy, `java.exe` (JMeter) và `node.exe` (backend) đều bận nên sẽ nằm **gần đầu danh sách**, bạn thấy cả hai cùng lúc mà không cần chọn. Các process khác như `System`, `dwm.exe`, `msedge.exe` cũng có thể chen vào, nhưng vài dòng đầu là đủ để tìm.
+
+Nếu bạn khó phân biệt giữa nhiều `node.exe` và `java.exe`, nhớ bật cột **Command line**: `server.js` là backend, `ApacheJMeter` là JMeter.
+
+## Cách 2: Resource Monitor, tích chọn nhiều process
+
+1. **Win + R** → gõ `resmon` → Enter.
+2. Tab **CPU** → bảng **Processes**.
+3. Tích vào ô vuông trước `node.exe` và `java.exe`. Hai dòng được tích sẽ nằm trên cùng và được đánh dấu, bên dưới có thêm các bảng chi tiết cho riêng chúng.
+
+Resource Monitor có thể vừa đủ làm "resource monitor" trong video, nhưng nó hiện khá nhiều thông tin nên hơi rối mắt. Dùng Cách 1 trước, Cách 2 nếu Cách 1 vẫn khó tìm.
+
+## Cách 3 (bổ sung, không thay thế Task Manager)
+
+Mở **một cửa sổ PowerShell thứ hai** và dán lệnh sau để có một bảng nhỏ chỉ có `node` và `java`, tự cập nhật mỗi 2 giây:
+
+```powershell
+while ($true) { Clear-Host; Get-Process node,java -ErrorAction SilentlyContinue | Select-Object ProcessName, Id, Threads, @{n='RAM_MB';e={[math]::Round($_.WorkingSet64/1MB)}} | Sort-Object ProcessName | Format-Table -AutoSize; Start-Sleep -Seconds 2 }
+```
+
+Dừng bằng **Ctrl + C**. Bảng này cho bạn thấy RAM của từng process, tiện để đọc to khi thuyết minh. Nhưng nó là bổ sung: đề nói rõ là **"htop / Task Manager / Activity Monitor"**, nên Task Manager (hoặc Resource Monitor) vẫn phải nằm trong khung hình.
+
+Lệnh này cũng hiện cả các `node.exe` khác (ví dụ của Adobe nếu đang chạy). Cột `Id` giúp bạn đối chiếu với `Backend up (PID …)` trong log của script để biết đâu là backend.
+
+## Mẹo khi quay
+- Nhấn Task Manager bật **"Always on top"** (Settings → Always on top) để không bị che.
+- Nếu hai process chưa lên đầu danh sách, đợi 5–10 giây sau khi bắt đầu chạy (đang ở giai đoạn setUp, `node.exe` rất bận) rồi bấm lại cột CPU.
+````
+
+---
+
+## 2026-12-02 00:32:34+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:32:34+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:32:49+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà khi chạy xem hai cái đó ở những cột nào và tụi nó có tác dụng gì và tại sao lại cần theo dõi hai tụi nó
+```
+
+### Output của AI
+
+```text
+## Cần nhìn những cột nào (tab Details)
+
+| Cột | Ý nghĩa | Nhìn ở `node.exe` (backend) | Nhìn ở `java.exe` (JMeter) |
+|---|---|---|---|
+| **CPU** | Phần trăm CPU **của cả máy** mà process đang dùng ngay lúc đó | **Quan trọng nhất** | Quan trọng |
+| **Memory (active private working set)** | Lượng RAM process đang giữ | **Quan trọng nhất** (xem có tăng dần không) | Có, để biết JMeter tốn bao nhiêu |
+| **Threads** | Số luồng của process | Ít cần | Tăng theo số VU, đối chiếu cột `Active` trong log |
+| **Command line** | Lệnh khởi động process | Để nhận ra đúng `server.js` | Để nhận ra đúng `ApacheJMeter` |
+
+Bạn chỉ cần tập trung vào **CPU và Memory** của hai dòng đó khi thuyết minh.
+
+## Hai process này là gì và có tác dụng gì
+
+| Process | Là gì | Vai trò khi test |
+|---|---|---|
+| **`node.exe`** | Backend EShop, **hệ thống bị test** | Cái ta muốn biết "chịu tải thế nào" |
+| **`java.exe`** | JMeter, **bộ sinh tải** | Tạo ra các người dùng ảo gửi request |
+
+## Vì sao phải theo dõi cả hai
+
+**1. Để giải thích tại sao chậm (slide 16).**
+Công cụ test chỉ cho biết "p95 là bao nhiêu", không cho biết **vì sao**. Nhìn CPU và RAM cùng lúc mới đoán được nguyên nhân (nghẽn CPU, thiếu RAM, hay thứ khác). Slide nói rõ: "A load test that reports only latency can't tell you why. Correlate with resources."
+
+**2. Để phát hiện nút thắt ở `node.exe`.**
+Node chạy JavaScript trên **một luồng**, nên CPU của nó khó vượt khoảng **8%** của cả máy bạn (1 trên 12 luồng). Nếu `node.exe` chạm khoảng 8% mà p95 bắt đầu tăng, nghĩa là backend đã **nghẽn ở một nhân** dù CPU tổng của máy còn trống.
+
+**3. Để phát hiện rò rỉ bộ nhớ.**
+Giỏ hàng của SUT lưu trong RAM của `node.exe` và **không bao giờ bị xóa**. Nếu cột Memory của `node.exe` **tăng đều theo thời gian** (rõ nhất ở Soak), đó là bằng chứng rò rỉ, và là thứ slide gọi là "soak test bắt memory leak".
+
+**4. Để biết số đo có bị nhiễu không.**
+JMeter và backend chạy **chung một máy**. Nếu `java.exe` chiếm nhiều CPU, nó có thể **tranh CPU với backend**, khiến thời gian phản hồi đo được cao hơn thực tế. Nhìn `java.exe` để bạn biết bộ sinh tải có đang "quá tải" không. Đây là điều bạn nên ghi trong báo cáo như một hạn chế của môi trường.
+
+**5. Vì đề bắt buộc.**
+Đề yêu cầu ảnh chụp và video có "the backend process's resource usage", tức riêng `node.exe`, không phải tổng CPU cả máy.
+
+## Cách đọc nhanh khi quay (để thuyết minh)
+
+| Quan sát | Có nghĩa là |
+|---|---|
+| `node.exe` CPU gần 8%, p95 đang tăng | Backend nghẽn ở một nhân |
+| `node.exe` CPU thấp, p95 vẫn thấp | Hệ thống còn dư công suất (thường gặp ở Load 100 VU) |
+| `node.exe` Memory tăng đều | Nghi rò rỉ bộ nhớ |
+| `java.exe` CPU cao bất thường | JMeter đang tranh CPU, số đo có thể bị nhiễu |
+| `java.exe` Memory tăng nhanh | JMeter giữ nhiều dữ liệu (thường do bật listener nặng) |
+
+Bạn cứ đọc số thật thấy được vào lúc đó, không cần nhớ trước kết quả.
+```
+
+---
+
+## 2026-12-02 00:34:26+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:34:26+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:34:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Rồi giờ đưa thử kịch bản demo cho tui để tui chạy thử load test
+```
+
+### Output của AI
+
+````text
+Đây là kịch bản demo theo thứ tự, gồm **việc cần làm trên màn hình** và **lời thuyết minh gợi ý**. Chỗ có `[...]` là số bạn đọc từ màn hình lúc đó, đừng đọc trước. Lời thoại chỉ để gợi ý, bạn nói lại theo giọng của mình.
+
+> **Mẹo:** bật quay ngay từ đầu. Nếu lần chạy này ổn thì nó chính là lần chạy chính thức, không phải chạy lại. Nếu hỏng thì thêm `-Force` ở cuối lệnh và chạy lại.
+
+## Chuẩn bị trước khi bấm quay
+- PowerShell nửa trái, Task Manager (tab Details, sắp xếp theo cột CPU) nửa phải; chữ PowerShell đã phóng to.
+- Mở sẵn [Load_Intro.md](hw05/presentation/Load_Intro.md) ở một cửa sổ khác để giới thiệu.
+- Đang ở thư mục `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`.
+
+## Phần 1: Giới thiệu (khoảng 2 phút, chưa chạy)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Mở `Load_Intro.md` ở mục 1 | "Xin chào, em là Trịnh Hồ Minh Thắng, MSSV 23120354, nhóm 4. Đây là video chạy Load test của bài HW05, trên máy LAPTOP-M79V9ABJ. Hệ thống em test là backend EShop viết bằng Node.js và SQLite." |
+| Cuộn xuống sơ đồ luồng (mục 2) | "Em test luồng WF3, là hành trình mua hàng có mã giảm giá. Người dùng đăng nhập, tìm sản phẩm, xem chi tiết hai món, thêm vào giỏ, xem giỏ, áp mã giảm giá, checkout, rồi xem lịch sử đơn." |
+| Chỉ vào 3 màu | "Luồng này đủ ba nhóm endpoint: đăng nhập là auth-heavy, tìm kiếm và xem chi tiết là read-heavy, còn giỏ hàng, mã giảm giá và checkout là transactional." |
+| Cuộn tới hình dạng tải (mục 3) | "Load test theo lý thuyết trên lớp là tăng người dùng tới mức kỳ vọng rồi giữ ổn định. Em tăng trong 2 phút lên 100 người dùng, giữ 5 phút, rồi giảm 2 phút." |
+| Mục 4 và 5 | "Em giả định mức kỳ vọng là 100 người dùng đồng thời, mỗi người dừng ngẫu nhiên từ 1 đến 3 giây giữa các thao tác, và 5% số vòng có thêm một lần đăng nhập sai để chạm cơ chế khóa tài khoản. Mục tiêu em đặt ra: p95 dưới 2 giây và tỉ lệ lỗi dưới 1%. Em dùng percentile chứ không dùng trung bình vì trung bình che mất người dùng chậm nhất." |
+| Mục 6 | "Em chạy bằng JMeter dòng lệnh, không dùng giao diện, vì giao diện tốn CPU và có thể làm sai số đo khi JMeter và hệ thống chạy chung một máy." |
+
+## Phần 2: Bấm chạy
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Chuyển sang PowerShell + Task Manager cùng khung. Dán lệnh (xem bên dưới), Enter | "Bên trái là PowerShell đang chạy JMeter, bên phải là Task Manager. Em sẽ theo dõi hai tiến trình: `node.exe` là backend, `java.exe` là JMeter." |
+| Thấy `Backend up` | "Script đã khởi động lại backend để database sạch. Em thấy tiến trình node.exe vừa xuất hiện." |
+| Chỉ vào `node.exe` khi CPU tăng (setUp) | "Bây giờ là giai đoạn setUp, JMeter đang đăng ký hơn 10 nghìn tài khoản test. Em cần nhiều tài khoản vì mỗi mã giảm giá chỉ dùng được một đến hai lần cho mỗi người. Giai đoạn này không tính vào số liệu." |
+
+Lệnh chạy:
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+## Phần 3: Trong lúc chạy (khoảng 9 phút, nói thưa)
+
+| Thời điểm | Việc làm | Lời thuyết minh |
+|---|---|---|
+| **Ramp-up** (30 s – 2:30) | Chỉ vào cột `Active` tăng | "Số người dùng đang tăng dần, cột Active là [...]. CPU của node.exe là [...] phần trăm, bộ nhớ là [...] MB." |
+| **Đầu hold** (~2:30) | Chỉ dòng `summary +` | "Đã đủ 100 người dùng, bắt đầu đoạn giữ ổn định, đoạn em dùng để đánh giá mục tiêu. Dòng cập nhật cho thấy throughput khoảng [...] request mỗi giây, thời gian trung bình [...] ms, lỗi [...] phần trăm." |
+| **Giữa hold** (~5:00) | Chỉ `node.exe` | "CPU của node vẫn khoảng [...] phần trăm. Node chạy JavaScript trên một luồng nên khó vượt khoảng 8% trên máy 12 luồng này. Bộ nhớ là [...] MB, em xem nó có tăng dần không vì giỏ hàng của hệ thống lưu trong RAM." |
+| **Cuối hold** (~7:30) | Chỉ `java.exe` | "JMeter dùng [...] phần trăm CPU và [...] MB RAM. Máy này chạy chung hai bên nên em lưu ý JMeter có thể tranh CPU với backend." |
+| **Ramp-down** (7:30 – 9:30) | Chỉ `Active` giảm | "Tải đang giảm dần về 0. Em quan sát xem hệ thống có trở lại bình thường không." |
+
+Nói thưa, không cần nói liên tục: khoảng 4–5 lần nhận xét trong 9 phút là đủ.
+
+## Phần 4: Sau khi chạy xong (khoảng 3 phút)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy dòng `Done. jtl: ...` | "Lần chạy đã xong. Script đã tạo file log thô định dạng jtl, báo cáo HTML, file CPU và RAM theo giây, và bảng phân tích." |
+| Mở `hw05/results/analysis/23120354_Load_20261201.md` (bằng VS Code) | "Em xem bảng phân tích tính từ file jtl. Ở chặng hold, p95 là [...] ms, mục tiêu là dưới 2000 ms, kết quả [ĐẠT hoặc KHÔNG ĐẠT]. Tỉ lệ lỗi là [...] phần trăm, mục tiêu dưới 1 phần trăm." |
+| Cuộn tới mục tài nguyên | "CPU đỉnh của node là [...], bộ nhớ lúc đầu [...] MB, lúc đỉnh [...] MB." |
+| Mở HTML report `hw05/results/html/23120354_Load_20261201/index.html` | "Đây là báo cáo HTML của JMeter, có bảng thống kê và đồ thị thời gian phản hồi theo thời gian." |
+| Mở JMeter GUI, chọn **Aggregate Report**, nạp file `.jtl` | "Em mở JMeter, nạp file jtl vào listener Aggregate Report. Đây là kết quả theo từng request: số mẫu, trung bình, median, p90, p95, p99, tỉ lệ lỗi và throughput." |
+| Kết thúc | "Đây là baseline của hệ thống ở mức 100 người dùng. Em sẽ dùng nó để so sánh với Stress, Spike và Soak ở các video sau. Cảm ơn mọi người đã xem." |
+
+Lệnh mở JMeter GUI để nạp `.jtl`:
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Load_20261201.jmx
+```
+
+## Lưu ý quan trọng
+- **Nói đúng số thấy trên màn hình**, kể cả khi kết quả bất ngờ (lỗi nhiều, KHÔNG ĐẠT). Đề chấm trung thực và chất lượng phân tích, không chấm "phải đẹp".
+- **Không cần đọc nguyên văn lời gợi ý.** Nói tự nhiên bằng giọng của bạn; TA nghe là biết bạn hiểu hay đọc thuộc.
+- **Tổng video khoảng 14–15 phút**, đã vượt mức tối thiểu 6 phút. Nếu thấy dài, có thể cắt phần chờ ở giữa khi dựng.
+- Sau khi xong, **chụp ảnh** màn hình JMeter GUI kèm Task Manager (theo [RUN_GUIDE.md](hw05/RUN_GUIDE.md) mục 3) rồi báo mình "xong Load".
+````
+
+---
+
+## 2026-12-02 00:39:44+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:39:44+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:39:49+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái file mà có các lệnh chạy là file nào á tui quên mất rồi
+```
+
+### Output của AI
+
+````text
+File đó là **[hw05/RUN_GUIDE.md](hw05/RUN_GUIDE.md)**, nằm trong thư mục `hw05/` của repo:
+
+`D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\RUN_GUIDE.md`
+
+Trong đó có:
+- Mục 2: lệnh chạy Load, Stress, Spike, Soak.
+- Mục 3: các bước sau mỗi lần chạy (chụp ảnh JMeter, reset lockout…).
+
+## Lệnh chạy Load để bạn copy luôn
+
+Chạy trong PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+Lệnh mở JMeter GUI để nạp `.jtl` sau khi chạy xong:
+
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Load_20261201.jmx
+```
+
+Hai file khác bạn có thể cần khi quay:
+- [hw05/presentation/Load_Intro.md](hw05/presentation/Load_Intro.md): phần giới thiệu có sơ đồ Mermaid và thông số.
+- [hw05/PLAN.md](hw05/PLAN.md): kế hoạch tổng thể và tình trạng từng giai đoạn.
+````
+
+---
+
+## 2026-12-02 00:42:34+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:42:34+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:42:46+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Này là nó đang chạy hả
+[image attached]
+```
+
+### Output của AI
+
+```text
+Đúng, JMeter đang chạy tốt: **0 lỗi** ở mọi dòng, và trong màn hình bạn đã quay được cả setUp lẫn phần đầu của ramp-up.
+
+## Đọc màn hình của bạn
+
+| Dòng `summary +` | Ý nghĩa |
+|---|---|
+| `6621 in 00:00:10 = 632.9/s`, `Active: 10` | Đây là **setUp** đang đăng ký tài khoản (10 luồng). Tốc độ 632 req/s là của việc đăng ký, **không tính vào số liệu** |
+| `3796 in 00:00:30 = 126.4/s`, `Active: 20` | Nửa sau của setUp xong, tải chính bắt đầu có 20 VU |
+| `486 in 00:00:30 = 16.2/s`, `Active: 45` | **Ramp-up của tải chính**: 45 VU đang chạy, tốc độ bắt đầu thấp vì think-time 1–3 giây |
+| `847 in 00:00:30 = 28.2/s`, `Active: 70` | 70 VU, throughput tăng lên 28 req/s |
+
+Hai ý đáng chú ý:
+- **Cột `Active` đang tăng đúng như thiết kế** (20 → 45 → 70), sắp lên 100 VU. Mỗi 30 giây thêm khoảng 25 VU.
+- **Thời gian phản hồi trung bình chỉ khoảng 1 ms** (`Avg: 1`), `Max: 9`, rất nhanh, vì tải còn nhẹ và backend chạy trên máy local.
+
+## Còn bao lâu nữa
+
+Lần chạy đã qua khoảng 1 phút 40 giây. Tổng còn khoảng **7–8 phút**:
+- Khoảng 30 giây nữa: lên đủ 100 VU, bắt đầu chặng **hold** (5 phút).
+- Sau đó khoảng 2 phút ramp-down.
+- Cuối cùng là phần tạo báo cáo HTML và phân tích, mất thêm vài chục giây.
+
+## Bạn cần làm gì lúc này
+- **Đừng bấm gì vào PowerShell** và đừng cuộn nó; cứ để nó chạy, kết thúc khi thấy dòng `Done. jtl: ...`.
+- Nếu đang quay, bạn tiếp tục thuyết minh theo kịch bản: nhìn `node.exe` và `java.exe` ở Task Manager, đọc to số CPU và Memory (trong ảnh chụp này Task Manager chưa lọt vào khung, nhớ kéo nó vào cạnh PowerShell nếu chưa).
+- Ở chặng hold, đọc lại dòng `summary +` mới nhất: throughput, `Avg`, `Err`.
+
+Xong thì báo mình, mình sẽ đọc kết quả phân tích.
+```
+
+---
+
+## 2026-12-02 00:42:34+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:42:34+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Này là nó đang chạy hả
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 00:43:43+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:43:43+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:43:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa nó không in ra các chỉ dẫn mà cứ ghi in log ra thui hả
+```
+
+### Output của AI
+
+```text
+Đúng, nó chỉ in **log**, không in chỉ dẫn. Script không có phần "hướng dẫn trên màn hình". Chỉ dẫn nằm ở các file tài liệu mà mình đưa bạn ([RUN_GUIDE.md](hw05/RUN_GUIDE.md), [Load_Intro.md](hw05/presentation/Load_Intro.md)).
+
+## Hai loại dòng bạn đang thấy
+
+| Loại | Ví dụ | Ai in |
+|---|---|---|
+| **Dòng màu xanh lơ có giờ** | `[00:40:15] Restarting backend…`, `Backend up`, `Resource monitor started…` | Script `run_scenario.ps1`, báo từng bước nó đang làm |
+| **Dòng trắng `summary +` / `summary =`** | `summary + 847 in 00:00:30 = 28.2/s Avg: 1 … Active: 70` | JMeter, cập nhật mỗi 30 giây |
+| Dòng `WARN StatusConsoleListener…` | cảnh báo về plugin | JMeter. **Bỏ qua**, vô hại |
+
+Hai cột đáng nhìn nhất trong dòng `summary`:
+- `Active`: số VU đang chạy (đối chiếu với chặng ramp-up/hold/ramp-down).
+- `Err`: số lỗi và phần trăm.
+
+## Script không tự cho biết đang ở chặng nào
+
+Bạn phải tự đối chiếu với đồng hồ và cột `Active`:
+
+| Thời điểm (kể từ lúc tải chính bắt đầu) | Chặng | `Active` |
+|---|---|---|
+| 0:00 – 2:00 | Ramp-up | tăng tới 100 |
+| 2:00 – 7:00 | **Hold** | giữ 100 |
+| 7:00 – 9:00 | Ramp-down | giảm về 0 |
+
+## Nếu bạn muốn nó in gợi ý
+
+Mình có thể thêm vào script các dòng **thông báo theo chặng** (ví dụ "Bắt đầu HOLD: đọc số CPU/RAM, đây là đoạn chấm SLO", "Bắt đầu RAMP-DOWN…") bằng một công tắc tùy chọn như `-Guide`, để khi quay bạn nhìn màn hình là biết lúc nào nói gì. Mình **không sửa lúc này** vì lần chạy của bạn đang diễn ra, và sửa script giữa chừng không an toàn. Chạy xong, bạn bảo mình thì mình làm.
+
+Nếu bạn chỉ cần nhắc nhở khi quay, cách nhanh nhất là **mở sẵn bảng chặng ở trên** (hoặc `Load_Intro.md` mục 3) ở một cửa sổ bên cạnh để nhìn.
+```
+
+---
+
+## 2026-12-02 00:46:09+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:46:09+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:46:34+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa đề có yêu cầu là quay từ đầu đến cuối lúc chạy không vậy tui thấy nó bị lâu á
+```
+
+### Output của AI
+
+```text
+**Đề không yêu cầu quay liên tục từ đầu đến cuối.** Mình đọc lại đúng câu liên quan:
+
+> "Record a demo video. An unlisted YouTube video of **at least 6 minutes total** (you may split it into one clip per scenario), showing the tool and the resource monitor in the same frame, with your own Vietnamese narration."
+
+Đề chỉ đặt ba điều kiện: **tổng ≥ 6 phút**, **có thể chia thành nhiều clip** (mỗi kịch bản một clip), và **JMeter cùng resource monitor trong một khung hình, có giọng của bạn**. Đề không nói phải quay trọn từng lần chạy.
+
+## Gợi ý để đỡ lâu
+
+| Kịch bản | Thời lượng chạy | Cách quay đề xuất |
+|---|---|---|
+| **Load** | ≈ 9 phút | Quay **trọn lần chạy** (bạn đang chạy rồi). Riêng clip này đã đủ 6 phút tối thiểu |
+| **Stress** | ≈ 13 phút | Quay **các đoạn chính** (khoảng 3–4 phút): lúc tải tăng, lúc bắt đầu có lỗi, lúc hạ tải và hồi phục |
+| **Spike** | ≈ 4,5 phút | Quay trọn hoặc gần trọn vì ngắn |
+| **Soak** | ≈ 14 phút | Quay **đầu, giữa, cuối** (mỗi đoạn 1–2 phút), nói rõ lúc quay là phút thứ mấy, và đọc RAM lúc đầu và lúc đỉnh |
+
+Khi quay theo đoạn, **đừng tua nhanh** hay cắt ghép làm mất mạch thời gian. Hãy để thấy đồng hồ trong log (`[00:40:15]`) hoặc cột `Active` của JMeter, để người xem thấy rõ đây là lần chạy thật diễn ra liên tục. Khoảng chờ giữa các đoạn thì bạn dừng và bật quay lại, không cần quay lúc không có gì xảy ra.
+
+## Hai lưu ý
+
+1. **Đề cấm bằng chứng bị làm giả** (mục 11 Anti-AI-Cheat): video bị dựng nhiều có thể bị nghi ngờ. Vì vậy mình khuyên **quay thật, cắt tối thiểu**, đừng tua hay ghép. Nếu bạn chỉ quay đoạn, hãy nói rõ trong video "em quay các đoạn chính của lần chạy 13 phút".
+2. **Mình không chắc TA có thích video đoạn hơn video trọn hay không.** Đề không quy định, nên đây là phán đoán của mình. Nếu bạn muốn chắc, hỏi TA: "Em có thể quay các đoạn chính thay vì toàn bộ mỗi lần chạy không?"
+
+## Việc bắt buộc bất kể cách quay
+
+Dù quay đoạn hay trọn, **mỗi lần chạy vẫn phải có ảnh chụp riêng** (JMeter GUI cùng Task Manager) theo đề: "capture, for each run, a screenshot of the tool together with the backend process's resource usage". Phần này không thay được bằng video.
+
+Còn lần Load đang chạy, bạn cứ **quay cho hết** là hợp lý nhất: nó đủ 6 phút, và bạn không phải suy nghĩ chuyện cắt đoạn.
+```
+
+---
+
+## 2026-12-02 00:47:47+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:47:47+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:47:59+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa tui nên mô tả mấy cái node.exe và java.exe như thế nào trong lúc chạy
+```
+
+### Output của AI
+
+```text
+Cứ theo mẫu 3 phần cho mỗi process: **nó là gì → số bạn thấy → nhận xét**. Nói ngắn 10–15 giây mỗi lần là đủ.
+
+## Mẫu câu giới thiệu (nói một lần ở đầu)
+
+> "Bên phải là Task Manager, tab Details. Em theo dõi hai tiến trình. **node.exe** là backend EShop, tức hệ thống đang bị test. **java.exe** là JMeter, tức công cụ tạo tải. Hai thứ này chạy chung một máy, nên em xem cả hai."
+
+## Mẫu câu nói theo từng chặng
+
+**Giai đoạn setUp** (30 giây đầu)
+> "node.exe đang tăng CPU vì JMeter đăng ký hơn 10 nghìn tài khoản cùng lúc."
+
+**Ramp-up**
+> "Người dùng đang tăng, `Active` là [...]. node.exe đang dùng [...] phần trăm CPU và [...] MB bộ nhớ."
+
+**Hold (nói 2–3 lần, cách nhau vài phút)**
+> "Đã đủ 100 người dùng. node.exe dùng khoảng [...] phần trăm CPU, bộ nhớ [...] MB. Với java.exe, JMeter đang dùng [...] phần trăm CPU và [...] MB."
+
+Lần thứ hai và thứ ba nói thêm để **so sánh**:
+> "Bộ nhớ của node.exe lúc nãy là [...] MB, bây giờ là [...] MB, [tăng nhẹ / gần như không đổi]."
+
+**Ramp-down**
+> "Tải giảm dần, CPU của node.exe cũng giảm theo, [...] phần trăm."
+
+## Mẫu câu giải thích ý nghĩa (chọn một hoặc hai, tùy số bạn thấy)
+
+| Nếu bạn thấy | Có thể nói |
+|---|---|
+| CPU của node.exe **thấp** (vài phần trăm) | "Tải này còn nhẹ so với khả năng của backend, hệ thống còn dư công suất." |
+| CPU của node.exe **khoảng 8%** | "Node chạy JavaScript trên một luồng, máy em có 12 luồng, nên 8% tức là đã dùng gần hết một nhân. Đây có thể là điểm nghẽn." |
+| Bộ nhớ node.exe **tăng dần** | "Giỏ hàng của hệ thống lưu trong RAM và không bao giờ bị xóa, nên bộ nhớ có xu hướng tăng. Em sẽ kiểm tra kỹ ở bài Soak." |
+| Bộ nhớ node.exe **gần như không đổi** | "Bộ nhớ ổn định trong lần chạy ngắn này. Em sẽ kiểm tra lại ở Soak vì rò rỉ thường chỉ lộ ra khi chạy lâu." |
+| java.exe **CPU cao** | "JMeter đang dùng khá nhiều CPU, nên nó có thể tranh với backend trên cùng một máy. Em sẽ ghi nhận điều này trong báo cáo." |
+| java.exe **CPU thấp** | "JMeter nhẹ, không ảnh hưởng nhiều đến backend." |
+
+## Ba điều cần nhớ khi nói
+
+1. **Chỉ nói số bạn thật sự thấy.** Đừng nói trước "CPU sẽ khoảng 8%". Nếu số khác dự đoán, cứ nói đúng như vậy.
+2. **Dùng "khoảng"** vì số nhảy liên tục mỗi giây; không cần chính xác từng con số.
+3. **Không cần giải thích hết mọi lúc.** Nhận xét 4–5 lần trong 9 phút là đủ, các lúc khác để người xem nhìn màn hình.
+
+Nếu lỡ nói sai hay quên, đừng dừng quay: nói tiếp "em xin bổ sung…" là được, TA đánh giá bạn có hiểu hay không chứ không đòi đọc không vấp.
+```
+
+---
+
+## 2026-12-02 00:48:27+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:48:27+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:48:43+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao CPU tui nó không có % và không có bộ nhớ
+[image attached]
+```
+
+### Output của AI
+
+```text
+Có hai chuyện khác nhau, đều bình thường.
+
+## 1. Cột CPU hiện `00`, không có dấu `%`
+
+- Task Manager ở tab Details **chỉ hiện số, không có ký hiệu %**. Số `00` nghĩa là **0%**.
+- Hiện tại các process đều `00` vì **không có gì đang chạy tải**. Ảnh của bạn có vẻ chụp lúc test đã dừng (JMeter xong hoặc chưa bắt đầu): `node.exe` (PID 9268, chính là backend từ dòng `Backend up (PID 9268)` lúc trước) đang đứng yên.
+- Khi test chạy, số này sẽ đổi thành `01`, `05`, `08`… Ví dụ `node.exe` thường lên khoảng `07` đến `08` ở tải nặng (khoảng 8% cả máy như mình đã giải thích).
+
+## 2. Không thấy bộ nhớ vì chưa bật cột Memory
+
+Trong ảnh, các cột đang hiện là: Name, PID, Status, User name, CPU, **Working set delta**, Platform, UAC virtualization. **Không có cột Memory.** Cột "Working set delta" **không phải** bộ nhớ, nó chỉ cho biết bộ nhớ vừa thay đổi bao nhiêu (đang `0 K` vì không đổi).
+
+Cách bật:
+1. Bấm **chuột phải vào hàng tiêu đề cột** (ví dụ vào chữ `Name` hoặc `PID`).
+2. Chọn **Select columns**.
+3. Tích thêm:
+   - **Memory (active private working set)** ← cột bạn cần nhất
+   - **Threads**
+   - **Command line** (để biết process nào là backend, process nào là JMeter)
+4. Bỏ tích các cột không cần như **UAC virtualization**, **Platform**, **Working set delta** cho gọn bảng, như vậy ba cột mới hiện đủ trong khung quay.
+
+Sau đó bạn sẽ thấy cột bộ nhớ có các giá trị dạng `62,000 K` hoặc `180,000 K` (K là kilobyte; chia 1.000 gần đúng ra MB).
+
+## Còn một điều cần để ý trong ảnh
+
+Ô tìm kiếm đang gõ `java` nên bảng chỉ hiện các process khớp từ khóa. Ngoài `java.exe`, còn có `node.exe` (2 cái), `jucheck.exe` và `jusched.exe`. Hai cái sau là **bộ cập nhật Java**, không liên quan đến test. Việc `node.exe` hiện ở danh sách tìm "java" có thể do ô tìm kiếm khớp cả đường dẫn hoặc tên tiến trình. Khi quay, bạn **xóa ô tìm kiếm** và dùng cách **sắp xếp theo cột CPU** như mình hướng dẫn, thay vì tìm kiếm.
+
+Về hai dòng `node.exe`: có `9268` là backend, còn `23540` nhiều khả năng là `node.exe` của ứng dụng khác (ví dụ Adobe). Khi bật cột **Command line**, dòng nào có `server.js` là backend.
+
+Để chắc, bạn thử bật cột Memory và Command line rồi chạy lại buổi tập 45 giây (functional), xem số có nhảy không trước khi chạy bản chính.
+```
+
+---
+
+## 2026-12-02 00:48:28+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:48:28+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao CPU tui nó không có % và không có bộ nhớ
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 00:50:03+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:50:03+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:50:09+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Chọn cái memory nào
+[image attached]
+```
+
+### Output của AI
+
+```text
+Chọn **Memory (active private working set)**, là dòng thứ ba trong danh sách của bạn.
+
+Đây là cột mặc định mà Task Manager dùng để hiện bộ nhớ của từng process, và con số khá sát với bộ nhớ thật mà process đó đang dùng. Nó cũng gần với cột `ws_mb` mà script ghi vào file CSV, nên số trong video và số trong báo cáo sẽ khớp nhau.
+
+## Các cột còn lại, để bạn khỏi phân vân
+
+| Cột | Có cần không |
+|---|---|
+| Peak working set (memory) | Không bắt buộc. Cho biết bộ nhớ **đỉnh** từ lúc process bắt đầu, có thể hữu ích khi nói "RAM đỉnh" |
+| **Working set delta (memory)** | Đang tích. **Bỏ tích**, nó chỉ cho biết bộ nhớ vừa thay đổi bao nhiêu, không phải tổng bộ nhớ |
+| **Memory (active private working set)** | **Tích cột này** |
+| Memory (private working set) | Không cần, gần giống cột trên nhưng có tính cả phần chưa dùng lâu |
+| Memory (shared working set) | Không cần |
+| Commit size, Paged pool… | Không cần |
+
+## Cách làm
+1. **Bỏ tích** "Working set delta (memory)".
+2. **Tích** "Memory (active private working set)".
+3. Cuộn xuống trong danh sách (chưa thấy hết), tích thêm **Threads** và **Command line** nếu chưa bật.
+4. Bấm **OK**.
+
+Nếu muốn dùng để nói về "bộ nhớ đỉnh" trong video, tích thêm **Peak working set (memory)** cũng được, nhưng không bắt buộc.
+```
+
+---
+
+## 2026-12-02 00:50:03+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:50:03+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Chọn cái memory nào
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 00:51:59+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:51:59+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui mới chạy xong rồi á mà cái Active là cái số VU đúng k
 ```
 
 ### Output của AI
