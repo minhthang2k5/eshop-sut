@@ -1,7 +1,7 @@
 {
   "session_id": "16587c16-f326-45e5-84e3-b68e58798420",
   "transcript": "C:\\Users\\Minh Thang\\.claude\\projects\\D--HCMUS-Nam-4-Testing-HW-HW5\\16587c16-f326-45e5-84e3-b68e58798420.jsonl",
-  "updated": "2026-12-01T19:18:39+07:00",
+  "updated": "2026-12-01T19:25:45+07:00",
   "turns": [
     {
       "uuid": "21e3c1a0-bca8-41c3-8605-9e744628ad8f",
@@ -350,6 +350,36 @@
       "output": "Skill `jmeter-perf-testing` là một quy trình kiểm thử hiệu năng bằng JMeter, đi theo đúng vòng lặp trong slide môn học: **Model → Script → Baseline → Run → Analyze → Tune**. Phân công là: AI soạn nháp, tính toán và giải thích; **bạn đặt SLO, duyệt và đưa ra kết luận**.\n\n## 7 bước\n\n| Bước | Làm gì | Kết quả |\n|---|---|---|\n| 1. **Model** 🛑 | Đọc code backend, xếp request vào nhóm auth / read / transactional, liệt kê đặc tính SUT có thể làm sai lệch test, mô hình tải (tỉ lệ bước, think-time), đặt SLO | `scope.md` |\n| 2. **Dữ liệu** | Sinh CSV có seed cố định, nhiều user, có cột kết quả kỳ vọng | `data/*.csv` |\n| 3. **Spec + hồ sơ tải** 🛑 | AI soạn spec luồng (JSON) và hồ sơ Load/Stress/Spike/Soak; lưu bản nháp gốc; review theo checklist | `ai-draft/`, `design/`, `review/` |\n| 4. **Sinh test plan + smoke** | `build_jmx.py` sinh `.jmx`, mỗi kịch bản một loại listener; chạy 1 VU để chắc mọi bước pass | `test-plans/*.jmx` |\n| 5. **Chạy** | `run_scenario.ps1` chạy trọn một kịch bản; bạn quay màn hình JMeter cùng Task Manager | `.jtl`, HTML, CPU/RAM, phân tích |\n| 6. **Analyze** 🛑 | Đưa `.jtl` cho AI phân tích, rồi đối chiếu từng con số với `jtl_stats.py`; phân loại đề xuất tối ưu là feasible hay hallucinated | bảng review phân tích |\n| 7. **Tune + học thêm** | Ghi bài học mới vào checklist | `ai-pitfalls.md` |\n\n🛑 = điểm dừng để bạn duyệt trước khi đi tiếp.\n\n## 4 quy tắc cứng\n\n- Bản nháp của AI phải được lưu nguyên văn trước khi sửa.\n- **Không bịa số liệu**: mọi con số phải lấy từ `.jtl`, file monitor, hoặc file thống kê của HTML report.\n- Không cắt bớt file `.jtl`.\n- Đánh giá SLO bằng **percentile trên chặng giữ tải ổn định**, không dùng giá trị trung bình của cả lần chạy.\n\n## Script\n\n- **`build_jmx.py`:** ghép file spec luồng với hồ sơ tải để sinh `.jmx`, không cần plugin. File sinh ra có sẵn setUp đăng ký user, đọc CSV, trích token, assertion nghiệp vụ, think-time và rẽ nhánh theo điều kiện hoặc theo tỉ lệ. Script còn cảnh báo các lỗi thiết kế hay gặp.\n- **`run_scenario.ps1`:** chạy trọn một kịch bản bằng một lệnh. Script khởi động lại backend để DB sạch, ghi trạng thái SUT trước và sau, bật ghi CPU/RAM, chạy JMeter non-GUI, xuất `.jtl` và HTML report, rồi gọi phân tích. Script cũng tự chọn Java 8–21, vì JMeter 5.6.3 không chạy được trên Java 25.\n- **`jtl_stats.py`:** tính số liệu gốc từ `.jtl`. Theo từng request và từng chặng tải, script tính p50/p90/p95/p99 và error %. Ngoài ra script kiểm tra SLO (có chế độ gate cho CI), tìm knee cho Stress, đo thời gian hồi phục cho Spike, đo độ trôi cho Soak, và vẽ biểu đồ.\n- **`monitor_process.ps1`:** ghi CPU/RAM của backend và JMeter theo từng giây.\n- **`sut_state.js`:** xem và reset khóa tài khoản giữa các lần chạy.\n\n## Hồ sơ tải mẫu (theo slide)\n\n| Kịch bản | Hình dạng | Listener |\n|---|---|---|\n| Load | ramp 2 phút → giữ 5 phút → hạ 2 phút | Aggregate Report |\n| Stress | tăng bậc thang 50 → 400 VU → hạ về 50 VU để xem hồi phục | Summary Report |\n| Spike | 10 VU → 200 VU trong 10 s → giữ 1 phút → về 10 VU | View Results Tree |\n| Soak | khoảng 70% knee, giữ 12 phút | Aggregate Report |\n| Smoke | 1 VU × 1 vòng | — |\n\nCác con số này chỉ là mẫu. Khi làm WF3, bạn sẽ chỉnh lại và ghi lý do vào từng hồ sơ.\n\n## Tài liệu đi kèm\n\n- **`theory-map.md`:** bảng đối chiếu từng slide với phần tương ứng trong skill.\n- **`ai-pitfalls.md`:** checklist 30 lỗi AI hay mắc, chia 4 nhóm: đặc tính SUT, thiết kế test plan, đọc kết quả, môi trường chạy.\n- **`prompts.md`:** 6 prompt mẫu để dẫn AI từng bước.\n- **`spec-format.md`, `scenario-profiles.md`:** cách viết file spec luồng và cách chọn con số cho hồ sơ tải.\n- **2 template review:** một cho review test plan, một cho review phân tích của AI.\n- **`SELFTEST.md`:** kết quả tự kiểm tra skill trên EShop (mọi tính năng đều đạt).\n\nSkill nằm ở `.claude/skills/jmeter-perf-testing/`. Cuối bài sẽ chép sang `hw05/skills/` để nộp.",
       "actions": [],
       "end_time": "2026-12-01T19:18:39+07:00"
+    },
+    {
+      "uuid": "b2b589dd-6d1a-49dd-8ec8-efc199183867",
+      "time": "2026-12-01T19:19:37+07:00",
+      "prompt": "Sang GĐ 3",
+      "model": "claude-sonnet-5-5",
+      "output": "Bước 1 của skill (Model) còn thiếu phần mô hình workload và SLO, nên mình bổ sung vào `scope.md` trước.\n\nGiờ mình soạn bản nháp đầu tiên của spec và các hồ sơ tải, lưu nguyên vào `ai-draft/` trước khi kiểm tra.\n\nDữ liệu đã sinh lại (10.000 user và 300 tài khoản thử đăng nhập sai). Mình kiểm tra dòng cảnh báo mới thêm vào script vì Python báo một escape lạ.\n\nGĐ 3 xong, và hiện đang dừng chờ bạn duyệt 4 câu hỏi trước khi chạy tải. Đã commit local `8748b22`, chưa push.\n\n## Đã làm\n- **Bước MODEL:** [scope.md](hw05/scope.md) mục 5 có mô hình workload và SLI/SLO. Các giả định là 100 VU kỳ vọng, think-time 1–3 s, p95 < 2000 ms, lỗi < 1%.\n- **Bản nháp của AI** nằm nguyên văn trong [ai-draft/](hw05/ai-draft/wf3.spec.ai-draft.json): spec luồng 12 bước và 4 hồ sơ tải. Bản đã duyệt nằm ở [design/](hw05/design/).\n- **4 test plan** trong [test-plans/](hw05/test-plans/): `23120354_Load_20261201.jmx`, `_Stress_`, `_Spike_`, `_Soak_`. Load dùng Aggregate Report, Stress dùng Summary Report, Spike dùng View Results Tree.\n- **Functional smoke** trên dữ liệu mới: 60 vòng chạy trọn luồng, 0 lỗi. Kết quả nằm ở [results/smoke/](hw05/results/smoke/).\n\n## 5 vấn đề review tìm thấy ([AI_TestPlan_Review.md](hw05/review/AI_TestPlan_Review.md))\n1. **Pool user quá nhỏ.** Mỗi mã coupon chỉ dùng được 1–2 lần cho mỗi user, và mỗi vòng mất khoảng 24 giây. Stress sẽ chạy khoảng 9.600 vòng, nên 1.000 user làm lượng ghi vào DB giảm dần theo thời gian. Mình tăng lên 10.000 user.\n2. **Tài khoản thử đăng nhập sai quá ít.** Do lỗi lockout của SUT, mỗi tài khoản chỉ cho 2 lượt 401 rồi bị khóa, sau đó chỉ trả 403 mà không ghi DB. Mình tăng từ 20 lên 300 tài khoản.\n3. **Các con số VU của Stress, Spike, Soak mới là tạm thời.** Với think-time 1–3 s, 800 VU chỉ tạo khoảng 400 req/s nên backend có thể không gãy. Mình giữ số và ghi cách xử lý vào từng hồ sơ.\n4. **Bản nháp ghi sai ngày** (12-02 thay vì 12-01). Bản nháp giữ nguyên, bản đã duyệt đã sửa.\n5. **Lỗi của chính mình khi kiểm tra:** build `.jmx` ra chỗ khác rồi chuyển file làm đường dẫn CSV sai. Lúc đó JMeter vẫn trả exit 0 nhưng `.jtl` rỗng. Skill giờ báo lỗi khi `.jtl` rỗng.\n\n## 4 câu hỏi cần bạn quyết\n1. Mức tải **100 VU** và SLO **p95 < 2000 ms, lỗi < 1%** có chấp nhận không?\n2. Bug chức năng (`SAVE10` tính sai, `price` kiểu chuỗi) **không tính vào error rate**, chỉ ghi ở báo cáo bug. Bạn có đồng ý không?\n3. Plan Soak dùng thêm listener thứ tư (Response Time Graph) vì đề chỉ bắt buộc 3 listener khác nhau cho Load/Stress/Spike. Bạn có đồng ý không?\n4. File `.jtl` của Stress ước tính khoảng 13–14 MB, sát giới hạn 20 MB mỗi file của Moodle. Nếu vượt thì nén split-zip, không cắt dòng. Bạn có đồng ý không?\n\nPhần review còn ghi những gì AI làm đúng, để bạn đối chiếu. Vì có thể bị gọi oral defense, bạn nên đọc file review và tự kiểm tra lại vài điểm trước khi xác nhận.\n\n## Tiếp theo\nGĐ 4 sẽ chạy Load baseline trước (khoảng 9 phút). Bạn cần mở sẵn phần mềm quay màn hình, JMeter và Task Manager cùng khung hình để thuyết minh bằng tiếng Việt.",
+      "actions": [
+        "mcp__ccd_turn__update_plan",
+        "Edit: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\.claude\\skills\\jmeter-perf-testing\\scripts\\build_jmx.py",
+        "Bash: Add profile think-time override; document it",
+        "Bash: Add workload model and SLO section to scope.md",
+        "mcp__ccd_turn__update_plan",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\ai-draft\\wf3.spec.ai-draft.json",
+        "Bash: Save AI draft, copy to design, lint and build functional plan",
+        "PowerShell: Run functional smoke of drafted WF3 plan",
+        "Bash: Inspect smoke run log and outputs",
+        "Bash: Find why no samples were produced",
+        "PowerShell: Rebuild in place and rerun functional smoke",
+        "Bash: Check setup speed, HTML filter, coupon code mix",
+        "Bash: Add empty-jtl guard, pitfall D3, enlarge user pools",
+        "Bash: Check the inserted guard line",
+        "mcp__ccd_turn__update_plan",
+        "Bash: Annotate profiles; build 4 named plans and functional plan",
+        "PowerShell: Rerun functional smoke on enlarged data",
+        "Write: D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\review\\AI_TestPlan_Review.md",
+        "Bash: Fix spec date, update docs, commit GĐ3",
+        "mcp__ccd_turn__wrap_up"
+      ],
+      "end_time": "2026-12-01T19:25:45+07:00"
     }
   ]
 }

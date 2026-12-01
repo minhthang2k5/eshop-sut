@@ -4,7 +4,7 @@
 - Bản đã duyệt: [`design/wf3.spec.json`](../design/wf3.spec.json), [`design/profiles/`](../design/profiles/), 4 test plan trong [`test-plans/`](../test-plans/)
 - Checklist dùng để review: `.claude/skills/jmeter-perf-testing/references/ai-pitfalls.md`
 - Bằng chứng kiểm tra: functional smoke 3 VU × 20 vòng, không think-time — [`results/smoke/`](../results/smoke/) (`wf3_functional_draft` = chạy bản nháp, `wf3_functional_final` = sau sửa)
-- **Trạng thái duyệt:** AI đã tự review; **chờ Trịnh Hồ Minh Thắng (23120354) xác nhận** các mục ở phần "Cần người học quyết định".
+- **Trạng thái duyệt:** AI đã tự review; Trịnh Hồ Minh Thắng (23120354) **đã xác nhận cả 4 mục** ở phần "Cần người học quyết định" ngày 2026-12-01 (qua chat, lưu trong `ai-audit/`).
 
 ## 1. Những gì AI làm sai hoặc bỏ sót
 

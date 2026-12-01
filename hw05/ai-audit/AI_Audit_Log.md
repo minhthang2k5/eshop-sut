@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T19:19:37+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T19:30:14+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -1165,14 +1165,90 @@ Skill nằm ở `.claude/skills/jmeter-perf-testing/`. Cuối bài sẽ chép sa
 
 ## 2026-12-01 19:19:37+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-01T19:19:37+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:25:45+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Sang GĐ 3
+```
+
+### Output của AI
+
+```text
+Bước 1 của skill (Model) còn thiếu phần mô hình workload và SLO, nên mình bổ sung vào `scope.md` trước.
+
+Giờ mình soạn bản nháp đầu tiên của spec và các hồ sơ tải, lưu nguyên vào `ai-draft/` trước khi kiểm tra.
+
+Dữ liệu đã sinh lại (10.000 user và 300 tài khoản thử đăng nhập sai). Mình kiểm tra dòng cảnh báo mới thêm vào script vì Python báo một escape lạ.
+
+GĐ 3 xong, và hiện đang dừng chờ bạn duyệt 4 câu hỏi trước khi chạy tải. Đã commit local `8748b22`, chưa push.
+
+## Đã làm
+- **Bước MODEL:** [scope.md](hw05/scope.md) mục 5 có mô hình workload và SLI/SLO. Các giả định là 100 VU kỳ vọng, think-time 1–3 s, p95 < 2000 ms, lỗi < 1%.
+- **Bản nháp của AI** nằm nguyên văn trong [ai-draft/](hw05/ai-draft/wf3.spec.ai-draft.json): spec luồng 12 bước và 4 hồ sơ tải. Bản đã duyệt nằm ở [design/](hw05/design/).
+- **4 test plan** trong [test-plans/](hw05/test-plans/): `23120354_Load_20261201.jmx`, `_Stress_`, `_Spike_`, `_Soak_`. Load dùng Aggregate Report, Stress dùng Summary Report, Spike dùng View Results Tree.
+- **Functional smoke** trên dữ liệu mới: 60 vòng chạy trọn luồng, 0 lỗi. Kết quả nằm ở [results/smoke/](hw05/results/smoke/).
+
+## 5 vấn đề review tìm thấy ([AI_TestPlan_Review.md](hw05/review/AI_TestPlan_Review.md))
+1. **Pool user quá nhỏ.** Mỗi mã coupon chỉ dùng được 1–2 lần cho mỗi user, và mỗi vòng mất khoảng 24 giây. Stress sẽ chạy khoảng 9.600 vòng, nên 1.000 user làm lượng ghi vào DB giảm dần theo thời gian. Mình tăng lên 10.000 user.
+2. **Tài khoản thử đăng nhập sai quá ít.** Do lỗi lockout của SUT, mỗi tài khoản chỉ cho 2 lượt 401 rồi bị khóa, sau đó chỉ trả 403 mà không ghi DB. Mình tăng từ 20 lên 300 tài khoản.
+3. **Các con số VU của Stress, Spike, Soak mới là tạm thời.** Với think-time 1–3 s, 800 VU chỉ tạo khoảng 400 req/s nên backend có thể không gãy. Mình giữ số và ghi cách xử lý vào từng hồ sơ.
+4. **Bản nháp ghi sai ngày** (12-02 thay vì 12-01). Bản nháp giữ nguyên, bản đã duyệt đã sửa.
+5. **Lỗi của chính mình khi kiểm tra:** build `.jmx` ra chỗ khác rồi chuyển file làm đường dẫn CSV sai. Lúc đó JMeter vẫn trả exit 0 nhưng `.jtl` rỗng. Skill giờ báo lỗi khi `.jtl` rỗng.
+
+## 4 câu hỏi cần bạn quyết
+1. Mức tải **100 VU** và SLO **p95 < 2000 ms, lỗi < 1%** có chấp nhận không?
+2. Bug chức năng (`SAVE10` tính sai, `price` kiểu chuỗi) **không tính vào error rate**, chỉ ghi ở báo cáo bug. Bạn có đồng ý không?
+3. Plan Soak dùng thêm listener thứ tư (Response Time Graph) vì đề chỉ bắt buộc 3 listener khác nhau cho Load/Stress/Spike. Bạn có đồng ý không?
+4. File `.jtl` của Stress ước tính khoảng 13–14 MB, sát giới hạn 20 MB mỗi file của Moodle. Nếu vượt thì nén split-zip, không cắt dòng. Bạn có đồng ý không?
+
+Phần review còn ghi những gì AI làm đúng, để bạn đối chiếu. Vì có thể bị gọi oral defense, bạn nên đọc file review và tự kiểm tra lại vài điểm trước khi xác nhận.
+
+## Tiếp theo
+GĐ 4 sẽ chạy Load baseline trước (khoảng 9 phút). Bạn cần mở sẵn phần mềm quay màn hình, JMeter và Task Manager cùng khung hình để thuyết minh bằng tiếng Việt.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (20)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\build_jmx.py`
+- `Bash: Add profile think-time override; document it`
+- `Bash: Add workload model and SLO section to scope.md`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\ai-draft\wf3.spec.ai-draft.json`
+- `Bash: Save AI draft, copy to design, lint and build functional plan`
+- `PowerShell: Run functional smoke of drafted WF3 plan`
+- `Bash: Inspect smoke run log and outputs`
+- `Bash: Find why no samples were produced`
+- `PowerShell: Rebuild in place and rerun functional smoke`
+- `Bash: Check setup speed, HTML filter, coupon code mix`
+- `Bash: Add empty-jtl guard, pitfall D3, enlarge user pools`
+- `Bash: Check the inserted guard line`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Annotate profiles; build 4 named plans and functional plan`
+- `PowerShell: Rerun functional smoke on enlarged data`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\review\AI_TestPlan_Review.md`
+- `Bash: Fix spec date, update docs, commit GĐ3`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-01 19:30:14+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T19:30:14+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Duyệt cả 4
 ```
 
 ### Output của AI
