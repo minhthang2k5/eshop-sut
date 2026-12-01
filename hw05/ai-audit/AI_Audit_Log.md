@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:38:54+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:14:29+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7208,14 +7208,216 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 03:38:54+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T03:38:54+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:45:11+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Chuẩn bị Soak đi
+```
+
+### Output của AI
+
+````text
+Mình đã chuẩn bị xong Soak. Commit local `1c548d7`, chưa push. Chưa chạy Soak chính thức, vì phần chạy và quay là của bạn.
+
+## Thiết kế Soak
+| Thông số | Giá trị | Lý do |
+|---|---|---|
+| Mức tải | **1.000 VU** (khoảng 500 req/giây) | Khoảng **70% điểm knee thận trọng** (≈ 1.450 VU) và khoảng một nửa trần đo được (≈ 940–1.000 req/giây). Bản nháp cũ (70 VU) quá nhẹ để lộ bất cứ điều gì |
+| Giữ | **12 phút** | Đề yêu cầu 10–15 phút |
+| Tổng thời gian | khoảng **14 phút** cộng khoảng 40 giây setUp | |
+| Dữ liệu | **40.000 user + 1.000 tài khoản sai mật khẩu** (bộ riêng của Soak) | Soak chạy khoảng 35.000 vòng, mỗi vòng cần một user mới. Dữ liệu Load và Stress **giữ nguyên** |
+| Listener | Response Time Graph | Listener thứ tư |
+
+## Mình đã nâng cấp phần phân tích cho Soak
+Với Soak, đề cần **ngưỡng bền vững bằng số cụ thể**, nên bảng phân tích giờ có thêm:
+- **Throughput ổn định** trong chặng giữ (trung bình và dải theo từng giây), p95/p99/max.
+- **p95 theo từng phút** và độ dốc: gần 0 là ổn định.
+- **RAM của backend và JMeter lúc đầu và cuối chặng giữ**, độ dốc MB/phút chỉ tính trong chặng giữ (không lẫn với setUp và giai đoạn tăng tải). Đây là phần trả lời câu hỏi "có rò rỉ bộ nhớ không".
+
+## Chạy thử 3 phút (không tính là kết quả)
+| Quan sát | Giá trị |
+|---|---|
+| 1.000 VU giữ ổn định | **khoảng 500 req/giây**, dải 476–522 |
+| p95 | 5 ms |
+| Lỗi | 0 |
+| **RAM backend** | **tăng khoảng 17 MB mỗi phút** (từ khoảng 100 lên 128 MB) |
+| RAM JMeter | khoảng 1,14–1,19 GB |
+
+Nghi vấn đáng chú ý: **RAM backend tăng đều**, và giỏ hàng trong RAM của SUT không bao giờ bị xóa. Lần 12 phút sẽ cho biết bộ nhớ tiếp tục tăng đều (rò rỉ thật) hay chững lại (chỉ do khởi động và bộ đệm). Mình chưa kết luận gì lúc này.
+
+## Đã làm
+- Plan `23120354_Soak_20261201.jmx` (24 nhóm luồng, đỉnh 1.000 VU, tổng 839 giây).
+- [Soak_Intro.md](hw05/presentation/Soak_Intro.md) (Mermaid, thông số, điều cần đo) và [RUN_GUIDE.md](hw05/RUN_GUIDE.md) có lệnh Soak riêng.
+
+## Lệnh chạy Soak
+Hai dòng trong **cùng cửa sổ PowerShell**:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Soak_20261201.jmx -Profile hw05/design/profiles/soak.json -Spec hw05/design/wf3.soak.spec.json -ResultsDir hw05/results
+```
+
+## Lưu ý riêng của Soak
+1. **`.jtl` khoảng 55–60 MB**, vượt hẳn giới hạn 20 MB; nén zip còn khoảng 5 MB. Khi nộp phải nén, không cắt dòng.
+2. **Task Manager là chủ đạo** trong Soak: vì chạy lâu và đường p95 gần như phẳng, người xem sẽ chủ yếu thấy **RAM của `node.exe` thay đổi ra sao**. Bạn nhận xét 4–5 lần (đầu, 1/3, 2/3, cuối) và đọc đúng số RAM mỗi lần để thấy xu hướng.
+3. **Mở Response Time Graph trong GUI** hơi nặng (khoảng 400.000 mẫu, chờ 1–2 phút); cách làm đã ghi ở mục 7 của Soak_Intro (đặt Interval 10000 ms rồi bấm Display Graph). Đừng dùng View Results Tree cho file này.
+4. Ảnh cần chụp: `Soak_taskmgr_peak.png` (giữa chặng giữ), `Soak_terminal_taskmgr.png`, `Soak_jmeter_graph.png`, `Soak_html_dashboard.png`, `Soak_html_statistics.png`, `Soak_reset.png`.
+
+Bạn muốn mình viết kịch bản thuyết minh cho Soak không?
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (8)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Read current soak profile and the soak/resources analysis code`
+- `Bash: Create soak data, spec, profile; extend analysis; build plan`
+- `Bash: Build a short soak pre-check plan`
+- `PowerShell: Run soak pre-check and show the new soak sections`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\presentation\Soak_Intro.md`
+- `Bash: Update run guide, data docs, plan and commit Soak preparation`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 03:46:11+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:46:11+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:47:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Viết kịch bản
+```
+
+### Output của AI
+
+````text
+Đây là kịch bản thuyết minh Soak. Chỗ có `[...]` là số bạn đọc trực tiếp từ màn hình. Lời thoại chỉ để gợi ý, bạn nói lại theo giọng của mình.
+
+## Điểm khác của Soak so với các bài trước
+Soak **dài (khoảng 15 phút) nhưng gần như không có gì thay đổi** trên màn hình: `Avg` đi ngang, `Err` bằng 0, `Active` giữ 1.000. Điều đáng xem là **RAM của `node.exe` có tăng theo thời gian không**. Vì vậy mỗi lần nhận xét, bạn đọc **cùng một chỉ số (Memory của `node.exe`)** để người xem thấy xu hướng, và **ghi lại số lúc đầu để so sánh**.
+
+## Chuẩn bị trước khi bấm quay
+- PowerShell nửa trái, Task Manager nửa phải (tab Details, đã bật cột CPU và Memory, **kéo rộng cột Memory** để không bị cắt chữ). Phóng to chữ PowerShell.
+- Mở sẵn [Soak_Intro.md](hw05/presentation/Soak_Intro.md) ở một cửa sổ khác.
+- Chuẩn bị một tờ giấy hoặc ghi chú để **ghi RAM của `node.exe` mỗi lần đọc** (dễ so sánh ở phần kết).
+
+## Phần 1: Giới thiệu (khoảng 2 phút, chưa chạy)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Mở `Soak_Intro.md`, mục 1 | "Đây là video Soak test, hay còn gọi là endurance test, của bài HW05, trên máy LAPTOP-M79V9ABJ. Soak khác các bài trước ở chỗ nó không tìm trần của hệ thống, mà giữ một mức tải vừa phải trong thời gian dài để xem hệ thống có chạy ổn định không. Theo lý thuyết, nó bắt được hai loại vấn đề mà bài test ngắn không thấy: rò rỉ bộ nhớ và suy giảm dần theo thời gian." |
+| Sơ đồ luồng (mục 2) | "Em vẫn dùng luồng mua hàng WF3. Luồng này hợp với Soak vì giỏ hàng của hệ thống lưu trong RAM và không bao giờ bị xóa, còn mỗi lần mua lại thêm một đơn hàng vào database. Cả hai đều tích lũy theo thời gian, nên em nghi ngờ có thể có rò rỉ." |
+| Gantt (mục 3) | "Em tăng lên 1.000 người dùng trong 1 phút, giữ 12 phút, rồi giảm. Đề yêu cầu 10 đến 15 phút." |
+| Mục 4 | "Em chọn 1.000 người dùng vì kết quả Stress cho thấy điểm knee khoảng 1.450. 1.000 là khoảng 70 phần trăm của điểm đó, tạo ra khoảng 500 request mỗi giây, bằng khoảng một nửa trần đo được. Mức này vừa phải, không đẩy hệ thống tới sát giới hạn." |
+| Bảng "điều đo" (mục 4) | "Em sẽ đo bốn thứ: throughput ổn định, p95 theo từng phút và độ dốc của nó, bộ nhớ của backend lúc đầu và lúc cuối chặng giữ, và tỉ lệ lỗi." |
+
+## Phần 2: Bấm chạy
+
+Chạy hai dòng trong **cùng một cửa sổ PowerShell**, dòng đầu trước:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Soak_20261201.jmx -Profile hw05/design/profiles/soak.json -Spec hw05/design/wf3.soak.spec.json -ResultsDir hw05/results
+```
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Backend up` | "Script khởi động lại backend để database sạch. Bây giờ node.exe dùng khoảng [...] MB bộ nhớ, em ghi lại làm mốc ban đầu." |
+| setUp (khoảng 40 giây) | "Đang đăng ký hơn 40 nghìn tài khoản test. Giai đoạn này không tính vào số liệu." |
+
+## Phần 3: Trong lúc chạy (khoảng 14 phút)
+
+Mốc thời gian tính từ lúc bấm chạy (đã cộng khoảng 40 giây setUp):
+
+| Thời điểm | Chặng | Lời nói (mỗi lần 15–30 giây) |
+|---|---|---|
+| **~0:40 – 1:40** | Tăng 0 → 1.000 VU | "Số người dùng đang tăng dần, `Active` là [...]." |
+| **~1:40** (đầu chặng giữ) | **Giữ 1.000 VU** | "Đã đủ 1.000 người dùng, bắt đầu chặng giữ. Throughput khoảng [...] request mỗi giây, thời gian phản hồi trung bình [...] ms, lỗi [...]. **Bộ nhớ của node.exe lúc này là [...] MB, của java.exe là [...] MB.** Em ghi lại để so sánh." |
+| **~5:40** (khoảng 1/3) | Giữ | "Đã qua khoảng 4 phút. Throughput vẫn [...], thời gian phản hồi [...] ms. **Bộ nhớ node.exe bây giờ là [...] MB**, so với lúc đầu là [...] MB, [tăng thêm / gần như không đổi]." |
+| **~9:40** (khoảng 2/3) | Giữ | "Đã qua khoảng 8 phút. Bộ nhớ node.exe là [...] MB. Thời gian phản hồi [vẫn ổn định / đã chậm dần]." |
+| **~13:30** (cuối chặng giữ) | Giữ | "Gần hết chặng giữ, 12 phút. Bộ nhớ node.exe là [...] MB. So với lúc đầu là [...] MB, tức [tăng/giảm] [...] MB trong 12 phút." |
+| ~13:40 – 14:40 | Giảm 1.000 → 0 | "Tải giảm dần về 0. Em quan sát xem bộ nhớ có giảm theo không." |
+
+**Hai điều cần nhớ khi nói:**
+- Dòng `summary +` in mỗi 30 giây; trong chặng giữ nó **gần như giống hệt nhau** (`Avg` khoảng 2 ms, `Err` 0, khoảng 500 request mỗi giây). Đó là dấu hiệu tốt, bạn có thể nói: "các dòng đều giống nhau nghĩa là hệ thống ổn định."
+- **Chụp Task Manager ở khoảng giữa chặng giữ** (~7:00) cho ảnh `Soak_taskmgr_peak.png`.
+
+### Nếu bộ nhớ node.exe tăng đều
+> "Bộ nhớ của backend tăng đều khoảng [...] MB mỗi phút trong suốt chặng giữ. Đây là dấu hiệu rò rỉ bộ nhớ, phù hợp với việc giỏ hàng lưu trong RAM và không bao giờ được giải phóng. Nếu chạy đủ lâu thì bộ nhớ sẽ hết."
+
+### Nếu bộ nhớ chững lại hoặc dao động quanh một mức
+> "Bộ nhớ tăng lúc đầu rồi chững lại quanh [...] MB, nên chưa thấy rò rỉ rõ trong 12 phút. Một lần chạy ngắn như vậy chưa thể loại trừ hoàn toàn rò rỉ chậm."
+
+### Nếu thời gian phản hồi chậm dần hoặc có lỗi
+> "Thời gian phản hồi tăng từ [...] lên [...] ms theo thời gian, tức hệ thống chậm dần dù tải không đổi. Đây là dấu hiệu suy giảm."
+
+## Phần 4: Sau khi chạy xong (khoảng 4–5 phút)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Done. jtl: …` | "Lần chạy xong. Script đã tạo file log thô, báo cáo HTML, file CPU và RAM theo giây, và bảng phân tích." |
+| Mở `hw05/results/analysis/23120354_Soak_20261201.md`, mục **Chặng giữ (soak)** | "Trong 12 phút ở 1.000 người dùng, throughput ổn định trung bình [...] request mỗi giây, p95 là [...] ms, p99 là [...] ms, lỗi [...] phần trăm. Đây là mức bền vững mà máy em chịu được." |
+| Mục **Độ trôi theo thời gian** | "Bảng này cho p95 theo từng phút. Độ dốc là [...] mili-giây mỗi phút, [gần bằng 0 nên ổn định / dương nên chậm dần]." |
+| Mục **Tài nguyên trong chặng giữ** | "Bộ nhớ backend đầu chặng giữ là [...] MB, cuối chặng là [...] MB, chênh [...] MB, độ dốc [...] MB mỗi phút. Đỉnh trong chặng là [...] MB. Với JMeter, bộ nhớ từ [...] lên [...] MB." |
+| Chạy `reset-lockout` (bên dưới), chụp một ảnh | "Em mở khóa các tài khoản bị khóa do nhập sai mật khẩu." |
+| Mở JMeter GUI, listener **Response Time Graph**, nạp `.jtl` (chờ 1–2 phút) | "Đây là Response Time Graph. Đường thời gian phản hồi gần như phẳng suốt 12 phút, nghĩa là hệ thống ổn định." *(nói đúng theo hình bạn thấy)* |
+| Kết thúc | "Kết luận Soak: ở 1.000 người dùng, tức khoảng [...] request mỗi giây, hệ thống [ổn định/chậm dần], bộ nhớ backend [tăng khoảng [...] MB mỗi phút / ổn định ở khoảng [...] MB]. Đây là ngưỡng bền vững em đo được trên máy này." |
+
+Lệnh reset lockout (một lệnh đã in cả Before và After):
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout
+```
+
+Lệnh mở JMeter GUI (cấp bộ nhớ lớn vì file khoảng 400.000 mẫu):
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; $env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Soak_20261201.jmx
+```
+Trong GUI: chọn **Response Time Graph** (ở cuối cây), bấm **Browse** nạp file `hw05/results/jtl/23120354_Soak_20261201.jtl`, vào tab **Settings**, đặt **Interval = 10000** ms, rồi bấm **Display Graph**. Nhớ chọn **No** khi hỏi *Save?* lúc đóng.
+
+## Ảnh cần chụp
+| Tên file | Lưu vào | Chụp lúc nào |
+|---|---|---|
+| `Soak_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | Giữa chặng giữ (~7:00), thấy `node.exe` và `java.exe` |
+| `Soak_terminal_taskmgr.png` | `hw05/evidence/runs/` | Cuối lần chạy, PowerShell cạnh Task Manager |
+| `Soak_jmeter_graph.png` | `hw05/evidence/runs/` | Response Time Graph đã vẽ, **cạnh Task Manager** |
+| `Soak_html_dashboard.png`, `Soak_html_statistics.png` | `hw05/evidence/runs/` | HTML report |
+| `Soak_reset.png` | `hw05/evidence/lockout-reset/` | Lệnh `reset-lockout` |
+
+## Về cách quay
+Vì Soak dài, bạn có thể quay các đoạn chính (giới thiệu, đầu chặng giữ, giữa, cuối, kết quả) thay vì cả 15 phút, như đề cho phép. Nói rõ trong video "em quay các đoạn chính của lần chạy 15 phút" và **đừng tua nhanh hay cắt ghép làm mất mạch thời gian**. Quan trọng là các đoạn đó phải thấy **cả `node.exe` lẫn đồng hồ trong log** để chứng minh đây là một lần chạy liên tục.
+
+**Lưu ý cuối:** dòng **Total** trong bảng Statistics của HTML report có percentile **không đáng tin** (đã lệch ở Stress và Spike). Hãy đọc các dòng từng request hoặc bảng phân tích của mình, đừng đọc dòng Total.
+
+Chúc bạn quay tốt. Chạy xong thì gửi ảnh, mình lưu, đọc kết quả và commit như các lần trước.
+````
+
+---
+
+## 2026-12-02 04:14:29+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:14:29+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn kiểm tra các ảnh trả về xem đủ chưa và đánh giá kết quả
 ```
 
 ### Output của AI
