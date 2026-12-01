@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:11:23+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:15:37+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4322,8 +4322,9 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 01:11:23+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T01:11:23+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:11:35+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -4334,4 +4335,262 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ### Output của AI
 
-_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+```text
+Đúng, bạn nói đúng: **một ảnh tab System là đủ**. Đề chỉ yêu cầu "a hardware report (a dxdiag / screenfetch screenshot and a spec table)", tức là một ảnh dxdiag cộng một bảng thông số. Ảnh System đã có hostname, CPU và RAM, còn bảng thông số (gồm cả card đồ họa) mình đã viết trong `Hardware_Spec.md`.
+
+Mình bỏ phần nhắc đến ảnh Display khỏi tài liệu để không trỏ tới file không có.
+
+Đã sửa và commit local `2534165`. Phần phần cứng **xong**, không cần chụp thêm tab Display.
+
+## Tình trạng bằng chứng cho Load
+| Mục | Trạng thái |
+|---|---|
+| Test plan, `.jtl`, HTML report, phân tích, CPU/RAM theo giây | ✅ Có |
+| Ảnh JMeter GUI + Task Manager cùng khung | ✅ Có |
+| Ảnh terminal, HTML dashboard, statistics, errors | ✅ Có |
+| Hardware report (dxdiag + bảng thông số) | ✅ Có |
+| Ảnh Task Manager lúc **hold** (cắt từ video) | ⏳ Còn thiếu |
+
+Chỉ còn **một ảnh Task Manager lúc đang hold** cho lần Load. Bạn cắt từ video rồi dán vào chat. Nếu thấy khó, ảnh `Load_jmeter_taskmgr.png` hiện có vẫn đáp ứng việc "công cụ cùng resource monitor trong một khung", chỉ là Task Manager ở đó đang rảnh (không có tải). Ảnh lúc hold mạnh hơn vì cho thấy CPU và RAM của `node.exe` khi chịu tải.
+
+## Bước tiếp theo
+Trước khi chạy **Stress**, mình sửa hai chuyện nhỏ để các lần chạy sau sạch hơn:
+1. Giờ Start/End Time trong HTML report đang hiện lạ (`4019`, `4929`).
+2. File `state.log` bị lỗi mã hóa ký tự.
+
+Mình làm ngay nếu bạn muốn, hoặc bạn gửi ảnh hold trước rồi mình làm gộp.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\evidence\hardware\Hardware_Spec.md`
+- `Bash: Commit hardware spec fix`
+
+</details>
+
+---
+
+## 2026-12-02 01:12:01+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:12:01+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:12:18+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ tui muốn xóa những gì đã làm phần LOAD để tui quay lại nảy giờ tui chỉ chạy thử để test thui thì tui cần dùng lệnh gì
+```
+
+### Output của AI
+
+````text
+Bạn chạy theo thứ tự dưới đây. Lệnh chỉ xóa **kết quả và ảnh của lần Load**; ảnh dxdiag, test plan, dữ liệu CSV và kết quả smoke (`hw05/results/smoke/`) vẫn giữ nguyên.
+
+## Trước khi xóa
+**Đóng JMeter GUI** và các cửa sổ đang mở file kết quả (trình duyệt đang xem HTML report, VS Code đang mở file `.jtl` hoặc `.md` phân tích). Nếu không, Windows sẽ báo "file đang được sử dụng".
+
+## Các lệnh
+Chạy trong PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`.
+
+Bước 1: tắt backend (vẫn đang chạy sau lần chạy trước, đang giữ khóa file):
+```powershell
+Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+Bước 2: xóa kết quả và ảnh của lần Load:
+```powershell
+Remove-Item -Recurse -Force hw05/results/jtl/23120354_Load_*, hw05/results/html/23120354_Load_*, hw05/results/monitor/23120354_Load_*, hw05/results/analysis/23120354_Load_*, hw05/results/logs/23120354_Load_*, hw05/evidence/runs/Load_*
+```
+
+Bước 3: khôi phục database về như ban đầu:
+```powershell
+git restore backend/database.sqlite
+```
+
+Bước 4: kiểm tra lại, `git status` phải chỉ hiện các file đã xóa (dấu `D`):
+```powershell
+git status --short
+```
+
+## Giải thích từng lệnh
+| Lệnh | Việc làm |
+|---|---|
+| `Get-NetTCPConnection … Stop-Process` | Tìm process đang giữ cổng 3000 (backend) và tắt nó |
+| `Remove-Item -Recurse -Force …Load_*` | Xóa các file và thư mục có tên bắt đầu bằng `23120354_Load_` (kết quả JMeter) và `Load_` (ảnh) |
+| `git restore backend/database.sqlite` | Backend đã ghi dữ liệu thử vào file DB; lệnh này đưa nó về bản gốc |
+| `git status --short` | Cho bạn thấy đã xóa gì |
+
+## Ghi lại việc xóa vào Git
+Kết quả cũ đã được commit trước đó (`26c9b72`, `37fe2d7`), nên sau khi xóa, Git sẽ thấy các file đó biến mất. Muốn lưu lại việc này:
+```powershell
+git add -A hw05
+git commit -m "chore(hw05): remove trial Load run before the recorded run"
+```
+Lịch sử commit cũ vẫn còn, và đó là điều tốt: nó cho thấy bạn đã chạy thử trước khi quay chính thức, trung thực với yêu cầu "mỗi bước một commit". Mình **không** khuyên xóa lịch sử Git vì thao tác đó không cần thiết và khó hoàn tác.
+
+## Chạy lại để quay
+Sau khi xóa xong, lệnh Load nằm trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md) (hoặc lệnh bạn đã dùng). Lần này không cần `-Force` vì đã xóa kết quả cũ.
+
+Nếu bạn muốn, mình chạy 4 lệnh xóa này giúp luôn; chỉ cần bạn đã đóng JMeter GUI và các cửa sổ mở file kết quả.
+````
+
+---
+
+## 2026-12-02 01:13:20+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:13:20+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:13:28+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa tui chỉ muốn xóa mấy cái kia thui không cần xóa ảnh
+```
+
+### Output của AI
+
+````text
+Vậy bạn bỏ `hw05/evidence/runs/Load_*` ra khỏi lệnh xóa. Giữ ảnh cũ được, nhưng lưu ý: **lần chạy mới sẽ làm ảnh cũ không còn khớp với kết quả** (xem phần dưới).
+
+## Lệnh đã chỉnh
+
+Bước 1: tắt backend:
+```powershell
+Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+Bước 2: xóa chỉ kết quả JMeter của lần Load (không đụng vào ảnh):
+```powershell
+Remove-Item -Recurse -Force hw05/results/jtl/23120354_Load_*, hw05/results/html/23120354_Load_*, hw05/results/monitor/23120354_Load_*, hw05/results/analysis/23120354_Load_*, hw05/results/logs/23120354_Load_*
+```
+
+Bước 3: khôi phục database:
+```powershell
+git restore backend/database.sqlite
+```
+
+Bước 4: kiểm tra:
+```powershell
+git status --short
+```
+
+## Một điều cần lưu ý về ảnh cũ
+
+Các ảnh trong `hw05/evidence/runs/Load_*.png` đang chụp từ **lần chạy thử**: ví dụ ảnh HTML dashboard ghi 20.831 mẫu, ảnh Aggregate Report có số mẫu 1.963… Lần chạy mới sẽ ra số hơi khác (số mẫu, p95, thời gian), và **tên file của ảnh mới sẽ trùng ảnh cũ**.
+
+Vì đề kiểm tra tính nhất quán giữa ảnh, video và `.jtl`, bạn nên:
+- **Chụp lại ảnh sau lần chạy mới** và lưu đè lên cùng tên file (ảnh cũ bị thay bằng ảnh mới), hoặc
+- Nếu chưa kịp chụp lại, đừng nộp ảnh cũ cùng kết quả mới: số liệu trong ảnh sẽ không khớp `.jtl`.
+
+Giữ ảnh cũ **chỉ hợp lý** khi bạn chắc sẽ chụp đè bằng ảnh mới. Ảnh dxdiag thì giữ nguyên, không bị ảnh hưởng.
+
+Bạn xóa xong thì chạy lại Load để quay, rồi chụp ảnh mới cho cả 4 ảnh Load (`Load_jmeter_taskmgr.png`, `Load_terminal.png`, `Load_html_dashboard.png`, `Load_html_statistics.png`), kèm ảnh Task Manager lúc hold.
+````
+
+---
+
+## 2026-12-02 01:13:52+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:13:52+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:14:01+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà mấy cái ảnh đó là ảnh tui mới chụp hả hay là ảnh tự sinh
+```
+
+### Output của AI
+
+```text
+**Ảnh trong `evidence/runs/` là ảnh do bạn tự chụp.** Mình không tạo ra chúng. Bạn đã dán ảnh vào chat, và mình chỉ **sao chép file ảnh đó** vào đúng thư mục với tên chuẩn. Nội dung ảnh (JMeter GUI, Task Manager, terminal, HTML dashboard) là màn hình thật của máy bạn lúc đó.
+
+## Có hai loại ảnh khác nhau trong dự án
+
+| Loại | Ở đâu | Ai tạo | Có bị lệnh xóa ảnh hưởng không |
+|---|---|---|---|
+| **Ảnh chụp màn hình của bạn** | `hw05/evidence/runs/Load_*.png`, `evidence/hardware/dxdiag_system.png` | **Bạn** chụp, mình chỉ lưu | **Không**, vì mình đã bỏ chúng khỏi lệnh xóa |
+| **Biểu đồ tự sinh** | `hw05/results/analysis/…_timeline.png`, `…_resources.png` | **Script `jtl_stats.py`** (vẽ bằng thư viện matplotlib) từ file `.jtl` và file CPU/RAM thật | **Có**, nằm trong thư mục `analysis/` nên bị xóa ở bước 2 |
+
+## Vì sao điều này quan trọng với đề
+
+Mục 11 (Anti-AI-Cheat) cấm bằng chứng bị AI tạo hoặc làm giả. Với từng loại:
+
+- **Ảnh chụp màn hình**: phải do bạn chụp từ lần chạy thật. Hiện đúng như vậy.
+- **Biểu đồ tự sinh**: không phải ảnh giả, vì nó vẽ từ dữ liệu thật của bạn bằng script mà bạn có thể chạy lại. Nó là **phần phân tích bổ sung**, không phải thay thế cho ảnh chụp màn hình. Khi nộp, bạn nên ghi rõ trong báo cáo: "biểu đồ do `jtl_stats.py` tạo từ `.jtl`".
+
+## Khi chạy lại
+
+Bạn chụp lại các ảnh chụp màn hình từ lần chạy mới rồi lưu đè lên cùng tên file. Biểu đồ tự sinh sẽ tự được tạo lại khi bạn chạy xong, không cần làm gì.
+```
+
+---
+
+## 2026-12-02 01:15:27+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:15:27+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:15:36+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Thui tui nghĩ rồi tui sẽ xóa hết và chụp ảnh mới
+```
+
+### Output của AI
+
+````text
+Hợp lý, xóa hết và chụp mới là cách gọn nhất để ảnh, video và `.jtl` luôn khớp nhau.
+
+## Lệnh xóa đầy đủ (kết quả và ảnh Load)
+
+Đóng JMeter GUI và các cửa sổ đang mở file kết quả trước. Rồi chạy trong PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`.
+
+Tắt backend:
+```powershell
+Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+Xóa kết quả JMeter và ảnh của lần Load:
+```powershell
+Remove-Item -Recurse -Force hw05/results/jtl/23120354_Load_*, hw05/results/html/23120354_Load_*, hw05/results/monitor/23120354_Load_*, hw05/results/analysis/23120354_Load_*, hw05/results/logs/23120354_Load_*, hw05/evidence/runs/Load_*
+```
+
+Khôi phục database và kiểm tra:
+```powershell
+git restore backend/database.sqlite
+git status --short
+```
+
+Ghi lại việc xóa vào Git (tùy chọn):
+```powershell
+git add -A hw05
+git commit -m "chore(hw05): remove trial Load run before the recorded run"
+```
+
+Ảnh dxdiag và các file khác không bị xóa.
+
+## Danh sách ảnh cần chụp ở lần chạy mới
+
+| Tên file | Lưu vào | Chụp lúc nào |
+|---|---|---|
+| `Load_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | **Trong lúc chạy, đoạn hold** (khoảng phút 2:30–7:30), Task Manager thấy `node.exe` và `java.exe` có CPU và Memory |
+| `Load_terminal.png` | `hw05/evidence/runs/` | Lúc xong, PowerShell thấy `Active: 100`, `Err: 0`, `Done. jtl: …` |
+| `Load_jmeter_taskmgr.png` | `hw05/evidence/runs/` | Sau khi chạy, JMeter GUI (Aggregate Report đã nạp `.jtl`) cạnh Task Manager |
+| `Load_html_dashboard.png` | `hw05/evidence/runs/` | Trang Dashboard của HTML report |
+| `Load_html_statistics.png` | `hw05/evidence/runs/` | Bảng Statistics của HTML report |
+
+**Mẹo:** cái dễ quên nhất là ảnh **lúc hold**, vì nó chỉ xuất hiện khi test đang chạy. Bạn chụp bằng **Win + Shift + S** ngay khoảng giữa chặng giữ, hoặc nhờ ai đó chụp giúp. Nếu quên, cắt khung hình từ video.
+
+## Một việc nên làm trước khi chạy lại
+
+Mình đã hứa sửa hai chuyện nhỏ trước khi chạy tiếp (giờ Start/End Time trong HTML, và mã hóa file `state.log`). Nếu bạn chạy Load lại ngay, hai lỗi đó vẫn còn. Mình khuyên **để mình sửa xong rồi bạn mới chạy Load lại**, để kết quả quay chính thức không còn lỗi hiển thị. Bạn xóa xong thì báo mình, mình sửa luôn.
+````
