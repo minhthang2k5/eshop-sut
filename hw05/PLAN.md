@@ -34,13 +34,15 @@ Phần chung bắt buộc (thiếu là 0 điểm): Main Report (MD + PDF), AI Cr
 - [x] Khung thư mục `hw05/`, README, bảng phần cứng, hook AI log ghi vào `hw05/ai-audit/`.
 - [ ] 🙋 Chụp `dxdiag` (tab System + Display) → `evidence/hardware/`.
 
-### GĐ 1 — Chốt phạm vi và dữ liệu 🤖
-- [ ] `scope.md`: WF3, 10 request, nhóm endpoint, FR, lý do mỗi bước thuộc nhóm nào.
-- [ ] Thiết kế dữ liệu CSV:
-  - `users.csv`: pool user lớn (dự kiến vài nghìn) tạo bằng setUp Thread Group qua `POST /api/register`, vì coupon giới hạn lượt dùng cho mỗi user.
-  - `bad_logins.csv`: một nhóm nhỏ user riêng nhập sai mật khẩu (≈ 5% lượt) để thật sự chạm vào cơ chế lockout mà không khóa user chính.
-  - `search_terms.csv`, `products.csv` (id 1–5 + id không tồn tại), `coupons.csv` (mã + `expected_status`: hợp lệ, EXPIRED, không tồn tại, chưa đủ tối thiểu), `orders.csv` (địa chỉ giao hàng).
-- [ ] `scripts/reset-state.*`: reset lockout (`UPDATE users SET login_attempts=0, locked_until=NULL`) hoặc khởi động lại backend để seed lại DB.
+### GĐ 1 — Chốt phạm vi và dữ liệu ✅ (2026-12-01)
+- [x] `scope.md`: WF3, 10 request, nhóm endpoint, FR, lý do mỗi bước thuộc nhóm nào, 9 đặc tính SUT ảnh hưởng tới test.
+- [x] Dữ liệu CSV trong `data/` (sinh bằng `scripts/gen_data.py`, mô tả ở `data/README.md`):
+  - `users.csv` 1000 user (dùng lại giữa các vòng; hết lượt coupon là phản hồi nghiệp vụ hợp lệ).
+  - `lockout_users.csv` 20 tài khoản chỉ nhận lượt sai mật khẩu.
+  - `search_terms.csv`, `cart_items.csv`, `coupons.csv` (mã + `expected`), `addresses.csv`.
+  - Bỏ trường hợp "chưa đủ giá trị tối thiểu" vì mọi sản phẩm đều ≥ 4.000.000đ.
+- [x] `scripts/sut_state.js status|reset-lockout`; reset sạch hoàn toàn = khởi động lại backend.
+- [x] `scripts/flow_check.js`: chạy thử cả luồng với dữ liệu CSV, kết quả ở `evidence/flow_check_2026-12-01.txt`.
 - Commit: `docs(hw05): scope and test data design`
 
 ### GĐ 2 — AI thiết kế test plan từng bước 🤖

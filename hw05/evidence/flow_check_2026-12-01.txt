@@ -1,0 +1,49 @@
+﻿# node hw05/scripts/flow_check.js  —  2026-12-01T18:40:14.1839663+07:00  —  host LAPTOP-M79V9ABJ  —  backend freshly restarted (DB re-seeded)
+0 register perf0001@eshop.test     200    61 ms  
+0 register lock01@eshop.test       200     6 ms  
+1 login                            200     4 ms  user.id=3 token=eyJhbGciOiJI…
+1b bad login #1                    401     3 ms  Invalid email or password
+1b bad login #2                    401     4 ms  Invalid email or password
+1b bad login #3                    403     2 ms  Tài khoản đã bị khóa. Vui lòng thử lại sau.
+2 search "iPhone"                  200     2 ms  results=1 expected>=1
+2 search "Samsung"                 200     1 ms  results=1 expected>=1
+2 search "MacBook"                 200     2 ms  results=1 expected>=1
+2 search "AirPods"                 200     1 ms  results=1 expected>=1
+2 search "Keychron"                200     1 ms  results=1 expected>=1
+2 search "Pro"                     200     1 ms  results=3 expected>=3
+2 search "iphone"                  200     1 ms  results=1 expected>=1
+2 search "Tai nghe"                200     1 ms  results=1 expected>=1
+2 search "Bàn phím"                200     1 ms  results=1 expected>=1
+2 search "Galaxy"                  200     2 ms  results=1 expected>=1
+2 search "M3"                      200     3 ms  results=1 expected>=1
+2 search "Q1"                      200     1 ms  results=1 expected>=1
+2 search "xyz-khong-ton-tai"       200     1 ms  results=0 expected>=0
+3 product 4                        200     1 ms  price="6000000" (string)
+4 add to cart 4 x1                 200     2 ms  
+3 product 2                        200     1 ms  price="28000000" (string)
+4 add to cart 2 x2                 200     1 ms  
+5 get cart                         200     1 ms  items=2 cart total this iteration=62000000
+6 apply-coupon SAVE10 (valid)      200     2 ms  final=620000000 discount=-558000000  <-- FINAL > TOTAL (bug)
+7 checkout                         200     4 ms  orderId=1
+8 coupon-usage                     200     3 ms  
+6' apply SAVE10 again              400     2 ms  Bạn đã sử dụng mã này 1 lần (đã đạt giới hạn)
+9 my-orders                        200     2 ms  orders=1 contains new order=true
+6 apply-coupon VIP100 (valid)      200    14 ms  final=61900000 discount=100000
+6 apply-coupon BIGBUY (valid)      200     2 ms  final=61950000 discount=50000
+6 apply-coupon NOPE2026 (not_found) 404     1 ms  Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa
+6 apply-coupon EXPIRED (expired)   400     2 ms  Mã giảm giá đã hết hạn
+
+# node hw05/scripts/sut_state.js reset-lockout
+Before:
+┌─────────┬────────────────────────────┬───────┬────────────┬──────────────────────┬────────┬──────────────┐
+│ (index) │ time                       │ users │ locked_now │ with_failed_attempts │ orders │ coupon_usage │
+├─────────┼────────────────────────────┼───────┼────────────┼──────────────────────┼────────┼──────────────┤
+│ 0       │ '2026-12-01T11:40:14.438Z' │ 4     │ 1          │ 1                    │ 1      │ 1            │
+└─────────┴────────────────────────────┴───────┴────────────┴──────────────────────┴────────┴──────────────┘
+Reset 1 account(s).
+After:
+┌─────────┬────────────────────────────┬───────┬────────────┬──────────────────────┬────────┬──────────────┐
+│ (index) │ time                       │ users │ locked_now │ with_failed_attempts │ orders │ coupon_usage │
+├─────────┼────────────────────────────┼───────┼────────────┼──────────────────────┼────────┼──────────────┤
+│ 0       │ '2026-12-01T11:40:14.443Z' │ 4     │ 0          │ 0                    │ 1      │ 1            │
+└─────────┴────────────────────────────┴───────┴────────────┴──────────────────────┴────────┴──────────────┘

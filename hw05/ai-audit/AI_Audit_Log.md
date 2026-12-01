@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:30:56+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:37:49+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -661,8 +661,9 @@ Smoke test chạy tốt: 100/100 mẫu thành công, `.jtl` gọn khoảng 110 b
 
 ## 2026-11-30 21:50:59+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (<synthetic>)
 - **Ngày giờ (prompt):** 2026-11-30T21:50:59+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T18:30:53+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -673,20 +674,70 @@ Vậy bạn lên plan để hoàn thiện 100 đ cho tui chưa nếu không thì
 
 ### Output của AI
 
-_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+```text
+No response requested.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `mcp__ccd_turn__update_plan`
+
+</details>
 
 ---
 
-## 2026-12-01 18:30:56+07:00
+## 2026-12-01 18:30:55+07:00
 
-- **Công cụ AI:** Claude Code
-- **Ngày giờ (prompt):** 2026-12-01T18:30:56+07:00
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T18:30:55+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T18:32:01+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Tiếp tục
+```
+
+### Output của AI
+
+```text
+Mình đã viết kế hoạch đầy đủ ra file [hw05/PLAN.md](hw05/PLAN.md) và commit local (`a01ee01`, chưa push).
+
+**File gồm 5 phần:**
+1. **Điểm số → sản phẩm phải nộp:** cho từng mục trong 6 mục chấm điểm, ghi chính xác cần nộp gì để lấy trọn điểm. Mỗi kịch bản dùng một loại report riêng: Load dùng Aggregate Report, Stress dùng Summary Report, Spike dùng View Results Tree (chỉ ghi lỗi). Phần này cũng liệt kê các tài liệu chung, thiếu cái nào là 0 điểm.
+2. **Ràng buộc phải nhớ:** quy tắc đặt tên, `.jtl` nộp đầy đủ, giới hạn 20 file × 20 MB, không dựa vào link online, hostname, yêu cầu video, commit cho từng bước, peer review.
+3. **12 giai đoạn có checklist:** đánh dấu 🤖 cho việc AI làm và bạn duyệt, 🙋 cho việc chỉ bạn làm được. Mỗi giai đoạn có sẵn tên commit.
+   - Kế hoạch có thêm 2 giai đoạn so với bản trong chat: **GĐ 10 làm bản k6 để lấy điểm bonus** và **GĐ 11 peer review**.
+   - Thông số dự kiến cho từng kịch bản đã ghi sẵn, nhưng số cuối cùng sẽ chốt sau khi review và chạy thử.
+4. **Bảng việc chỉ bạn làm được:** chụp dxdiag, quay video ≥ 6 phút, duyệt và đăng Issue, quay video demo skill, peer review, viết lại AI Critique, nộp bài.
+5. **Rủi ro và cách xử lý:** JMeter và SUT tranh CPU vì chạy chung máy, coupon hết lượt dùng, `.jtl` quá 20 MB, lockout làm hỏng các lần chạy sau, database bị thay đổi sau khi chạy.
+
+GĐ 0 đã đánh dấu xong, chỉ còn thiếu ảnh dxdiag do bạn chụp.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (5)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\PLAN.md`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Commit the HW05 plan`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-01 18:37:49+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T18:37:49+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Sang GĐ 1
 ```
 
 ### Output của AI

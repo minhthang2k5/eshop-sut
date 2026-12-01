@@ -1,0 +1,21 @@
+name,email,password,wrong_password
+Lockout User 01,lock01@eshop.test,Perf@1234,Wrong@0000
+Lockout User 02,lock02@eshop.test,Perf@1234,Wrong@0000
+Lockout User 03,lock03@eshop.test,Perf@1234,Wrong@0000
+Lockout User 04,lock04@eshop.test,Perf@1234,Wrong@0000
+Lockout User 05,lock05@eshop.test,Perf@1234,Wrong@0000
+Lockout User 06,lock06@eshop.test,Perf@1234,Wrong@0000
+Lockout User 07,lock07@eshop.test,Perf@1234,Wrong@0000
+Lockout User 08,lock08@eshop.test,Perf@1234,Wrong@0000
+Lockout User 09,lock09@eshop.test,Perf@1234,Wrong@0000
+Lockout User 10,lock10@eshop.test,Perf@1234,Wrong@0000
+Lockout User 11,lock11@eshop.test,Perf@1234,Wrong@0000
+Lockout User 12,lock12@eshop.test,Perf@1234,Wrong@0000
+Lockout User 13,lock13@eshop.test,Perf@1234,Wrong@0000
+Lockout User 14,lock14@eshop.test,Perf@1234,Wrong@0000
+Lockout User 15,lock15@eshop.test,Perf@1234,Wrong@0000
+Lockout User 16,lock16@eshop.test,Perf@1234,Wrong@0000
+Lockout User 17,lock17@eshop.test,Perf@1234,Wrong@0000
+Lockout User 18,lock18@eshop.test,Perf@1234,Wrong@0000
+Lockout User 19,lock19@eshop.test,Perf@1234,Wrong@0000
+Lockout User 20,lock20@eshop.test,Perf@1234,Wrong@0000
