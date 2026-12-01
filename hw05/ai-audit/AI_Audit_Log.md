@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:32:04+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:04:22+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6303,14 +6303,133 @@ Kịch bản thuyết minh nằm trong lượt trước và [Stress_Intro.md](hw
 
 ## 2026-12-02 02:32:04+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T02:32:04+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:32:57+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Ủa mà có cách nào cho nó chạy nhanh hơn tí không chớ nó bị lâu quá
+```
+
+### Output của AI
+
+````text
+Có, và vì bạn chạy lại nên đây là lúc rẻ nhất để đổi. Mình rút mỗi bậc từ 2 phút xuống **1 phút**, giữ nguyên cả sáu mốc VU và đoạn hồi phục, để tổng còn khoảng 8 phút rưỡi thay vì 15.
+
+Plan mới: đỉnh vẫn 2.200 VU, tổng 450 giây (7,5 phút) cộng khoảng 50 giây setUp. Giờ mình cập nhật tài liệu cho khớp.
+
+Mình đã rút ngắn Stress: **mỗi bậc còn 1 phút**, tổng khoảng **8,5 phút** thay vì 15 (cộng khoảng 50 giây setUp). Đã commit local `b57744b`, chưa push.
+
+## Thay đổi
+| | Trước | Sau |
+|---|---|---|
+| Mỗi bậc | 2 phút | **1 phút** |
+| Các mốc VU | 100, 400, 800, 1.200, 1.600, 2.200 | **Giữ nguyên** |
+| Hạ nhanh về 100 VU | 30 giây | 15 giây |
+| Hồi phục ở 100 VU | 2 phút | 1 phút |
+| Tổng thời gian chạy | khoảng 15 phút | **khoảng 8,5 phút** |
+
+Mình đã sinh lại test plan (đỉnh vẫn đúng 2.200 VU) và cập nhật [Stress_Intro.md](hw05/presentation/Stress_Intro.md), [RUN_GUIDE.md](hw05/RUN_GUIDE.md), [PLAN.md](hw05/PLAN.md) cho khớp.
+
+## Đổi lại điều gì
+- **Độ dốc tăng gấp đôi** (khoảng 200 VU mỗi 30 giây thay vì 100). Hàng đợi theo sau tải chậm hơn một chút, nên điểm knee đo được **có thể đọc hơi cao hơn** so với bản bậc 2 phút. Điều này đã ghi vào hồ sơ và vào Stress_Intro; bạn nhớ nhắc lại trong báo cáo.
+- **Mỗi bậc có ít mẫu hơn** (vẫn hàng nghìn mẫu), đủ để thấy xu hướng.
+- **Dung lượng `.jtl` giảm** còn khoảng 25–40 MB (vẫn phải nén, vì vượt 20 MB).
+
+Hình dạng kết quả không đổi so với lần thử (knee quanh 1.450 VU, trần khoảng 760 req/giây), nên bạn vẫn có "kịch bản trước" để nói chuyện chắc tay, nhưng nhớ đọc số thật trên màn hình.
+
+## Chạy
+Lệnh vẫn như cũ, hai dòng trong cùng một cửa sổ PowerShell:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
+```
+
+Khi `Active` tăng, nhớ nó sẽ tăng **nhanh hơn** lần trước (mỗi 30 giây thêm 200 VU ở các bậc giữa), nên các mốc thời gian trong kịch bản thuyết minh cũ không còn đúng: mỗi bậc chỉ 1 phút, nên nhận xét ngắn hơn. Nếu muốn mình viết lại kịch bản thuyết minh theo thời gian mới, bạn báo mình.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Shorten Stress profile to 1 min per step and rebuild plan`
+- `Bash: Update Stress docs for 1-minute steps and commit`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 02:46:14+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:46:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:46:47+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui mới chạy mà quên quay bạn xóa những kq và reset lại để tui quay lại 1 lần nữa
+```
+
+### Output của AI
+
+````text
+Mình đã xóa sạch lần Stress vừa chạy và reset lại. Không cần commit gì thêm, vì lần chạy đó chưa được commit nên Git không có gì để ghi nhận.
+
+## Đã làm
+- **Tắt backend** (cổng 3000 đã trống).
+- **Xóa kết quả Stress** (12 mục): `.jtl`, thư mục HTML report, file CPU/RAM, bảng phân tích `.md` và `.json`, ba biểu đồ, bốn file log.
+- **Khôi phục database** về trạng thái ban đầu. Trạng thái khóa tài khoản của lần chạy đó cũng biến mất theo, nên bạn **không cần chạy lệnh reset lockout** cho lần này.
+- **Kiểm tra:** Stress không còn file nào, kết quả Load vẫn nguyên, `git status` chỉ còn các file log AI.
+
+## Giữ nguyên
+Test plan Stress (bản mỗi bậc 1 phút), dữ liệu, hồ sơ, tài liệu giới thiệu.
+
+## Trước khi quay lại
+Danh sách việc để lần này không quên:
+
+1. **Bật OBS trước**, quay thử 10 giây xem có tiếng và thấy cả PowerShell lẫn Task Manager.
+2. Xếp PowerShell cạnh Task Manager (tab Details, bật cột CPU và Memory, kéo rộng cột Memory).
+3. Dán hai dòng lệnh trong **cùng một cửa sổ PowerShell**:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
+```
+
+4. Lần chạy khoảng **8,5 phút** (cộng khoảng 50 giây setUp). Chụp Task Manager lúc ở bậc cao nhất (khoảng phút 6–7).
+5. Xong thì làm các ảnh: terminal cuối, JMeter GUI Summary Report cạnh Task Manager, HTML dashboard và statistics, và **một ảnh** cho lệnh `reset-lockout`.
+
+Nếu lần này lại cần chạy lại, bạn cứ báo mình, mình xóa và reset như vừa rồi.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `PowerShell: Stop backend, delete untracked Stress results, restore DB`
+
+</details>
+
+---
+
+## 2026-12-02 03:04:22+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:04:22+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui chạy stress test xong rồi gửi bạn các kết quả đó bạn check thử xem đủ chưa
 ```
 
 ### Output của AI
