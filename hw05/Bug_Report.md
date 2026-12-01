@@ -1,28 +1,28 @@
 # Bug Report — HW05 Performance Testing (WF3: giỏ hàng + mã giảm giá)
 
-> **Trạng thái:** bản nháp để Trịnh Hồ Minh Thắng (23120354) duyệt. **Chưa có Issue nào được đăng.** Sau khi duyệt, tự đăng lên https://github.com/minhthang2k5/eshop-sut/issues và điền link vào cột "Issue".
+> **Trạng thái:** đã được Trịnh Hồ Minh Thắng (23120354) duyệt và **đã đăng 16 Issue (#49–#64)** ngày 2026-12-02 trên https://github.com/minhthang2k5/eshop-sut/issues (nhãn `bug`). Mỗi Issue có khối kết quả chạy thật của `bug_repro.js`; ảnh chụp trang danh sách ở `bug-evidence/github-issues/`.
 > Mọi bug đều **tái hiện được bằng một lệnh**: `node hw05/scripts/bug_repro.js http://localhost:3000 Bxx` (backend đang chạy). Kết quả lần chạy chuẩn bị: [`bug-evidence/bug_repro_output.txt`](bug-evidence/bug_repro_output.txt) — 14/14 bug tái hiện được.
 
 ## 1. Tóm tắt
 
 | ID | Mức độ | Loại | FR | Tiêu đề | Dòng code (`backend/server.js`) | Issue |
 |---|---|---|---|---|---|---|
-| B01 | **Critical** | Chức năng | FR-09 | Mã giảm giá theo % tính sai: số tiền phải trả gấp 10 lần | 399–401, 419–421 | _chưa đăng_ |
-| B02 | Major | Chức năng | FR-09 | Đơn đúng bằng mức tối thiểu bị từ chối (`>` thay vì `>=`) | 379 | _chưa đăng_ |
-| B03 | Major | Chức năng / bảo mật | FR-09 | Vượt giới hạn lượt dùng mã theo user (`user_id` lấy từ body, không cần đăng nhập) | 363–364, 386 | _chưa đăng_ |
-| B04 | Major | Chức năng | FR-09 | `coupon-usage` ghi nhận cả `coupon_id` không tồn tại hoặc thiếu | 444–452 | _chưa đăng_ |
-| B05 | Major | Chức năng / bảo mật | FR-08 | Checkout nhận tổng tiền âm hoặc 0, thiếu địa chỉ, và tin tổng tiền do client gửi | 297–309 | _chưa đăng_ |
-| B06 | Minor | Chức năng | FR-07/08 | Giỏ hàng không được làm rỗng sau khi đặt hàng | 14, 284–295 | _chưa đăng_ |
-| B07 | Major | Chức năng | FR-02 | Tài khoản bị khóa sau **2** lần sai thay vì 3 (`login_attempts += 2`) | 54–58 | _chưa đăng_ |
-| B08 | Minor | Chức năng | FR-06 | Chi tiết sản phẩm: `price` là chuỗi với id chẵn; id không tồn tại trả `200 {}` | 160–162 | _chưa đăng_ |
-| B09 | **Critical** | Bảo mật | FR-02 | Phản hồi đăng nhập trả mật khẩu dạng văn bản thô và `reset_token` | 52 | _chưa đăng_ |
-| B10 | **Critical** | Bảo mật | FR-11 | `GET /api/orders/:id` không cần token: đọc được đơn của bất kỳ ai (IDOR) | 344–349 | _chưa đăng_ |
-| B11 | **Critical** | Bảo mật | FR-12/15 | Tạo, sửa, xóa sản phẩm không cần đăng nhập | 167, 179, 191 | _chưa đăng_ |
-| B12 | Minor | Chức năng | FR-01 | Đăng ký trùng email nhiều lần | 20–30 | _chưa đăng_ |
-| B13 | Minor | Bảo mật | FR-02 | JWT không có thời hạn (`exp`), khóa bí mật viết cứng trong mã | 9, 51 | _chưa đăng_ |
-| B14 | Minor | Bảo mật | FR-09 | `apply-coupon` không yêu cầu đăng nhập | 363 | _chưa đăng_ |
-| **P1** | Major | **Hiệu năng** | WF3 | Thời gian phản hồi **chậm dần** khi giữ tải ổn định 12 phút (p95 5 → 20 ms) | toàn backend | _chưa đăng_ |
-| **P2** | Minor | **Hiệu năng** | WF3 | Backend Node đơn luồng bão hòa ở khoảng 760–1.000 req/giây | toàn backend | _chưa đăng_ |
+| B01 | **Critical** | Chức năng | FR-09 | Mã giảm giá theo % tính sai: số tiền phải trả gấp 10 lần | 399–401, 419–421 | [#49](https://github.com/minhthang2k5/eshop-sut/issues/49) |
+| B02 | Major | Chức năng | FR-09 | Đơn đúng bằng mức tối thiểu bị từ chối (`>` thay vì `>=`) | 379 | [#50](https://github.com/minhthang2k5/eshop-sut/issues/50) |
+| B03 | Major | Chức năng / bảo mật | FR-09 | Vượt giới hạn lượt dùng mã theo user (`user_id` lấy từ body, không cần đăng nhập) | 363–364, 386 | [#51](https://github.com/minhthang2k5/eshop-sut/issues/51) |
+| B04 | Major | Chức năng | FR-09 | `coupon-usage` ghi nhận cả `coupon_id` không tồn tại hoặc thiếu | 444–452 | [#52](https://github.com/minhthang2k5/eshop-sut/issues/52) |
+| B05 | Major | Chức năng / bảo mật | FR-08 | Checkout nhận tổng tiền âm hoặc 0, thiếu địa chỉ, và tin tổng tiền do client gửi | 297–309 | [#53](https://github.com/minhthang2k5/eshop-sut/issues/53) |
+| B06 | Minor | Chức năng | FR-07/08 | Giỏ hàng không được làm rỗng sau khi đặt hàng | 14, 284–295 | [#54](https://github.com/minhthang2k5/eshop-sut/issues/54) |
+| B07 | Major | Chức năng | FR-02 | Tài khoản bị khóa sau **2** lần sai thay vì 3 (`login_attempts += 2`) | 54–58 | [#55](https://github.com/minhthang2k5/eshop-sut/issues/55) |
+| B08 | Minor | Chức năng | FR-06 | Chi tiết sản phẩm: `price` là chuỗi với id chẵn; id không tồn tại trả `200 {}` | 160–162 | [#56](https://github.com/minhthang2k5/eshop-sut/issues/56) |
+| B09 | **Critical** | Bảo mật | FR-02 | Phản hồi đăng nhập trả mật khẩu dạng văn bản thô và `reset_token` | 52 | [#57](https://github.com/minhthang2k5/eshop-sut/issues/57) |
+| B10 | **Critical** | Bảo mật | FR-11 | `GET /api/orders/:id` không cần token: đọc được đơn của bất kỳ ai (IDOR) | 344–349 | [#58](https://github.com/minhthang2k5/eshop-sut/issues/58) |
+| B11 | **Critical** | Bảo mật | FR-12/15 | Tạo, sửa, xóa sản phẩm không cần đăng nhập | 167, 179, 191 | [#59](https://github.com/minhthang2k5/eshop-sut/issues/59) |
+| B12 | Minor | Chức năng | FR-01 | Đăng ký trùng email nhiều lần | 20–30 | [#60](https://github.com/minhthang2k5/eshop-sut/issues/60) |
+| B13 | Minor | Bảo mật | FR-02 | JWT không có thời hạn (`exp`), khóa bí mật viết cứng trong mã | 9, 51 | [#61](https://github.com/minhthang2k5/eshop-sut/issues/61) |
+| B14 | Minor | Bảo mật | FR-09 | `apply-coupon` không yêu cầu đăng nhập | 363 | [#62](https://github.com/minhthang2k5/eshop-sut/issues/62) |
+| **P1** | Major | **Hiệu năng** | WF3 | Thời gian phản hồi **chậm dần** khi giữ tải ổn định 12 phút (p95 5 → 20 ms) | toàn backend | [#63](https://github.com/minhthang2k5/eshop-sut/issues/63) |
+| **P2** | Minor | **Hiệu năng** | WF3 | Backend Node đơn luồng bão hòa ở khoảng 760–1.000 req/giây | toàn backend | [#64](https://github.com/minhthang2k5/eshop-sut/issues/64) |
 
 **Tổng: 14 bug chức năng/bảo mật + 2 vấn đề hiệu năng** (6 Critical/High gồm B01, B09, B10, B11 và 2 hiệu năng Major/Minor).
 
