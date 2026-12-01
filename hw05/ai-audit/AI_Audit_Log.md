@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:17:27+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:34:25+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4802,14 +4802,78 @@ Bạn đã xóa xong lần Load thử. Mình sẽ sửa hai chuyện nhỏ (gi�
 
 ## 2026-12-02 01:17:27+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T01:17:27+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:19:29+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Ừ sửa hai chuyện đó đi
+```
+
+### Output của AI
+
+````text
+Giờ mình chạy thử nhanh bộ functional (45 giây) vào thư mục tạm để chắc cả hai chỗ đã sửa đúng, không đụng vào kết quả của bạn.
+
+Cả hai chỗ đã sửa đúng. Nhưng `git status` cho thấy **file test plan Load bị thay đổi** (`M hw05/test-plans/23120354_Load_20261201.jmx`), mình kiểm tra xem đó là gì.
+
+Bản Load đã về đúng như cũ (không còn khác biệt với commit). Mình thêm cảnh báo vào hướng dẫn, ghi lại bài học vào checklist rồi commit.
+
+Hai chuyện đã sửa xong. Mình kiểm chứng bằng một lần chạy functional 45 giây trong thư mục tạm (không đụng vào kết quả của bạn), và commit local `d81919d`, chưa push.
+
+## 1. Giờ Start/End Time trong HTML report
+- **Nguyên nhân:** dòng `jmeter.save.saveservice.timestamp_format=ms` trong file cấu hình do mình viết. Mình thử ba cách cấu hình trên cùng một file `.jtl`: chỉ khi **bỏ** dòng đó thì giờ mới hiện đúng.
+- **Đã sửa:** bỏ dòng đó. File `.jtl` vẫn dùng mili-giây như cũ vì đó là mặc định của JMeter.
+- **Kết quả kiểm tra:** Start/End Time giờ là `12/2/26 1:18 AM` thay vì `2415`/`2434`. Số liệu thống kê không bị ảnh hưởng, nên bài Load cũ của bạn không sai số, chỉ hiển thị giờ lạ.
+
+## 2. File `state.log` bị lỗi ký tự
+- **Nguyên nhân:** `console.table` của Node vẽ khung bảng bằng ký tự đặc biệt, rồi Windows PowerShell 5.1 ghi lại sai mã hóa.
+- **Đã sửa:** thêm chế độ `--plain` cho `sut_state.js`, in dạng `khóa=giá trị`. `run_scenario.ps1` dùng chế độ này khi ghi log.
+- **Kết quả kiểm tra:** file giờ đọc rõ ràng:
+  ```
+  users=10302   locked_now=0   with_failed_attempts=3   orders=60   coupon_usage=48
+  ```
+  Lệnh `status` bạn gõ tay (để chụp ảnh reset lockout) **vẫn in dạng bảng đẹp** như cũ, chỉ log mới dùng chế độ phẳng.
+
+## Một chuyện phát sinh
+`git status` cho thấy **file `23120354_Load_20261201.jmx` đã bị thay đổi**: khi bạn đóng JMeter GUI và chọn **Save**, JMeter viết lại file theo định dạng của nó. Chức năng không đổi nhưng không còn là bản sinh từ spec. Mình đã **sinh lại** từ spec nên giờ trùng hoàn toàn với bản đã commit. Ở hướng dẫn mình thêm một câu: khi đóng GUI nếu hỏi *Save?* thì chọn **No**.
+
+Mình cũng ghi 3 bài học này (D4, D5, D6) vào checklist của skill.
+
+## Trước khi chạy lại Load
+1. Đảm bảo bạn đã xóa xong kết quả cũ như lệnh trước (`git status` sạch phần Load).
+2. Mở OBS, xếp PowerShell cạnh Task Manager (tab Details, đã bật cột CPU và Memory).
+3. Chạy lệnh Load trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md), nhớ **chụp Task Manager lúc đang hold**.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (8)</summary>
+
+- `Bash: Investigate HTML report Start/End time format settings`
+- `Bash: Test HTML report time display under property variants`
+- `Bash: Remove timestamp_format line; add plain state output`
+- `PowerShell: Verify both fixes with a quick functional run`
+- `Bash: Inspect why the Load plan shows as modified`
+- `Bash: Regenerate Load plan from spec and verify no diff`
+- `Bash: Update docs and commit the fixes`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 01:34:25+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:34:25+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui quay xong rồi á, tui đưa các kết quả như trên là đủ chưa
 ```
 
 ### Output của AI
