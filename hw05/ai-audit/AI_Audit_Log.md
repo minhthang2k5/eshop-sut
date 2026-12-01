@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:36:08+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:37:53+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7037,6 +7037,84 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 03:36:08+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:36:08+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:36:52+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn kiểm tra xem đủ các ảnh chưa
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình đã lưu 5 ảnh vào `hw05/evidence/` và commit kết quả Spike (`627da87`, local, chưa push). Backend đã tắt và database đã khôi phục. **Còn thiếu đúng 1 ảnh.**
+
+## Kiểm tra ảnh
+
+| Ảnh cần | Trạng thái |
+|---|---|
+| `Spike_taskmgr_peak.png` | ✅ Khung từ video lúc bùng nổ (`Active: 2000`): `node.exe` CPU 09, 164 MB; `java.exe` 1,38 GB (đã đổi từ webp sang png) |
+| `Spike_terminal_taskmgr.png` | ✅ PowerShell cuối lần chạy (`Done`, `Err 0`) cạnh Task Manager |
+| `Spike_html_dashboard.png` | ✅ Start 3:26 AM, End 3:30 AM, PASS 100% |
+| `Spike_html_statistics.png` | ✅ Bảng Statistics, mục Errors trống |
+| `Spike_reset.png` | ✅ `Before` 228 tài khoản có lượt sai, `Reset 228 account(s)`, `After` 0 |
+| **`Spike_jmeter_tree.png`** | ❌ **Chưa gửi** (listener View Results Tree) |
+
+Ảnh còn thiếu là cái bạn đã chụp ở lần thử rồi bị xóa cùng kết quả. Bạn mở lại JMeter GUI, tick ô **Errors**, nạp file `hw05/results/jtl/23120354_Spike_20261201.jtl` vào **View Results Tree**, chụp rồi gửi mình (cây trống là bình thường vì không có lỗi).
+
+## Kết quả Spike (lần chính thức)
+
+| Chặng | p95 | Throughput | Lỗi |
+|---|---:|---:|---:|
+| Nền 50 VU | 4 ms | 25 req/s | 0 |
+| **Nhảy 50 → 2.000 VU** (10 giây) | 9 ms | 441 req/s | 0 |
+| **Bùng nổ 2.000 VU** (1 phút) | **46 ms** | **994 req/s** | 0 |
+| Rơi về 50 VU | 29 ms | 493 req/s | 0 |
+| Hồi phục 50 VU | 4 ms | 25 req/s | 0 |
+
+- 73.472 mẫu (không tính setUp), **0 lỗi**, request chậm nhất 202 ms.
+- Backend: CPU đỉnh 12,0% máy, RAM 59 → 195 MB. JMeter: CPU đỉnh 21,2%, RAM đỉnh 1,36 GB.
+- **Kết luận:** hệ thống chịu được cú nhảy gấp 40 lần trong 10 giây, không rớt request nào, p95 lúc bùng nổ vài chục ms và hồi phục ngay khi tải rơi.
+- So với lần thử trước (p95 lúc bùng nổ khoảng 23 ms, và bản rút ngắn khoảng 215 ms): lần này 46 ms. Ba lần cho ba số khác nhau: đó là **biến động giữa các lần chạy**, nên nói "vài chục đến vài trăm ms" thay vì một con số cố định.
+
+## Một điều cần lưu ý trong ảnh Statistics
+Ô bạn đã bôi xanh (Total, 95th pct = **56**) **không đúng**: tính trực tiếp từ `.jtl` thì Total p95 là **42** (p50 2, p90 25, p99 77), còn HTML cho p90 35, p95 56, p99 102. Đây là lần thứ hai dòng Total của HTML report lệch (lần Stress lệch nhiều hơn). Số 56 bạn thấy đúng bằng p95 của riêng `11 Coupon usage`, nên có vẻ HTML đang lấy một giá trị lớn hơn thay vì tính trên toàn bộ mẫu (mình chưa kiểm chứng nguyên nhân). Các dòng từng request và giá trị trung bình thì khớp.
+
+**Khi nói trong video:** đừng đọc dòng Total của HTML; dùng p95 của bảng phân tích (42 ms) hoặc đọc các dòng từng request. Nếu lỡ đã quay lời nói đó, bạn bổ sung một câu ở phần kết: "p95 tổng thể em tính từ file jtl là 42 ms; số 56 trong bảng HTML là giá trị của dòng Total không chính xác."
+
+## Tổng quan
+| Kịch bản | Bằng chứng |
+|---|---|
+| Load | ✅ Đủ |
+| Stress | ✅ Đủ |
+| Spike | ⏳ Còn 1 ảnh (View Results Tree) |
+| Soak | ❌ Chưa chạy |
+
+Bạn gửi nốt ảnh View Results Tree, rồi mình chuẩn bị **Soak** (1.000 VU, 12 phút, nâng dữ liệu lên 40.000 tài khoản).
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+- `PowerShell: Save the new Spike screenshots`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Spike_20261201.md`
+- `Bash: Compare HTML Total percentiles with exact values for Spike`
+- `PowerShell: Stop backend, restore DB, commit Spike results and evidence`
+
+</details>
+
+---
+
+## 2026-12-02 03:36:08+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T03:36:08+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -7045,6 +7123,24 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ```text
 Bạn kiểm tra xem đủ các ảnh chưa
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 03:37:53+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:37:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+ảnh đó đây
 ```
 
 ### Output của AI
