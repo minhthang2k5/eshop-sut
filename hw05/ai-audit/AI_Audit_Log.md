@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-11-30T21:35:08+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:30:56+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -580,3 +580,115 @@ Mình đã mở file sau khi tạo lại để kiểm tra: không còn bảng ha
 - `mcp__ccd_turn__wrap_up`
 
 </details>
+
+---
+
+## 2026-11-30 21:35:07+07:00
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-11-30T21:35:07+07:00
+- **Ngày giờ (kết thúc):** 2026-11-30T21:49:27+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bắt đầu luôn
+```
+
+### Output của AI
+
+```text
+Tải JMeter đang chậm nên mình để chạy nền. Trong lúc chờ, mình dựng khung `hw05/` và cài thư viện cho backend.
+
+Bản tải JMeter đang rất chậm (còn khoảng 10 MB), nên mình dừng nó và tải tiếp phần còn thiếu qua kết nối mới.
+
+Tải xong rồi. Giờ mình kiểm tra checksum, giải nén và chạy thử JMeter.
+
+JMeter 5.6.3 chạy được với Java 25. Giờ mình chạy thử một test plan nhỏ để kiểm tra file `user.properties`, file `.jtl` và HTML report.
+
+Smoke test chạy tốt: 100/100 mẫu thành công, `.jtl` gọn khoảng 110 byte mỗi dòng, HTML report sinh đủ. Giờ mình tắt backend, khôi phục DB rồi commit giai đoạn 0.
+
+Đã xong Giai đoạn 0: JMeter cài xong và chạy được, khung `hw05/` đã dựng, đã tạo 2 commit local (chưa push).
+
+**Kết quả kiểm tra:**
+- **JMeter 5.6.3:** tải từ trang chính thức của Apache, mã SHA-512 khớp, giải nén vào `C:\Users\Minh Thang\tools\apache-jmeter-5.6.3`. Chạy được với Java 25 có sẵn trên máy.
+- **Smoke test:** chạy thử 100 request vào backend, không có lỗi nào. File `.jtl` và HTML report sinh ra đầy đủ.
+- **Dung lượng `.jtl`:** khoảng 110 byte cho mỗi mẫu, tức một file 20 MB chứa được khoảng 180.000 mẫu. Như vậy giới hạn 20 MB của Moodle không còn là vấn đề.
+- **Hai bug thật đã thấy khi gọi API trực tiếp:**
+  - Áp mã `SAVE10` cho đơn 1.000.000đ thì giá phải trả thành **10.000.000đ**.
+  - Sản phẩm id 2 có `price` trả về dạng chuỗi `"28000000"` thay vì số.
+
+**Các file đã tạo trong `hw05/`:**
+- [README.md](hw05/README.md): đã có workflow WF3, cấu trúc thư mục và bảng tự đánh giá. Phần số liệu để trống, chỉ điền khi có kết quả chạy thật.
+- [tools/jmeter/user.properties](hw05/tools/jmeter/user.properties): cấu hình để `.jtl` ghi dạng CSV gọn.
+- [evidence/hardware/Hardware_Spec.md](hw05/evidence/hardware/Hardware_Spec.md): bảng thông số máy, hostname `LAPTOP-M79V9ABJ`, CPU i5-11400H (6 nhân / 12 luồng), RAM 16 GB.
+
+**Hai commit:** `289a416` là phần sửa hook AI log, `9a38241` là phần dựng khung `hw05/`.
+
+**Việc bạn cần làm:** bấm Win+R, gõ `dxdiag`, chụp tab System (thấy rõ dòng Computer Name) và tab Display, rồi lưu vào `hw05/evidence/hardware/` với tên `dxdiag_system.png` và `dxdiag_display.png`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (23)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Check git state, tools folder, backend deps`
+- `Bash: Download JMeter 5.6.3 from Apache and checksum`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Create hw05 folder skeleton and install backend deps`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\tools\jmeter\user.properties`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\README.md`
+- `Bash: Start backend and smoke-test key endpoints`
+- `Bash: Check expected JMeter zip size`
+- `PowerShell: Collect hardware and software specs`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\evidence\hardware\Hardware_Spec.md`
+- `Bash: Check JMeter download progress`
+- `ToolSearch: select:TaskStop`
+- `TaskStop`
+- `Bash: Resume JMeter download from where it stopped`
+- `Bash: Verify checksum, extract, run JMeter version`
+- `mcp__ccd_turn__update_plan`
+- `Write: C:\Users\MINHTH~1\AppData\Local\Temp\claude\440d19128dfadbe9\16587c16-f326-45e5-84e3-b68e58798420\scratchpad\smoke.jmx`
+- `Bash: Run smoke test plan with HW05 properties`
+- `PowerShell: Stop backend, restore DB, show git status`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\tools\jmeter\user.properties`
+- `Bash: Commit skill change and HW05 scaffold`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-11-30 21:50:59+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-11-30T21:50:59+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Vậy bạn lên plan để hoàn thiện 100 đ cho tui chưa nếu không thì lên cho tui
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-01 18:30:56+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T18:30:56+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tiếp tục
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
