@@ -51,3 +51,4 @@ Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi
 |---|---|---|
 | D1 | Chạy JMeter 5.6.x trên Java 22+ → mọi JSR223/Groovy lỗi "Unsupported class file major version" (mẫu fail hàng loạt dù SUT đúng) | Dùng Java 8–21 cho JMeter (`run_scenario.ps1` tự chọn) |
 | D2 | Sửa file UTF-8 bằng `Get-Content`/`Set-Content` của Windows PowerShell 5.1 → chữ tiếng Việt trong assertion bị hỏng, assertion fail sai | Sửa bằng editor hoặc Python; luôn ghi UTF-8 |
+| D3 | **Di chuyển file `.jmx` sau khi build** → đường dẫn CSV tương đối bị sai → JMeter báo "Test failed" nhưng vẫn exit 0, `.jtl` chỉ có dòng tiêu đề (thêm 2026-12-01, lúc chạy functional smoke WF3) | Luôn build thẳng vào thư mục cuối (`--out`); `run_scenario.ps1` báo lỗi khi `.jtl` rỗng |

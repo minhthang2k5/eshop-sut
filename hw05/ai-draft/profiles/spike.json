@@ -1,0 +1,4 @@
+{"type": "spike", "listener": "tree", "start": 10,
+ "stages": [{"duration": "1m", "target": 10}, {"duration": "10s", "target": 300}, {"duration": "1m", "target": 300},
+            {"duration": "10s", "target": 10}, {"duration": "2m", "target": 10}],
+ "rationale": "AI draft v1: baseline 10 VU, jump to 300 VU (30x) in 10 s, hold 1 minute, drop back and observe 2 minutes of recovery."}

@@ -1,0 +1,19 @@
+{
+  "type": "load",
+  "listener": "aggregate",
+  "stages": [
+    {
+      "duration": "2m",
+      "target": 100
+    },
+    {
+      "duration": "5m",
+      "target": 100
+    },
+    {
+      "duration": "2m",
+      "target": 0
+    }
+  ],
+  "rationale": "AI draft v1: ramp to the assumed expected peak (100 VU), hold 5 minutes, ramp down. REVIEW: 100 VU is an assumption (scope.md section 5); check against the baseline run."
+}

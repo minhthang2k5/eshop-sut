@@ -1,6 +1,6 @@
 """Generate the CSV test data for HW05 (WF3 — cart + coupon purchase).
 
-Usage:  python hw05/scripts/gen_data.py [--users 1000] [--lockout 20]
+Usage:  python hw05/scripts/gen_data.py [--users 10000] [--lockout 300]
 Output: hw05/data/*.csv  (UTF-8, header row, comma separated)
 
 All accounts are fake test accounts on the local SUT (domain eshop.test).
@@ -31,8 +31,8 @@ def write(name: str, header: list[str], rows: list[list]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--users", type=int, default=1000)
-    ap.add_argument("--lockout", type=int, default=20)
+    ap.add_argument("--users", type=int, default=10000)
+    ap.add_argument("--lockout", type=int, default=300)
     args = ap.parse_args()
     rnd = random.Random(SEED)
     DATA.mkdir(parents=True, exist_ok=True)

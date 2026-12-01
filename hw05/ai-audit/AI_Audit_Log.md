@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T18:50:37+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T19:19:37+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -900,8 +900,9 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-01 18:47:35+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
 - **Ngày giờ (prompt):** 2026-12-01T18:47:35+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T18:50:04+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -912,20 +913,266 @@ Ok cập nhật PLAN rồi xây skill luôn
 
 ### Output của AI
 
-_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+```text
+Mình viết lại phần giai đoạn trong PLAN theo hướng làm skill trước.
+
+PLAN đã cập nhật và commit. Giờ mình viết phần lõi của skill: `build_jmx.py` sinh `.jmx` từ file mô tả luồng và hồ sơ tải.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (6)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\PLAN.md`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\PLAN.md`
+- `Bash: Rewrite PLAN phases for skill-first approach`
+- `Bash: Commit updated plan`
+- `mcp__ccd_turn__update_plan`
+
+</details>
 
 ---
 
-## 2026-12-01 18:50:37+07:00
+## 2026-12-01 18:50:36+07:00
 
-- **Công cụ AI:** Claude Code
-- **Ngày giờ (prompt):** 2026-12-01T18:50:37+07:00
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T18:50:36+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:15:30+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Bạn có thể dựa vào slide EN.Performance & Stress Testing AI-First (Redesigned).pdf để sinh cho đúng với lý thuyết tui học hơn
+```
+
+### Output của AI
+
+```text
+Mình đã đọc xong slide. Còn bảng cấu hình ở slide 7 bị vỡ chữ khi trích, nên mình chuyển trang đó thành ảnh để đọc cho chính xác.
+
+Giờ mình tạo các profile mặc định theo slide và một spec ví dụ để chạy thử builder.
+
+JMeter 5.6.3 dùng một bản Groovy chưa chạy được trên Java 25 (lỗi "class file major version 69"). Mình kiểm tra xem máy có sẵn JDK cũ hơn không.
+
+Giờ là script ghi CPU/RAM của process backend và JMeter theo từng giây.
+
+Giờ là `run_scenario.ps1`, chạy trọn một kịch bản bằng một lệnh.
+
+Lần chạy lâu hơn dự kiến (lẽ ra khoảng 90 giây), nên mình xem log để biết nó đang kẹt ở đâu.
+
+Phân tích chia đúng các chặng: ở chặng 40 VU throughput đạt 39 req/s, đúng với 40 VU có think-time khoảng 1 giây. Mình xem nhanh biểu đồ.
+
+Giờ là các tài liệu tham chiếu: bảng đối chiếu slide ↔ skill, định dạng spec, hình dạng tải, checklist lỗi AI, prompt mẫu và các template.
+
+If Controller chạy đúng: bước 04 có chạy, bước 05 bị bỏ qua. Riêng bước 06 vẫn fail dù trả đúng 400, nên mình xem thông điệp lỗi.
+
+Mình đã cập nhật PLAN và xây xong skill `jmeter-perf-testing`, bám theo slide môn học. Skill đã được tự kiểm tra trên EShop và mọi tính năng đều chạy đúng. Đã commit local (`6339552` cho PLAN, `0be4777` cho skill), chưa push.
+
+## Skill bám slide ở những điểm nào
+
+- **Quy trình theo đúng vòng lặp Model → Script → Baseline → Run → Analyze → Tune** (slide 17).
+  - Có 3 điểm dừng 🛑 để bạn duyệt: sau bước mô hình hóa, sau bước thiết kế test plan, và sau bước phân tích.
+  - Nhờ vậy vẫn đúng yêu cầu "dẫn AI từng bước" và có human review.
+- **Hồ sơ tải viết dạng `stages` giống ví dụ k6 trong slide** (slide 7–8, 11–13):
+
+  | Kịch bản | Hình dạng |
+  |---|---|
+  | Load | ramp → hold → ramp-down |
+  | Stress | tăng bậc thang vượt đỉnh, rồi hạ về mức thường để đo hồi phục |
+  | Spike | từ mức nền nhảy vọt trong 10 s, giữ 1 phút, rồi về lại mức nền |
+  | Soak | giữ tải vừa phải để đo độ trôi |
+
+  JMeter thuần không có ramp-down, nên builder xấp xỉ đường cong bằng nhiều Thread Group. Không cần cài plugin.
+- **Số liệu là percentile, không phải trung bình** (slide 15, 43).
+  - SLO được đo trên chặng hold, nên đã loại phần warm-up.
+  - Stress có bảng response time theo mức tải kèm điểm knee.
+  - Spike có thời gian hồi phục; Soak có độ dốc p95 và RAM theo thời gian.
+- **SLI/SLO dùng làm gate:** `jtl_stats.py --gate` trả mã lỗi khi vi phạm SLO (slide 21, 23). Phần này dùng lại được cho Task 3.
+- **Đối chiếu với tài nguyên:** CPU/RAM của backend và JMeter được ghi theo từng giây (slide 16).
+
+Bảng đối chiếu đầy đủ giữa slide và skill nằm ở [theory-map.md](.claude/skills/jmeter-perf-testing/references/theory-map.md).
+
+## Nội dung skill
+
+Thư mục: [.claude/skills/jmeter-perf-testing/](.claude/skills/jmeter-perf-testing/SKILL.md)
+
+- **5 script:**
+  - `build_jmx.py`: sinh `.jmx` từ file spec luồng và hồ sơ tải.
+  - `run_scenario.ps1`: chạy trọn một kịch bản bằng một lệnh và giữ mọi bằng chứng.
+  - `monitor_process.ps1`: ghi CPU/RAM theo giây.
+  - `jtl_stats.py`: tính số liệu gốc từ `.jtl` và vẽ biểu đồ.
+  - `sut_state.js`: xem và reset khóa tài khoản.
+- **5 hồ sơ tải mẫu:** smoke, load, stress, spike, soak.
+- **Tài liệu tham chiếu:**
+  - Checklist lỗi AI hay mắc gồm 30 mục, chia 4 nhóm: đặc tính SUT, thiết kế test plan, đọc kết quả, môi trường chạy.
+  - 6 prompt mẫu để dẫn AI từng bước.
+  - Template cho review test plan và review phân tích của AI.
+
+## Kết quả tự kiểm tra
+
+Chi tiết ở [SELFTEST.md](.claude/skills/jmeter-perf-testing/examples/SELFTEST.md):
+- Chạy trọn quy trình với một spike thu nhỏ: 1.232 mẫu, 0 lỗi, sinh đủ `.jtl`, HTML report, file CPU/RAM, báo cáo phân tích và biểu đồ.
+- Assertion bắt được bug thật của SUT: `price` của sản phẩm id chẵn trả về dạng chuỗi.
+
+**6 lỗi phát hiện trong lúc tự kiểm tra, đã sửa và ghi vào checklist:**
+- **JMeter không chạy được trên Java 25:** Groovy đi kèm JMeter 5.6.3 không biên dịch được trên Java 25. Script giờ tự dùng JRE 8 có sẵn trên máy bạn.
+- **Script bị treo:** PowerShell coi stderr của `java -version` là lỗi, khiến monitor chạy mãi; backend khởi động từ script giữ pipe của shell.
+- **Stress hạ về 0 VU:** như vậy không đo được hồi phục, nên đã đổi sang hạ về mức thường rồi giữ.
+- **File JSON có BOM:** PowerShell 5.1 ghi BOM, script không đọc được.
+- **`.jtl` thiếu cấu hình gọn:** file có thêm cột URL và dataType vì chưa nạp file cấu hình.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (61)</summary>
+
+- `Glob: **/*Performance*Stress*.pdf`
+- `Bash: Check PDF page count and tools`
+- `Bash: Extract slide text to scratchpad`
+- `Read: C:\Users\MINHTH~1\AppData\Local\Temp\claude\440d19128dfadbe9\16587c16-f326-45e5-84e3-b68e58798420\scratchpad\slides.txt`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\EN.Performance & Stress Testing AI-First (Redesigned).pdf`
+- `Bash: Render slide 7 to PNG`
+- `Bash: Extract slide 7 in raw reading order`
+- `Write: C:\Users\Minh Thang\.claude\projects\D--HCMUS-Nam-4-Testing-HW-HW5\memory\course-perf-slides.md`
+- `Bash: Index memory; check matplotlib availability`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\build_jmx.py`
+- `Bash: Create default load-shape profiles from slides`
+- `Bash: Create example spec and build all profiles`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\build_jmx.py`
+- `Bash: Build example plans for all profiles`
+- `Bash: Fix stress profile; run example smoke in JMeter`
+- `Bash: Look for other installed JDKs and Groovy version`
+- `Bash: Rerun example smoke with Java 8`
+- `Bash: Rerun smoke with JRE 8 first on PATH`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\jtl_stats.py`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\monitor_process.ps1`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `Bash: Fix PowerShell $args name; add sut_state to skill`
+- `mcp__ccd_turn__update_plan`
+- `PowerShell: Run mini spike scenario end to end via skill`
+- `Bash: Inspect hanging run output and logs`
+- `PowerShell: List running java/cmd/powershell/node processes`
+- `TaskStop`
+- `PowerShell: Stop orphaned monitor process`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `PowerShell: Rerun mini spike scenario end to end`
+- `Bash: Inspect run log of second attempt`
+- `TaskStop`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `Bash: Show generated analysis report`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\.skilltest\results\analysis\example_mini_spike_timeline.png`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\SKILL.md`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\theory-map.md`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\spec-format.md`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\scenario-profiles.md`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\ai-pitfalls.md`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\prompts.md`
+- `Bash: Write review templates; list skill tree`
+- `Bash: Build feature-coverage test plan`
+- `PowerShell: Run feature plan and show per-sample results`
+- `PowerShell: Rerun feature plan with continue-on-error`
+- `Bash: Accept BOM in JSON loaders`
+- `PowerShell: Rebuild and rerun feature plan`
+- `Bash: Show coupon assertion failure message`
+- `Bash: Bundle jtl properties in skill; repair test spec`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1`
+- `PowerShell: Rerun feature plan with default properties`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\examples\SELFTEST.md`
+- `Bash: Add environment pitfalls and doc links`
+- `PowerShell: Stop backend, restore DB, remove test scratch`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Update PLAN and commit the skill`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-01 19:18:21+07:00
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:18:21+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:18:39+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tóm tắt nội dụng skill cho tui
+```
+
+### Output của AI
+
+```text
+Skill `jmeter-perf-testing` là một quy trình kiểm thử hiệu năng bằng JMeter, đi theo đúng vòng lặp trong slide môn học: **Model → Script → Baseline → Run → Analyze → Tune**. Phân công là: AI soạn nháp, tính toán và giải thích; **bạn đặt SLO, duyệt và đưa ra kết luận**.
+
+## 7 bước
+
+| Bước | Làm gì | Kết quả |
+|---|---|---|
+| 1. **Model** 🛑 | Đọc code backend, xếp request vào nhóm auth / read / transactional, liệt kê đặc tính SUT có thể làm sai lệch test, mô hình tải (tỉ lệ bước, think-time), đặt SLO | `scope.md` |
+| 2. **Dữ liệu** | Sinh CSV có seed cố định, nhiều user, có cột kết quả kỳ vọng | `data/*.csv` |
+| 3. **Spec + hồ sơ tải** 🛑 | AI soạn spec luồng (JSON) và hồ sơ Load/Stress/Spike/Soak; lưu bản nháp gốc; review theo checklist | `ai-draft/`, `design/`, `review/` |
+| 4. **Sinh test plan + smoke** | `build_jmx.py` sinh `.jmx`, mỗi kịch bản một loại listener; chạy 1 VU để chắc mọi bước pass | `test-plans/*.jmx` |
+| 5. **Chạy** | `run_scenario.ps1` chạy trọn một kịch bản; bạn quay màn hình JMeter cùng Task Manager | `.jtl`, HTML, CPU/RAM, phân tích |
+| 6. **Analyze** 🛑 | Đưa `.jtl` cho AI phân tích, rồi đối chiếu từng con số với `jtl_stats.py`; phân loại đề xuất tối ưu là feasible hay hallucinated | bảng review phân tích |
+| 7. **Tune + học thêm** | Ghi bài học mới vào checklist | `ai-pitfalls.md` |
+
+🛑 = điểm dừng để bạn duyệt trước khi đi tiếp.
+
+## 4 quy tắc cứng
+
+- Bản nháp của AI phải được lưu nguyên văn trước khi sửa.
+- **Không bịa số liệu**: mọi con số phải lấy từ `.jtl`, file monitor, hoặc file thống kê của HTML report.
+- Không cắt bớt file `.jtl`.
+- Đánh giá SLO bằng **percentile trên chặng giữ tải ổn định**, không dùng giá trị trung bình của cả lần chạy.
+
+## Script
+
+- **`build_jmx.py`:** ghép file spec luồng với hồ sơ tải để sinh `.jmx`, không cần plugin. File sinh ra có sẵn setUp đăng ký user, đọc CSV, trích token, assertion nghiệp vụ, think-time và rẽ nhánh theo điều kiện hoặc theo tỉ lệ. Script còn cảnh báo các lỗi thiết kế hay gặp.
+- **`run_scenario.ps1`:** chạy trọn một kịch bản bằng một lệnh. Script khởi động lại backend để DB sạch, ghi trạng thái SUT trước và sau, bật ghi CPU/RAM, chạy JMeter non-GUI, xuất `.jtl` và HTML report, rồi gọi phân tích. Script cũng tự chọn Java 8–21, vì JMeter 5.6.3 không chạy được trên Java 25.
+- **`jtl_stats.py`:** tính số liệu gốc từ `.jtl`. Theo từng request và từng chặng tải, script tính p50/p90/p95/p99 và error %. Ngoài ra script kiểm tra SLO (có chế độ gate cho CI), tìm knee cho Stress, đo thời gian hồi phục cho Spike, đo độ trôi cho Soak, và vẽ biểu đồ.
+- **`monitor_process.ps1`:** ghi CPU/RAM của backend và JMeter theo từng giây.
+- **`sut_state.js`:** xem và reset khóa tài khoản giữa các lần chạy.
+
+## Hồ sơ tải mẫu (theo slide)
+
+| Kịch bản | Hình dạng | Listener |
+|---|---|---|
+| Load | ramp 2 phút → giữ 5 phút → hạ 2 phút | Aggregate Report |
+| Stress | tăng bậc thang 50 → 400 VU → hạ về 50 VU để xem hồi phục | Summary Report |
+| Spike | 10 VU → 200 VU trong 10 s → giữ 1 phút → về 10 VU | View Results Tree |
+| Soak | khoảng 70% knee, giữ 12 phút | Aggregate Report |
+| Smoke | 1 VU × 1 vòng | — |
+
+Các con số này chỉ là mẫu. Khi làm WF3, bạn sẽ chỉnh lại và ghi lý do vào từng hồ sơ.
+
+## Tài liệu đi kèm
+
+- **`theory-map.md`:** bảng đối chiếu từng slide với phần tương ứng trong skill.
+- **`ai-pitfalls.md`:** checklist 30 lỗi AI hay mắc, chia 4 nhóm: đặc tính SUT, thiết kế test plan, đọc kết quả, môi trường chạy.
+- **`prompts.md`:** 6 prompt mẫu để dẫn AI từng bước.
+- **`spec-format.md`, `scenario-profiles.md`:** cách viết file spec luồng và cách chọn con số cho hồ sơ tải.
+- **2 template review:** một cho review test plan, một cho review phân tích của AI.
+- **`SELFTEST.md`:** kết quả tự kiểm tra skill trên EShop (mọi tính năng đều đạt).
+
+Skill nằm ở `.claude/skills/jmeter-perf-testing/`. Cuối bài sẽ chép sang `hw05/skills/` để nộp.
+```
+
+---
+
+## 2026-12-01 19:19:37+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T19:19:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Sang GĐ 3
 ```
 
 ### Output của AI

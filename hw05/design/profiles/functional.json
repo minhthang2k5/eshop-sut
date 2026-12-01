@@ -1,0 +1,3 @@
+{"type": "smoke", "threads": 3, "loops": 20, "ramp_s": 0, "listener": "tree",
+ "think_time_ms": {"min": 0, "max": 0},
+ "rationale": "Functional check of the whole workflow with the CSV data: 3 VU x 20 iterations, no think-time. Not a performance result."}

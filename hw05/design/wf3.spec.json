@@ -1,0 +1,117 @@
+{
+  "name": "WF3 cart + coupon",
+  "description": "Reviewed v2 (2026-12-01; AI draft kept in ai-draft/): login -> search -> 2 product details -> 2 add-to-cart -> read cart -> apply coupon -> checkout -> coupon usage -> my orders",
+  "server": {"protocol": "http", "host": "localhost", "port": 3000},
+  "data_dir": "../data",
+  "token_var": "token",
+  "think_time_ms": {"min": 1000, "max": 3000},
+  "on_sample_error": "startnextloop",
+  "slo": {"p95_ms": 2000, "error_rate": 0.01},
+  "csv": [
+    {"file": "users.csv", "vars": ["u_name", "email", "password"]},
+    {"file": "lockout_users.csv", "vars": ["l_name", "l_email", "l_password", "l_wrong"]},
+    {"file": "search_terms.csv", "vars": ["keyword", "min_results"]},
+    {"file": "cart_items.csv", "vars": ["product_id_1", "qty_1", "product_id_2", "qty_2"]},
+    {"file": "coupons.csv", "vars": ["code", "expected"]},
+    {"file": "addresses.csv", "vars": ["shipping_address"], "quoted": true}
+  ],
+  "setup": [
+    {
+      "csv": {"file": "users.csv", "vars": ["u_name", "email", "password"]},
+      "threads": 10,
+      "steps": [
+        {"label": "SETUP register shopper", "method": "POST", "path": "/api/register",
+         "body": {"name": "${u_name}", "email": "${email}", "password": "${password}"},
+         "assert": "if (!json?.id) fail('register failed')"}
+      ]
+    },
+    {
+      "csv": {"file": "lockout_users.csv", "vars": ["l_name", "l_email", "l_password", "l_wrong"]},
+      "threads": 1,
+      "steps": [
+        {"label": "SETUP register lockout account", "method": "POST", "path": "/api/register",
+         "body": {"name": "${l_name}", "email": "${l_email}", "password": "${l_password}"},
+         "assert": "if (!json?.id) fail('register failed')"}
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "label": "01 Login", "group": "auth",
+      "method": "POST", "path": "/api/login",
+      "body": {"email": "${email}", "password": "${password}"},
+      "extract": [{"var": "token", "path": "$.token"}, {"var": "user_id", "path": "$.user.id"}],
+      "assert": "if (!json?.token) fail('no token'); else if (!json?.user?.id) fail('no user id')"
+    },
+    {
+      "label": "02 Login wrong password (5%)", "group": "auth", "percent": 5,
+      "method": "POST", "path": "/api/login",
+      "body": {"email": "${l_email}", "password": "${l_wrong}"},
+      "expect_status": [401, 403],
+      "assert": "if (!json?.error) fail('no error message')"
+    },
+    {
+      "label": "03 Search", "group": "read",
+      "method": "GET", "path": "/api/products", "params": {"search": "${keyword}"},
+      "assert": "if (!(json instanceof List)) fail('not a JSON list'); else if (json.size() < (vars.get('min_results') as int)) fail('only ' + json.size() + ' results for ' + vars.get('keyword'))"
+    },
+    {
+      "label": "04 Product detail A", "group": "read",
+      "method": "GET", "path": "/api/products/${product_id_1}",
+      "extract": [{"var": "p1_name", "path": "$.name"}, {"var": "p1_price", "path": "$.price"}],
+      "assert": "if (!json?.id) fail('empty product'); else if (!json.price.toString().isNumber()) fail('price not numeric: ' + json.price)"
+    },
+    {
+      "label": "05 Product detail B", "group": "read",
+      "method": "GET", "path": "/api/products/${product_id_2}",
+      "extract": [{"var": "p2_name", "path": "$.name"}, {"var": "p2_price", "path": "$.price"}],
+      "assert": "if (!json?.id) fail('empty product'); else if (!json.price.toString().isNumber()) fail('price not numeric: ' + json.price)"
+    },
+    {
+      "label": "06 Add to cart A", "group": "transactional", "auth": true,
+      "method": "POST", "path": "/api/cart",
+      "body": "{\"id\": ${product_id_1}, \"name\": \"${p1_name}\", \"price\": ${p1_price}, \"quantity\": ${qty_1}}",
+      "assert": "if (json?.message != 'Added to cart') fail('unexpected: ' + json?.message)"
+    },
+    {
+      "label": "07 Add to cart B", "group": "transactional", "auth": true,
+      "method": "POST", "path": "/api/cart",
+      "body": "{\"id\": ${product_id_2}, \"name\": \"${p2_name}\", \"price\": ${p2_price}, \"quantity\": ${qty_2}}",
+      "assert": "if (json?.message != 'Added to cart') fail('unexpected: ' + json?.message)"
+    },
+    {
+      "label": "08 Read cart", "group": "transactional", "auth": true,
+      "method": "GET", "path": "/api/cart",
+      "assert": "if (!(json instanceof List) || json.size() < 2) fail('cart has fewer than 2 items')"
+    },
+    {
+      "label": "09 Apply coupon", "group": "transactional",
+      "method": "POST", "path": "/api/apply-coupon",
+      "pre": "def p1 = new BigDecimal(vars.get('p1_price')); def p2 = new BigDecimal(vars.get('p2_price')); vars.put('cart_total', ((p1 * (vars.get('qty_1') as int)) + (p2 * (vars.get('qty_2') as int))).toBigInteger().toString()); vars.put('coupon_id', 'NOT_FOUND'); vars.put('final_amount', 'NOT_FOUND')",
+      "body": "{\"code\": \"${code}\", \"total_amount\": ${cart_total}, \"user_id\": ${user_id}}",
+      "expect_status": [200, 400, 404],
+      "extract": [{"var": "coupon_id", "path": "$.coupon_id"}, {"var": "final_amount", "path": "$.final_amount"}],
+      "post": "def ok = vars.get('coupon_id') != 'NOT_FOUND'; vars.put('coupon_ok', ok.toString()); vars.put('checkout_total', ok ? vars.get('final_amount') : vars.get('cart_total'))",
+      "assert": "def exp = vars.get('expected'); if (exp == 'valid') { if (status == 200) { if (json?.success != true) fail('success flag missing') } else if (!(status == 400 && (json?.error ?: '').contains('đã đạt giới hạn'))) fail('valid coupon rejected: ' + status + ' ' + json?.error) } else if (exp == 'expired') { if (status != 400 || !(json?.error ?: '').contains('hết hạn')) fail('expired coupon: ' + status) } else if (exp == 'not_found') { if (status != 404) fail('unknown coupon should be 404, got ' + status) }"
+    },
+    {
+      "label": "10 Checkout", "group": "transactional", "auth": true,
+      "method": "POST", "path": "/api/checkout",
+      "body": "{\"total_amount\": ${checkout_total}, \"shipping_address\": \"${shipping_address}\"}",
+      "extract": [{"var": "orderId", "path": "$.orderId"}],
+      "assert": "if (!json?.orderId) fail('no orderId')"
+    },
+    {
+      "label": "11 Coupon usage", "group": "transactional", "auth": true,
+      "if": "${__groovy(vars.get('coupon_ok') == 'true')}",
+      "method": "POST", "path": "/api/coupon-usage",
+      "body": "{\"coupon_id\": ${coupon_id}}",
+      "assert": "if (json?.message != 'Usage recorded') fail('unexpected: ' + json?.message)"
+    },
+    {
+      "label": "12 My orders", "group": "read", "auth": true,
+      "method": "GET", "path": "/api/orders/my-orders",
+      "assert": "if (!(json instanceof List)) fail('not a list'); else if (!json.any { it.id.toString() == vars.get('orderId') }) fail('new order missing from history')"
+    }
+  ]
+}

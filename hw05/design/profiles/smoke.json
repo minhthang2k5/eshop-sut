@@ -1,0 +1,8 @@
+{
+  "type": "smoke",
+  "threads": 1,
+  "loops": 1,
+  "ramp_s": 0,
+  "listener": "tree",
+  "rationale": "1 VU x 1 iteration: functional pre-check of the script and data before any load (not a performance result)."
+}

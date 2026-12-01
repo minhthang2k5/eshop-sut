@@ -1,0 +1,230 @@
+{
+  "jtl": "hw05\\results\\smoke\\jtl\\wf3_functional_final.jtl",
+  "percentile_method": "dashboard",
+  "profile_type": "smoke",
+  "overall": {
+    "samples": 651,
+    "errors": 0,
+    "error_rate": 0.0,
+    "avg": 4.28110599078341,
+    "min": 0,
+    "p50": 3.0,
+    "p90": 8.0,
+    "p95": 10.399999999999977,
+    "p99": 14.0,
+    "max": 25,
+    "throughput": 390.053924505692,
+    "seconds": 1.669
+  },
+  "labels": {
+    "01 Login": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.333333333333333,
+      "min": 3,
+      "p50": 5.0,
+      "p90": 8.0,
+      "p95": 9.0,
+      "p99": 14,
+      "max": 14,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "02 Login wrong password (5%)": {
+      "samples": 3,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.0,
+      "min": 4,
+      "p50": 5.0,
+      "p90": 6,
+      "p95": 6,
+      "p99": 6,
+      "max": 6,
+      "throughput": 1.797483523067705,
+      "seconds": 1.669
+    },
+    "03 Search": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 3.95,
+      "min": 1,
+      "p50": 4.0,
+      "p90": 6.0,
+      "p95": 7.949999999999996,
+      "p99": 12,
+      "max": 12,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "04 Product detail A": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 3.2,
+      "min": 1,
+      "p50": 3.0,
+      "p90": 5.0,
+      "p95": 7.0,
+      "p99": 12,
+      "max": 12,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "05 Product detail B": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 3.1333333333333333,
+      "min": 1,
+      "p50": 3.0,
+      "p90": 6.0,
+      "p95": 6.949999999999996,
+      "p99": 8,
+      "max": 8,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "06 Add to cart A": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 2.45,
+      "min": 1,
+      "p50": 2.0,
+      "p90": 4.0,
+      "p95": 5.949999999999996,
+      "p99": 7,
+      "max": 7,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "07 Add to cart B": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 2.216666666666667,
+      "min": 0,
+      "p50": 2.0,
+      "p90": 4.0,
+      "p95": 4.0,
+      "p99": 5,
+      "max": 5,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "08 Read cart": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 1.95,
+      "min": 1,
+      "p50": 2.0,
+      "p90": 3.0,
+      "p95": 3.0,
+      "p99": 4,
+      "max": 4,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "09 Apply coupon": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 6.183333333333334,
+      "min": 1,
+      "p50": 5.0,
+      "p90": 11.0,
+      "p95": 22.449999999999953,
+      "p99": 25,
+      "max": 25,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "10 Checkout": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 7.85,
+      "min": 3,
+      "p50": 7.0,
+      "p90": 12.899999999999999,
+      "p95": 14.0,
+      "p99": 17,
+      "max": 17,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    },
+    "11 Coupon usage": {
+      "samples": 48,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 7.375,
+      "min": 3,
+      "p50": 7.0,
+      "p90": 11.0,
+      "p95": 12.0,
+      "p99": 12,
+      "max": 12,
+      "throughput": 28.75973636908328,
+      "seconds": 1.669
+    },
+    "12 My orders": {
+      "samples": 60,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 4.033333333333333,
+      "min": 1,
+      "p50": 4.0,
+      "p90": 6.0,
+      "p95": 7.0,
+      "p99": 8,
+      "max": 8,
+      "throughput": 35.9496704613541,
+      "seconds": 1.669
+    }
+  },
+  "phases": [],
+  "slo": {
+    "window": "all",
+    "checks": [
+      {
+        "sli": "p95 latency",
+        "slo": "< 2,000 ms",
+        "measured": "10 ms",
+        "pass": true
+      },
+      {
+        "sli": "error rate",
+        "slo": "< 1.00%",
+        "measured": "0.00%",
+        "pass": true
+      }
+    ]
+  },
+  "peak_rps_1s": 379,
+  "resources": {
+    "backend": {
+      "samples": 26,
+      "cpu_avg": 5.763846153846154,
+      "cpu_max": 10.05,
+      "cpu_core_max": 120.6,
+      "mem_start": 52.9,
+      "mem_peak": 71.3,
+      "mem_end": 71.3,
+      "mem_slope_mb_min": 41.52778629732179
+    },
+    "jmeter": {
+      "samples": 26,
+      "cpu_avg": 8.611923076923077,
+      "cpu_max": 37.11,
+      "cpu_core_max": 445.3,
+      "mem_start": 151.1,
+      "mem_peak": 862.7,
+      "mem_end": 862.7,
+      "mem_slope_mb_min": 1893.879459303653
+    }
+  }
+}

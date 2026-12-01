@@ -299,6 +299,8 @@ def lint(spec: dict, profile: dict) -> list[str]:
 def build(spec_path: Path, profile_path: Path, out: Path) -> tuple[str, list[str], list[dict]]:
     spec = json.loads(spec_path.read_text(encoding="utf-8-sig"))
     profile = json.loads(profile_path.read_text(encoding="utf-8-sig"))
+    if "think_time_ms" in profile:  # a profile may override think-time (fast functional smoke, isolation tests)
+        spec["think_time_ms"] = profile["think_time_ms"]
     data_dir = (spec_path.parent / spec.get("data_dir", ".")).resolve()
     out_dir = out.parent.resolve()
     server = spec["server"]

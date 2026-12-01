@@ -60,7 +60,32 @@ Ghi chú: web frontend giữ giỏ hàng ở phía client và không gọi `POST
 | 8 | Search ghép chuỗi trực tiếp vào SQL, lỗi trả về HTML với mã 500 | `server.js:144-151` | Từ khóa trong CSV không chứa dấu nháy đơn; assertion kiểm tra JSON để bắt được lỗi trả HTML |
 | 9 | Tất cả sản phẩm đều ≥ 4.000.000đ, cao hơn mọi mức tối thiểu của coupon | `database.js:97-103` | Không tạo được trường hợp "chưa đủ giá trị tối thiểu" trong luồng thật, nên không đưa vào CSV |
 
-## 5. Ngoài phạm vi
+## 5. Mô hình workload và SLO (bước MODEL của skill)
+
+Các con số dưới đây là **giả định của người làm bài**, không đo từ production (EShop là ứng dụng demo). Mỗi giả định được ghi lý do để kiểm tra lại sau khi có baseline.
+
+| Mục | Giá trị | Lý do |
+|---|---|---|
+| Mức tải kỳ vọng (Load) | **100 VU** đồng thời | Giả định giờ cao điểm của một shop nhỏ; vừa với laptop chạy chung SUT và JMeter. Điều chỉnh sau lần chạy baseline nếu SUT quá dư hoặc quá thiếu |
+| Think-time | Uniform random **1–3 s** giữa các request | Người dùng thật dừng đọc/chọn giữa các thao tác (slide 18: "real users pause") |
+| Mức đọc / ghi trong một vòng | 5 request đọc (search, 2 chi tiết, xem giỏ, đơn hàng), 5 ghi (2 thêm giỏ, apply-coupon, checkout, coupon-usage), 1 login | Người xem nhiều hơn mua; mỗi vòng là một lần mua trọn vẹn |
+| Đăng nhập sai | **5%** số vòng (tài khoản riêng) | Chạm cơ chế khóa tài khoản mà không khóa người mua |
+| Phân bố mã giảm giá | SAVE10 30%, BIGBUY 25%, VIP100 25%, hết hạn 10%, không tồn tại 10% | Phần lớn người mua dùng mã hợp lệ; một phần nhập sai |
+| Mô hình tải | **Closed model** (VU cố định, mỗi VU lặp luồng) | JMeter Thread Group; không dùng arrival-rate (slide 18 nêu cả hai) |
+
+**SLI/SLO** (slide 21 — SLI là tín hiệu đo, SLO là mục tiêu):
+
+| SLI | SLO | Dùng ở đâu | Lý do |
+|---|---|---|---|
+| p95 thời gian phản hồi của mỗi request | **< 2000 ms** | Load: đánh giá trên chặng hold | Ví dụ trong slide 11. Dễ đạt trên API local nên chủ yếu dùng làm cổng để phát hiện suy giảm |
+| Tỉ lệ lỗi (assertion fail, timeout, 5xx) | **< 1%** | Load, Soak | Ví dụ trong slide 11 |
+| Phản hồi nghiệp vụ hợp lệ (400 "đã đạt giới hạn", 400 hết hạn, 404 mã không tồn tại, 401/403 đăng nhập sai) | **không tính là lỗi** | mọi kịch bản | Đây là kết quả đúng của SUT; đã khai báo trong `expect_status` + `assert` |
+| Khi Stress | không có SLO cứng | Stress | Mục tiêu là tìm knee và cách hệ thống hỏng (slide 12), không phải đạt SLO |
+| Hồi phục sau Spike | p95 trở về ≤ 1,2× mức nền, không lỗi trong 10 s liên tiếp | Spike | Ngưỡng của `jtl_stats.py` (slide 13: "quick recovery") |
+
+**Lỗi chức năng không làm hỏng số liệu hiệu năng:** `SAVE10` tính sai giảm giá (hóa đơn tăng gấp 10) và `price` kiểu chuỗi ở sản phẩm id chẵn là bug chức năng. Chúng được ghi vào báo cáo bug (GĐ 6), **không** được tính là lỗi hiệu năng, nếu không 30% số lần áp mã sẽ làm error rate sai lệch. Assertion chỉ kiểm tra `price` là chuỗi/ số có thể chuyển thành số.
+
+## 6. Ngoài phạm vi
 
 - Frontend web/admin/mobile (chỉ đo backend API).
 - Các luồng WF1, WF2 của thành viên khác.

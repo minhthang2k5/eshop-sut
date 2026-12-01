@@ -1,0 +1,5 @@
+{"type": "stress", "listener": "summary",
+ "stages": [{"duration": "2m", "target": 100}, {"duration": "2m", "target": 200}, {"duration": "2m", "target": 400},
+            {"duration": "2m", "target": 600}, {"duration": "2m", "target": 800},
+            {"duration": "30s", "target": 100}, {"duration": "2m", "target": 100}, {"duration": "30s", "target": 0}],
+ "rationale": "AI draft v1: climb in steps of 2 minutes past the expected peak up to 8x, then drop to the normal level for 2 minutes to observe recovery."}

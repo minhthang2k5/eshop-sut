@@ -1,0 +1,39 @@
+{
+  "type": "stress",
+  "listener": "summary",
+  "stages": [
+    {
+      "duration": "2m",
+      "target": 100
+    },
+    {
+      "duration": "2m",
+      "target": 200
+    },
+    {
+      "duration": "2m",
+      "target": 400
+    },
+    {
+      "duration": "2m",
+      "target": 600
+    },
+    {
+      "duration": "2m",
+      "target": 800
+    },
+    {
+      "duration": "30s",
+      "target": 100
+    },
+    {
+      "duration": "2m",
+      "target": 100
+    },
+    {
+      "duration": "30s",
+      "target": 0
+    }
+  ],
+  "rationale": "AI draft v1: climb in steps of 2 minutes past the expected peak up to 8x, then drop to the normal level for 2 minutes to observe recovery. REVIEW: with think-time 1-3 s one VU sends only ~0.5 req/s, so 800 VU is only ~400 req/s and the single-threaded Node backend may not break. If no knee appears by the last step, rerun with higher steps or a lower think_time_ms (e.g. {\"min\":0,\"max\":0}) and record the change. Provisional until the Load baseline is run."
+}

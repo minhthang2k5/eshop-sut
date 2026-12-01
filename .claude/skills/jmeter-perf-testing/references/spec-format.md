@@ -56,6 +56,7 @@ Một spec mô tả **một hành trình người dùng**; cùng spec được g
   "stages": [                      // giống k6 options.stages; đường tuyến tính giữa các mốc
     {"duration": "2m", "target": 50}, {"duration": "5m", "target": 50}, {"duration": "2m", "target": 0}
   ],
+  "think_time_ms": {"min": 0, "max": 0},   // tùy chọn: ghi đè think-time của spec (smoke nhanh, isolation)
   "max_groups": 24,                // số thread group tối đa dùng để xấp xỉ đường cong
   "rationale": "vì sao chọn các con số này"
 }

@@ -4,8 +4,8 @@ Sinh bằng `python hw05/scripts/gen_data.py` (seed cố định nên chạy l�
 
 | File | Dòng | Cột | Dùng ở bước | Ghi chú |
 |---|---:|---|---|---|
-| `users.csv` | 1000 | `name, email, password` | 0 register, 1 login | Mỗi VU lấy một dòng mỗi vòng lặp; hết file thì quay lại đầu |
-| `lockout_users.csv` | 20 | `name, email, password, wrong_password` | 0 register, 1b login sai | Chỉ nhận lượt sai mật khẩu, nên không làm khóa tài khoản người mua |
+| `users.csv` | 10000 | `name, email, password` | 0 register, 1 login | Mỗi VU lấy một dòng mỗi vòng lặp; hết file thì quay lại đầu. 10.000 dòng để mỗi user dùng ≈ 1 lần/lần chạy (Stress ≈ 9.600 vòng), vì mỗi mã giảm giá chỉ dùng được 1–2 lần/user |
+| `lockout_users.csv` | 300 | `name, email, password, wrong_password` | 0 register, 1b login sai | Chỉ nhận lượt sai mật khẩu. Do lỗi lockout (+2/lần sai) mỗi tài khoản chỉ cho 2 lượt 401 rồi bị khóa nên cần nhiều tài khoản (300) |
 | `search_terms.csv` | 13 | `keyword, min_results` | 2 search | Có từ khóa tiếng Việt, chữ thường và một từ khóa không có kết quả; không chứa dấu nháy đơn |
 | `cart_items.csv` | 50 | `product_id_1, qty_1, product_id_2, qty_2` | 3 xem chi tiết, 4 thêm giỏ | 2 sản phẩm khác nhau (id 1–5), số lượng 1–2 |
 | `coupons.csv` | 20 | `code, expected` | 6 apply-coupon | Tỉ lệ SAVE10 30%, BIGBUY 25%, VIP100 25%, EXPIRED 10%, mã không tồn tại 10% |
@@ -26,3 +26,6 @@ Sinh bằng `python hw05/scripts/gen_data.py` (seed cố định nên chạy l�
 - `ignoreFirstLine = true` khi khai báo `variableNames`, hoặc để trống `variableNames` để JMeter tự đọc header.
 - `sharingMode = All threads`, `recycle = true`, `stopThread = false`.
 - Từ khóa tìm kiếm phải được URL-encode khi gửi (tùy chọn "URL Encode?" của tham số trong HTTP Request).
+
+- CSV Data Set đọc **một dòng mỗi vòng lặp cho mọi file**, kể cả khi bước dùng file đó bị bỏ qua (ví dụ đăng nhập sai chỉ chạy 5% số vòng).
+- Lần setUp mất ≈ 30 s cho 10.300 tài khoản (≈ 366 đăng ký/giây).

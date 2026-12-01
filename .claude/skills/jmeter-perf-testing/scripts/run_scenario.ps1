@@ -119,6 +119,11 @@ try {
   & $jmeter @jmArgs
   $code = $LASTEXITCODE
   Step ("JMeter finished in {0:n0} s (exit {1})" -f ((Get-Date) - $t0).TotalSeconds, $code)
+  $lines = if (Test-Path $jtl) { (Get-Content $jtl -ReadCount 1000 | Measure-Object -Sum -Property Count).Sum } else { 0 }
+  if ($lines -le 1) {
+    Write-Host "ERROR: the .jtl has no samples. JMeter exit code 0 does not mean the test ran: check $logDir\$($Name)_jmeter.log (typical causes: CSV path not found because the .jmx was moved after build_jmx.py, wrong host/port)." -ForegroundColor Red
+    $code = 2
+  }
 }
 finally {
   # always stop the monitor, even if JMeter failed or the script was interrupted

@@ -1,0 +1,1672 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,Latency,IdleTime,Connect
+1796127747516,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,316,267,6,7,7,0,2
+1796127747410,8,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,316,267,5,6,8,0,1
+1796127747152,74,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,316,267,3,4,74,0,38
+1796127747212,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,316,267,3,4,14,0,2
+1796127747706,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,8,9,6,0,1
+1796127747607,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,7,8,9,0,2
+1796127747151,74,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,316,266,1,4,74,0,38
+1796127747151,74,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,316,267,3,4,74,0,38
+1796127747904,5,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,5,0,2
+1796127747805,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,9,10,6,0,2
+1796127747311,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,316,267,4,5,7,0,2
+1796127748092,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,10,0,0
+1796127748092,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,22,0,0
+1796127748093,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,24,0,0
+1796127748092,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,26,0,0
+1796127748092,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,26,0,0
+1796127748093,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,26,0,0
+1796127748093,26,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,26,0,0
+1796127748094,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,26,0,0
+1796127748092,29,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,29,0,0
+1796127748093,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,27,0,0
+1796127748093,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,28,0,0
+1796127748105,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,22,0,0
+1796127748116,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,12,0,0
+1796127748120,15,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,15,0,0
+1796127748120,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,22,0,0
+1796127748120,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,24,0,0
+1796127748122,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,22,0,0
+1796127748122,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,26,0,0
+1796127748120,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,28,0,0
+1796127748122,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,26,0,0
+1796127748120,29,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,29,0,0
+1796127748122,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,26,0,0
+1796127748129,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,25,0,0
+1796127748129,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,25,0,0
+1796127748146,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,16,0,0
+1796127748146,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,23,0,0
+1796127748150,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,20,0,0
+1796127748144,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,26,0,0
+1796127748150,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,22,0,0
+1796127748138,34,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,34,0,0
+1796127748149,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,23,0,0
+1796127748150,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,22,0,0
+1796127748149,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,23,0,0
+1796127748156,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,23,0,0
+1796127748156,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,23,0,0
+1796127748172,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,10,0,0
+1796127748174,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,18,0,0
+1796127748170,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,22,0,0
+1796127748173,20,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,20,0,0
+1796127748173,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,20,0,0
+1796127748175,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,18,0,0
+1796127748164,30,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,30,0,0
+1796127748173,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,21,0,0
+1796127748172,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,21,0,0
+1796127748181,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,18,0,0
+1796127748181,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,18,0,0
+1796127748194,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,10,0,0
+1796127748183,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,26,0,0
+1796127748194,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,18,0,0
+1796127748194,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,18,0,0
+1796127748194,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,19,0,0
+1796127748195,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,18,0,0
+1796127748194,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,19,0,0
+1796127748195,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,19,0,0
+1796127748194,20,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,20,0,0
+1796127748200,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,21,0,0
+1796127748200,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,21,0,0
+1796127748205,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,19,0,0
+1796127748215,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,21,0,0
+1796127748214,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,21,0,0
+1796127748214,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,21,0,0
+1796127748214,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,22,0,0
+1796127748216,20,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,20,0,0
+1796127748210,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,26,0,0
+1796127748213,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,24,0,0
+1796127748214,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,23,0,0
+1796127748223,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,18,0,0
+1796127748223,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,18,0,0
+1796127748237,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,317,267,10,11,10,0,0
+1796127748237,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,16,0,0
+1796127748226,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,28,0,0
+1796127748237,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,317,267,10,11,17,0,0
+1796127748237,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,18,0,0
+1796127748237,18,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,18,0,0
+1796127748237,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,18,0,0
+1796127748238,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,17,0,0
+1796127748237,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,18,0,0
+1796127748243,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,317,267,10,11,18,0,0
+1796127748243,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,317,267,10,11,18,0,0
+1796127748254,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,317,267,10,11,11,0,0
+1796127748256,19,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,317,266,1,11,19,0,0
+1796127748256,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,317,267,10,11,19,0,0
+1796127748256,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,317,267,10,11,19,0,0
+1796127748256,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,317,267,10,11,20,0,0
+1796127748256,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,317,267,10,11,19,0,0
+1796127748254,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,317,267,10,11,22,0,0
+1796127748254,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,22,0,0
+1796127748249,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,27,0,0
+1796127748262,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,19,0,0
+1796127748263,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,19,0,0
+1796127748276,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,10,0,0
+1796127748266,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,26,0,0
+1796127748276,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,19,0,0
+1796127748277,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,19,0,0
+1796127748277,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,19,0,0
+1796127748277,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,19,0,0
+1796127748277,20,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,19,0,0
+1796127748276,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,21,0,0
+1796127748276,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,21,0,0
+1796127748283,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,18,0,0
+1796127748283,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,18,0,0
+1796127748297,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,6,0,0
+1796127748296,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,18,0,0
+1796127748297,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,17,0,0
+1796127748297,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,17,0,0
+1796127748288,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,26,0,0
+1796127748297,17,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,17,0,0
+1796127748294,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,21,0,0
+1796127748297,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,18,0,0
+1796127748297,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,19,0,0
+1796127748302,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,18,0,0
+1796127748302,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,18,0,0
+1796127748315,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,10,0,0
+1796127748315,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,16,0,0
+1796127748315,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,17,0,0
+1796127748304,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,28,0,0
+1796127748315,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,20,0,0
+1796127748316,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,19,0,0
+1796127748316,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,19,0,0
+1796127748315,20,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,20,0,0
+1796127748315,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,21,0,0
+1796127748321,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,18,0,0
+1796127748321,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,19,0,0
+1796127748333,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,14,0,0
+1796127748333,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,19,0,0
+1796127748327,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,26,0,0
+1796127748332,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,21,0,0
+1796127748336,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,20,0,0
+1796127748336,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,20,0,0
+1796127748336,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,21,0,0
+1796127748336,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,20,0,0
+1796127748336,21,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,21,0,0
+1796127748341,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,22,0,0
+1796127748341,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,24,0,0
+1796127748355,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,17,0,0
+1796127748355,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,24,0,0
+1796127748357,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,24,0,0
+1796127748353,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,28,0,0
+1796127748348,35,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,35,0,0
+1796127748357,26,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,26,0,0
+1796127748357,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,26,0,0
+1796127748357,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,26,0,0
+1796127748357,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,26,0,0
+1796127748365,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,21,0,0
+1796127748366,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,22,0,0
+1796127748382,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,11,0,0
+1796127748384,13,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,13,0,0
+1796127748384,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,15,0,0
+1796127748384,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,15,0,0
+1796127748382,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,18,0,0
+1796127748374,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,26,0,0
+1796127748384,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,16,0,0
+1796127748381,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,22,0,0
+1796127748384,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,19,0,0
+1796127748389,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,17,0,0
+1796127748388,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,18,0,0
+1796127748400,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,9,0,0
+1796127748401,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,11,0,0
+1796127748401,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,15,0,0
+1796127748401,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,15,0,0
+1796127748400,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,17,0,0
+1796127748395,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,26,0,0
+1796127748398,24,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,24,0,0
+1796127748404,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,19,0,0
+1796127748407,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,16,0,0
+1796127748404,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,22,0,0
+1796127748407,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,19,0,0
+1796127748413,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,16,0,0
+1796127748410,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,19,0,0
+1796127748422,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,11,0,0
+1796127748423,18,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,18,0,0
+1796127748424,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,18,0,0
+1796127748417,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,25,0,0
+1796127748417,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,24,0,0
+1796127748424,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,21,0,0
+1796127748418,30,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,30,0,0
+1796127748427,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,23,0,0
+1796127748430,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,21,0,0
+1796127748430,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,21,0,0
+1796127748427,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,25,0,0
+1796127748443,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,11,0,0
+1796127748434,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,25,0,0
+1796127748443,19,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,19,0,0
+1796127748447,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,15,0,0
+1796127748443,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,24,0,0
+1796127748443,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,25,0,0
+1796127748452,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,18,0,0
+1796127748449,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,20,0,0
+1796127748452,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,17,0,0
+1796127748452,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,20,0,0
+1796127748453,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,19,0,0
+1796127748455,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,22,0,0
+1796127748460,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,19,0,0
+1796127748463,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,17,0,0
+1796127748463,18,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,18,0,0
+1796127748469,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,11,18,0,0
+1796127748471,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,11,20,0,0
+1796127748471,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,11,20,0,0
+1796127748473,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,11,18,0,0
+1796127748468,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,11,25,0,0
+1796127748471,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,11,22,0,0
+1796127748473,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,11,20,0,0
+1796127748478,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,11,18,0,0
+1796127748481,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,11,18,0,0
+1796127748483,23,SETUP register lockout account,200,OK,setUp 2: lockout_users.csv (20 rows) 2-1,true,,318,266,1,11,23,0,0
+1796127748481,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,11,27,0,0
+1796127748492,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127748492,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,19,0,0
+1796127748492,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127748488,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,24,0,0
+1796127748494,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748494,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127748494,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,19,0,0
+1796127748501,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127748498,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,20,0,0
+1796127748509,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,13,0,0
+1796127748514,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127748514,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127748512,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748514,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748512,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,21,0,0
+1796127748512,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,25,0,0
+1796127748512,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,25,0,0
+1796127748520,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127748520,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,19,0,0
+1796127748523,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,20,0,0
+1796127748533,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127748533,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127748533,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748538,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127748533,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,24,0,0
+1796127748538,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127748540,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,20,0,0
+1796127748540,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127748534,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,27,0,0
+1796127748544,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,22,0,0
+1796127748550,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,20,0,0
+1796127748552,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127748552,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,23,0,0
+1796127748559,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127748560,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,18,0,0
+1796127748560,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127748559,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,19,0,0
+1796127748562,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127748562,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127748568,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127748571,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127748576,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127748572,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,21,0,0
+1796127748578,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,18,0,0
+1796127748579,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127748578,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127748579,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,23,0,0
+1796127748584,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748584,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,21,0,0
+1796127748587,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,20,0,0
+1796127748591,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127748594,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748592,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,23,0,0
+1796127748598,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127748604,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127748599,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127748598,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127748606,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127748604,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748609,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127748612,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127748616,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127748613,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127748619,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127748619,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127748619,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127748619,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127748623,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127748623,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127748627,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,20,0,0
+1796127748630,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,20,0,0
+1796127748631,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748631,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,22,0,0
+1796127748636,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127748636,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,21,0,0
+1796127748641,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127748646,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,15,0,0
+1796127748636,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,25,0,0
+1796127748641,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127748648,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127748651,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127748654,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127748651,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,24,0,0
+1796127748658,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127748659,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127748662,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127748662,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748662,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127748656,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,25,0,0
+1796127748670,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127748668,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,20,0,0
+1796127748670,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748676,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,13,0,0
+1796127748681,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,11,0,0
+1796127748682,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127748682,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127748679,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127748681,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127748679,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,24,0,0
+1796127748689,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127748689,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127748689,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127748689,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127748693,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127748703,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,7,0,0
+1796127748706,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,13,0,0
+1796127748698,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127748706,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,13,0,0
+1796127748697,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,22,0,0
+1796127748703,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127748698,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,25,0,0
+1796127748703,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127748709,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748708,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127748711,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127748720,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,12,0,0
+1796127748720,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127748720,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127748720,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127748720,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,20,0,0
+1796127748724,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127748724,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127748726,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748726,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127748728,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127748741,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,6,0,0
+1796127748741,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,10,0,0
+1796127748741,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,13,0,0
+1796127748735,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127748743,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748733,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,26,0,0
+1796127748735,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,24,0,0
+1796127748746,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127748743,31,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,31,0,0
+1796127748748,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,26,0,0
+1796127748746,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,28,0,0
+1796127748752,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,24,0,0
+1796127748760,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,23,0,0
+1796127748760,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,23,0,0
+1796127748754,30,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,30,0,0
+1796127748754,29,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,29,0,0
+1796127748760,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,24,0,0
+1796127748775,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,13,0,0
+1796127748775,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127748775,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127748775,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,24,0,0
+1796127748777,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,23,0,0
+1796127748784,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127748784,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127748785,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748784,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127748784,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127748789,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127748793,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127748801,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127748801,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127748801,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127748802,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127748802,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127748800,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127748796,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,24,0,0
+1796127748801,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127748807,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127748808,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127748821,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127748821,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127748819,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748819,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127748821,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127748819,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127748819,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127748819,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748824,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127748827,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127748836,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,10,0,0
+1796127748836,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127748836,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127748836,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127748836,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,19,0,0
+1796127748836,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,19,0,0
+1796127748838,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748838,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127748841,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127748844,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127748851,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127748851,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127748848,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,22,0,0
+1796127748852,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127748856,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127748858,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127748856,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748858,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748858,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127748862,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127748871,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,12,0,0
+1796127748866,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,21,0,0
+1796127748871,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127748875,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127748875,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127748872,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127748878,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127748878,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127748875,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748881,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127748888,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,10,0,0
+1796127748884,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127748892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,13,0,0
+1796127748892,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127748892,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127748892,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127748893,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,15,0,0
+1796127748891,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127748892,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127748896,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127748902,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,12,0,0
+1796127748899,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127748908,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,13,0,0
+1796127748908,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127748910,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127748910,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127748908,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127748908,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127748906,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127748914,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127748915,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748925,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,13,0,0
+1796127748926,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127748926,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127748922,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,21,0,0
+1796127748918,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,26,0,0
+1796127748926,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127748926,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127748926,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,21,0,0
+1796127748932,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,19,0,0
+1796127748931,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127748944,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,10,0,0
+1796127748946,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,13,0,0
+1796127748944,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,18,0,0
+1796127748946,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127748948,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127748944,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,23,0,0
+1796127748939,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,28,0,0
+1796127748952,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127748948,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127748955,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127748952,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127748967,8,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,8,0,0
+1796127748967,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,11,0,0
+1796127748962,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127748967,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127748969,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127748960,25,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,25,0,0
+1796127748962,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,23,0,0
+1796127748973,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127748970,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127748973,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127748976,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127748979,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127748986,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,11,0,0
+1796127748986,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,13,0,0
+1796127748982,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127748986,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,20,0,0
+1796127748982,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,24,0,0
+1796127748989,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127748989,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127748991,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127748991,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127748994,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127749007,5,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,5,0,0
+1796127749007,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127749007,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749007,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749007,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749008,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127748998,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,26,0,0
+1796127749000,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,24,0,0
+1796127749000,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,24,0,0
+1796127749012,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749013,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749024,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749024,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749024,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749024,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749025,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749024,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127749024,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127749029,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749024,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127749031,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127749039,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749040,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,28,0,0
+1796127749041,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,27,0,0
+1796127749044,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,24,0,0
+1796127749045,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,23,0,0
+1796127749045,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,24,0,0
+1796127749040,30,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,30,0,0
+1796127749040,33,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,33,0,0
+1796127749041,32,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,32,0,0
+1796127749053,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,23,0,0
+1796127749057,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,22,0,0
+1796127749069,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,13,0,0
+1796127749068,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127749069,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749068,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,23,0,0
+1796127749068,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,23,0,0
+1796127749071,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127749074,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127749074,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127749077,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,18,0,0
+1796127749080,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749092,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,6,0,0
+1796127749086,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749084,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127749086,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,22,0,0
+1796127749094,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749092,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127749092,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127749094,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749096,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749096,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749099,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749106,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,13,0,0
+1796127749101,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,22,0,0
+1796127749112,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127749112,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749113,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749112,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749113,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127749112,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749109,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,21,0,0
+1796127749117,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749120,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749124,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127749129,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749129,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,19,0,0
+1796127749129,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127749129,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127749130,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749127,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,23,0,0
+1796127749130,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127749135,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749137,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749143,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,13,0,0
+1796127749149,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,12,0,0
+1796127749149,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749150,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749149,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749149,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127749146,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,22,0,0
+1796127749150,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127749153,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749155,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749157,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127749161,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749166,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749166,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749169,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749169,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127749169,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749168,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127749171,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749174,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749184,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,11,0,0
+1796127749179,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749175,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,21,0,0
+1796127749184,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749187,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749186,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127749186,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,19,0,0
+1796127749189,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749185,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,21,0,0
+1796127749191,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127749196,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749197,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749197,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127749204,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749207,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749205,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749207,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127749205,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127749203,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127749213,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127749213,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749211,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,19,0,0
+1796127749218,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,12,0,0
+1796127749221,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,12,0,0
+1796127749223,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749223,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749225,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127749231,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127749223,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,22,0,0
+1796127749223,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,22,0,0
+1796127749231,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749231,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127749231,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749233,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749238,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749245,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749245,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749245,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127749245,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749245,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749245,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749240,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,22,0,0
+1796127749250,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127749240,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,24,0,0
+1796127749252,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127749261,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,9,0,0
+1796127749261,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,19,0,0
+1796127749261,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127749263,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127749261,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,21,0,0
+1796127749265,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749261,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127749265,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127749260,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,26,0,0
+1796127749268,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127749271,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749282,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,10,0,0
+1796127749282,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127749286,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749282,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,20,0,0
+1796127749286,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749286,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749281,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,22,0,0
+1796127749282,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,23,0,0
+1796127749290,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749282,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,24,0,0
+1796127749293,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749301,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,12,0,0
+1796127749303,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,20,0,0
+1796127749306,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127749307,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749303,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127749307,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749303,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,21,0,0
+1796127749303,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,21,0,0
+1796127749303,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,22,0,0
+1796127749311,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749324,8,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,8,0,0
+1796127749324,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749324,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127749325,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749325,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749326,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127749314,29,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,29,0,0
+1796127749324,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,21,0,0
+1796127749330,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749324,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,22,0,0
+1796127749333,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749342,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,11,0,0
+1796127749343,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,20,0,0
+1796127749345,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127749343,22,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,22,0,0
+1796127749347,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749347,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,19,0,0
+1796127749343,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,23,0,0
+1796127749343,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,26,0,0
+1796127749343,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,27,0,0
+1796127749351,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127749354,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,21,0,0
+1796127749366,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127749366,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,19,0,0
+1796127749366,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,18,0,0
+1796127749366,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,20,0,0
+1796127749366,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,24,0,0
+1796127749364,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,26,0,0
+1796127749370,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,21,0,0
+1796127749371,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127749371,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,21,0,0
+1796127749377,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749385,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749385,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,20,0,0
+1796127749381,28,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,28,0,0
+1796127749386,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,24,0,0
+1796127749390,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127749390,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,21,0,0
+1796127749392,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127749392,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127749392,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,21,0,0
+1796127749396,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127749406,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,13,0,0
+1796127749401,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,24,0,0
+1796127749410,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,18,0,0
+1796127749411,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749412,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127749412,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749412,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749414,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749412,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749417,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749420,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749426,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,9,0,0
+1796127749429,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,10,0,0
+1796127749428,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127749429,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749429,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749429,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749429,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127749430,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749433,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749434,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749436,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749444,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,11,0,0
+1796127749440,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127749443,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749446,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749448,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749448,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,15,0,0
+1796127749449,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749445,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127749449,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749453,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,13,0,0
+1796127749455,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127749455,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127749461,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749463,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127749463,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749463,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749463,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749464,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,14,0,0
+1796127749463,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749467,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127749474,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,10,0,0
+1796127749470,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749478,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,12,0,0
+1796127749478,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749478,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749479,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,14,0,0
+1796127749479,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127749477,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,18,0,0
+1796127749478,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749482,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749488,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,12,0,0
+1796127749484,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127749494,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,13,0,0
+1796127749494,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749495,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127749494,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749495,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749494,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749491,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,20,0,0
+1796127749497,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749504,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,12,0,0
+1796127749501,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127749510,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,13,0,0
+1796127749510,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749511,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749510,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749511,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749510,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749508,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127749513,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749521,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,11,0,0
+1796127749516,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,21,0,0
+1796127749526,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749524,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,19,0,0
+1796127749526,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749526,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749527,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749526,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,18,0,0
+1796127749527,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127749530,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749538,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,11,0,0
+1796127749533,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,20,0,0
+1796127749543,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,13,0,0
+1796127749543,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749543,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749545,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749545,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749542,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127749543,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749547,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127749554,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,12,0,0
+1796127749550,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,21,0,0
+1796127749560,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749559,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127749561,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749559,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749561,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749559,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,19,0,0
+1796127749557,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127749565,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749571,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,11,0,0
+1796127749567,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749577,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,13,0,0
+1796127749577,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749578,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127749577,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749574,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,20,0,0
+1796127749577,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,17,0,0
+1796127749581,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,13,0,0
+1796127749578,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749583,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749584,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749591,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,11,0,0
+1796127749595,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,11,0,0
+1796127749595,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749595,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749595,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749595,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,20,0,0
+1796127749594,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,21,0,0
+1796127749597,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,20,0,0
+1796127749600,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749600,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127749602,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,17,0,0
+1796127749611,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,11,0,0
+1796127749616,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,10,0,0
+1796127749616,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,12,0,0
+1796127749611,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,18,0,0
+1796127749607,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,27,0,0
+1796127749617,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749611,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,23,0,0
+1796127749619,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,17,0,0
+1796127749619,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749620,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,20,0,0
+1796127749622,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,18,0,0
+1796127749635,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,9,0,0
+1796127749627,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,21,0,0
+1796127749635,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749635,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749629,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,27,0,0
+1796127749637,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,19,0,0
+1796127749629,27,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,27,0,0
+1796127749641,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749637,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,20,0,0
+1796127749641,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,19,0,0
+1796127749645,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749656,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,6,0,0
+1796127749656,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,10,0,0
+1796127749656,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,12,0,0
+1796127749649,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127749651,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127749651,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,21,0,0
+1796127749658,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749658,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749661,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749661,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749663,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,15,0,0
+1796127749667,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,12,0,0
+1796127749673,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,11,0,0
+1796127749668,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,17,0,0
+1796127749673,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,12,0,0
+1796127749676,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,13,0,0
+1796127749668,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,21,0,0
+1796127749673,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127749678,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749676,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749680,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127749678,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749684,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,12,0,0
+1796127749690,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,10,0,0
+1796127749686,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,17,0,0
+1796127749686,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749690,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127749690,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749693,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,13,0,0
+1796127749693,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,16,0,0
+1796127749695,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,14,0,0
+1796127749695,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749697,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749700,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,13,0,0
+1796127749707,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,10,0,0
+1796127749707,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,12,0,0
+1796127749703,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749703,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,21,0,0
+1796127749710,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749707,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,17,0,0
+1796127749712,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749710,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749712,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749714,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,14,0,0
+1796127749717,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127749724,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,10,0,0
+1796127749720,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,18,0,0
+1796127749724,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749724,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,19,0,0
+1796127749720,24,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,24,0,0
+1796127749726,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,19,0,0
+1796127749729,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,16,0,0
+1796127749729,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749726,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,21,0,0
+1796127749731,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749736,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749740,11,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,11,0,0
+1796127749739,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127749745,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,11,0,0
+1796127749745,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127749743,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,17,0,0
+1796127749747,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,13,0,0
+1796127749745,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749747,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127749748,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,17,0,0
+1796127749751,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749751,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749761,10,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,10,0,0
+1796127749757,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,17,0,0
+1796127749761,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749754,21,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,21,0,0
+1796127749761,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,15,0,0
+1796127749761,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749763,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749766,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127749765,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749767,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749776,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,7,0,0
+1796127749772,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749775,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,13,0,0
+1796127749775,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,13,0,0
+1796127749776,17,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,17,0,0
+1796127749779,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127749781,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,14,0,0
+1796127749781,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749781,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,15,0,0
+1796127749778,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127749784,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749787,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749788,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749788,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127749794,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,14,0,0
+1796127749795,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749795,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749796,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127749796,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,15,0,0
+1796127749793,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127749801,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,13,0,0
+1796127749803,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,14,0,0
+1796127749803,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,19,0,0
+1796127749807,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127749811,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,16,0,0
+1796127749811,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749811,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,16,0,0
+1796127749809,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749812,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,16,0,0
+1796127749812,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,16,0,0
+1796127749815,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749818,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,15,0,0
+1796127749823,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,15,0,0
+1796127749827,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,15,0,0
+1796127749828,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,14,0,0
+1796127749829,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,13,0,0
+1796127749826,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,16,0,0
+1796127749827,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749827,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,16,0,0
+1796127749827,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,16,0,0
+1796127749831,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,15,0,0
+1796127749843,5,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,5,0,0
+1796127749843,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,13,0,0
+1796127749843,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,15,0,0
+1796127749843,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,14,0,0
+1796127749834,23,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,23,0,0
+1796127749843,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,14,0,0
+1796127749838,20,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,20,0,0
+1796127749843,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,18,0,0
+1796127749843,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,18,0,0
+1796127749846,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,16,0,0
+1796127749849,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,15,0,0
+1796127749858,8,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,10,10,8,0,0
+1796127749858,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,10,10,18,0,0
+1796127749862,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,10,10,14,0,0
+1796127749857,19,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,10,10,19,0,0
+1796127749862,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,10,10,14,0,0
+1796127749862,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,10,10,14,0,0
+1796127749858,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,10,10,18,0,0
+1796127749858,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,10,10,18,0,0
+1796127749858,18,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,10,10,18,0,0
+1796127749865,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-7,true,,318,267,10,10,14,0,0
+1796127749876,5,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,9,9,5,0,0
+1796127749876,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,9,9,15,0,0
+1796127749876,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,9,9,15,0,0
+1796127749876,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,9,9,15,0,0
+1796127749877,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,318,267,9,9,14,0,0
+1796127749877,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,318,267,9,9,14,0,0
+1796127749866,26,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,318,267,9,9,26,0,0
+1796127749876,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,318,267,9,9,16,0,0
+1796127749876,16,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,318,267,9,9,16,0,0
+1796127749882,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,318,267,9,9,14,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,318,267,9,9,13,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,318,267,9,9,13,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,318,267,9,9,13,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-2,true,,319,267,9,9,13,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,319,267,9,9,13,0,0
+1796127749892,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,319,267,9,9,13,0,0
+1796127749892,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,9,9,14,0,0
+1796127749892,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,319,267,9,9,14,0,0
+1796127749896,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,319,267,8,8,14,0,0
+1796127749906,9,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-10,true,,319,267,8,8,9,0,0
+1796127749906,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-5,true,,319,267,7,7,14,0,0
+1796127749906,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,319,267,7,7,14,0,0
+1796127749906,13,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-9,true,,319,267,7,7,13,0,0
+1796127749906,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,5,5,15,0,0
+1796127749906,14,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,319,267,7,6,14,0,0
+1796127749906,15,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-8,true,,319,267,5,5,15,0,0
+1796127749911,12,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,319,267,4,4,12,0,0
+1796127749920,6,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-4,true,,319,267,4,4,6,0,0
+1796127749921,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,3,3,7,0,0
+1796127749921,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,319,267,3,3,7,0,0
+1796127749924,7,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-1,true,,319,267,3,3,7,0,0
+1796127749929,3,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,2,2,3,0,0
+1796127749929,4,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-3,true,,319,267,2,2,4,0,0
+1796127749933,2,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,1,1,2,0,0
+1796127749936,3,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,1,1,3,0,0
+1796127749939,3,SETUP register shopper,200,OK,setUp 1: users.csv (1000 rows) 1-6,true,,319,267,1,1,3,0,0
+1796127750047,8,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,645,238,3,3,8,0,2
+1796127750047,9,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,645,238,3,3,9,0,2
+1796127750047,7,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,645,238,3,3,7,0,2
+1796127750156,5,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,178,3,3,5,0,0
+1796127750155,5,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,453,177,3,3,4,0,0
+1796127750155,6,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,450,178,3,3,6,0,0
+1796127750226,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,3,0,0
+1796127750226,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,3,0,0
+1796127750226,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,3,0,0
+1796127750278,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,3,0,0
+1796127750278,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,2,0,0
+1796127750278,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,2,0,0
+1796127750282,4,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,413,3,3,4,0,0
+1796127750283,6,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,416,3,3,6,0,0
+1796127750282,6,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,413,3,3,6,0,0
+1796127750328,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,416,3,3,1,0,0
+1796127750328,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,406,3,3,2,0,0
+1796127750328,3,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,416,3,3,3,0,0
+1796127750330,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,405,316,3,3,2,0,0
+1796127750330,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,412,316,3,3,2,0,0
+1796127750331,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,412,316,3,3,2,0,0
+1796127750431,21,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,401,246,3,3,21,0,0
+1796127750431,21,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,246,3,3,21,0,0
+1796127750431,22,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,403,246,3,3,22,0,0
+1796127750540,11,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,312,432,3,3,11,0,0
+1796127750540,12,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,312,424,3,3,12,0,0
+1796127750540,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,312,434,3,3,7,0,0
+1796127750592,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,361,3,3,6,0,0
+1796127750592,9,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,361,3,3,9,0,0
+1796127750592,9,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,361,3,3,9,0,0
+1796127750627,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,423,328,3,3,2,0,0
+1796127750627,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,433,328,3,3,2,0,0
+1796127750627,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,431,328,3,3,2,0,0
+1796127750671,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,645,238,3,3,3,0,0
+1796127750671,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,645,238,3,3,4,0,0
+1796127750671,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,645,238,3,3,5,0,0
+1796127750676,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,827,174,3,3,1,0,0
+1796127750676,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,469,179,3,3,1,0,0
+1796127750676,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,178,3,3,2,0,0
+1796127750677,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,2,0,0
+1796127750677,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,2,0,0
+1796127750678,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,1,0,0
+1796127750680,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,1,0,0
+1796127750680,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127750680,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,2,0,0
+1796127750682,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,409,3,3,1,0,0
+1796127750682,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,413,3,3,2,0,0
+1796127750682,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,413,3,3,2,0,0
+1796127750684,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,409,3,3,1,0,0
+1796127750684,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,413,3,3,1,0,0
+1796127750684,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,416,3,3,2,0,0
+1796127750685,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,405,316,3,3,1,0,0
+1796127750686,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,405,316,3,3,1,0,0
+1796127750686,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,412,316,3,3,2,0,0
+1796127750687,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,400,246,3,3,3,0,0
+1796127750688,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,246,3,3,2,0,0
+1796127750688,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,246,3,3,3,0,0
+1796127750691,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,312,423,3,3,5,0,0
+1796127750691,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,312,435,3,3,7,0,0
+1796127750691,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,312,433,3,3,7,0,0
+1796127750697,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,361,3,3,5,0,0
+1796127750699,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,361,3,3,6,0,0
+1796127750699,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,361,3,3,7,0,0
+1796127750703,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,422,328,3,3,3,0,0
+1796127750707,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,434,328,3,3,2,0,0
+1796127750706,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,432,328,3,3,3,0,0
+1796127750707,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127750711,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,453,177,3,3,2,0,0
+1796127750710,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,3,0,0
+1796127750710,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,4,0,0
+1796127750714,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,179,3,3,1,0,0
+1796127750714,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,2,0,0
+1796127750714,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,189,3,3,2,0,0
+1796127750716,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,467,165,3,3,1,0,0
+1796127750717,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,1,0,0
+1796127750717,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,467,165,3,3,1,0,0
+1796127750717,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,2,0,0
+1796127750719,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,419,3,3,1,0,0
+1796127750719,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,2,0,0
+1796127750719,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,2,0,0
+1796127750721,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,1,0,0
+1796127750721,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,411,3,3,2,0,0
+1796127750722,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,419,3,3,1,0,0
+1796127750723,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,406,318,3,3,1,0,0
+1796127750724,0,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,408,318,3,3,0,0,0
+1796127750724,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,1,0,0
+1796127750725,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,409,318,3,3,2,0,0
+1796127750725,3,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-2,true,,353,250,3,3,3,0,0
+1796127750724,2,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-1,true,,320,248,3,3,2,0,0
+1796127750728,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,312,434,3,3,4,0,0
+1796127750729,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,312,440,3,3,5,0,0
+1796127750728,7,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,401,247,3,3,7,0,0
+1796127750733,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,432,330,3,3,4,0,0
+1796127750735,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,438,330,3,3,3,0,0
+1796127750737,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,312,433,3,3,5,0,0
+1796127750738,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,5,0,0
+1796127750739,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,5,0,0
+1796127750744,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,5,0,0
+1796127750744,6,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,177,3,3,6,0,0
+1796127750750,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,431,330,3,3,3,0,0
+1796127750750,4,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,4,0,0
+1796127750755,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,3,0,0
+1796127750754,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,4,0,0
+1796127750759,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,3,0,0
+1796127750760,4,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,173,3,3,4,0,0
+1796127750763,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,2,0,0
+1796127750766,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,412,318,3,3,1,0,0
+1796127750764,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,3,0,0
+1796127750768,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,3,0,0
+1796127750768,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,403,247,3,3,5,0,0
+1796127750774,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,2,0,0
+1796127750777,3,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,3,0,0
+1796127750775,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,423,3,3,6,0,0
+1796127750782,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,398,318,3,3,2,0,0
+1796127750782,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,7,0,0
+1796127750786,4,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-3,true,,353,250,3,3,4,0,0
+1796127750790,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,422,330,3,3,4,0,0
+1796127750791,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,423,3,3,5,0,0
+1796127750795,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127750797,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,422,330,3,3,2,0,0
+1796127750799,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,267,188,3,3,1,0,0
+1796127750745,6,02 Login wrong password (5%),401,Unauthorized,WF3 cart + coupon (3 VU x 20) 1-1,true,,314,237,3,3,6,0,0
+1796127750801,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,1,0,0
+1796127750801,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,450,173,3,3,2,0,0
+1796127750802,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,2,0,0
+1796127750803,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,2,0,0
+1796127750803,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,467,165,3,3,2,0,0
+1796127750806,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127750805,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,453,177,3,3,3,0,0
+1796127750806,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127750808,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,1,0,0
+1796127750808,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,419,3,3,2,0,0
+1796127750808,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,2,0,0
+1796127750810,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,405,318,3,3,1,0,0
+1796127750811,0,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,0,0,0
+1796127750812,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,409,318,3,3,1,0,0
+1796127750811,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,2,0,0
+1796127750811,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,402,248,3,3,3,0,0
+1796127750814,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,1,0,0
+1796127750816,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,1,0,0
+1796127750818,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,405,318,3,3,2,0,0
+1796127750815,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,427,3,3,5,0,0
+1796127750814,6,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,403,247,3,3,6,0,0
+1796127750821,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,5,0,0
+1796127750821,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,428,3,3,6,0,0
+1796127750827,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,426,330,3,3,2,0,0
+1796127750821,8,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,404,248,3,3,8,0,0
+1796127750828,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,4,0,0
+1796127750830,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,423,3,3,5,0,0
+1796127750830,6,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,6,0,0
+1796127750834,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,427,330,3,3,3,0,0
+1796127750836,3,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,3,0,0
+1796127750837,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,178,3,3,2,0,0
+1796127750838,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,3,0,0
+1796127750840,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,2,0,0
+1796127750840,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,422,330,3,3,3,0,0
+1796127750842,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,450,178,3,3,2,0,0
+1796127750844,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,1,0,0
+1796127750844,1,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,1,0,0
+1796127750844,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,1,0,0
+1796127750845,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,1,0,0
+1796127750846,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,178,3,3,1,0,0
+1796127750846,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,467,165,3,3,2,0,0
+1796127750847,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,411,3,3,2,0,0
+1796127750848,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,2,0,0
+1796127750849,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,405,318,3,3,1,0,0
+1796127750848,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,2,0,0
+1796127750850,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,419,3,3,1,0,0
+1796127750851,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,413,318,3,3,1,0,0
+1796127750851,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,1,0,0
+1796127750850,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,3,0,0
+1796127750853,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,2,0,0
+1796127750856,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,1,0,0
+1796127750853,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,5,0,0
+1796127750854,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,426,3,3,5,0,0
+1796127750858,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,402,318,3,3,2,0,0
+1796127750859,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,431,3,3,6,0,0
+1796127750860,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,6,0,0
+1796127750861,6,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,401,247,3,3,6,0,0
+1796127750866,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,7,0,0
+1796127750867,7,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,425,330,3,3,7,0,0
+1796127750869,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,431,3,3,6,0,0
+1796127750874,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,430,330,3,3,3,0,0
+1796127750876,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,2,0,0
+1796127750876,4,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,4,0,0
+1796127750879,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,3,0,0
+1796127750880,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,469,179,3,3,3,0,0
+1796127750881,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,430,330,3,3,2,0,0
+1796127750883,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,827,174,3,3,1,0,0
+1796127750884,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,1,0,0
+1796127750884,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,2,0,0
+1796127750885,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,2,0,0
+1796127750886,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,2,0,0
+1796127750887,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,453,177,3,3,2,0,0
+1796127750888,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,1,0,0
+1796127750888,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127750890,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127750889,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,2,0,0
+1796127750891,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,1,0,0
+1796127750891,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,402,318,3,3,1,0,0
+1796127750892,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,1,0,0
+1796127750892,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,2,0,0
+1796127750893,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,405,318,3,3,2,0,0
+1796127750894,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,1,0,0
+1796127750893,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,3,0,0
+1796127750896,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,1,0,0
+1796127750897,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,405,318,3,3,1,0,0
+1796127750895,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,403,247,3,3,4,0,0
+1796127750897,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,437,3,3,3,0,0
+1796127750900,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,438,3,3,5,0,0
+1796127750899,7,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-3,true,,320,248,3,3,6,0,0
+1796127750902,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,6,0,0
+1796127750907,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,436,3,3,5,0,0
+1796127750907,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,7,0,0
+1796127750908,6,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,436,330,3,3,6,0,0
+1796127750913,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,435,330,3,3,3,0,0
+1796127750915,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,437,330,3,3,2,0,0
+1796127750918,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,2,0,0
+1796127750918,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127750918,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127750921,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,177,3,3,1,0,0
+1796127750921,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,189,3,3,2,0,0
+1796127750922,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,179,3,3,1,0,0
+1796127750923,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,2,0,0
+1796127750923,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,2,0,0
+1796127750923,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,2,0,0
+1796127750926,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,1,0,0
+1796127750926,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,1,0,0
+1796127750926,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,1,0,0
+1796127750928,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,1,0,0
+1796127750928,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,1,0,0
+1796127750928,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,2,0,0
+1796127750929,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,1,0,0
+1796127750930,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,1,0,0
+1796127750930,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,2,0,0
+1796127750931,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,405,318,3,3,1,0,0
+1796127750932,0,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,412,318,3,3,0,0,0
+1796127750932,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,406,318,3,3,1,0,0
+1796127750933,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,2,0,0
+1796127750933,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,2,0,0
+1796127750933,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,404,248,3,3,2,0,0
+1796127750936,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,438,3,3,4,0,0
+1796127750936,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,440,3,3,7,0,0
+1796127750936,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,430,3,3,7,0,0
+1796127750941,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,6,0,0
+1796127750944,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,5,0,0
+1796127750944,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,6,0,0
+1796127750947,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,437,330,3,3,4,0,0
+1796127750950,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,439,330,3,3,3,0,0
+1796127750951,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,429,330,3,3,3,0,0
+1796127750952,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127750955,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,2,0,0
+1796127750954,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,4,0,0
+1796127750956,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,450,173,3,3,2,0,0
+1796127750959,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,469,173,3,3,1,0,0
+1796127750959,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,267,188,3,3,1,0,0
+1796127750959,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,1,0,0
+1796127750961,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,1,0,0
+1796127750961,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,2,0,0
+1796127750961,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127750963,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,3,0,0
+1796127750963,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,3,0,0
+1796127750963,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,3,0,0
+1796127750967,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,1,0,0
+1796127750967,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,2,0,0
+1796127750967,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,2,0,0
+1796127750969,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,406,318,3,3,1,0,0
+1796127750969,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,1,0,0
+1796127750970,3,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,3,0,0
+1796127750971,3,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,398,318,3,3,3,0,0
+1796127750974,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,408,318,3,3,1,0,0
+1796127750971,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,5,0,0
+1796127750975,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,2,0,0
+1796127750976,1,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,400,247,3,3,1,0,0
+1796127750977,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,441,3,3,4,0,0
+1796127750978,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,440,3,3,5,0,0
+1796127750978,8,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,439,3,3,8,0,0
+1796127750983,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,6,0,0
+1796127750984,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,7,0,0
+1796127750987,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,5,0,0
+1796127750990,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,440,330,3,3,3,0,0
+1796127750992,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,439,330,3,3,3,0,0
+1796127750993,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,438,330,3,3,2,0,0
+1796127750994,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,2,0,0
+1796127750996,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,2,0,0
+1796127750996,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,2,0,0
+1796127750997,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,453,177,3,3,3,0,0
+1796127750999,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,178,3,3,2,0,0
+1796127750999,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,450,178,3,3,2,0,0
+1796127751001,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,1,0,0
+1796127751002,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,1,0,0
+1796127751002,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127751003,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,2,0,0
+1796127751004,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,2,0,0
+1796127751004,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,467,165,3,3,2,0,0
+1796127751007,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,2,0,0
+1796127751007,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,3,0,0
+1796127751007,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,3,0,0
+1796127751010,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,1,0,0
+1796127751010,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,411,3,3,2,0,0
+1796127751011,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,419,3,3,1,0,0
+1796127751012,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,412,318,3,3,1,0,0
+1796127751012,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,409,318,3,3,1,0,0
+1796127751013,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,413,318,3,3,1,0,0
+1796127751014,2,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-2,true,,353,249,3,3,2,0,0
+1796127751014,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,3,0,0
+1796127751015,2,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-3,true,,320,248,3,3,2,0,0
+1796127751018,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,434,3,3,5,0,0
+1796127751018,8,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,429,3,3,8,0,0
+1796127751018,8,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,430,3,3,8,0,0
+1796127751024,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,6,0,0
+1796127751027,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,428,330,3,3,4,0,0
+1796127751027,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,429,330,3,3,3,0,0
+1796127751031,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,433,330,3,3,2,0,0
+1796127751032,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127751032,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,5,0,0
+1796127751034,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,5,0,0
+1796127751037,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,178,3,3,3,0,0
+1796127751038,2,02 Login wrong password (5%),401,Unauthorized,WF3 cart + coupon (3 VU x 20) 1-3,true,,314,237,3,3,2,0,0
+1796127751040,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,827,174,3,3,3,0,0
+1796127751041,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,179,3,3,2,0,0
+1796127751040,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,3,0,0
+1796127751044,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,2,0,0
+1796127751044,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,1,0,0
+1796127751044,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,2,0,0
+1796127751046,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,2,0,0
+1796127751046,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,3,0,0
+1796127751046,4,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,4,0,0
+1796127751049,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,2,0,0
+1796127751050,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,2,0,0
+1796127751050,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,3,0,0
+1796127751052,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,412,318,3,3,1,0,0
+1796127751053,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,1,0,0
+1796127751054,0,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,0,0,0
+1796127751054,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,398,318,3,3,2,0,0
+1796127751055,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,398,318,3,3,2,0,0
+1796127751054,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,403,247,3,3,4,0,0
+1796127751057,2,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-1,true,,353,250,3,3,2,0,0
+1796127751057,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,403,247,3,3,3,0,0
+1796127751060,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,435,3,3,4,0,0
+1796127751060,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,435,3,3,7,0,0
+1796127751060,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,436,3,3,7,0,0
+1796127751066,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,434,330,3,3,2,0,0
+1796127751068,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,5,0,0
+1796127751068,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,7,0,0
+1796127751070,7,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,7,0,0
+1796127751074,5,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,434,330,3,3,5,0,0
+1796127751075,5,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,435,330,3,3,5,0,0
+1796127751079,4,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,453,177,3,3,4,0,0
+1796127751080,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751081,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127751084,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,1,0,0
+1796127751084,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,179,3,3,2,0,0
+1796127751085,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,469,189,3,3,1,0,0
+1796127751086,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,467,165,3,3,1,0,0
+1796127751086,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127751086,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,2,0,0
+1796127751088,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,2,0,0
+1796127751088,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,3,0,0
+1796127751088,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,3,0,0
+1796127751091,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,2,0,0
+1796127751092,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,2,0,0
+1796127751092,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,419,3,3,2,0,0
+1796127751093,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,408,318,3,3,2,0,0
+1796127751094,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,1,0,0
+1796127751095,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,1,0,0
+1796127751096,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,412,318,3,3,1,0,0
+1796127751096,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,409,318,3,3,2,0,0
+1796127751095,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,400,247,3,3,4,0,0
+1796127751099,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,403,247,3,3,3,0,0
+1796127751098,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,3,0,0
+1796127751100,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,427,3,3,6,0,0
+1796127751102,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,434,3,3,7,0,0
+1796127751102,8,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,438,3,3,8,0,0
+1796127751107,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,7,0,0
+1796127751110,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,7,0,0
+1796127751111,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,7,0,0
+1796127751115,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,426,330,3,3,3,0,0
+1796127751118,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,433,330,3,3,3,0,0
+1796127751119,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,437,330,3,3,3,0,0
+1796127751119,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,4,0,0
+1796127751122,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,2,0,0
+1796127751122,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127751123,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,177,3,3,3,0,0
+1796127751126,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,173,3,3,1,0,0
+1796127751126,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,450,173,3,3,2,0,0
+1796127751127,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127751128,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,1,0,0
+1796127751128,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,1,0,0
+1796127751129,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,1,0,0
+1796127751130,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,2,0,0
+1796127751130,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,3,0,0
+1796127751130,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,3,0,0
+1796127751133,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,1,0,0
+1796127751134,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127751134,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,2,0,0
+1796127751135,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,405,318,3,3,1,0,0
+1796127751136,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,1,0,0
+1796127751136,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,2,0,0
+1796127751137,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,405,318,3,3,2,0,0
+1796127751139,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,402,318,3,3,1,0,0
+1796127751137,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,402,248,3,3,4,0,0
+1796127751140,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,402,248,3,3,3,0,0
+1796127751141,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,401,248,3,3,2,0,0
+1796127751142,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,425,3,3,5,0,0
+1796127751144,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,434,3,3,5,0,0
+1796127751144,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,442,3,3,7,0,0
+1796127751149,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,5,0,0
+1796127751150,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,7,0,0
+1796127751153,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,7,0,0
+1796127751155,6,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,424,330,3,3,5,0,0
+1796127751158,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,433,330,3,3,3,0,0
+1796127751161,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,441,330,3,3,3,0,0
+1796127751162,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,4,0,0
+1796127751163,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,5,0,0
+1796127751169,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,267,188,3,3,2,0,0
+1796127751169,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,453,177,3,3,2,0,0
+1796127751169,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751172,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127751172,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,2,0,0
+1796127751173,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,178,3,3,2,0,0
+1796127751175,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127751175,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,1,0,0
+1796127751176,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,467,165,3,3,1,0,0
+1796127751178,0,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,0,0,0
+1796127751178,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127751179,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,1,0,0
+1796127751178,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,2,0,0
+1796127751179,4,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,411,3,3,4,0,0
+1796127751181,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,408,318,3,3,2,0,0
+1796127751182,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,419,3,3,2,0,0
+1796127751183,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,398,318,3,3,1,0,0
+1796127751184,3,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,3,0,0
+1796127751185,3,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-2,true,,320,249,3,3,3,0,0
+1796127751188,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,409,318,3,3,1,0,0
+1796127751184,7,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,403,247,3,3,7,0,0
+1796127751189,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,424,3,3,4,0,0
+1796127751192,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,433,3,3,5,0,0
+1796127751195,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,423,330,3,3,3,0,0
+1796127751190,8,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,400,247,3,3,8,0,0
+1796127751199,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,5,0,0
+1796127751199,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,429,3,3,6,0,0
+1796127751199,7,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,7,0,0
+1796127751205,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,432,330,3,3,4,0,0
+1796127751207,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,5,0,0
+1796127751208,5,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,450,178,3,3,5,0,0
+1796127751211,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,4,0,0
+1796127751213,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,428,330,3,3,3,0,0
+1796127751214,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,3,0,0
+1796127751216,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,178,3,3,2,0,0
+1796127751217,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751218,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,3,0,0
+1796127751219,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,2,0,0
+1796127751221,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,179,3,3,2,0,0
+1796127751222,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,3,0,0
+1796127751222,4,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,4,0,0
+1796127751224,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,467,165,3,3,3,0,0
+1796127751226,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,2,0,0
+1796127751227,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,3,0,0
+1796127751230,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,413,318,3,3,1,0,0
+1796127751231,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,2,0,0
+1796127751228,5,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,5,0,0
+1796127751233,4,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,402,318,3,3,4,0,0
+1796127751235,4,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,419,3,3,4,0,0
+1796127751240,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,1,0,0
+1796127751233,8,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,403,247,3,3,8,0,0
+1796127751238,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,4,0,0
+1796127751242,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,406,318,3,3,2,0,0
+1796127751243,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,422,3,3,6,0,0
+1796127751244,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,425,3,3,7,0,0
+1796127751250,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,5,0,0
+1796127751245,10,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,400,247,3,3,10,0,0
+1796127751252,9,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,9,0,0
+1796127751256,6,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,421,330,3,3,6,0,0
+1796127751257,9,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,423,3,3,9,0,0
+1796127751262,5,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,424,330,3,3,5,0,0
+1796127751264,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,5,0,0
+1796127751268,7,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,7,0,0
+1796127751269,7,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,827,174,3,3,7,0,0
+1796127751268,8,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,8,0,0
+1796127751276,5,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,422,330,3,3,5,0,0
+1796127751277,4,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,4,0,0
+1796127751279,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,453,177,3,3,3,0,0
+1796127751282,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,2,0,0
+1796127751282,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,1,0,0
+1796127751282,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751285,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127751285,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,179,3,3,3,0,0
+1796127751285,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,2,0,0
+1796127751288,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,2,0,0
+1796127751289,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,1,0,0
+1796127751289,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,2,0,0
+1796127751291,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,406,318,3,3,1,0,0
+1796127751291,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,2,0,0
+1796127751294,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,405,318,3,3,1,0,0
+1796127751292,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,448,165,3,3,3,0,0
+1796127751293,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,401,247,3,3,3,0,0
+1796127751296,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,2,0,0
+1796127751299,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,408,3,3,2,0,0
+1796127751297,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,425,3,3,4,0,0
+1796127751296,6,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,402,248,3,3,6,0,0
+1796127751302,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,398,318,3,3,1,0,0
+1796127751302,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,5,0,0
+1796127751302,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,433,3,3,6,0,0
+1796127751304,6,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-3,true,,353,249,3,3,6,0,0
+1796127751308,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,424,330,3,3,2,0,0
+1796127751310,4,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,4,0,0
+1796127751311,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,431,3,3,4,0,0
+1796127751311,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,4,0,0
+1796127751314,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,432,330,3,3,3,0,0
+1796127751316,1,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,430,330,3,3,1,0,0
+1796127751316,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,469,189,3,3,1,0,0
+1796127751317,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,4,0,0
+1796127751318,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751318,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,3,0,0
+1796127751321,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,177,3,3,2,0,0
+1796127751322,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,450,173,3,3,1,0,0
+1796127751322,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,1,0,0
+1796127751323,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,1,0,0
+1796127751324,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,0,0,0
+1796127751324,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,1,0,0
+1796127751325,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,1,0,0
+1796127751325,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,467,165,3,3,1,0,0
+1796127751326,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,1,0,0
+1796127751327,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,1,0,0
+1796127751327,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,1,0,0
+1796127751327,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,416,318,3,3,1,0,0
+1796127751328,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,419,3,3,1,0,0
+1796127751328,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,1,0,0
+1796127751329,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,409,318,3,3,1,0,0
+1796127751329,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,412,318,3,3,1,0,0
+1796127751329,1,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-2,true,,320,248,3,3,1,0,0
+1796127751331,3,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,436,3,3,3,0,0
+1796127751330,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,5,0,0
+1796127751330,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,403,247,3,3,5,0,0
+1796127751335,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,436,3,3,5,0,0
+1796127751335,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,438,3,3,7,0,0
+1796127751335,7,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,435,330,3,3,7,0,0
+1796127751342,3,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,3,0,0
+1796127751343,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,5,0,0
+1796127751344,5,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,5,0,0
+1796127751346,4,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,435,330,3,3,4,0,0
+1796127751350,2,02 Login wrong password (5%),403,Forbidden,WF3 cart + coupon (3 VU x 20) 1-2,true,,342,237,3,3,2,0,0
+1796127751349,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,437,330,3,3,3,0,0
+1796127751351,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751353,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,469,173,3,3,2,0,0
+1796127751355,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,267,188,3,3,1,0,0
+1796127751355,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,2,0,0
+1796127751355,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,2,0,0
+1796127751357,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,1,0,0
+1796127751358,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,480,165,3,3,1,0,0
+1796127751358,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,453,177,3,3,1,0,0
+1796127751359,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,1,0,0
+1796127751359,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,3,3,2,0,0
+1796127751359,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,2,0,0
+1796127751361,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,418,3,3,1,0,0
+1796127751362,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,1,0,0
+1796127751363,0,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,412,318,3,3,0,0,0
+1796127751362,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,448,165,3,3,1,0,0
+1796127751363,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,1,0,0
+1796127751364,2,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,412,318,3,3,2,0,0
+1796127751364,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,3,3,3,0,0
+1796127751364,4,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,403,247,3,3,4,0,0
+1796127751367,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,408,3,3,1,0,0
+1796127751369,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,405,318,3,3,1,0,0
+1796127751367,4,09 Apply coupon,404,Not Found,WF3 cart + coupon (3 VU x 20) 1-3,true,,353,249,3,3,4,0,0
+1796127751369,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,437,3,3,5,0,0
+1796127751372,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,429,3,3,5,0,0
+1796127751371,7,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,400,247,3,3,7,0,0
+1796127751375,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,5,0,0
+1796127751378,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,428,330,3,3,3,0,0
+1796127751378,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,441,3,3,6,0,0
+1796127751381,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,436,330,3,3,3,0,0
+1796127751382,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,3,0,0
+1796127751385,4,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,4,0,0
+1796127751386,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,178,3,3,3,0,0
+1796127751385,4,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,4,0,0
+1796127751390,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,450,178,3,3,1,0,0
+1796127751389,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,440,330,3,3,2,0,0
+1796127751390,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,461,165,3,3,1,0,0
+1796127751391,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,451,165,3,3,2,0,0
+1796127751392,1,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,1,0,0
+1796127751392,1,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,1,0,0
+1796127751394,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,415,3,3,1,0,0
+1796127751394,2,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,178,3,3,2,0,0
+1796127751394,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,461,165,3,3,3,0,0
+1796127751396,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,2,0,0
+1796127751397,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,411,3,3,2,0,0
+1796127751398,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,412,318,3,3,1,0,0
+1796127751397,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,3,3,3,0,0
+1796127751399,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,415,3,3,1,0,0
+1796127751400,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,405,318,3,3,1,0,0
+1796127751400,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127751400,3,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,403,247,3,3,3,0,0
+1796127751403,1,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,3,3,1,0,0
+1796127751405,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,2,0,0
+1796127751404,3,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,440,3,3,3,0,0
+1796127751402,5,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,5,0,0
+1796127751408,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,405,318,3,3,1,0,0
+1796127751408,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,440,3,3,5,0,0
+1796127751408,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,6,0,0
+1796127751414,3,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,3,0,0
+1796127751410,7,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,401,247,3,3,7,0,0
+1796127751415,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,439,330,3,3,3,0,0
+1796127751418,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,439,330,3,3,3,0,0
+1796127751418,5,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,439,3,3,5,0,0
+1796127751418,6,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,648,238,3,3,6,0,0
+1796127751422,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,648,238,3,3,3,0,0
+1796127751424,4,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,3,3,4,0,0
+1796127751426,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,827,174,3,3,3,0,0
+1796127751425,4,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,469,179,3,3,4,0,0
+1796127751429,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,467,165,3,3,2,0,0
+1796127751429,3,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,480,165,3,3,3,0,0
+1796127751429,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,438,330,3,3,2,0,0
+1796127751432,3,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,3,3,3,0,0
+1796127751432,3,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,448,165,3,3,3,0,0
+1796127751432,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,451,165,3,3,2,0,0
+1796127751435,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,419,3,3,2,0,0
+1796127751435,3,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,418,3,3,3,0,0
+1796127751435,3,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,453,177,3,3,3,0,0
+1796127751438,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,294,408,3,3,1,0,0
+1796127751438,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,294,411,3,3,1,0,0
+1796127751439,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,406,318,3,3,1,0,0
+1796127751440,0,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,408,318,3,3,0,0,0
+1796127751439,2,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,467,165,3,3,1,0,0
+1796127751441,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,451,165,3,3,2,0,0
+1796127751441,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,400,247,3,3,2,0,0
+1796127751441,2,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,402,248,3,3,2,0,0
+1796127751444,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,419,3,3,2,0,0
+1796127751446,2,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,411,3,3,2,0,0
+1796127751449,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,409,318,3,3,1,0,0
+1796127751444,6,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,313,430,3,3,6,0,0
+1796127751444,7,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,313,431,3,3,7,0,0
+1796127751451,5,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,295,363,3,3,5,0,0
+1796127751452,6,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,295,363,3,3,6,0,0
+1796127751451,9,09 Apply coupon,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,403,247,3,3,9,0,0
+1796127751457,3,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-2,true,,429,330,3,3,3,0,0
+1796127751459,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-3,true,,430,330,3,3,2,0,0
+1796127751461,4,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,434,1,1,4,0,0
+1796127751466,4,11 Coupon usage,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,295,363,1,1,4,0,0
+1796127751471,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,433,330,1,1,2,0,0
+1796127751473,2,01 Login,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,648,238,1,1,2,0,0
+1796127751475,1,03 Search,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,179,1,1,1,0,0
+1796127751477,1,04 Product detail A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,461,165,1,1,1,0,0
+1796127751478,2,05 Product detail B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,480,165,1,1,2,0,0
+1796127751480,2,06 Add to cart A,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,415,1,1,2,0,0
+1796127751482,1,07 Add to cart B,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,294,418,1,1,1,0,0
+1796127751483,1,08 Read cart,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,412,318,1,1,1,0,0
+1796127751485,2,09 Apply coupon,400,Bad Request,WF3 cart + coupon (3 VU x 20) 1-1,true,,320,248,1,1,1,0,0
+1796127751487,3,10 Checkout,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,313,436,1,1,3,0,0
+1796127751490,2,12 My orders,200,OK,WF3 cart + coupon (3 VU x 20) 1-1,true,,435,330,1,1,2,0,0

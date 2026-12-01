@@ -59,12 +59,13 @@ Vị trí dùng thật: `.claude/skills/jmeter-perf-testing/` (Claude Code tự 
 - Kết quả tự kiểm tra: `.claude/skills/jmeter-perf-testing/examples/SELFTEST.md`.
 - Commit: `feat(hw05): jmeter-perf-testing agent skill`
 
-### GĐ 3 — Dùng skill thiết kế test plan cho WF3 🤖 · 🙋 duyệt
+### GĐ 3 — Dùng skill thiết kế test plan cho WF3 ✅ (2026-12-01, chờ bạn duyệt) · 🙋 duyệt
 Theo các bước của skill, **mỗi bước một prompt**, lưu nguyên bản nháp AI vào `ai-draft/`:
 1. AI đề xuất spec luồng WF3 (request, extractor, assertion, think-time, tỉ lệ đăng nhập sai) → lưu `ai-draft/`.
 2. AI đề xuất hồ sơ tải cho từng kịch bản và lý do (dự kiến: Load ~50 VU; Stress bậc thang 50 → 400 VU; Spike 20 → 300 VU trong 5 s) → lưu `ai-draft/`.
 3. 🙋 Duyệt theo `references/ai-pitfalls.md` → `review/AI_TestPlan_Review.md`: AI sai ở đâu, vì sao (prompt / giới hạn model / đặc tính endpoint), đã sửa thế nào.
 4. Sinh 3 file `test-plans/23120354_{Load,Stress,Spike}_<ngày>.jmx` + smoke 1 user để xác nhận.
+- Kết quả: `ai-draft/`, `design/`, `review/AI_TestPlan_Review.md` (5 phát hiện, 4 câu hỏi chờ bạn quyết), `test-plans/` (Load, Stress, Spike, Soak), smoke ở `results/smoke/`.
 - Commit: bản nháp AI, bản review, từng plan đã chốt.
 
 ### GĐ 4 — Dùng skill chạy Load, Stress, Spike 🤖 chạy · 🙋 quay video và chụp ảnh
