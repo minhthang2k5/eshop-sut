@@ -1,5 +1,5 @@
 {
-  "jtl": "hw05\\results\\jtl\\23120354_Stress_20261201.jtl",
+  "jtl": "results\\jtl\\23120354_Stress_20261201.jtl",
   "percentile_method": "dashboard",
   "profile_type": "stress",
   "overall": {
@@ -374,6 +374,10 @@
     "vu": 1991,
     "p95": 158.0
   },
+  "peak_throughput_10s": {
+    "rps": 1037.7,
+    "vu": 2181
+  },
   "slo_breach_vu": null,
   "concurrency_levels": [
     {
@@ -573,20 +577,20 @@
     }
   ],
   "knee": {
-    "vu": 1810,
-    "samples": 18074,
+    "vu": 1991,
+    "samples": 19741,
     "errors": 0,
     "error_rate": 0.0,
-    "avg": 11.794954077680647,
+    "avg": 49.7132364115293,
     "min": 0,
-    "p50": 4.0,
-    "p90": 28.0,
-    "p95": 52.0,
-    "p99": 137.0,
-    "max": 308,
-    "throughput": 821.5454545454545,
-    "seconds": 22,
-    "reason": "throughput khong tang (821.5 so voi 804.2 req/s)"
+    "p50": 30.0,
+    "p90": 131.0,
+    "p95": 158.0,
+    "p99": 219.0,
+    "max": 337,
+    "throughput": 940.047619047619,
+    "seconds": 21,
+    "reason": "p95 158 ms > 2x nen (4 ms)"
   },
   "recovery_s": 0,
   "resources": {

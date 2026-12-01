@@ -131,7 +131,7 @@ Lưu ảnh vào `hw05/bug-evidence/` (ví dụ `B01.png`), đính vào Issue; sa
 **Bằng chứng:** `results/analysis/23120354_Soak_20261201.md` (mục "Độ trôi theo thời gian"), ảnh `evidence/runs/Soak_jmeter_graph.png`.
 
 ### P2 — [Minor] Backend đơn luồng bão hòa ở khoảng 760–1.000 req/giây
-**Thực tế (Stress, tải leo thang tới 2.200 VU):** throughput đỉnh **940 req/s** ở ≈ 1.990 VU (ramp 1 phút/bậc); một lần thử với ramp 2 phút/bậc (commit `8beccb0`) cho trần ≈ **760 req/s**, knee ≈ **1.450 VU** và p95 hơn 1 giây ở 1.800 VU. CPU backend đạt ≈ 139–152% của một nhân (Node chạy JavaScript trên một luồng, SQLite dùng luồng nền).
+**Thực tế (Stress, tải leo thang tới 2.200 VU):** throughput đo được cao nhất **1.037,7 req/s** (cửa sổ 10 s, ≈ 2.180 VU, ramp 1 phút/bậc; vẫn chưa chạm trần, và là số cao hơn con số 940 req/s ghi trước đó vì 940 chỉ là trung bình của cả nhóm VU); một lần thử với ramp 2 phút/bậc (commit `8beccb0`) cho trần ≈ **760 req/s**, knee ≈ **1.450 VU** và p95 hơn 1 giây ở 1.800 VU. CPU backend đạt ≈ 139–152% của một nhân (Node chạy JavaScript trên một luồng, SQLite dùng luồng nền).
 **Cách hỏng:** suy giảm dần theo độ trễ, **không lỗi, không timeout, không sập**; hồi phục trong khoảng 15 giây sau khi hạ tải.
 **Gợi ý:** chạy nhiều worker (cluster/PM2), bật SQLite WAL, thêm index (`users.email`, `orders.user_id`, `coupon_usage(coupon_id,user_id)`), cache danh sách sản phẩm.
 

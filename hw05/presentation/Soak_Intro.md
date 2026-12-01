@@ -76,7 +76,7 @@ gantt
 
 | Thông số | Giá trị | Lý do |
 |---|---|---|
-| Mức tải | **1.000 VU** (khoảng 500 req/giây) | Khoảng **70% của điểm knee thận trọng** (≈ 1.450 VU ở lần Stress bậc 2 phút) và khoảng một nửa trần đo được (≈ 940–1.000 req/giây). "Vừa phải" nghĩa là đủ nặng để lộ vấn đề nhưng không đẩy hệ thống tới sát trần |
+| Mức tải | **1.000 VU** (khoảng 500 req/giây) | Khoảng **70% của điểm knee thận trọng** (≈ 1.450 VU ở lần Stress bậc 2 phút) và khoảng một nửa throughput cao nhất đo được ở Stress (≈ 1.000 req/giây). "Vừa phải" nghĩa là đủ nặng để lộ vấn đề nhưng không đẩy hệ thống tới sát trần |
 | Thời gian giữ | **12 phút** | Đề yêu cầu 10–15 phút |
 | Think-time | 1–3 giây | Giữ như các bài trước |
 | Dữ liệu | **40.000** user mua hàng + **1.000** tài khoản đăng nhập sai (bộ riêng của Soak) | Soak chạy khoảng 35.000 vòng, mỗi vòng cần một user mới vì mỗi mã giảm giá chỉ dùng được 1–2 lần/user |

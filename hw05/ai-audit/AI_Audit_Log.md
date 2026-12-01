@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:56:30+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T05:19:33+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7942,10 +7942,11 @@ Task 1 và phần bug đã xong (chỉ còn video và ảnh bổ sung do bạn l
 
 ---
 
-## 2026-12-02 04:56:30+07:00
+## 2026-12-02 04:56:29+07:00
 
-- **Công cụ AI:** Claude Code
-- **Ngày giờ (prompt):** 2026-12-02T04:56:30+07:00
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T04:56:29+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T05:00:09+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -7953,6 +7954,231 @@ Task 1 và phần bug đã xong (chỉ còn video và ảnh bổ sung do bạn l
 ```text
 Làm Task 2 tiếp đi
 ```
+
+### Output của AI
+
+```text
+Số liệu chuẩn đã tính xong. Giờ mình viết bộ prompt từng bước để bạn đưa cho AI khác.
+
+Mình đã chuẩn bị xong gói Task 2, giờ cần bạn chạy AI. Đã commit local `f2b1927`, chưa push.
+
+## Đã chuẩn bị
+- **[AI_Analysis_Package.md](hw05/analysis/AI_Analysis_Package.md):** hướng dẫn và 7 prompt gửi theo thứ tự, trong cùng một cuộc trò chuyện:
+  - Bước 0: bối cảnh cùng 4 file `.jtl`.
+  - Bước 1–4: phân tích lần lượt Load, Stress, Spike, Soak.
+  - Bước 5: đề xuất ngưỡng hiệu năng (SLO).
+  - Bước 6: đề xuất tối ưu hóa cho backend.
+- **[ground_truth.md](hw05/analysis/ground_truth.md):** số liệu chuẩn (p50/p90/p95/p99, lỗi, throughput theo từng chặng và từng request) **tính lại trực tiếp từ `.jtl` thô** bằng [ground_truth.py](hw05/scripts/ground_truth.py), kèm danh sách 8 điều dễ bị đọc sai.
+- Thư mục [ai-output/](hw05/analysis/ai-output/) để bạn lưu output theo mẫu.
+
+## Bạn làm gì
+1. Mở AI bạn muốn dùng (ChatGPT, Gemini hoặc Claude.ai), tốt nhất là chế độ **có chạy code/phân tích dữ liệu** để AI tự tính.
+2. Tải lên 4 file `.jtl` trong `hw05/results/jtl/` (nếu AI giới hạn dung lượng: Load và Spike trước, rồi Stress, Soak; có thể nén zip).
+3. Gửi **lần lượt từng prompt** trong tài liệu, **không sửa chữ nào**.
+4. **Đừng cho AI xem** `ground_truth.md`, các file `analysis/*.md` hay HTML report của JMeter, vì chúng chứa đáp án.
+5. Lưu **nguyên văn** mỗi lượt (tên AI và model, ngày giờ, prompt, output) vào `hw05/analysis/ai-output/`, hoặc dán thẳng cho mình. Đề bắt buộc ghi những thông tin này cho AI Audit Report.
+
+## Mình sẽ làm sau khi có output
+1. **Bảng "AI nói / `.jtl` nói":** đối chiếu từng con số AI nêu với số liệu chuẩn, chỉ ra chỗ AI đọc sai kèm giá trị đúng và lý do sai.
+2. **Phân loại từng đề xuất tối ưu là feasible hay hallucinated**, dẫn chứng bằng code của SUT (ví dụ: kết nối pool cho SQLite, bật WAL, thêm index, cluster khi giỏ hàng nằm trong RAM...).
+3. Dùng kết quả cho AI Critique (200–300 từ) và AI Audit Report.
+
+Nếu AI đọc đúng hết, mình sẽ ghi đúng như vậy và không bịa lỗi; nhưng với dữ liệu này thường có vài chỗ dễ sai, ví dụ cộng cả các mẫu setUp, nhầm trung bình với p95, hoặc kết luận về bộ nhớ trong khi `.jtl` không chứa CPU hay RAM.
+
+Bạn gửi output cho mình khi có nhé.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (7)</summary>
+
+- `AskUserQuestion`
+- `mcp__ccd_turn__update_plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\scripts\ground_truth.py`
+- `Bash: Compute ground-truth tables from the four raw .jtl files`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\analysis\AI_Analysis_Package.md`
+- `Bash: Create the AI output folder and commit the Task 2 package`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 05:14:58+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T05:14:58+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Đây là link tui vừa thực hiện các yêu cầu trên bạn đọc thử https://claude.ai/share/2207f40b-4d7e-4963-9ca4-a686887a2f07
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 05:19:33+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T05:19:33+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+````text
+đây là câu trả lời của bước 6 
+
+<pasted_content id="ca74">
+Lưu ý trước: mình chưa xem mã nguồn backend, nên các đề xuất dưới đây được suy ra từ triệu chứng trong dữ liệu đo. Mỗi mục có kèm cách kiểm tra xem nó có đúng với code của bạn không. Nếu bạn gửi repo, mình có thể chỉ ra chính xác dòng nào cần sửa.
+Có ba triệu chứng chính cần giải quyết, mình sắp xếp theo mức độ ưu tiên:
+
+1. Soak bị suy giảm dần (độ trễ tăng 3–4 lần khi tải không đổi, ở mọi endpoint, không hồi phục sau khi giảm tải, kèm các lần đứng hình 0,2–0,3 s). Đây là lỗi duy nhất làm hệ thống trượt SLO, nên ưu tiên cao nhất.
+2. Knee ở khoảng 950 req/s: một event loop duy nhất của Node.js bị bão hòa CPU.
+3. `Apply coupon` luôn là bước chậm nhất, còn `Checkout`/`Coupon usage` là các bước ghi nặng nhất.
+
+Bước 0: Đo trước khi sửa (bắt buộc)
+
+* Thay đổi: thêm một endpoint `/metrics` nội bộ, hoặc ghi log mỗi 10 giây gồm: `process.memoryUsage().heapUsed`, độ trễ event loop (dùng `perf_hooks.monitorEventLoopDelay()`), kích thước file `.db` và `.db-wal`, và số phần tử của các `Map`/cache trong ứng dụng. Sau đó chạy lại Soak.
+* Vì sao: để phân biệt các nguyên nhân gây suy giảm. Nếu heap tăng đều, nguyên nhân là rò rỉ bộ nhớ (xem mục 1). Nếu file `-wal` phình ra, nguyên nhân là WAL (mục 2). Nếu độ trễ tăng chủ yếu ở các bước truy vấn bảng đang lớn dần, nguyên nhân là thiếu index (mục 3).
+* Hiệu quả: không tự cải thiện hiệu năng, nhưng giúp xác định đúng mục cần sửa thay vì đoán.
+
+Nhóm A: Khắc phục suy giảm trong bài Soak (ưu tiên 1)
+1. Loại bỏ cấu trúc dữ liệu tăng không giới hạn trong RAM
+
+* Thay đổi:
+   * Nếu đang dùng `express-session` với store mặc định (MemoryStore), hãy thay bằng JWT không trạng thái hoặc store session trong SQLite có TTL và định kỳ xóa session hết hạn (ví dụ `better-sqlite3-session-store`, `connect-sqlite3`). Tài liệu của `express-session` có cảnh báo rằng MemoryStore không dành cho production và sẽ rò rỉ bộ nhớ.
+   * Với bộ đếm khóa tài khoản sau nhiều lần nhập sai mật khẩu (cơ chế trả về 403), và mọi `Map`/object dùng làm cache hoặc bộ đếm khác: dùng LRU có giới hạn kích thước và TTL (ví dụ `lru-cache` với `max` và `ttl`), hoặc lưu vào bảng có cột `expires_at`.
+* Áp dụng ở đâu: route `POST /login`, middleware session/auth, module rate-limit hoặc lockout.
+* Vì sao giúp được: `Login` là bước bị suy giảm mạnh nhất trong Soak (×4,5), và sau 12 phút đã có khoảng 36.000 lượt đăng nhập. Nếu mỗi lượt để lại một session trong RAM, heap sẽ phình ra. Heap càng lớn thì GC càng tốn thời gian, và mọi request đều chậm theo, kể cả `Search` và `Product detail`. Điều này khớp với các lần đứng hình đồng loạt ở phút 11.
+* Hiệu quả kỳ vọng: nếu đây đúng là nguyên nhân, heap sẽ đi ngang, đường độ trễ trong Soak gần như phẳng (p95 giữ quanh 5 ms thay vì tăng lên 20 ms), hết các lần đứng hình, và hệ thống đạt SLO #6 (p95 cuối bài ≤ 1,5 lần đầu bài).
+
+2. Cấu hình SQLite và kiểm soát kích thước WAL
+
+* Thay đổi: khi mở kết nối, đặt các PRAGMA sau: 
+
+```js
+db.pragma('journal_mode = WAL');
+db.pragma('synchronous = NORMAL');     // ở chế độ WAL vẫn an toàn khi crash, ít fsync hơn nhiều
+db.pragma('busy_timeout = 5000');
+db.pragma('cache_size = -32000');      // khoảng 32 MB page cache
+db.pragma('temp_store = MEMORY');
+db.pragma('journal_size_limit = 67108864'); // thu nhỏ file WAL về tối đa 64 MB sau mỗi checkpoint
+
+```
+
+ Ngoài ra, chạy định kỳ `PRAGMA wal_checkpoint(TRUNCATE)` (ví dụ mỗi 30–60 giây bằng `setInterval`) và đảm bảo không giữ transaction đọc mở lâu: mọi statement và iterator phải được đọc hết hoặc đóng ngay.
+* Áp dụng ở đâu: module khởi tạo database (`db.js` hoặc tương đương).
+* Vì sao giúp được: khi tải đọc diễn ra liên tục, SQLite có thể không kịp checkpoint (hiện tượng checkpoint starvation). File WAL khi đó phình ra, và mọi truy vấn đọc phải tra trong WAL lâu hơn. Hiện tượng này khớp với ba đặc điểm quan sát được: tất cả endpoint cùng chậm đi, độ trễ không hồi phục sau khi giảm tải (vì WAL vẫn còn lớn), và các lần đứng hình 0,2–0,3 s (lúc checkpoint lớn chạy). Nếu hiện tại SQLite đang ở chế độ journal mặc định (`DELETE`), chuyển sang WAL còn cho phép đọc song song với ghi, giảm tranh chấp ở các bước Checkout và Apply coupon.
+* Hiệu quả kỳ vọng: độ trễ trong Soak ổn định và hết các đợt đứng hình do checkpoint. Riêng `synchronous=NORMAL` thường giảm thời gian ghi (Checkout, Coupon usage, Add to cart) đáng kể, vì không phải fsync sau mỗi commit.
+
+3. Thêm index cho các bảng tăng trưởng theo thời gian
+
+* Thay đổi: chạy `EXPLAIN QUERY PLAN` cho từng truy vấn chính. Truy vấn nào hiện `SCAN <bảng>` thay vì `SEARCH ... USING INDEX` thì cần thêm index. Các index nhiều khả năng cần (tên bảng và cột tùy schema thực tế của bạn): 
+
+```sql
+CREATE INDEX IF NOT EXISTS idx_orders_user      ON orders(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_order_items_ord  ON order_items(order_id);
+CREATE INDEX IF NOT EXISTS idx_coupon_usage     ON coupon_usages(coupon_id, user_id);
+CREATE INDEX IF NOT EXISTS idx_cart_items_cart  ON cart_items(cart_id, product_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_coupons_code ON coupons(code);
+
+```
+
+* Áp dụng ở đâu: script migration hoặc phần khởi tạo schema. Các truy vấn liên quan nằm ở `GET /orders` (My orders), `POST /coupon/apply`, `POST /checkout`, các route giỏ hàng, và `POST /login`.
+* Vì sao giúp được: mỗi lần chạy Soak tạo thêm khoảng 35.600 đơn hàng và hàng chục nghìn bản ghi giỏ hàng và mã giảm giá. Không có index, thời gian truy vấn tăng tuyến tính theo số dòng. Điều này khớp với việc `My orders` (×4,7) và `Apply coupon` (×4,0) chậm đi nhiều hơn hẳn `Add to cart` (×2,0).
+* Hiệu quả kỳ vọng: thời gian truy vấn gần như không đổi khi dữ liệu lớn dần (độ phức tạp O(log n) thay vì O(n)). Các bước này nên giữ ở mức khoảng 2 ms suốt bài Soak.
+
+Nhóm B: Giảm chi phí mỗi request để đẩy knee lên (ưu tiên 2)
+4. Tối ưu `Apply coupon`, bước chậm nhất
+
+* Thay đổi:
+   * Bảng `coupons` nhỏ và hiếm khi thay đổi, nên có thể cache toàn bộ trong RAM bằng một `Map` code → coupon, nạp lại khi admin sửa hoặc mỗi vài phút. Các mã không tồn tại (trường hợp trả 404) sẽ được trả lời ngay mà không cần truy vấn database.
+   * Thay vì đếm `SELECT COUNT(*) FROM coupon_usages WHERE coupon_id = ?` mỗi lần áp mã, thêm cột `used_count` vào bảng `coupons` và cập nhật nguyên tử: `UPDATE coupons SET used_count = used_count + 1 WHERE id = ? AND used_count < max_uses`.
+* Áp dụng ở đâu: handler áp mã giảm giá và handler `Coupon usage`.
+* Vì sao giúp được: ở đỉnh tải của bài Stress, bước này có p95 240 ms, gấp khoảng 1,6 lần các bước khác. Gần 20% request áp mã là mã sai (400/404) nhưng vẫn phải truy vấn database. Ngoài ra, phép `COUNT` sẽ chậm dần khi bảng `coupon_usages` lớn lên.
+* Hiệu quả kỳ vọng: độ trễ của `Apply coupon` giảm về mức tương đương các bước đọc khác, và trường hợp mã sai chỉ mất dưới 1 ms.
+
+5. Gói Checkout trong một transaction và dùng lại prepared statement
+
+* Thay đổi: 
+
+```js
+// prepare một lần khi module được nạp, không prepare lại trong mỗi request
+const insertOrder = db.prepare('INSERT INTO orders ...');
+const insertItem  = db.prepare('INSERT INTO order_items ...');
+const clearCart   = db.prepare('DELETE FROM cart_items WHERE cart_id = ?');
+const checkout = db.transaction((userId, cart) => {
+  const { lastInsertRowid } = insertOrder.run(...);
+  for (const it of cart.items) insertItem.run(lastInsertRowid, ...);
+  clearCart.run(cart.id);
+});
+
+```
+
+ Nếu đang dùng thư viện `sqlite3` (bất đồng bộ), cách làm tương đương là bọc các lệnh giữa `BEGIN IMMEDIATE` và `COMMIT`. Cân nhắc chuyển sang `better-sqlite3`, thư viện thường nhanh hơn rõ rệt với các truy vấn nhỏ như ở đây.
+* Áp dụng ở đâu: `POST /checkout`, các route giỏ hàng, và mọi nơi đang gọi `db.prepare()` hoặc `db.run(sql)` bên trong handler.
+* Vì sao giúp được: Checkout là bước chậm nhất ở mức nền (3,6 ms). Nếu mỗi lệnh INSERT/UPDATE/DELETE là một transaction riêng, mỗi lệnh sẽ phải commit và fsync riêng. Gộp lại thành một transaction chỉ cần commit một lần, đồng thời giữ khóa ghi ngắn hơn. Việc prepare lại câu lệnh trong mỗi request cũng tốn CPU parse SQL không cần thiết.
+* Hiệu quả kỳ vọng: Checkout và Coupon usage nhanh hơn khoảng 2 lần. CPU dùng cho mỗi request giảm, giúp đẩy knee lên.
+
+6. Cache dữ liệu đọc nhiều: Search và Product detail
+
+* Thay đổi: dùng cache LRU có giới hạn (ví dụ `new LRUCache({ max: 5000, ttl: 60_000 })`) cho `GET /products/:id` và cho kết quả tìm kiếm theo từ khóa. Xóa mục tương ứng khi sản phẩm được cập nhật. Nếu tìm kiếm đang dùng `LIKE '%từ khóa%'`, cân nhắc chuyển sang bảng ảo FTS5 của SQLite.
+* Áp dụng ở đâu: handler tìm kiếm và chi tiết sản phẩm.
+* Vì sao giúp được: khoảng 26% request (1 lần Search và 2 lần Product detail trong mỗi vòng khoảng 11,7 request) đọc dữ liệu catalog gần như tĩnh. Cache giúp bỏ qua hoàn toàn truy vấn SQLite và chi phí tạo object từ kết quả. Cache bắt buộc phải có giới hạn, nếu không chính nó sẽ trở thành một nguồn rò rỉ bộ nhớ mới như ở mục 1.
+* Hiệu quả kỳ vọng: các endpoint này về dưới 1 ms, tổng CPU giảm khoảng 15–25%. Knee tăng tương ứng, nhiều khả năng từ khoảng 950 lên khoảng 1.100–1.200 req/s.
+
+7. Giảm chi phí của Express trên mỗi request
+
+* Thay đổi:
+   * Chạy server với `NODE_ENV=production`.
+   * Nếu có `express.static`, đặt nó sau các route `/api`, hoặc chỉ mount ở một tiền tố riêng (ví dụ `/static`). Nếu đặt trước, mỗi request API sẽ kích hoạt một lần `fs.stat` lên đĩa, và thao tác này khá chậm trên Windows.
+   * Tắt log từng request ra console (ví dụ `morgan` ghi ra `console`). Nếu cần log, dùng `pino` ghi file bất đồng bộ.
+   * Không bật `compression` cho API, vì response chỉ khoảng 300–650 byte, nén không có lợi mà chỉ tốn CPU.
+   * Thêm `app.disable('x-powered-by')`.
+* Áp dụng ở đâu: file khởi tạo app (`app.js`/`server.js`).
+* Vì sao giúp được: ở khoảng 1.000 req/s, mỗi phần nghìn giây CPU tiết kiệm được trên một request tương đương 1 giây CPU mỗi giây trên event loop. Riêng việc ghi ra console trên Windows có thể chạy đồng bộ và chặn event loop.
+* Hiệu quả kỳ vọng: giảm thêm khoảng 5–15% CPU mỗi request. Con số cụ thể phụ thuộc vào cấu hình middleware hiện tại.
+
+8. Chạy nhiều tiến trình Node: cluster hoặc PM2
+
+* Thay đổi: chạy `pm2 start server.js -i 4` hoặc dùng module `node:cluster` để tạo 3–4 worker. Kết hợp với chế độ WAL (mục 2) và `busy_timeout`, để nhiều worker cùng đọc được và các lần ghi đồng thời tự xếp hàng thay vì báo lỗi `SQLITE_BUSY`.
+* Áp dụng ở đâu: cách khởi động server. Cần làm thêm hai việc: chuyển session sang JWT hoặc store trong database (mục 1), vì session lưu trong RAM sẽ không dùng chung được giữa các worker; và đưa cache coupon sang dạng có thể làm mới ở mọi worker.
+* Vì sao giúp được: knee ở khoảng 950 req/s là dấu hiệu một event loop đã bão hòa, trong khi máy có 12 luồng CPU. Chạy nhiều worker tận dụng thêm các nhân này. SQLite vẫn chỉ cho một tiến trình ghi tại một thời điểm, nhưng các lần ghi ở đây ngắn (dưới 4 ms), nên ghi không phải là nút thắt chính.
+* Hiệu quả kỳ vọng: knee có thể tăng khoảng 2–3 lần, lên khoảng 2.000–2.500 req/s, tương đương khoảng 4.000–5.000 VU. Mức tăng không tuyến tính theo số worker vì JMeter dùng chung CPU và SQLite ghi tuần tự. Nên làm mục này sau các mục 1–3: nếu nhân bản một tiến trình đang rò rỉ bộ nhớ thì cũng chỉ nhân bản luôn vấn đề.
+
+Nhóm C: Chủ động xử lý khi quá tải (ưu tiên 3)
+9. Từ chối có kiểm soát khi quá tải (admission control)
+
+* Thay đổi: thêm một middleware đặt ở đầu chuỗi middleware. Nó đo độ trễ event loop (dùng `monitorEventLoopDelay`) hoặc đếm số request đang xử lý. Khi vượt ngưỡng (ví dụ độ trễ event loop > 50 ms hoặc hơn N request đang xử lý), middleware trả ngay `503` kèm header `Retry-After: 1`. Trong một ứng dụng thương mại điện tử, các request như Checkout nên được ưu tiên hơn Search.
+* Áp dụng ở đâu: `app.use(...)` ở đầu file khởi tạo app.
+* Vì sao giúp được: bài Stress cho thấy khi vượt knee, độ trễ tăng gần như theo hàm mũ và không có giới hạn trên. Với cơ chế này, phần tải vượt mức sẽ bị từ chối nhanh, còn các request được nhận vẫn đạt SLO, thay vì để tất cả người dùng cùng chậm.
+* Hiệu quả kỳ vọng: p95/p99 của các request được chấp nhận giữ dưới ngưỡng SLO ngay cả khi tải ở mức 2.000+ VU. Đổi lại, một phần request quá tải sẽ nhận 503.
+
+10. Tinh chỉnh V8 GC (chỉ để hỗ trợ)
+
+* Thay đổi: khởi động Node với `node --max-semi-space-size=64 server.js` (tăng vùng nhớ dành cho object mới, nên GC dọn vùng này ít lần hơn). Có thể kèm `--max-old-space-size` phù hợp với RAM của máy.
+* Vì sao giúp được: ở khoảng 1.000 req/s, mỗi request tạo nhiều object JSON ngắn hạn. Vùng nhớ cho object mới lớn hơn thì GC chạy ít lần hơn.
+* Hiệu quả kỳ vọng: giảm nhẹ p99, có thể cỡ vài chục phần trăm. Cách này không sửa được rò rỉ bộ nhớ, chỉ giúp làm mượt độ trễ sau khi đã xử lý mục 1.
+
+Ngoài backend: cải thiện môi trường test
+
+* Lỗi `BindException` là do Windows trên máy chạy JMeter hết cổng tạm. Cách khắc phục: bật "Use KeepAlive" trong HTTP Request của JMeter, và đặt `server.keepAliveTimeout` (ví dụ 65 s) lớn hơn thời gian chờ keep-alive phía JMeter để kết nối được dùng lại. Nếu có thể, chạy JMeter ở chế độ dòng lệnh (`-n`) trên một máy khác để nó không tranh CPU với server.
+* Trong bài Spike, nên cho mỗi batch một khoảng ramp ngắn (khoảng 1–2 s) hoặc dùng think-time ngẫu nhiên ở bước đầu tiên, để tránh hiệu ứng sóng đồng bộ không có ở người dùng thật.
+
+Thứ tự thực hiện và cách kiểm chứng
+
+1. Bước 0, sau đó mục 1–3 → chạy lại Soak. Tiêu chí: p95 cuối bài ≤ 1,5 lần đầu bài, heap và kích thước file WAL đi ngang, không còn lần đứng hình nào.
+2. Mục 4–7 → chạy lại Stress. Tiêu chí: knee tăng lên trên 950 req/s và `Apply coupon` không còn là bước chậm nhất.
+3. Mục 8–9 → chạy lại Stress và Spike với mức tải lớn hơn (3.000–5.000 VU) để tìm knee mới, sau đó cập nhật lại ngưỡng SLO (đặc biệt là số VU tối đa).
+
+Mỗi lần chỉ nên thay đổi một nhóm rồi chạy lại test. Như vậy bạn biết chính xác cải thiện nào đến từ thay đổi nào, và có số liệu "trước/sau" rõ ràng để đưa vào báo cáo.
+</pasted_content id="ca74">
+
+````
 
 ### Output của AI
 

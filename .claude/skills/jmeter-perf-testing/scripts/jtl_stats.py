@@ -294,8 +294,10 @@ def analyse(a) -> tuple[str, dict, int]:
                 reason = f"error {100 * l['error_rate']:.1f}%"
             elif l["p95"] > 2 * max(base["p95"], 1) and l["p95"] - base["p95"] > 50:
                 reason = f"p95 {l['p95']:.0f} ms > 2x nen ({base['p95']:.0f} ms)"
-            elif best_tp and l["throughput"] < best_tp * 1.05 and l["vu"] > base["vu"]:
-                reason = f"throughput khong tang ({l['throughput']:.1f} so voi {best_tp:.1f} req/s)"
+            elif base["vu"] > 0 and l["vu"] > base["vu"] and l["throughput"] / l["vu"] < 0.85 * (base["throughput"] / base["vu"]):
+                # plateau = requests per VU fall clearly below the baseline ratio (comparing absolute throughput of two
+                # neighbouring VU buckets is noisy on a continuous ramp and produced a false knee in the Stress run)
+                reason = f"throughput/VU giam ({l['throughput'] / l['vu']:.3f} so voi {base['throughput'] / base['vu']:.3f} req/s moi VU)"
             best_tp = max(best_tp, l["throughput"])
             reasons.append((l, reason))
         # a knee is the first level whose symptom persists at the next level (or the last level):
@@ -318,6 +320,13 @@ def analyse(a) -> tuple[str, dict, int]:
             md += [f"**Throughput cao nhất đo được:** {best['throughput']:,.1f} req/s ở khoảng {best['vu']} VU "
                    f"(p95 {best['p95']:,.0f} ms, lỗi {100 * best['error_rate']:.2f}%). Nhóm cuối thường chỉ là một phần của chặng hạ tải nên số của nó kém tin cậy.", ""]
             summary["peak_throughput"] = {"rps": best["throughput"], "vu": best["vu"], "p95": best["p95"]}
+            w10 = max(range(int(timeline[0]["t"]), int(timeline[-1]["t"]) - 8), key=lambda s0: sum(x["rps"] for x in timeline if s0 <= x["t"] < s0 + 10), default=None)
+            if w10 is not None:
+                r10 = sum(x["rps"] for x in timeline if w10 <= x["t"] < w10 + 10) / 10
+                vu10 = max((x["vu"] for x in timeline if w10 <= x["t"] < w10 + 10), default=0)
+                md += [f"**Throughput cao nhất theo cửa sổ 10 giây:** {r10:,.1f} req/s (giây {w10}–{w10 + 10}, khoảng {vu10:,} VU); cao nhất theo 1 giây: {max(x['rps'] for x in timeline):,} req/s. "
+                       "Số theo nhóm VU ở trên là trung bình của cả nhóm nên thấp hơn đỉnh thật.", ""]
+                summary["peak_throughput_10s"] = {"rps": r10, "vu": vu10}
         if slo.get("p95_ms"):
             over = next((l for l in levels if l["samples"] >= 30 and l["p95"] >= slo["p95_ms"]), None)
             worst = max((l["p95"] for l in levels if l["samples"] >= 30), default=float("nan"))

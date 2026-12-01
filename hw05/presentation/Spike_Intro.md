@@ -80,7 +80,7 @@ gantt
 | Thông số | Giá trị | Lý do |
 |---|---|---|
 | Nền | **50 VU** | Một mức thấp, dưới mức bình thường 100 VU của bài Load |
-| Đỉnh | **2.000 VU** (gấp 40 lần nền, 20 lần mức kỳ vọng) | Từ kết quả Stress: trần của hệ thống khoảng 940 req/giây ở khoảng 2.000 VU. Cú nhảy này đưa gần 1.000 req/giây vào chỉ trong 10 giây, ngay sát công suất đo được |
+| Đỉnh | **2.000 VU** (gấp 40 lần nền, 20 lần mức kỳ vọng) | Từ kết quả Stress: throughput cao nhất đo được khoảng 1.000 req/giây ở khoảng 2.000 VU (chưa phải trần). Cú nhảy này đưa gần 1.000 req/giây vào chỉ trong 10 giây, ngay sát công suất đo được |
 | Thời gian nhảy | 10 giây | Theo slide: "instant jump" |
 | Think-time | 1–3 giây | Giữ như Load và Stress |
 | Dữ liệu | Bộ Load: 10.000 user + 300 tài khoản đăng nhập sai | Spike chạy khoảng 7.000 vòng nên 10.000 user là đủ |

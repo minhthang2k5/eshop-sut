@@ -1,0 +1,25 @@
+rows: users 41,000 | orders 35,600 | coupon_usage 35,600 (Soak-sized)
+
+EXPLAIN QUERY PLAN (no index):
+   login        SCAN users
+   myOrders     SCAN orders
+   couponCount  SCAN coupon_usage
+
+BEFORE (as shipped):
+login                                          4.169 ms/query
+myOrders                                       1.312 ms/query
+couponCount                                    1.685 ms/query
+
+EXPLAIN QUERY PLAN (with indexes):
+   login        SEARCH users USING INDEX idx_users_email (email=?)
+   myOrders     SEARCH orders USING INDEX idx_orders_user (user_id=?)
+   couponCount  SEARCH coupon_usage USING COVERING INDEX idx_cu (coupon_id=? AND user_id=?)
+
+AFTER indexes:
+login                                          0.272 ms/query
+myOrders                                       0.275 ms/query
+couponCount                                    0.241 ms/query
+
+INSERT orders, autocommit (each statement its own commit), 300 inserts:
+   journal_mode=DELETE (default), synchronous=FULL  2.490 ms/insert
+   journal_mode=WAL, synchronous=NORMAL             0.203 ms/insert

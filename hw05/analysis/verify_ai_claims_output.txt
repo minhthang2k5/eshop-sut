@@ -1,0 +1,19 @@
+== Total non-setUp samples over the 4 runs ==
+{'Load': 20892, 'Stress': 166342, 'Spike': 73472, 'Soak': 389166} sum = 649872 (AI said ~660,000)
+
+== Spike: periodicity claim 'autocorrelation peak 0.82 at lag 23 s' ==
+seconds 70-128: n=58  lag23=0.31  lags20-22=[0.35, 0.36, 0.33]  top5 lags=[(1, 0.48), (21, 0.36), (20, 0.35), (22, 0.33), (23, 0.31)]
+seconds 60-139: n=79  lag23=0.35  lags20-22=[0.36, 0.38, 0.38]  top5 lags=[(1, 0.69), (2, 0.44), (22, 0.38), (21, 0.38), (20, 0.36)]
+
+== Stress: peak throughput and VU ==
+best 10 s window: 1037.7 req/s at seconds 349-359; best 1 s: 1092 req/s
+max allThreads: 2181
+
+== Soak: per-minute p99 in the 12-minute hold (seconds 60-780) and ramp-up vs ramp-down ==
+p99/min: [9, 10, 7, 8, 11, 12, 14, 16, 19, 21, 48, 31]
+ramp-up p95=4 (n=13756)  ramp-down p95=13 (n=14237)
+
+== Soak: is there any WAL / journal file or PRAGMA in the SUT? ==
+files: ['database.sqlite']
+'pragma' in source: False | 'WAL' in source: False
+initDatabase DROPs tables at every start: True
