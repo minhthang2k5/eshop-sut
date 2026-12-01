@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:30:42+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:32:04+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6243,14 +6243,74 @@ Bạn nhớ vẫn **không khởi động lại backend** trước khi chạy l�
 
 ## 2026-12-02 02:30:42+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T02:30:42+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:31:12+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Tui reset xong rồi, nảy giờ chỉ là tui chạy test thui giờ bạn xóa hết những gì đã chạy để tui chạy lại
+```
+
+### Output của AI
+
+````text
+Mình xóa đúng phần **Stress** (kết quả và ảnh), giữ nguyên Load, test plan và dữ liệu.
+
+Mình đã xóa sạch lần Stress thử và commit local `b81ce3e` ("remove trial Stress run…"), chưa push. Backend đã tắt và database đã khôi phục.
+
+## Đã xóa (chỉ phần Stress)
+- `.jtl` thô, thư mục HTML report, file CPU/RAM, bảng phân tích `.md` và `.json`, ba biểu đồ, bốn file log của lần chạy.
+- Chưa có ảnh Stress nào được lưu trước đó, nên không có ảnh để xóa.
+
+## Giữ nguyên
+| Thứ | Trạng thái |
+|---|---|
+| Kết quả Load (`.jtl`, phân tích, ảnh, HTML) | ✅ Còn nguyên |
+| Test plan `23120354_Stress_20261201.jmx`, hồ sơ 2.200 VU, spec Stress | ✅ Còn nguyên |
+| Dữ liệu `users_stress.csv`, `lockout_users_stress.csv` | ✅ Còn nguyên |
+| `Stress_Intro.md`, hướng dẫn chạy | ✅ Còn nguyên |
+| Các cải tiến cho script phân tích (mục hồi phục, throughput đỉnh) | ✅ Còn nguyên, nên lần chạy lại sẽ sinh bảng phân tích đầy đủ ngay |
+
+Lịch sử Git vẫn còn commit của lần chạy thử (`8beccb0`) và commit xóa (`b81ce3e`). Đó là điều tốt: nó cho thấy quy trình trung thực (chạy thử rồi mới chạy chính thức), và mình không khuyên xóa lịch sử.
+
+## Số liệu từ lần thử có thể dùng để chuẩn bị
+Lần thử cho bạn biết trước kết quả sẽ khoảng này (knee khoảng 1.450 VU, trần khoảng 760 req/giây, không lỗi), nên lần quay chính thức có thể **nói chuyện chắc tay hơn**. Nhưng **vẫn đọc số trực tiếp từ màn hình lúc chạy**, vì số có thể khác nhẹ.
+
+## Chạy lại Stress
+Mở OBS, xếp PowerShell cạnh Task Manager, rồi chạy hai dòng sau **trong cùng cửa sổ PowerShell**:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
+```
+
+Kịch bản thuyết minh nằm trong lượt trước và [Stress_Intro.md](hw05/presentation/Stress_Intro.md). Xong thì chụp ảnh theo danh sách (nhớ chỉ cần **một ảnh** cho bước reset lockout) và báo mình.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `PowerShell: Stop backend and delete Stress results and evidence`
+- `Bash: Commit removal of the trial Stress run`
+
+</details>
+
+---
+
+## 2026-12-02 02:32:04+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T02:32:04+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà có cách nào cho nó chạy nhanh hơn tí không chớ nó bị lâu quá
 ```
 
 ### Output của AI

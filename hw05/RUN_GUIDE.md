@@ -17,7 +17,7 @@ Tất cả lệnh chạy trong PowerShell, tại thư mục `D:\HCMUS\Nam_4\Test
 | # | Kịch bản | Thời lượng | Mục đích | Cần làm trước khi chạy |
 |---|---|---|---|---|
 | 1 | **Load** | ≈ 9 phút + 30 s setUp | Baseline: kiểm tra SLO ở 100 VU | – |
-| 2 | **Stress** | ≈ 15 phút + 50 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
+| 2 | **Stress** | ≈ 8,5 phút + 50 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
 | 3 | **Spike** | ≈ 4,5 phút + 30 s | Chịu cú tăng đột ngột, đo hồi phục | Nếu Stress cho thấy knee thấp hơn 300 VU, báo mình để chỉnh biên độ |
 | 4 | **Soak** | ≈ 14 phút + 30 s | Ngưỡng bền vững, rò rỉ bộ nhớ | **Bắt buộc** chỉnh số VU = 70% knee từ Stress (mình làm cùng bạn) |
 
@@ -68,7 +68,7 @@ Kết quả tự ghi vào `hw05/results/`: `jtl/` (log thô), `html/` (dashboard
 
 ## 4. Sau khi chạy xong cả bốn
 
-- [ ] Kích thước `.jtl`: `Get-ChildItem hw05/results/jtl | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}` (mỗi file phải ≤ 20 MB; **`.jtl` của Stress dự kiến 50–80 MB nên phải nén zip hoặc split-zip, không cắt dòng**).
+- [ ] Kích thước `.jtl`: `Get-ChildItem hw05/results/jtl | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}` (mỗi file phải ≤ 20 MB; **`.jtl` của Stress dự kiến 25–40 MB nên phải nén zip hoặc split-zip, không cắt dòng**).
 - [ ] Upload video lên YouTube chế độ **Unlisted**; tổng ≥ 6 phút, có giọng bạn; dán link vào `hw05/Link_video_demo.txt`.
 - [ ] `git restore backend/database.sqlite` (backend ghi vào file DB trong repo khi chạy).
 - [ ] Dừng backend nếu còn chạy: `Get-NetTCPConnection -LocalPort 3000 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`.

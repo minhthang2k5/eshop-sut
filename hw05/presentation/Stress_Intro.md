@@ -53,30 +53,32 @@ Vì sao chọn luồng này để stress: các bước **ghi** (checkout, coupon
 
 ```mermaid
 gantt
-    title Stress test — tổng khoảng 15 phút (sau ~50 giây setUp)
+    title Stress test — tổng khoảng 8,5 phút (sau ~50 giây setUp)
     dateFormat  mm:ss
     axisFormat  %M:%S
     section Chuẩn bị
     setUp đăng ký 33.000 tài khoản (không tính vào số liệu) :done, 00:00, 50s
     section Leo thang (không có chặng giữ an toàn)
-    Bậc 1 — 0 → 100 VU (mức kỳ vọng)      :active, 00:50, 120s
-    Bậc 2 — 100 → 400 VU                   :active, 02:50, 120s
-    Bậc 3 — 400 → 800 VU                   :active, 04:50, 120s
-    Bậc 4 — 800 → 1.200 VU                 :crit, 06:50, 120s
-    Bậc 5 — 1.200 → 1.600 VU               :crit, 08:50, 120s
-    Bậc 6 — 1.600 → 2.200 VU (gấp 22 lần)  :crit, 10:50, 120s
+    Bậc 1 — 0 → 100 VU (mức kỳ vọng)      :active, 00:50, 60s
+    Bậc 2 — 100 → 400 VU                   :active, 01:50, 60s
+    Bậc 3 — 400 → 800 VU                   :active, 02:50, 60s
+    Bậc 4 — 800 → 1.200 VU                 :crit, 03:50, 60s
+    Bậc 5 — 1.200 → 1.600 VU               :crit, 04:50, 60s
+    Bậc 6 — 1.600 → 2.200 VU (gấp 22 lần)  :crit, 05:50, 60s
     section Hồi phục
-    Hạ nhanh 2.200 → 100 VU                :active, 12:50, 30s
-    Giữ 100 VU để đo hồi phục              :done, 13:20, 120s
-    Hạ về 0                                :active, 15:20, 30s
+    Hạ nhanh 2.200 → 100 VU                :active, 06:50, 15s
+    Giữ 100 VU để đo hồi phục              :done, 07:05, 60s
+    Hạ về 0                                :active, 08:05, 15s
 ```
 
 | Chặng | Thời gian | Số VU | Mục đích |
 |---|---|---|---|
-| Leo thang | 6 × 2 phút | 0 → 100 → 400 → 800 → 1.200 → 1.600 → 2.200 | Tăng liên tục vượt mức kỳ vọng, không giữ lại để "nghỉ"; tìm knee |
-| Hạ nhanh | 30 giây | 2.200 → 100 | Giảm về mức bình thường |
-| **Hồi phục** | **2 phút** | **100** | **Xem hệ thống có trở lại như baseline Load không** |
-| Hạ về 0 | 30 giây | 100 → 0 | Kết thúc |
+| Leo thang | 6 × 1 phút | 0 → 100 → 400 → 800 → 1.200 → 1.600 → 2.200 | Tăng liên tục vượt mức kỳ vọng, không giữ lại để "nghỉ"; tìm knee |
+| Hạ nhanh | 15 giây | 2.200 → 100 | Giảm về mức bình thường |
+| **Hồi phục** | **1 phút** | **100** | **Xem hệ thống có trở lại như baseline Load không** |
+| Hạ về 0 | 15 giây | 100 → 0 | Kết thúc |
+
+Mỗi bậc chỉ **1 phút** để lần chạy gọn (khoảng 8,5 phút thay vì 15). Một lần chạy thử với bậc 2 phút đã cho thấy cùng hình dạng kết quả. Đổi lại độ dốc tăng gấp đôi (khoảng 200 VU mỗi 30 giây), nên hàng đợi theo sau tải chậm hơn một chút và điểm knee đo được có thể hơi cao hơn.
 
 > JMeter không có sẵn đường cong tải kiểu này; mình xấp xỉ bằng **nhiều nhóm luồng** xuất phát và dừng ở các thời điểm khác nhau. Có **36 nhóm**; đỉnh vẫn là đúng **2.200 VU**.
 
@@ -85,7 +87,7 @@ gantt
 | Thông số | Giá trị | Lý do |
 |---|---|---|
 | Đỉnh | **2.200 VU** (gấp 22 lần mức kỳ vọng 100) | Với think-time 1–3 giây, một VU chỉ gửi khoảng 0,5 req/giây nên 800 VU chỉ tạo khoảng 400 req/giây, chưa đủ để backend gãy; 2.200 VU tạo khoảng 1.100 req/giây. **Là con số tạm thời**: nếu chưa gãy ở bậc cuối thì giảm think-time và chạy lại |
-| Mỗi bậc | 2 phút | Đủ lâu để có số liệu ổn định ở mỗi mức |
+| Mỗi bậc | 1 phút | Đủ để thấy xu hướng ở mỗi mức; ngắn hơn bản 2 phút để lần chạy gọn |
 | Think-time | **1–3 giây** (giữ nguyên như Load) | Giữ nguyên để so sánh công bằng với baseline |
 | Đăng nhập sai | 5% số vòng, tài khoản riêng | Giống Load |
 | Dữ liệu | **32.000** user mua hàng + **1.000** tài khoản đăng nhập sai (bộ riêng của Stress) | Stress chạy khoảng 30.000 vòng, mỗi vòng cần một user mới vì mỗi mã giảm giá chỉ dùng được 1–2 lần/user. Bộ dữ liệu Load không bị đổi |
@@ -107,9 +109,9 @@ Stress đo **giới hạn**, không đo "đạt hay không". Mình theo dõi cá
 | Đại lượng | Ước tính |
 |---|---|
 | Throughput ở bậc cao nhất nếu không nghẽn | khoảng **1.100 request/giây** (2.200 VU × 0,5 req/giây) |
-| Số vòng mua hàng cả lần chạy | khoảng 30.000 (khớp với 32.000 tài khoản) |
-| Tổng số request | khoảng 350.000 – 550.000 |
-| Dung lượng `.jtl` | khoảng **50 – 80 MB** (khoảng 135 byte mỗi mẫu): **vượt giới hạn 20 MB mỗi file của Moodle**. Cách xử lý: nén zip (CSV nén được khoảng 5–10 lần) và/hoặc split-zip, **không cắt dòng** |
+| Số vòng mua hàng cả lần chạy | khoảng 15.000 (32.000 tài khoản là dư) |
+| Tổng số request | khoảng 170.000 – 270.000 |
+| Dung lượng `.jtl` | khoảng **25 – 40 MB** (khoảng 135 byte mỗi mẫu): **vượt giới hạn 20 MB mỗi file của Moodle**. Cách xử lý: nén zip (CSV nén được khoảng 5–10 lần) và/hoặc split-zip, **không cắt dòng** |
 
 **Thử nhanh trước khi quay (80 giây ở 2.200 VU, không tính là kết quả):** JMeter dựng đủ 2.200 luồng, không lỗi, backend xử lý khoảng 1.080 request/giây với p95 khoảng 76 ms (so với 4 ms ở 100 VU). Nghĩa là **thời gian phản hồi đã bắt đầu tăng** nhưng backend vẫn chưa gãy trong lần thử ngắn đó. Nếu lần chạy đầy đủ cũng chưa gãy thì kết quả vẫn có giá trị ("trần cao hơn 2.200 VU") và em sẽ chạy lại với think-time ngắn hơn.
 
@@ -120,7 +122,7 @@ Stress đo **giới hạn**, không đo "đạt hay không". Mình theo dõi cá
 | Chạy JMeter | **Non-GUI**, backend khởi động lại để DB sạch (như Load) |
 | Theo dõi tài nguyên | Task Manager (tab Details) + file CPU/RAM ghi mỗi giây của `node.exe` và `java.exe` |
 
-Khi chạy, nhìn các dòng `summary +` của JMeter (mỗi 30 giây): **`Active`**, **`Avg`**, **`Err`**. Mỗi khi sang bậc mới thì nhận xét (nói nhanh, vì mỗi bậc chỉ 2 phút):
+Khi chạy, nhìn các dòng `summary +` của JMeter (mỗi 30 giây): **`Active`**, **`Avg`**, **`Err`**. Mỗi khi sang bậc mới thì nhận xét (nói nhanh, vì mỗi bậc chỉ 1 phút):
 
 - **`node.exe` (backend):** CPU có tăng theo tải không? Có chạm trần (gần 1 nhân hoặc hơn) không? Bộ nhớ tăng nhanh ra sao?
 - **`java.exe` (JMeter):** bộ sinh tải có đang quá tải không? Nếu JMeter chậm trước backend thì số đo sẽ lệch (JMeter và backend chạy chung một máy).

@@ -146,3 +146,4 @@ Mỗi lần chạy bằng `run_scenario.ps1` (DB sạch, có file CPU/RAM theo g
 - **Load:** đã chạy và quay chính thức (commit `d88a821`): p95 4 ms, 0 lỗi, 50,02 req/s ở chặng hold.
 - **Stress:** nâng đỉnh từ 800 lên **2.200 VU** (800 VU chỉ ≈ 400 req/s, backend nhiều khả năng chưa gãy). Dữ liệu riêng `users_stress.csv` (32.000) và `lockout_users_stress.csv` (1.000), spec riêng `design/wf3.stress.spec.json`, JMeter cần `-Xmx4g`. Thử nhanh 80 s ở 2.200 VU: JMeter dựng đủ luồng, 0 lỗi, ≈ 1.080 req/s, p95 ≈ 76 ms.
 - **Lưu ý nộp bài:** `.jtl` của Stress dự kiến 50–80 MB, phải nén zip/split-zip (không cắt dòng).
+- **Stress rút gọn (2026-12-02):** lần chạy thử bậc 2 phút (commit `8beccb0`, đã xóa ở `b81ce3e`) cho hình dạng: knee ≈ 1.450 VU, trần ≈ 760 req/s, 0 lỗi, hồi phục ≈ 15 s. Lần chạy chính thức dùng mỗi bậc 1 phút (≈ 8,5 phút thay vì 15); độ dốc gấp đôi nên knee có thể đọc hơi cao hơn — ghi vào báo cáo.
