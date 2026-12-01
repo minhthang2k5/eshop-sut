@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:21:37+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T04:28:37+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -7610,14 +7610,176 @@ Nếu bạn muốn rút gọn số lượng Issue (ví dụ gộp B12, B13, B14 
 
 ## 2026-12-02 04:21:37+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T04:21:37+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:23:31+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Tui duyệt và bạn đăng lên giúp tui luôn
+```
+
+### Output của AI
+
+```text
+Nội dung bị lặp một dòng "Môi trường" ở các mục đã có sẵn dòng đó. Mình sửa nhanh rồi commit.
+
+Mình **chưa đăng được Issue nào**, vì cả hai đường đều bị chặn ở bước đăng nhập, mà việc đăng nhập là phần mình không được làm thay bạn.
+
+## Vì sao chưa đăng được
+| Cách | Vấn đề |
+|---|---|
+| Dòng lệnh `gh` | Token GitHub trong máy bạn **đã hết hiệu lực**, và `api.github.com` **không kết nối được** từ máy này (hết thời gian chờ) |
+| Trình duyệt trong ứng dụng | Chưa đăng nhập GitHub |
+
+## Đã làm sẵn
+- **Tra đủ cả 48 Issue hiện có** (#1–#48): không có Issue nào về coupon, checkout, khóa tài khoản, đơn hàng, mật khẩu, xác thực sản phẩm, đăng ký trùng email hay hiệu năng. Nên **16 mục của mình đều mới**, không trùng.
+- **Tạo sẵn 16 file nội dung** trong [hw05/bug-evidence/issues/](hw05/bug-evidence/issues/): `B01.md` đến `B14.md`, `P1.md`, `P2.md`. Dòng đầu mỗi file là tiêu đề (dạng `BUG-HW05-B01 — …`, cùng kiểu với các Issue cũ của bạn), phần còn lại là nội dung gồm các bước, kỳ vọng, thực tế, dòng code gây lỗi và lệnh tái hiện. Commit `9fc4d4f` (local, chưa push).
+- **Mở sẵn trang đăng nhập GitHub** trong trình duyệt của ứng dụng (tab "Sign in to GitHub").
+
+## Bạn cần làm
+**Cách 1 (nhanh nhất): để mình đăng giúp.** Bạn mở trình duyệt trong ứng dụng, **tự đăng nhập GitHub** ở tab đang mở (mình không nhập mật khẩu thay bạn). Xong thì báo mình, mình sẽ:
+1. Mở trang tạo Issue mới của `minhthang2k5/eshop-sut`.
+2. Điền tiêu đề và nội dung từng Issue, đăng lần lượt 16 Issue (có thể mất vài phút).
+3. Điền số Issue vào cột "Issue" của báo cáo và commit.
+
+**Cách 2: bạn tự đăng.** Mở từng file `.md` trong thư mục trên, dòng đầu là tiêu đề, phần còn lại dán vào nội dung Issue.
+
+## Ảnh đính kèm
+Các Issue mình đăng sẽ **chưa có ảnh** (không đính ảnh qua giao diện web được). Cách xử lý:
+- Bạn chụp ảnh terminal cho từng bug theo hướng dẫn trong [Bug_Report.md](hw05/Bug_Report.md) mục 2 (`node hw05/scripts/bug_repro.js http://localhost:3000 B01`, v.v.).
+- Sau khi mình đăng, bạn kéo ảnh vào ô bình luận của từng Issue. Đề yêu cầu "screenshots of any issues on the GitHub Issues page", nên nhớ chụp thêm **trang Issues trên GitHub** vào `hw05/bug-evidence/github-issues/`.
+
+Một lưu ý: mỗi Issue đăng lên là **công khai** (repo của bạn public). Nội dung có bug bảo mật (B09, B10, B11) dùng dữ liệu giả của môi trường demo nên không lộ thông tin thật, nhưng bạn xem lại một lượt nếu muốn bớt chi tiết.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (10)</summary>
+
+- `Bash: Check GitHub CLI authentication and connectivity`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues?q=is%3Aissue+sort%3Acreated-desc`
+- `mcp__Claude_Browser__get_page_text`
+- `mcp__Claude_Browser__navigate: https://github.com/minhthang2k5/eshop-sut/issues?page=2&q=is%3Aissue+sort%3Acreated-desc`
+- `mcp__Claude_Browser__javascript_tool`
+- `mcp__Claude_Browser__get_page_text`
+- `Bash: Generate ready-to-paste GitHub issue texts from the bug report`
+- `mcp__Claude_Browser__navigate: https://github.com/login?return_to=%2Fminhthang2k5%2Feshop-sut%2Fissues%2Fnew`
+- `Bash: Fix duplicate environment lines and commit issue texts`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 04:23:50+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T04:23:50+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:24:00+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa bạn tự kết nối và đăng lên giúp tui
+```
+
+### Output của AI
+
+```text
+Mình **không tự kết nối được**, vì để đăng Issue thì phải đăng nhập GitHub bằng tài khoản của bạn, và phần này mình không được làm thay (nhập mật khẩu, mã xác thực hai bước). Tab trình duyệt trong ứng dụng vẫn đang ở trang **Sign in to GitHub**, chưa đăng nhập.
+
+## Bạn chỉ cần làm một việc ngắn (khoảng 1 phút)
+
+1. Mở **trình duyệt trong ứng dụng** (panel Browser), tab đang hiện trang *Sign in to GitHub*.
+2. Tự nhập tài khoản và mật khẩu của bạn (và mã xác thực nếu GitHub hỏi) rồi đăng nhập.
+3. Khi đã vào được GitHub, nhắn mình "xong".
+
+Sau đó mình làm hết phần còn lại: mở trang tạo Issue, điền tiêu đề và nội dung của cả 16 mục từ các file `B01.md`…`P2.md`, bấm đăng lần lượt, lấy số Issue (#49 trở đi) điền vào [Bug_Report.md](hw05/Bug_Report.md) và commit.
+
+## Nếu đăng nhập trong ứng dụng không được
+GitHub đôi khi chặn đăng nhập từ trình duyệt nhúng. Khi đó có hai lựa chọn:
+
+- **Đăng nhập lại cho `gh`** (dòng lệnh): chạy `gh auth refresh -h github.com` trong PowerShell và làm theo hướng dẫn mở trình duyệt. Tuy nhiên `api.github.com` trên máy này đang không kết nối được, nên cách này có thể vẫn lỗi.
+- **Tự đăng bằng tay:** mở từng file trong [hw05/bug-evidence/issues/](hw05/bug-evidence/issues/), dòng đầu là tiêu đề, phần còn lại dán vào nội dung Issue. Mất khoảng 15–20 phút cho 16 Issue; bạn có thể ưu tiên đăng 4 Issue Critical (B01, B09, B10, B11) và vài Major trước.
+
+Bạn đăng nhập xong thì báo mình nhé.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `mcp__Claude_Browser__javascript_tool`
+
+</details>
+
+---
+
+## 2026-12-02 04:24:44+07:00
+
+- **Công cụ AI:** Claude Code (claude-opus-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T04:24:44+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T04:25:07+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui mới đổi model sang opus bạn biết cách tự đăng chứ
+```
+
+### Output của AI
+
+```text
+Đổi model không thay đổi được chuyện này. Rào cản không nằm ở khả năng của model mà ở **quy tắc an toàn**: mình không được tự nhập mật khẩu hay mã xác thực để đăng nhập vào tài khoản của bạn, model nào cũng vậy. Mình vừa kiểm tra lại: trình duyệt trong ứng dụng **vẫn đang ở trang đăng nhập GitHub**, chưa có phiên đăng nhập nào.
+
+Phần đăng nhập chỉ mất khoảng 1 phút và chỉ bạn làm được:
+
+1. Mở panel **Browser** trong ứng dụng, tab *Sign in to GitHub* đang mở sẵn.
+2. Tự nhập tài khoản, mật khẩu (và mã 2FA nếu có) rồi đăng nhập.
+3. Nhắn mình "xong".
+
+Sau đó mình tự làm toàn bộ phần còn lại: điền và đăng 16 Issue từ các file trong [hw05/bug-evidence/issues/](hw05/bug-evidence/issues/), rồi ghi số Issue vào [Bug_Report.md](hw05/Bug_Report.md) và commit.
+
+Nếu trình duyệt trong ứng dụng không cho đăng nhập GitHub, bạn có thể tự đăng bằng tay từ các file đó: dòng đầu là tiêu đề, phần còn lại là nội dung.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `mcp__Claude_Browser__javascript_tool`
+
+</details>
+
+---
+
+## 2026-12-02 04:26:45+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:26:45+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui đăng nhập rồi á bạn đăng giúp tui
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 04:28:37+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T04:28:37+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao bạn không đăng ảnh lên cái issue lun á
 ```
 
 ### Output của AI
