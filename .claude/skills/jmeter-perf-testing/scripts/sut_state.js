@@ -2,7 +2,7 @@
 /**
  * Inspect or reset SUT state between JMeter runs (HW05).
  *
- *   node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status         -> counts of users, locked users, orders, coupon usage, failed attempts
+ *   node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status [--plain]         -> counts of users, locked users, orders, coupon usage, failed attempts
  *   node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout  -> UPDATE users SET login_attempts = 0, locked_until = NULL
  *
  * Works while the backend is running (SQLite allows a second connection).
@@ -31,7 +31,12 @@ async function status() {
     orders: (await get("SELECT COUNT(*) n FROM orders")).n,
     coupon_usage: (await get("SELECT COUNT(*) n FROM coupon_usage")).n,
   };
-  console.table([row]);
+  if (process.argv.includes("--plain")) {
+    // plain ASCII for log files (console.table draws box characters that PowerShell 5.1 re-encodes badly)
+    for (const [k, v] of Object.entries(row)) console.log(`${k}=${v}`);
+  } else {
+    console.table([row]);
+  }
   return row;
 }
 

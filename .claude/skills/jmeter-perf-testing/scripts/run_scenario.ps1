@@ -90,7 +90,7 @@ $backendPid = (Get-NetTCPConnection -LocalPort $Port -State Listen | Select-Obje
 Step "Backend up (PID $backendPid)"
 
 "# SUT state BEFORE $Name  $(Get-Date -Format o)" | Out-File -Encoding utf8 $stateLog
-if (Test-Path $StateScript) { node $StateScript status 2>&1 | Out-File -Append -Encoding utf8 $stateLog }
+if (Test-Path $StateScript) { node $StateScript status --plain 2>&1 | Out-File -Append -Encoding utf8 $stateLog }
 
 # ---------- resource monitor
 $stopFlag = Join-Path $logDir "$($Name).stop"
@@ -133,7 +133,7 @@ finally {
   Remove-Item $stopFlag -ErrorAction SilentlyContinue
 }
 "`n# SUT state AFTER $Name  $(Get-Date -Format o)" | Out-File -Append -Encoding utf8 $stateLog
-if (Test-Path $StateScript) { node $StateScript status 2>&1 | Out-File -Append -Encoding utf8 $stateLog }
+if (Test-Path $StateScript) { node $StateScript status --plain 2>&1 | Out-File -Append -Encoding utf8 $stateLog }
 
 # ---------- metrics
 $statsArgs = @((Join-Path $here "jtl_stats.py"), $jtl, "--monitor", $mon, "--out", (Join-Path $anaDir "$Name.md"),

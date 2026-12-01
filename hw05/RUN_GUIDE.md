@@ -53,7 +53,7 @@ Kết quả tự ghi vào `hw05/results/`: `jtl/` (log thô), `html/` (dashboard
    ```powershell
    $env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Load_20261201.jmx
    ```
-   Trong JMeter GUI **không bấm Start**. Chọn listener của kịch bản (Load = *Aggregate Report*, Stress = *Summary Report*, Spike = *View Results Tree*), ô *Filename* chọn **Browse…** → mở file `.jtl` tương ứng trong `hw05/results/jtl/` để nạp kết quả. Chụp màn hình có cả bảng listener và Task Manager (nhìn thấy hostname/tên máy nếu được) → lưu `hw05/evidence/runs/<Load|Stress|Spike|Soak>_jmeter_taskmgr.png`.
+   Trong JMeter GUI **không bấm Start**. Khi đóng, nếu JMeter hỏi *Save?* thì chọn **No** (lưu sẽ làm JMeter viết lại file `.jmx`; nếu lỡ lưu, sinh lại bằng `build_jmx.py`). Chọn listener của kịch bản (Load = *Aggregate Report*, Stress = *Summary Report*, Spike = *View Results Tree*), ô *Filename* chọn **Browse…** → mở file `.jtl` tương ứng trong `hw05/results/jtl/` để nạp kết quả. Chụp màn hình có cả bảng listener và Task Manager (nhìn thấy hostname/tên máy nếu được) → lưu `hw05/evidence/runs/<Load|Stress|Spike|Soak>_jmeter_taskmgr.png`.
 2. **Ảnh tài nguyên** (Task Manager lúc đang chạy ở đỉnh tải, tab Details có `node.exe` và `java.exe`) → `hw05/evidence/resource-monitor/<kịch bản>_taskmgr_peak.png`.
 3. **Stress và Spike — reset lockout** (backend vẫn đang chạy sau lệnh chạy; chụp màn hình từng bước):
    ```powershell

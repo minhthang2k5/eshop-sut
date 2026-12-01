@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:15:37+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:17:27+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4594,3 +4594,224 @@ git commit -m "chore(hw05): remove trial Load run before the recorded run"
 
 Mình đã hứa sửa hai chuyện nhỏ trước khi chạy tiếp (giờ Start/End Time trong HTML, và mã hóa file `state.log`). Nếu bạn chạy Load lại ngay, hai lỗi đó vẫn còn. Mình khuyên **để mình sửa xong rồi bạn mới chạy Load lại**, để kết quả quay chính thức không còn lỗi hiển thị. Bạn xóa xong thì báo mình, mình sửa luôn.
 ````
+
+---
+
+## 2026-12-02 01:17:00+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:17:00+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:17:14+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao commit nhiều vậy 
+
+<pasted_content id="ca74">
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> git add -A hw05
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> git commit -m "chore(hw05): remove trial Load run before the recorded run"
+[HW5_THMTHANG 65b2f83] chore(hw05): remove trial Load run before the recorded run
+ 143 files changed, 315 insertions(+), 71627 deletions(-)
+ delete mode 100644 hw05/evidence/runs/Load_html_dashboard.png
+ delete mode 100644 hw05/evidence/runs/Load_html_errors.png
+ delete mode 100644 hw05/evidence/runs/Load_html_statistics.png
+ delete mode 100644 hw05/evidence/runs/Load_jmeter_taskmgr.png
+ delete mode 100644 hw05/evidence/runs/Load_terminal.png
+ delete mode 100644 hw05/evidence/runs/Load_terminal_rampup.png
+ delete mode 100644 hw05/results/analysis/23120354_Load_20261201.json
+ delete mode 100644 hw05/results/analysis/23120354_Load_20261201.md
+ delete mode 100644 hw05/results/analysis/23120354_Load_20261201_resources.png
+ delete mode 100644 hw05/results/analysis/23120354_Load_20261201_timeline.png
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/dashboard.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/jquery-ui.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/jquery-ui.structure.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/jquery-ui.theme.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/legends.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/css/theme.blue.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/curvedLines.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/customGraph.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/dashboard-commons.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/dashboard.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/graph.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/hashtable.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/jquery-ui.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/jquery.cookie.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/jquery.flot.stack.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/jquery.numberformatter-1.2.3.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/js/jquery.tablesorter.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/pages/CustomsGraphs.html
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/pages/OverTime.html
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/pages/ResponseTimes.html
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/pages/Throughput.html
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/content/pages/icon-apache.png
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/index.html
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/README.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/README.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/css/bootstrap.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.eot
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.svg
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/bootstrap/dist/js/bootstrap.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot-axislabels/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot-axislabels/README.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot-axislabels/jquery.flot.axislabels.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/js/excanvas.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot.tooltip/js/jquery.flot.tooltip.source.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/.travis.yml
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/API.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/CONTRIBUTING.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/FAQ.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/Makefile
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/NEWS.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/PLUGINS.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/README.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/component.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/excanvas.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/excanvas.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/flot.jquery.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.colorhelpers.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.canvas.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.categories.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.crosshair.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.errorbars.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.fillbetween.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.image.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.navigate.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.pie.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.resize.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.selection.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.stack.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.symbol.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.threshold.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/jquery.flot.time.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/flot/package.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/.npmignore
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/css/font-awesome.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/fonts/FontAwesome.otf
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.eot
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.svg
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.ttf
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/fonts/fontawesome-webfont.woff
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/bordered-pulled.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/core.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/extras.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/fixed-width.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/font-awesome.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/icons.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/larger.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/list.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/mixins.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/path.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/rotated-flipped.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/spinning.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/stacked.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/less/variables.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_bordered-pulled.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_core.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_extras.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_fixed-width.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_icons.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_larger.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_list.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_mixins.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_path.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_rotated-flipped.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_spinning.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_stacked.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/_variables.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/font-awesome/scss/font-awesome.scss
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/jquery/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/jquery/bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/jquery/dist/jquery.min.map
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/metisMenu/.bower.json
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/metisMenu/README.md
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/bower_components/metisMenu/dist/metisMenu.min.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/dist/css/sb-admin-2.css
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/dist/js/sb-admin-2.js
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/less/mixins.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/less/sb-admin-2.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/sbadmin2-1.0.7/less/variables.less
+ delete mode 100644 hw05/results/html/23120354_Load_20261201/statistics.json
+ delete mode 100644 hw05/results/jtl/23120354_Load_20261201.jtl
+ delete mode 100644 hw05/results/logs/23120354_Load_20261201_report.properties
+ delete mode 100644 hw05/results/monitor/23120354_Load_20261201_resources.csv
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut>
+</pasted_content id="ca74">
+```
+
+### Output của AI
+
+```text
+Đó là **một commit duy nhất** (`65b2f83`), không phải nhiều commit. Con số "143 files changed" là số **file bị xóa** trong commit đó, không phải số lần commit.
+
+## Vì sao có 143 file
+
+Báo cáo HTML của JMeter không phải một file đơn lẻ. Mỗi lần chạy, JMeter chép theo cả bộ thư viện giao diện của trang report:
+
+| Thành phần trong thư mục `html/23120354_Load_20261201/` | Số file xấp xỉ |
+|---|---|
+| `sbadmin2-1.0.7/` (Bootstrap, jQuery, Flot vẽ đồ thị, Font Awesome… cùng các file gốc của chúng) | gần 120 |
+| `content/` (CSS, JS, các trang con của dashboard) | khoảng 25 |
+| `index.html`, `statistics.json` | 2 |
+| Các file kết quả khác (`.jtl`, CSV, phân tích, ảnh) | khoảng 12 |
+
+Lần chạy trước, mình đã commit cả thư mục này, nên khi bạn xóa đi, Git ghi nhận từng file một. Dòng `71627 deletions` chủ yếu là mã nguồn của các thư viện JS/CSS đó (jQuery, Flot…), không phải dữ liệu của bạn.
+
+Dòng `315 insertions` là phần **log AI** tự cập nhật thêm trong lúc bạn làm việc (hook ghi lại các lượt chat mới), bị gộp vào cùng commit vì lệnh `git add -A hw05`.
+
+## Có sao không
+
+Không có vấn đề:
+- Chính sách yêu cầu "mỗi bước một commit"; bạn đã tạo đúng một commit rõ ràng cho việc xóa lần chạy thử, và commit đó nói rõ lý do.
+- Số file trong commit **không liên quan** đến giới hạn nộp bài Moodle (tối đa 20 file): bạn sẽ nộp **một file zip**, trong đó có đủ thư mục HTML.
+
+## Điều nên biết cho những lần sau
+
+Sau mỗi lần chạy, kết quả (mỗi lần thêm hơn 100 file HTML) làm commit nhìn rất lớn. Cách gọn là:
+- Vẫn **commit kết quả sau mỗi lần chạy** như kế hoạch (mỗi kịch bản một commit), vì đề muốn thấy tiến trình.
+- Khi xem log, nhìn **tên commit** thay vì số file.
+- **Không** bỏ thư mục HTML ra khỏi Git, vì đề bắt nộp "the HTML report folders".
+
+Ngoài ra, nếu lần chạy chính thức mới của Load xong mà vẫn chưa muốn mỗi commit "to", có thể gộp một commit "kết quả Load" và một commit riêng cho "ảnh chụp", nhưng không bắt buộc.
+
+## Việc tiếp theo
+
+Bạn đã xóa xong lần Load thử. Mình sẽ sửa hai chuyện nhỏ (giờ Start/End Time trong HTML, mã hóa `state.log`) rồi bạn chạy lại Load để quay chính thức. Mình làm ngay nếu bạn đồng ý.
+```
+
+---
+
+## 2026-12-02 01:17:27+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:17:27+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ừ sửa hai chuyện đó đi
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
