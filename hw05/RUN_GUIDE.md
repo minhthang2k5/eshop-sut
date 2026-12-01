@@ -30,8 +30,9 @@ Load:
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
 ```
 
-Stress:
+Stress (tăng bộ nhớ JMeter trước, vì 800 VU cần nhiều RAM hơn mặc định 1 GB; chạy cả hai dòng trong cùng cửa sổ PowerShell):
 ```powershell
+$env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
 ```
 

@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:34:25+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:36:59+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4864,6 +4864,73 @@ Mình cũng ghi 3 bài học này (D4, D5, D6) vào checklist của skill.
 
 ---
 
+## 2026-12-02 01:34:24+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:34:24+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:35:12+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui quay xong rồi á, tui đưa các kết quả như trên là đủ chưa
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình tắt backend, khôi phục DB và commit kết quả mới của bạn.
+
+**Đủ cho bài Load rồi.** Mình đã lưu 5 ảnh mới vào `hw05/evidence/` và commit kết quả (`d88a821`, local, chưa push). Backend đã tắt và database đã khôi phục.
+
+## Kết quả lần Load chính thức
+| Chỉ số (chặng hold 100 VU) | Giá trị | SLO |
+|---|---|---|
+| p95 | **4 ms** | < 2000 ms ✅ |
+| Tỉ lệ lỗi | **0,00%** | < 1% ✅ |
+| Throughput | **50,02 req/s** | |
+| Số mẫu (không tính setUp) | 20.892 | |
+
+Tài nguyên backend: CPU trung bình 0,6%, đỉnh 9,0% máy; RAM từ 60,7 lên 120,5 MB. Của JMeter: RAM khoảng 598 lên 894 MB, CPU đỉnh 21%. HTML report giờ hiện đúng Start Time `12/2/26 1:22 AM` và End Time `1:31 AM`, nên hai lỗi mình sửa trước đó đã có tác dụng.
+
+## Các ảnh bạn đưa so với yêu cầu
+| Ảnh | Lưu thành | Đánh giá |
+|---|---|---|
+| PowerShell lúc hold + Task Manager cạnh bên | `resource-monitor/Load_taskmgr_peak.png` | ✅ Đây chính là ảnh "lúc hold" còn thiếu: thấy `Active: 100` và Task Manager cùng khung |
+| PowerShell cuối lần chạy + Task Manager | `runs/Load_terminal_taskmgr.png` | ✅ Thấy `Done. jtl: …` và `Err: 0` |
+| JMeter GUI Aggregate Report | `runs/Load_jmeter_aggregate.png` | ✅ Thấy listener, nhưng **không có Task Manager trong khung** (xem bên dưới) |
+| HTML Dashboard | `runs/Load_html_dashboard.png` | ✅ |
+| HTML Statistics và Errors | `runs/Load_html_statistics.png` | ✅ |
+
+## Hai điều bạn nên biết
+
+1. **CPU trong Task Manager hiện `00`.** Đó không phải lỗi: Task Manager làm tròn xuống số nguyên, và `node.exe` trung bình chỉ dùng 0,6% CPU của máy, nên thường hiện 0. Khi nói hoặc viết báo cáo, hãy dựa vào số chính xác ở bảng "Tài nguyên" trong `analysis/…md` (đỉnh 9,0%). Ảnh Task Manager vẫn có giá trị: bộ nhớ của `node.exe` và `java.exe` hiện rõ (cột Memory hơi bị cắt ở mép, lần sau kéo rộng cửa sổ).
+2. **Ảnh Aggregate Report không có Task Manager.** Vì có hai ảnh khác đã chụp trọn "công cụ + Task Manager" (ảnh lúc hold và ảnh cuối), mình thấy vậy là đủ. Nếu bạn muốn chắc hơn, chụp thêm một ảnh JMeter GUI **cạnh** Task Manager (thu nhỏ cửa sổ JMeter lại) rồi gửi mình.
+
+## Còn lại ở Load
+- **Video:** bạn đã quay xong. Nhớ upload YouTube Unlisted và ghi link vào `hw05/Link_video_demo.txt` khi có.
+- Không cần thêm gì cho Load.
+
+## Bước tiếp theo: Stress
+Kế hoạch: Stress (≈ 13 phút, tăng từ 100 đến 800 VU) để tìm điểm gãy. Mình khuyên **dùng đúng lệnh trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md)** và nhớ thêm bước **reset lockout** sau khi chạy xong (3 ảnh: status trước, reset, status sau). Bạn muốn chạy Stress luôn hay nghỉ một chút?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (3)</summary>
+
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Load_20261201.md`
+- `PowerShell: Save new Load screenshots; list result files`
+- `PowerShell: Stop backend, restore DB, commit recorded Load run`
+
+</details>
+
+---
+
 ## 2026-12-02 01:34:25+07:00
 
 - **Công cụ AI:** Claude Code
@@ -4874,6 +4941,24 @@ Mình cũng ghi 3 bài học này (D4, D5, D6) vào checklist của skill.
 
 ```text
 Tui quay xong rồi á, tui đưa các kết quả như trên là đủ chưa
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 01:36:59+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:36:59+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ bạn cũng đưa ra một file md giống load test để tui giới thiêu cho tui
 ```
 
 ### Output của AI
