@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:06:27+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:19:59+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6518,14 +6518,248 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 03:06:27+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T03:06:27+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:10:09+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Chuẩn bị Spike trước đi
+```
+
+### Output của AI
+
+````text
+Mình đã chuẩn bị xong Spike. Commit local `cc2a75d`, chưa push. Chưa chạy Spike chính thức, vì phần chạy và quay là của bạn.
+
+## Điều chỉnh quan trọng: đổi hồ sơ Spike
+Bản nháp ban đầu nhảy từ 10 lên **300 VU**, tương đương chỉ khoảng 150 req/giây, **thấp hơn rất nhiều so với điểm knee** mà Stress vừa tìm được (khoảng 1.450–1.810 VU). Một cú nhảy như vậy không cho thấy được gì. Mình đổi thành:
+
+| Chặng | Thời gian | Số VU |
+|---|---|---|
+| Nền | 1 phút | 50 |
+| **Nhảy** | **10 giây** | **50 → 2.000** (gấp 40 lần) |
+| Bùng nổ | 1 phút | 2.000 |
+| Rơi | 10 giây | 2.000 → 50 |
+| **Hồi phục** | 2 phút | 50 |
+
+Cú nhảy này đưa gần 1.000 req/giây vào chỉ trong 10 giây, đúng mức trần mà Stress đã đo được. Tổng thời gian khoảng **4,5 phút** cộng khoảng 20 giây setUp (chỉ cần bộ dữ liệu Load, nên setUp ngắn).
+
+## Chạy thử nhanh (bản rút ngắn 85 giây, không tính là kết quả)
+| Chặng | p95 | Lỗi |
+|---|---:|---:|
+| Nền (50 VU) | 7 ms | 0 |
+| Nhảy (50 → 2.000) | 61 ms | 0 |
+| **Bùng nổ (2.000 VU)** | **215 ms** (throughput khoảng 970 req/giây) | 0 |
+| Hồi phục | 5 ms | 0 |
+
+JMeter dựng đủ 2.000 luồng trong 10 giây mà không lỗi, và hệ thống **hồi phục ngay** khi tải rơi xuống. Nghĩa là Spike nhiều khả năng sẽ cho kết luận "hệ thống chịu được cú sốc, chỉ chậm đi tạm thời". Lần chính thức có thể khác vì chặng bùng nổ dài hơn.
+
+## Đã làm
+- **Plan:** sinh lại `23120354_Spike_20261201.jmx` (11 nhóm luồng, đỉnh đúng 2.000 VU).
+- **Tài liệu giới thiệu:** [Spike_Intro.md](hw05/presentation/Spike_Intro.md) có sơ đồ luồng và biểu đồ Gantt bằng Mermaid, bảng thông số, các điều cần quan sát và kết quả thử nhanh.
+- **Hướng dẫn chạy:** [RUN_GUIDE.md](hw05/RUN_GUIDE.md) đã có lệnh Spike kèm dòng đặt bộ nhớ JMeter 4 GB.
+
+## Lệnh chạy Spike
+Chạy hai dòng trong **cùng cửa sổ PowerShell**:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Spike_20261201.jmx -Profile hw05/design/profiles/spike.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+## Lưu ý riêng của Spike
+1. **View Results Tree** (listener của Spike) **chỉ hiện lỗi**. Khi nạp file `.jtl` vào GUI, **tick ô "Errors" trước rồi mới bấm Browse**, nếu không JMeter nạp cả khoảng 85.000 mẫu và có thể treo. Nếu không có lỗi, cây sẽ **trống**: đó là kết quả tốt, bạn nói rõ "không có request lỗi nào".
+2. Nếu muốn có hình đẹp, trong GUI thêm một listener **Response Time Graph** (Add → Listener) và nạp cùng file `.jtl`: bạn sẽ thấy đường p95 vọt lên lúc nhảy rồi rơi xuống. Không cần lưu plan.
+3. **`.jtl` của Spike khoảng 10–14 MB**, dưới giới hạn 20 MB nhưng vẫn nên nén khi nộp.
+4. Sau khi chạy xong, **reset lockout một lệnh** (đã in cả Before và After) và chụp một ảnh.
+
+## Ảnh cần chụp
+`Spike_taskmgr_peak.png` (lúc bùng nổ, thấy `node.exe` và `java.exe`), `Spike_terminal_taskmgr.png`, `Spike_jmeter_tree.png` (hoặc ảnh Response Time Graph), `Spike_html_dashboard.png`, `Spike_html_statistics.png`, `Spike_reset.png`. Bạn dán vào chat, mình lưu và commit như các lần trước.
+
+Bạn muốn mình viết kịch bản thuyết minh cho Spike không?
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (7)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Update spike profile to 50 to 2000 VU and rebuild the plan`
+- `Bash: Build shortened spike pre-check plan`
+- `PowerShell: Run spike pre-check and show phase results`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\presentation\Spike_Intro.md`
+- `Bash: Update run guide and plan; commit Spike preparation`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 03:11:49+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:11:49+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:12:16+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Viết kịch bản
+```
+
+### Output của AI
+
+````text
+Đây là kịch bản thuyết minh Spike, cùng khuôn với Load và Stress. Chỗ có `[...]` là số bạn đọc trực tiếp từ màn hình. Lời thoại chỉ để gợi ý, bạn nói lại theo giọng của mình.
+
+## Chuẩn bị trước khi bấm quay
+- PowerShell nửa trái, Task Manager (tab Details, bật cột CPU và Memory, kéo rộng cột Memory) nửa phải. Phóng to chữ PowerShell.
+- Mở sẵn [Spike_Intro.md](hw05/presentation/Spike_Intro.md) ở một cửa sổ khác.
+- **Lần chạy ngắn (khoảng 5 phút), cú nhảy chỉ 10 giây**, nên bạn học thuộc mốc thời gian bên dưới để kịp nói *trước* khi nhảy.
+
+## Phần 1: Giới thiệu (khoảng 1,5 phút, chưa chạy)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Mở `Spike_Intro.md`, mục 1 | "Đây là video Spike test của bài HW05, trên máy LAPTOP-M79V9ABJ. Spike khác Stress: Stress tăng dần để tìm trần của hệ thống, còn Spike hỏi 'nếu tải ập đến bất ngờ thì sao?', giống một đợt bán hàng chớp nhoáng. Theo lý thuyết, em kiểm tra ba điều: hệ thống có sống sót không, thời gian phản hồi tệ đến mức nào, và hồi phục nhanh không." |
+| Sơ đồ luồng (mục 2) | "Em vẫn dùng luồng mua hàng WF3 như Load và Stress, chỉ đổi hình dạng tải." |
+| Gantt (mục 3) | "Em để nền 50 người dùng trong 1 phút, sau đó nhảy lên 2.000 người dùng chỉ trong 10 giây, gấp 40 lần. Giữ 1 phút, rồi rơi về 50 và theo dõi 2 phút để đo hồi phục." |
+| Mục 4 | "Em chọn 2.000 vì kết quả Stress cho thấy hệ thống đạt khoảng 940 request mỗi giây ở mức đó. Cú nhảy này đưa gần một nghìn request mỗi giây vào chỉ trong 10 giây. Bản nháp đầu em nhảy lên 300 người dùng, nhưng mức đó thấp hơn nhiều so với điểm knee nên không cho thấy được gì, em đã đổi." |
+
+## Phần 2: Bấm chạy
+
+Chạy hai dòng trong **cùng một cửa sổ PowerShell**, dòng đầu trước:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Spike_20261201.jmx -Profile hw05/design/profiles/spike.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Backend up` | "Script khởi động lại backend để database sạch. Em theo dõi node.exe là backend và java.exe là JMeter." |
+| setUp (20 giây đầu) | "Đang là giai đoạn setUp, đăng ký hơn 10 nghìn tài khoản. Không tính vào số liệu." |
+
+## Phần 3: Trong lúc chạy (khoảng 4,5 phút)
+
+Mốc thời gian tính từ lúc bấm chạy (đã cộng khoảng 20 giây setUp):
+
+| Thời điểm | Chặng | Bạn nhìn gì | Lời nói |
+|---|---|---|---|
+| ~0:20 – 1:20 | **Nền 50 VU** | `Active: 50`, `Avg`, CPU `node.exe` | "Đây là mức bình thường, 50 người dùng. Thời gian phản hồi trung bình khoảng [...] ms, CPU của node là [...]." |
+| **~1:10** | *(nói trước khi nhảy)* | | "Sắp tới em sẽ nhảy từ 50 lên 2.000 người dùng trong 10 giây. Em chú ý hai cột Active và Err." |
+| **~1:20 – 1:30** | **NHẢY 50 → 2.000** | `Active` vọt lên | "Cú nhảy đang diễn ra." *(chỉ cần một câu, vì 10 giây trôi rất nhanh)* |
+| ~1:30 – 2:30 | **Bùng nổ 2.000 VU** | `Active: 2000`, `Avg`, `Err`, `java.exe` | "Đã đủ 2.000 người dùng. Throughput khoảng [...] request mỗi giây, thời gian trung bình [...] ms, lỗi [...]. CPU của node là [...] và bộ nhớ [...] MB. JMeter dùng [...] phần trăm CPU và [...] MB, em lưu ý JMeter và backend chạy chung một máy." |
+| ~2:30 – 2:40 | Rơi về 50 | `Active` giảm | "Tải biến mất, em xem hệ thống có hồi phục không." |
+| ~2:40 – 4:40 | **Hồi phục 50 VU** | `Avg` giảm về mức nền | "Thời gian phản hồi bây giờ là [...] ms, so với [...] ms ở mức nền. Hệ thống [đã hồi phục]." |
+
+**Hai điều cần nhớ khi nói:**
+- Dòng `summary +` chỉ in **mỗi 30 giây**, nên cú nhảy 10 giây nằm gọn trong *một* dòng. Đọc dòng ngay sau khi nhảy xong (khoảng 1:50) để lấy số của giai đoạn bùng nổ.
+- Hãy **chụp Task Manager lúc đang bùng nổ**, khoảng 1:35–2:25, đây là ảnh `Spike_taskmgr_peak.png`.
+
+### Nếu có lỗi hoặc `Avg` vọt cao bất thường
+> "Ở chặng bùng nổ, lỗi là [...] phần trăm và thời gian phản hồi tăng lên [...] ms. Đây là tác động của cú sốc. Em sẽ xem chi tiết trong bảng phân tích."
+
+### Nếu `Err` vẫn bằng 0 (rất có thể, theo lần thử)
+> "Hệ thống không có request nào bị rớt dù tải tăng gấp 40 lần trong 10 giây. Thời gian phản hồi chỉ tăng tạm thời lên khoảng [...] ms rồi trở lại bình thường."
+
+## Phần 4: Sau khi chạy xong (khoảng 4 phút)
+
+| Màn hình | Lời thuyết minh |
+|---|---|
+| Thấy `Done. jtl: …` | "Lần chạy xong. Script đã tạo file log thô, báo cáo HTML, file CPU và RAM, và bảng phân tích." |
+| Mở `hw05/results/analysis/23120354_Spike_20261201.md`, mục **Theo từng chặng** | "Bảng này chia theo chặng. Ở mức nền, p95 là [...] ms. Lúc nhảy, p95 là [...] ms. Lúc bùng nổ, p95 là [...] ms và lỗi [...] phần trăm. Sau khi rơi về 50 người dùng, p95 là [...] ms." |
+| Mục **Hồi phục sau khi giảm tải** | "Hệ thống hồi phục sau [...] giây." |
+| Mục **Tài nguyên** | "CPU đỉnh của backend là [...] phần trăm, bộ nhớ đỉnh [...] MB." |
+| Chạy `reset-lockout` (bên dưới), chụp một ảnh | "Em mở khóa các tài khoản bị khóa do đăng nhập sai. Lệnh này in luôn trạng thái trước và sau." |
+| Mở JMeter GUI → **View Results Tree**: **tick "Errors" trước**, rồi Browse nạp file `.jtl` | "Đây là listener View Results Tree. Em lọc chỉ lỗi. [Cây trống nghĩa là không có request lỗi nào / Có [...] lỗi, ví dụ [...]]." |
+| *(tùy chọn)* Thêm **Response Time Graph** (Add → Listener) và nạp cùng `.jtl` | "Đây là đường thời gian phản hồi theo thời gian: thấy rõ lúc nhảy, p95 vọt lên rồi rơi xuống." |
+| Kết thúc | "Kết luận của Spike: hệ thống [có/không] sống sót qua cú sốc, p95 cao nhất là [...] ms, và hồi phục sau [...] giây." |
+
+Lệnh reset lockout (một lệnh đã in Before và After):
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout
+```
+
+Lệnh mở JMeter GUI:
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; $env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Spike_20261201.jmx
+```
+Nhớ chọn **No** khi JMeter hỏi *Save?* lúc đóng.
+
+## Ảnh cần chụp
+| Tên file | Lưu vào |
+|---|---|
+| `Spike_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` (lúc bùng nổ, Task Manager cạnh PowerShell) |
+| `Spike_terminal_taskmgr.png` | `hw05/evidence/runs/` |
+| `Spike_jmeter_tree.png` | `hw05/evidence/runs/` |
+| `Spike_html_dashboard.png`, `Spike_html_statistics.png` | `hw05/evidence/runs/` |
+| `Spike_reset.png` | `hw05/evidence/lockout-reset/` |
+
+**Lưu ý quan trọng:** HTML report có dòng **Total** cho percentile **không đáng tin** (như lần Stress). Khi đọc số trên trang Statistics, hãy dùng **các dòng từng request** hoặc bảng phân tích của mình, và đừng đọc dòng Total.
+
+Chúc bạn quay tốt. Chạy xong thì gửi ảnh, mình lưu, đọc kết quả và commit như các lần trước.
+````
+
+---
+
+## 2026-12-02 03:18:21+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:18:21+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:18:38+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Các ảnh cần chụp là gì vậy
+```
+
+### Output của AI
+
+```text
+Bạn cần **6 ảnh** cho lần Spike. Bạn chụp xong thì dán vào chat, mình sẽ lưu vào đúng thư mục và đúng tên.
+
+| # | Tên file | Lưu vào | Chụp cái gì | Lúc nào |
+|---|---|---|---|---|
+| 1 | `Spike_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | PowerShell và Task Manager **cùng khung**, thấy `node.exe` và `java.exe` có cột CPU và Memory | **Lúc đang bùng nổ** (khoảng 1:35–2:25 của lần chạy, khi `Active` gần 2.000). Nếu lỡ, cắt khung hình từ video đúng đoạn đó |
+| 2 | `Spike_terminal_taskmgr.png` | `hw05/evidence/runs/` | PowerShell cuối lần chạy thấy `Done. jtl: …` và Task Manager bên cạnh | Ngay khi chạy xong |
+| 3 | `Spike_jmeter_tree.png` | `hw05/evidence/runs/` | JMeter GUI, listener **View Results Tree** đã nạp file `.jtl` (ô Filename hiện đường dẫn file Spike) | Sau khi chạy xong |
+| 4 | `Spike_html_dashboard.png` | `hw05/evidence/runs/` | Trang **Dashboard** của HTML report (Start/End Time, APDEX, Requests Summary) | Mở `hw05/results/html/23120354_Spike_20261201/index.html` |
+| 5 | `Spike_html_statistics.png` | `hw05/evidence/runs/` | Bảng **Statistics** của HTML report (cuộn xuống một chút, lấy cả mục Errors) | Cùng trang trên |
+| 6 | `Spike_reset.png` | `hw05/evidence/lockout-reset/` | Kết quả lệnh `reset-lockout` (một ảnh thấy cả `Before`, `Reset N account(s)` và `After`) | Sau khi chạy xong, trước khi chạy kịch bản khác |
+
+## Vài lưu ý khi chụp
+
+- **Ảnh 3 (View Results Tree):** nhớ **tick ô "Errors" trước** rồi mới bấm Browse nạp file. Nếu không có lỗi, cây sẽ trống, và ảnh vẫn hợp lệ miễn là thấy tên listener và đường dẫn file ở ô Filename.
+- **Ảnh 3 tùy chọn:** nếu bạn đã thêm **Response Time Graph** để thấy đường cong p95 lúc nhảy, chụp thêm một ảnh nữa đặt tên `Spike_response_time_graph.png` (không bắt buộc, nhưng đẹp cho báo cáo).
+- **Ảnh 2 và 3** nên có Task Manager nằm cạnh để đúng yêu cầu "tool và resource monitor cùng khung". Ảnh 1 đã đáp ứng phần "lúc tải cao".
+- **Ảnh 5:** dòng **Total** của bảng Statistics có percentile không chính xác (như lần Stress). Không sao nếu nó nằm trong ảnh, nhưng khi nói hoặc viết báo cáo bạn dùng các dòng từng request hoặc bảng phân tích.
+- **Thứ tự quan trọng:** chụp ảnh 6 **trước khi** chạy kịch bản kế tiếp, vì mỗi lần chạy khởi động lại backend sẽ xóa trạng thái khóa tài khoản.
+
+## Đã chụp từ các lần trước
+Load và Stress đã đủ ảnh, không cần chụp thêm. Hardware (dxdiag) đã có từ trước.
+```
+
+---
+
+## 2026-12-02 03:19:59+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:19:59+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa nó không có lỗi nên k hiện đúng k
 ```
 
 ### Output của AI
