@@ -17,7 +17,7 @@ Tất cả lệnh chạy trong PowerShell, tại thư mục `D:\HCMUS\Nam_4\Test
 | # | Kịch bản | Thời lượng | Mục đích | Cần làm trước khi chạy |
 |---|---|---|---|---|
 | 1 | **Load** | ≈ 9 phút + 30 s setUp | Baseline: kiểm tra SLO ở 100 VU | – |
-| 2 | **Stress** | ≈ 13 phút + 30 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
+| 2 | **Stress** | ≈ 15 phút + 50 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
 | 3 | **Spike** | ≈ 4,5 phút + 30 s | Chịu cú tăng đột ngột, đo hồi phục | Nếu Stress cho thấy knee thấp hơn 300 VU, báo mình để chỉnh biên độ |
 | 4 | **Soak** | ≈ 14 phút + 30 s | Ngưỡng bền vững, rò rỉ bộ nhớ | **Bắt buộc** chỉnh số VU = 70% knee từ Stress (mình làm cùng bạn) |
 
@@ -30,10 +30,10 @@ Load:
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
 ```
 
-Stress (tăng bộ nhớ JMeter trước, vì 800 VU cần nhiều RAM hơn mặc định 1 GB; chạy cả hai dòng trong cùng cửa sổ PowerShell):
+Stress (đỉnh 2.200 VU; **tăng bộ nhớ JMeter lên 4 GB trước**, chạy cả hai dòng trong cùng cửa sổ PowerShell; dùng spec và dữ liệu riêng của Stress):
 ```powershell
-$env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"
-powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
 ```
 
 Spike:
@@ -68,7 +68,7 @@ Kết quả tự ghi vào `hw05/results/`: `jtl/` (log thô), `html/` (dashboard
 
 ## 4. Sau khi chạy xong cả bốn
 
-- [ ] Kích thước `.jtl`: `Get-ChildItem hw05/results/jtl | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}` (mỗi file phải ≤ 20 MB; vượt thì nén split-zip, không cắt dòng).
+- [ ] Kích thước `.jtl`: `Get-ChildItem hw05/results/jtl | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}` (mỗi file phải ≤ 20 MB; **`.jtl` của Stress dự kiến 50–80 MB nên phải nén zip hoặc split-zip, không cắt dòng**).
 - [ ] Upload video lên YouTube chế độ **Unlisted**; tổng ≥ 6 phút, có giọng bạn; dán link vào `hw05/Link_video_demo.txt`.
 - [ ] `git restore backend/database.sqlite` (backend ghi vào file DB trong repo khi chạy).
 - [ ] Dừng backend nếu còn chạy: `Get-NetTCPConnection -LocalPort 3000 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`.

@@ -1,7 +1,7 @@
 # Giới thiệu bài Stress test — WF3 (giỏ hàng + mã giảm giá)
 
 > Tài liệu để **trình bày trước khi chạy**. Sinh viên: Trịnh Hồ Minh Thắng · MSSV 23120354 · nhóm 4 · máy `LAPTOP-M79V9ABJ`
-> Test plan: `hw05/test-plans/23120354_Stress_20261201.jmx` · Công cụ: JMeter 5.6.3 (non-GUI) · SUT: backend EShop (Node.js + Express + SQLite, cổng 3000)
+> Test plan: `hw05/test-plans/23120354_Stress_20261201.jmx` (đỉnh **2.200 VU**) · Công cụ: JMeter 5.6.3 (non-GUI) · SUT: backend EShop (Node.js + Express + SQLite, cổng 3000)
 
 ## 1. Mục tiêu của Stress test
 
@@ -9,7 +9,7 @@ Theo slide môn học: **Stress test = đẩy hệ thống vượt quá mức b�
 
 | Câu hỏi | Cách trả lời trong bài này |
 |---|---|
-| **Trần ở đâu?** (điểm "knee": thời gian phản hồi tăng vọt, lỗi bắt đầu xuất hiện, throughput ngừng tăng) | Tăng tải theo bậc 100 → 200 → 400 → 600 → 800 VU và xem số liệu theo từng mức tải |
+| **Trần ở đâu?** (điểm "knee": thời gian phản hồi tăng vọt, lỗi bắt đầu xuất hiện, throughput ngừng tăng) | Tăng tải theo bậc 100 → 400 → 800 → 1.200 → 1.600 → 2.200 VU và xem số liệu theo từng mức tải |
 | **Hỏng thế nào?** (từ chối nhẹ nhàng bằng 429/503 hay timeout, treo, sập hẳn) | Quan sát loại lỗi và `node.exe` có sập không |
 | **Có hồi phục không?** | Sau đỉnh, hạ về 100 VU và giữ 2 phút để xem p95 và lỗi có trở lại mức bình thường |
 
@@ -53,43 +53,44 @@ Vì sao chọn luồng này để stress: các bước **ghi** (checkout, coupon
 
 ```mermaid
 gantt
-    title Stress test — tổng khoảng 13 phút (sau ~30 giây setUp)
+    title Stress test — tổng khoảng 15 phút (sau ~50 giây setUp)
     dateFormat  mm:ss
     axisFormat  %M:%S
     section Chuẩn bị
-    setUp đăng ký 10.300 tài khoản (không tính vào số liệu) :done, 00:00, 30s
+    setUp đăng ký 33.000 tài khoản (không tính vào số liệu) :done, 00:00, 50s
     section Leo thang (không có chặng giữ an toàn)
-    Bậc 1 — 0 → 100 VU (mức kỳ vọng)     :active, 00:30, 120s
-    Bậc 2 — 100 → 200 VU                  :active, 02:30, 120s
-    Bậc 3 — 200 → 400 VU                  :active, 04:30, 120s
-    Bậc 4 — 400 → 600 VU                  :crit, 06:30, 120s
-    Bậc 5 — 600 → 800 VU (gấp 8 lần)      :crit, 08:30, 120s
+    Bậc 1 — 0 → 100 VU (mức kỳ vọng)      :active, 00:50, 120s
+    Bậc 2 — 100 → 400 VU                   :active, 02:50, 120s
+    Bậc 3 — 400 → 800 VU                   :active, 04:50, 120s
+    Bậc 4 — 800 → 1.200 VU                 :crit, 06:50, 120s
+    Bậc 5 — 1.200 → 1.600 VU               :crit, 08:50, 120s
+    Bậc 6 — 1.600 → 2.200 VU (gấp 22 lần)  :crit, 10:50, 120s
     section Hồi phục
-    Hạ nhanh 800 → 100 VU                 :active, 10:30, 30s
-    Giữ 100 VU để đo hồi phục             :done, 11:00, 120s
-    Hạ về 0                               :active, 13:00, 30s
+    Hạ nhanh 2.200 → 100 VU                :active, 12:50, 30s
+    Giữ 100 VU để đo hồi phục              :done, 13:20, 120s
+    Hạ về 0                                :active, 15:20, 30s
 ```
 
 | Chặng | Thời gian | Số VU | Mục đích |
 |---|---|---|---|
-| Leo thang | 5 × 2 phút | 0 → 100 → 200 → 400 → 600 → 800 | Tăng liên tục vượt mức kỳ vọng, không giữ lại để "nghỉ"; tìm knee |
-| Hạ nhanh | 30 giây | 800 → 100 | Giảm về mức bình thường |
+| Leo thang | 6 × 2 phút | 0 → 100 → 400 → 800 → 1.200 → 1.600 → 2.200 | Tăng liên tục vượt mức kỳ vọng, không giữ lại để "nghỉ"; tìm knee |
+| Hạ nhanh | 30 giây | 2.200 → 100 | Giảm về mức bình thường |
 | **Hồi phục** | **2 phút** | **100** | **Xem hệ thống có trở lại như baseline Load không** |
 | Hạ về 0 | 30 giây | 100 → 0 | Kết thúc |
 
-> JMeter không có sẵn đường cong tải kiểu này; mình xấp xỉ bằng **24 nhóm luồng** xuất phát và dừng ở các thời điểm khác nhau. Đỉnh vẫn là đúng **800 VU**.
+> JMeter không có sẵn đường cong tải kiểu này; mình xấp xỉ bằng **nhiều nhóm luồng** xuất phát và dừng ở các thời điểm khác nhau. Có **36 nhóm**; đỉnh vẫn là đúng **2.200 VU**.
 
 ## 4. Thông số của bài Stress
 
 | Thông số | Giá trị | Lý do |
 |---|---|---|
-| Đỉnh | **800 VU** (gấp 8 lần mức kỳ vọng 100) | Vượt xa mức bình thường để có cơ hội thấy hỏng. **Là con số tạm thời**: nếu chưa gãy ở 800 thì chạy lại với bậc cao hơn hoặc giảm think-time |
+| Đỉnh | **2.200 VU** (gấp 22 lần mức kỳ vọng 100) | Với think-time 1–3 giây, một VU chỉ gửi khoảng 0,5 req/giây nên 800 VU chỉ tạo khoảng 400 req/giây, chưa đủ để backend gãy; 2.200 VU tạo khoảng 1.100 req/giây. **Là con số tạm thời**: nếu chưa gãy ở bậc cuối thì giảm think-time và chạy lại |
 | Mỗi bậc | 2 phút | Đủ lâu để có số liệu ổn định ở mỗi mức |
 | Think-time | **1–3 giây** (giữ nguyên như Load) | Giữ nguyên để so sánh công bằng với baseline |
 | Đăng nhập sai | 5% số vòng, tài khoản riêng | Giống Load |
-| Dữ liệu | 10.000 user mua hàng + 300 tài khoản đăng nhập sai | Stress chạy khoảng 10.000 vòng, nên cần pool lớn để mỗi user dùng mã giảm giá khoảng 1 lần |
+| Dữ liệu | **32.000** user mua hàng + **1.000** tài khoản đăng nhập sai (bộ riêng của Stress) | Stress chạy khoảng 30.000 vòng, mỗi vòng cần một user mới vì mỗi mã giảm giá chỉ dùng được 1–2 lần/user. Bộ dữ liệu Load không bị đổi |
 | Listener | **Summary Report** | Mỗi kịch bản một loại listener khác nhau (Load: Aggregate Report, Spike: View Results Tree) |
-| Bộ nhớ JMeter | **tăng lên 3 GB** (`HEAP`) | JMeter dùng khoảng 900 MB chỉ ở 100 VU; 800 VU với mặc định 1 GB có thể báo `OutOfMemoryError` |
+| Bộ nhớ JMeter | **tăng lên 4 GB** (`HEAP`) | Thử nhanh cho thấy JMeter dùng tới khoảng 1,4 GB chỉ sau 80 giây ở 2.200 VU; mặc định 1 GB sẽ báo `OutOfMemoryError` |
 
 ### Tại sao không có SLO cứng
 Stress đo **giới hạn**, không đo "đạt hay không". Mình theo dõi các dấu hiệu sau:
@@ -101,16 +102,16 @@ Stress đo **giới hạn**, không đo "đạt hay không". Mình theo dõi cá
 | Throughput ngừng tăng dù thêm VU | Đã chạm trần công suất |
 | Mã lỗi: 429/503 (từ chối nhẹ nhàng) hay timeout/treo/sập | **Kiểu hỏng** |
 
-## 5. Ước tính trước khi chạy (chưa đo)
+## 5. Ước tính trước khi chạy
 
 | Đại lượng | Ước tính |
 |---|---|
-| Throughput nếu không có nghẽn ở 800 VU | khoảng 400 req/giây (mỗi VU ≈ 0,5 req/giây) |
-| Số vòng mua hàng cả lần chạy | khoảng 10.000 |
-| Tổng số request | khoảng 110.000 – 120.000 |
-| Dung lượng `.jtl` | khoảng 13 – 14 MB (sát giới hạn 20 MB của Moodle; nếu vượt thì nén split-zip, **không cắt dòng**) |
+| Throughput ở bậc cao nhất nếu không nghẽn | khoảng **1.100 request/giây** (2.200 VU × 0,5 req/giây) |
+| Số vòng mua hàng cả lần chạy | khoảng 30.000 (khớp với 32.000 tài khoản) |
+| Tổng số request | khoảng 350.000 – 550.000 |
+| Dung lượng `.jtl` | khoảng **50 – 80 MB** (khoảng 135 byte mỗi mẫu): **vượt giới hạn 20 MB mỗi file của Moodle**. Cách xử lý: nén zip (CSV nén được khoảng 5–10 lần) và/hoặc split-zip, **không cắt dòng** |
 
-Kỳ vọng thật thà: với think-time 1–3 giây, 800 VU chỉ tạo khoảng 400 req/giây, nên **có thể chưa gãy**. Nếu vậy, kết quả vẫn có giá trị ("trần cao hơn 800 VU") và mình sẽ chạy lại với tải mạnh hơn.
+**Thử nhanh trước khi quay (80 giây ở 2.200 VU, không tính là kết quả):** JMeter dựng đủ 2.200 luồng, không lỗi, backend xử lý khoảng 1.080 request/giây với p95 khoảng 76 ms (so với 4 ms ở 100 VU). Nghĩa là **thời gian phản hồi đã bắt đầu tăng** nhưng backend vẫn chưa gãy trong lần thử ngắn đó. Nếu lần chạy đầy đủ cũng chưa gãy thì kết quả vẫn có giá trị ("trần cao hơn 2.200 VU") và em sẽ chạy lại với think-time ngắn hơn.
 
 ## 6. Cách đo và những điều cần quan sát
 
@@ -119,7 +120,7 @@ Kỳ vọng thật thà: với think-time 1–3 giây, 800 VU chỉ tạo khoả
 | Chạy JMeter | **Non-GUI**, backend khởi động lại để DB sạch (như Load) |
 | Theo dõi tài nguyên | Task Manager (tab Details) + file CPU/RAM ghi mỗi giây của `node.exe` và `java.exe` |
 
-Khi chạy, nhìn các dòng `summary +` của JMeter (mỗi 30 giây): **`Active`**, **`Avg`**, **`Err`**. Mỗi khi sang bậc mới thì nhận xét:
+Khi chạy, nhìn các dòng `summary +` của JMeter (mỗi 30 giây): **`Active`**, **`Avg`**, **`Err`**. Mỗi khi sang bậc mới thì nhận xét (nói nhanh, vì mỗi bậc chỉ 2 phút):
 
 - **`node.exe` (backend):** CPU có tăng theo tải không? Có chạm trần (gần 1 nhân hoặc hơn) không? Bộ nhớ tăng nhanh ra sao?
 - **`java.exe` (JMeter):** bộ sinh tải có đang quá tải không? Nếu JMeter chậm trước backend thì số đo sẽ lệch (JMeter và backend chạy chung một máy).

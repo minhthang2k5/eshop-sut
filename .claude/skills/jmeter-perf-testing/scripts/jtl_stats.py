@@ -284,7 +284,7 @@ def analyse(a) -> tuple[str, dict, int]:
             s = summarize(rs, secs)
             levels.append({"vu": vu, **s})
         base = next((l for l in levels if l["samples"] >= 30), levels[0])
-        knee = None
+        reasons = []
         best_tp = 0
         for l in levels:
             if l["samples"] < 30:
@@ -293,12 +293,18 @@ def analyse(a) -> tuple[str, dict, int]:
             if l["error_rate"] > 0.01:
                 reason = f"error {100 * l['error_rate']:.1f}%"
             elif l["p95"] > 2 * max(base["p95"], 1) and l["p95"] - base["p95"] > 50:
-                reason = f"p95 {l['p95']:.0f} ms > 2× nền ({base['p95']:.0f} ms)"
+                reason = f"p95 {l['p95']:.0f} ms > 2x nen ({base['p95']:.0f} ms)"
             elif best_tp and l["throughput"] < best_tp * 1.05 and l["vu"] > base["vu"]:
-                reason = f"throughput không tăng ({l['throughput']:.1f} so với {best_tp:.1f} req/s)"
+                reason = f"throughput khong tang ({l['throughput']:.1f} so voi {best_tp:.1f} req/s)"
             best_tp = max(best_tp, l["throughput"])
-            if reason and not knee:
+            reasons.append((l, reason))
+        # a knee is the first level whose symptom persists at the next level (or the last level):
+        # one noisy bucket is not a knee
+        knee = None
+        for i, (l, reason) in enumerate(reasons):
+            if reason and (i == len(reasons) - 1 or reasons[i + 1][1]):
                 knee = {**l, "reason": reason}
+                break
         for l in levels:
             mark = " ⬅ knee" if knee and l["vu"] == knee["vu"] else ""
             md.append(f"| {l['vu']}{mark} | {l['samples']:,} | {fmt(l['throughput'], 1)} | {fmt(100 * l['error_rate'], 2)} | "

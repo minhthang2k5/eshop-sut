@@ -1,6 +1,7 @@
 """Generate the CSV test data for HW05 (WF3 — cart + coupon purchase).
 
-Usage:  python hw05/scripts/gen_data.py [--users 10000] [--lockout 300]
+Usage:  python hw05/scripts/gen_data.py [--users 10000] [--lockout 300]   -> data used by Load/Spike/Soak
+        python hw05/scripts/gen_data.py --stress [--users 32000] [--lockout 1000]   -> separate larger pools for Stress
 Output: hw05/data/*.csv  (UTF-8, header row, comma separated)
 
 All accounts are fake test accounts on the local SUT (domain eshop.test).
@@ -32,10 +33,26 @@ def write(name: str, header: list[str], rows: list[list]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--users", type=int, default=10000)
-    ap.add_argument("--lockout", type=int, default=300)
+    ap.add_argument("--lockout", type=int, default=None)
+    ap.add_argument("--stress", action="store_true",
+                    help="write only users_stress.csv / lockout_users_stress.csv (larger pools, different emails)")
     args = ap.parse_args()
     rnd = random.Random(SEED)
     DATA.mkdir(parents=True, exist_ok=True)
+
+    if args.stress:
+        # Stress runs ~30,000 iterations at a 2,200 VU peak; every iteration needs a fresh shopper
+        # (a coupon can be used only 1-2 times per user), so the pools are larger and use other
+        # e-mail prefixes. The Load data files are left untouched so the recorded Load run stays reproducible.
+        n_users = args.users if args.users != 10000 else 32000
+        n_lock = args.lockout or 1000
+        write("users_stress.csv", ["name", "email", "password"],
+              [[f"Stress User {i:05d}", f"stress{i:05d}@eshop.test", PASSWORD] for i in range(1, n_users + 1)])
+        write("lockout_users_stress.csv", ["name", "email", "password", "wrong_password"],
+              [[f"Stress Lockout {i:04d}", f"slock{i:04d}@eshop.test", PASSWORD, WRONG_PASSWORD]
+               for i in range(1, n_lock + 1)])
+        return
+    args.lockout = args.lockout or 300
 
     # Shoppers: one row per account, recycled by JMeter when the file ends.
     write("users.csv", ["name", "email", "password"],

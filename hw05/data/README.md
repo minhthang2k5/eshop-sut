@@ -29,3 +29,14 @@ Sinh bằng `python hw05/scripts/gen_data.py` (seed cố định nên chạy l�
 
 - CSV Data Set đọc **một dòng mỗi vòng lặp cho mọi file**, kể cả khi bước dùng file đó bị bỏ qua (ví dụ đăng nhập sai chỉ chạy 5% số vòng).
 - Lần setUp mất ≈ 30 s cho 10.300 tài khoản (≈ 366 đăng ký/giây).
+
+## Dữ liệu riêng cho Stress (2026-12-02)
+
+Stress đỉnh 2.200 VU chạy khoảng 30.000 vòng nên dùng các file lớn hơn, sinh bằng `python hw05/scripts/gen_data.py --stress`. Các file của Load/Spike/Soak **không bị đổi**, nên bài Load đã quay vẫn tái tạo được.
+
+| File | Dòng | Dùng cho |
+|---|---:|---|
+| `users_stress.csv` | 32000 | Tài khoản người mua của Stress (`stressNNNNN@eshop.test`) |
+| `lockout_users_stress.csv` | 1000 | Tài khoản đăng nhập sai của Stress (`slockNNNN@eshop.test`) |
+
+Spec tương ứng: `design/wf3.stress.spec.json` (giống `wf3.spec.json`, chỉ đổi tên hai file CSV). setUp đăng ký 33.000 tài khoản mất khoảng 50 giây.

@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:36:59+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:47:14+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4951,14 +4951,340 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 01:36:59+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T01:36:59+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:37:53+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Giờ bạn cũng đưa ra một file md giống load test để tui giới thiêu cho tui
+```
+
+### Output của AI
+
+````text
+Mình đã viết xong file giới thiệu Stress: [Stress_Intro.md](hw05/presentation/Stress_Intro.md), cùng khuôn với Load_Intro. Đã commit local `4230565`, chưa push.
+
+## Nội dung 7 phần
+1. **Mục tiêu:** Stress trả lời ba câu hỏi (trần ở đâu, hỏng thế nào, có hồi phục không), kèm lưu ý khác Load: **không có SLO cứng**, kết quả là giới hạn.
+2. **Luồng người dùng:** sơ đồ Mermaid WF3 như Load (nhắc rằng chỉ đổi hình dạng tải), cùng lý do chọn luồng này để stress: các bước ghi tranh một kết nối SQLite, giỏ hàng nằm trong RAM.
+3. **Hình dạng tải:** biểu đồ Gantt 5 bậc leo thang (100 → 200 → 400 → 600 → 800 VU, mỗi bậc 2 phút), rồi hạ về 100 VU giữ 2 phút để đo hồi phục.
+4. **Thông số:** đỉnh 800 VU (gấp 8 lần mức kỳ vọng), think-time giữ nguyên để so với Load công bằng, listener Summary Report, bảng các dấu hiệu theo dõi (p95 tăng vọt, lỗi trên 1%, throughput ngừng tăng, kiểu lỗi).
+5. **Ước tính:** khoảng 400 req/giây, 10.000 vòng, 110–120 nghìn request, `.jtl` khoảng 13–14 MB.
+6. **Cách đo và quan sát** theo từng bậc tải.
+7. **Sau khi chạy:** reset lockout, mở Summary Report, lưu ý dòng TOTAL trong GUI gồm cả setUp.
+
+## Một thay đổi quan trọng mình thêm vào lệnh chạy
+Ở lần Load, JMeter đã dùng **khoảng 900 MB RAM chỉ ở 100 VU**, trong khi mặc định JMeter chỉ cấp 1 GB. Ở 800 VU, nó có thể báo lỗi `OutOfMemoryError`. Vì vậy trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md), lệnh Stress giờ có thêm một dòng đặt bộ nhớ JMeter lên 3 GB **trước** lệnh chạy:
+
+```powershell
+$env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"
+```
+
+Bạn chạy dòng này trong **cùng cửa sổ PowerShell** với lệnh Stress. Máy bạn có 16 GB RAM nên đủ rộng rãi.
+
+## Một lưu ý thật thà trong file
+Với think-time 1–3 giây, 800 VU chỉ tạo khoảng 400 req/giây, nên **backend có thể chưa gãy**. File đã ghi rõ điều này: nếu không gãy thì kết quả vẫn có giá trị ("trần cao hơn 800 VU") và mình sẽ chỉnh tải mạnh hơn rồi chạy lại, nên bạn đừng lo nếu lần đầu Stress không thấy lỗi.
+
+Bạn mở file bằng VS Code (cần tiện ích Mermaid để xem sơ đồ như lần Load), rồi quay phần giới thiệu trước khi chạy.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\presentation\Stress_Intro.md`
+- `Bash: Add JMeter heap to Stress command and commit`
+
+</details>
+
+---
+
+## 2026-12-02 01:40:32+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:40:32+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:41:09+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui muốn tăng mức trần lên 2200 luôn á thì có được không
+```
+
+### Output của AI
+
+```text
+**Được**, và mình thấy tăng lên là hợp lý. Nhưng đi tới 2200 VU kéo theo vài thay đổi, không chỉ sửa một con số.
+
+## Vì sao tăng lên là hợp lý
+
+Từ số đo của lần Load, mình ước lượng sơ: backend tốn khoảng **1,85 ms CPU cho mỗi request** (CPU trung bình 0,6% máy ở 39 req/giây). Ở 800 VU, tải chỉ khoảng 400 req/giây, tức chưa tới một nhân CPU, nên nhiều khả năng **chưa gãy**. Còn ở khoảng 1.000–2.000 VU (≈ 550–1.100 req/giây) backend bắt đầu chạm một đến hai nhân, nên **2200 VU có cơ hội thấy knee**. Đây là phép ngoại suy thô, chưa phải kết luận.
+
+## Những thứ phải đổi nếu lên 2200 VU
+
+| Mục | Hiện tại (đỉnh 800) | Cần cho đỉnh 2200 | Vì sao |
+|---|---|---|---|
+| **Số user** | 10.000 | khoảng **32.000** | Số vòng mua hàng tăng từ khoảng 10.000 lên khoảng 30.000. Thiếu user thì các user lặp lại và mã giảm giá bị chặn ("đã đạt giới hạn"), làm lệch cơ cấu ghi DB. setUp đăng ký mất thêm khoảng 90 giây |
+| **Tài khoản đăng nhập sai** | 300 | khoảng 1.000 | Đăng nhập sai khoảng 1.500 lần |
+| **RAM của JMeter** | `-Xmx3g` | **`-Xmx4g`** | 2.200 luồng và hơn 300 nghìn mẫu; máy bạn có 16 GB nên vẫn đủ |
+| **Thời lượng** | ≈ 13 phút | ≈ 15 phút | Thêm một bậc |
+| **Dung lượng `.jtl`** | khoảng 13 MB | khoảng **40 MB** | Vượt hẳn giới hạn 20 MB mỗi file |
+
+## Hai rủi ro cần biết
+
+1. **File `.jtl` khoảng 40 MB vượt giới hạn 20 MB.** Đề bắt nộp `.jtl` đầy đủ, nên không được cắt dòng. Cách xử lý là **nén zip** (CSV nén được khoảng 5–10 lần, nên còn khoảng 4–8 MB) và/hoặc split-zip. Mình sẽ ghi rõ trong báo cáo.
+2. **JMeter có thể thành điểm nghẽn thay cho backend.** Hai bên chạy chung một máy và mỗi request của JMeter còn chạy một đoạn Groovy kiểm tra. Nếu `java.exe` chạm trần CPU trước khi `node.exe` gãy, số đo bị lệch. Khi chạy bạn cần nhìn cả hai process và ghi lại; đây là hạn chế đáng nói trong báo cáo.
+
+## Đề xuất các bậc tải
+
+| Bậc | VU |
+|---|---|
+| 1 | 0 → 100 (mức kỳ vọng) |
+| 2 | → 400 |
+| 3 | → 800 |
+| 4 | → 1200 |
+| 5 | → 1600 |
+| 6 | → 2200 |
+| Hồi phục | hạ về 100, giữ 2 phút |
+
+Mỗi bậc 2 phút, giữ đúng tinh thần "leo liên tục, không có chặng giữ an toàn". Nhờ vậy 800 VU vẫn nằm trên đường đi, nên so được với kế hoạch cũ.
+
+## Mình cần làm gì nếu bạn đồng ý
+
+1. Đổi hồ sơ Stress sang các bậc trên và sinh lại test plan.
+2. Tạo **bộ dữ liệu riêng cho Stress** (32.000 user, 1.000 tài khoản sai mật khẩu) bằng một spec riêng, để **không đổi dữ liệu của bài Load đã quay**. Như vậy Load vẫn tái tạo được đúng như đã chạy.
+3. Cập nhật `Stress_Intro.md` và lệnh chạy (đặt bộ nhớ JMeter 4 GB).
+4. Chạy thử nhanh để chắc plan mới chạy được trước khi bạn quay.
+
+Nếu muốn thận trọng, bạn cũng có thể **giữ 800 VU, chạy trước để xem**, rồi chỉ tăng nếu chưa gãy. Cách đó tiết kiệm một lần chạy nếu backend gãy sớm, nhưng nếu không gãy thì phải quay lại. Mình thiên về **làm luôn 2200** vì dự đoán là 800 chưa đủ.
+```
+
+---
+
+## 2026-12-02 01:42:40+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:42:40+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:42:54+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà lúc 2200 VU nghĩa là sao nghĩa là 2200 user gửi cùng lúc hả
+```
+
+### Output của AI
+
+```text
+**Không**, 2200 VU không có nghĩa là 2200 request bắn vào cùng một lúc. Nó có nghĩa là có **2200 người dùng ảo đang "online" đồng thời**, mỗi người đang chạy luồng mua hàng của mình.
+
+## VU là gì
+
+- **VU** (Virtual User, người dùng ảo) là một **luồng** trong JMeter, đóng vai một khách hàng. Nó lặp đi lặp lại luồng 12 bước.
+- Giữa các bước, mỗi VU **dừng 1–3 giây** (think-time), giống người thật đang đọc và chọn hàng.
+- "2200 VU" nghĩa là tại thời điểm đó có **2200 khách đang trong phiên mua hàng**, mỗi người ở một bước khác nhau.
+
+## Vậy tại một thời điểm có bao nhiêu request
+
+| Đại lượng | Ước tính ở 2200 VU |
+|---|---|
+| Số người dùng đang online | 2.200 |
+| Mỗi VU gửi trung bình | khoảng 0,5 request/giây (do think-time) |
+| **Tổng tốc độ gửi** | khoảng **1.000–1.100 request/giây** |
+| Một request xử lý mất | khoảng 2 ms (như đo ở Load) |
+| **Số request đang được xử lý đồng thời** | **chỉ khoảng 2–5 request** nếu backend nhanh |
+
+Cách nghĩ: 1.100 request mỗi giây, mỗi request mất 2 ms, nên trung bình chỉ có khoảng 2 request "đang bay" cùng lúc. Phần lớn 2200 người dùng đang ở trạng thái **"dừng suy nghĩ"**, không gửi gì.
+
+Khi backend bắt đầu chậm, số request đang chờ sẽ **chồng lên nhau** và tăng dần: đó chính là dấu hiệu quá tải mà Stress test muốn tìm.
+
+## Vì sao đo "người dùng đồng thời" mà không đo "request cùng lúc"
+
+Slide môn học (slide 18) nói rõ có hai cách mô hình hóa tải:
+
+| Mô hình | Điều chỉnh | Ví dụ |
+|---|---|---|
+| **Closed model** (bài của bạn) | Số người dùng cố định, mỗi người lặp luồng | "2200 người đang mua hàng" |
+| **Open model** (arrival rate) | Số request mới đến mỗi giây, bất kể hệ thống nhanh hay chậm | "1.000 request/giây tới" |
+
+Bài của bạn dùng **closed model**: nếu hệ thống chậm đi thì mỗi VU phải chờ lâu hơn nên **tự giảm tốc độ gửi**. Open model tạo áp lực mạnh hơn vì cứ tiếp tục gửi dù hệ thống chậm; slide nêu cả hai để bạn biết sự khác biệt.
+
+## Nếu muốn nói trong video, một câu là đủ
+
+> "Ở 2200 VU nghĩa là em mô phỏng 2200 khách hàng đang mua sắm đồng thời. Mỗi người dừng 1 đến 3 giây giữa các thao tác, nên tổng thể khoảng một nghìn request mỗi giây tới hệ thống, chứ không phải 2200 request cùng một khoảnh khắc."
+
+Vì sao điều này quan trọng: nếu bạn nói "2200 người gửi cùng lúc", TA có thể hỏi lại và bạn khó trả lời. Nói đúng là **người dùng đồng thời với think-time** sẽ chắc chắn hơn.
+```
+
+---
+
+## 2026-12-02 01:44:43+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:44:43+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:44:58+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa tại sao có 2200 người cùng lúc tui tưởng chỉ cần 2200 tk thui chứ
+```
+
+### Output của AI
+
+```text
+Bạn đang nhầm hai con số khác nhau. Một con số là **độ đồng thời** (cùng lúc có bao nhiêu người đang mua), con số còn lại là **số tài khoản cần có** để chứa dữ liệu. Hai con số này không bằng nhau.
+
+## Hai vai trò khác nhau
+
+| | **VU** (người dùng ảo) | **Tài khoản** (dòng trong `users.csv`) |
+|---|---|---|
+| Là gì | Một "luồng" của JMeter, mô phỏng một khách đang mua | Một danh tính để đăng nhập |
+| Quyết định | **Tải mạnh cỡ nào** (bao nhiêu khách cùng lúc) | **Dữ liệu đa dạng cỡ nào** (bao nhiêu người khác nhau) |
+| Ở đỉnh Stress | **2.200** | khoảng **32.000** |
+
+## Vì sao tài khoản nhiều hơn VU
+
+Mỗi VU **không chỉ mua một lần rồi dừng**. Nó mua xong thì quay lại bước 1 và bắt đầu một khách mới. Mỗi lần quay lại, JMeter lấy **dòng tiếp theo** trong `users.csv`, tức một tài khoản mới.
+
+Ví dụ: một vòng mua hàng mất khoảng 22 giây, và Stress kéo dài khoảng 13 phút với tải đang tăng. Cộng lại, tổng số vòng mua hàng khoảng **30.000**. Nghĩa là có khoảng **30.000 "lượt khách"**, mỗi lượt cần một tài khoản.
+
+Hình dung một cửa hàng: 2.200 là số người đang đứng trong cửa hàng cùng lúc; còn 32.000 là tổng số khách ghé qua trong cả buổi.
+
+## Nếu chỉ dùng 2.200 tài khoản thì sao
+
+Mỗi tài khoản sẽ bị dùng lại khoảng **14 lần** trong lần chạy. Vấn đề nằm ở **mã giảm giá**: SUT chỉ cho mỗi user dùng một mã 1–2 lần. Từ lần thứ hai trở đi, mã hợp lệ sẽ bị từ chối ("đã đạt giới hạn"), kéo theo:
+
+- bước `coupon-usage` (một lệnh ghi vào DB) bị bỏ qua gần hết,
+- cơ cấu tải đọc/ghi **thay đổi dần** theo thời gian, thay vì ổn định.
+
+Số liệu Stress khi đó sẽ không phản ánh đúng tải ghi vào database. Đó là lý do mình tính ra cần khoảng 32.000 tài khoản (khoảng một tài khoản cho mỗi lượt khách).
+
+## Cũng có cách khác, nhưng kém hơn
+
+| Cách | Nhược điểm |
+|---|---|
+| Mỗi VU giữ **một tài khoản cố định** và mua đi mua lại | Gặp đúng vấn đề giới hạn mã giảm giá; cũng ít giống thực tế (không ai mua 14 lần liên tiếp với cùng mã) |
+| **Tăng thời gian chạy** thay vì tăng tài khoản | Không giải quyết, vì tài khoản vẫn bị dùng lại |
+
+Tóm lại: **2.200 VU** = bao nhiêu khách đang mua **cùng lúc**; **32.000 tài khoản** = bao nhiêu khách **khác nhau** đi qua trong suốt lần chạy. Con số đầu quyết định sức ép lên hệ thống, con số sau chỉ để dữ liệu không bị lặp.
+```
+
+---
+
+## 2026-12-02 01:45:50+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:45:50+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:46:02+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà bạn đã commit cái Load test chưa
+```
+
+### Output của AI
+
+```text
+**Rồi, bài Load đã commit.** Commit chính thức là **`d88a821`** ("test(hw05): recorded Load run…"), và các file của nó đều đã được Git theo dõi:
+
+| Thứ | Trong Git |
+|---|---|
+| Log thô `.jtl` | ✅ `hw05/results/jtl/23120354_Load_20261201.jtl` |
+| File CPU/RAM theo giây | ✅ `hw05/results/monitor/…_resources.csv` |
+| Bảng phân tích và 2 biểu đồ | ✅ `hw05/results/analysis/` |
+| HTML report | ✅ `hw05/results/html/23120354_Load_20261201/` |
+| 4 ảnh của bạn (terminal + Task Manager lúc hold, JMeter Aggregate Report, HTML dashboard, statistics) | ✅ `hw05/evidence/runs/` và `evidence/resource-monitor/` |
+
+Lịch sử các commit gần nhất cho bạn thấy đúng quy trình:
+1. `26c9b72`, `37fe2d7`: lần chạy thử đầu.
+2. `65b2f83`: bạn xóa lần chạy thử.
+3. `d81919d`: sửa hai chuyện nhỏ (giờ HTML, mã hóa log).
+4. **`d88a821`: lần Load chính thức.**
+5. `4230565`: tài liệu giới thiệu Stress.
+
+## Hai điều cần để ý
+
+1. **Chưa push lên GitHub.** Tất cả commit hiện chỉ nằm trên máy bạn (nhánh `HW5_THMTHANG` chưa có nhánh tương ứng trên GitHub). Đề yêu cầu link repo công khai, nên cuối bài cần push. Việc push đưa dữ liệu ra ngoài nên mình sẽ **chỉ làm khi bạn bảo**.
+2. **Còn 3 file log AI chưa commit** (`hw05/ai-audit/…`): hook tự cập nhật mỗi lượt chat. Mình sẽ gom vào commit tiếp theo, không cần làm gì thêm.
+
+Bạn muốn push ngay bây giờ để có bản sao lưu trên GitHub, hay để đến cuối bài?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `Bash: Verify Load commit and push status`
+
+</details>
+
+---
+
+## 2026-12-02 01:46:42+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:46:42+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:46:57+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Vậy giờ tạo các tài khoảng riêng cho stress test là hơp lý hả
+```
+
+### Output của AI
+
+```text
+**Hợp lý.** Làm một bộ tài khoản riêng cho Stress là cách gọn nhất, và mình đề xuất làm vậy.
+
+## Vì sao nên tách riêng
+
+| Lý do | Giải thích |
+|---|---|
+| **Giữ nguyên dữ liệu bài Load đã quay** | Load dùng `users.csv` (10.000 dòng). Nếu đổi file đó thành 32.000 dòng thì Load chạy lại sẽ khác bản đã quay (đăng ký nhiều hơn, setUp lâu hơn). Tách riêng thì Load vẫn tái tạo được đúng như cũ |
+| **Mỗi kịch bản chỉ đăng ký đúng số tài khoản nó cần** | Load chỉ dùng khoảng 2.000 tài khoản, Spike khoảng 1.000, Soak khoảng 2.250. Chỉ Stress cần khoảng 30.000. Nếu cả bốn kịch bản đều dùng 32.000 thì mỗi lần chạy lãng phí khoảng 90 giây setUp không cần thiết |
+| **Rõ ràng khi giải thích với TA** | "Dữ liệu Stress lớn hơn vì tải mạnh hơn" dễ bảo vệ hơn là dùng chung một file |
+
+## Điều cần hiểu đúng: không phải để tránh đụng nhau
+
+Mỗi lần chạy, backend **khởi động lại và xóa sạch database**, rồi setUp tạo lại tài khoản từ đầu. Nên tài khoản của Load và Stress **không thể đụng nhau**, dù dùng chung hay riêng. Lý do tách chỉ là **quy mô và khả năng tái tạo**, như bảng trên.
+
+## Mình sẽ làm gì
+
+| Việc | Chi tiết |
+|---|---|
+| **Dữ liệu mới** | `users_stress.csv` (≈ 32.000 user, email dạng `stress00001@eshop.test`) và `lockout_users_stress.csv` (≈ 1.000 tài khoản). Tên khác hẳn để không nhầm với dữ liệu Load |
+| **Spec riêng** | `design/wf3.stress.spec.json`: sao chép từ spec Load, chỉ đổi tên hai file CSV. Luồng, assertion, think-time giữ nguyên |
+| **Hồ sơ Stress mới** | Đỉnh 2.200 VU theo các bậc đã đề xuất |
+| **Sinh lại plan** | `23120354_Stress_20261201.jmx` từ spec và hồ sơ mới |
+| **Cập nhật tài liệu** | `Stress_Intro.md` và `RUN_GUIDE.md` (bộ nhớ JMeter 4 GB, lệnh chạy mới) |
+| **Kiểm tra nhanh** | Chạy functional smoke với spec Stress để chắc plan mới chạy được trước khi bạn quay |
+
+## Nhược điểm (nhỏ)
+
+Có thêm một file spec cần giữ đồng bộ với spec Load. Nếu sau này sửa luồng WF3 thì phải sửa cả hai. Mình giữ nhược điểm này ở mức thấp bằng cách ghi rõ trong tài liệu rằng spec Stress chỉ khác Load ở tên hai file CSV.
+
+Bạn muốn mình làm luôn toàn bộ việc trên (đổi Stress lên 2.200 VU, dữ liệu riêng, tài liệu, kiểm tra nhanh) không?
+```
+
+---
+
+## 2026-12-02 01:47:14+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:47:14+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Bạn làm giúp tui
 ```
 
 ### Output của AI

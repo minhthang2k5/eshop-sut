@@ -73,3 +73,9 @@
 {"time": "2026-12-02T01:17:27+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ừ sửa hai chuyện đó đi"}
 {"time": "2026-12-02T01:34:25+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Tui quay xong rồi á, tui đưa các kết quả như trên là đủ chưa"}
 {"time": "2026-12-02T01:36:59+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Giờ bạn cũng đưa ra một file md giống load test để tui giới thiêu cho tui"}
+{"time": "2026-12-02T01:40:32+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Tui muốn tăng mức trần lên 2200 luôn á thì có được không"}
+{"time": "2026-12-02T01:42:41+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà lúc 2200 VU nghĩa là sao nghĩa là 2200 user gửi cùng lúc hả"}
+{"time": "2026-12-02T01:44:44+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa tại sao có 2200 người cùng lúc tui tưởng chỉ cần 2200 tk thui chứ"}
+{"time": "2026-12-02T01:45:50+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà bạn đã commit cái Load test chưa"}
+{"time": "2026-12-02T01:46:42+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Vậy giờ tạo các tài khoảng riêng cho stress test là hơp lý hả"}
+{"time": "2026-12-02T01:47:14+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Bạn làm giúp tui"}
