@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:19:50+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T02:30:42+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -5784,14 +5784,473 @@ Bạn gửi mình kết quả khi chạy xong, mình đọc bảng và cho bạn
 
 ## 2026-12-02 02:19:50+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T02:19:50+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:22:18+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Tui chạy xong Stress rồi bạn check thử các kết quả
+```
+
+### Output của AI
+
+```text
+**Stress cho kết quả rất tốt**: tìm được điểm knee rõ ràng và không có lỗi nào. Mình đã sửa bảng phân tích và commit local `8beccb0`, chưa push.
+
+## Kết quả chính
+
+| Chỉ số | Giá trị |
+|---|---|
+| Số mẫu (không tính setUp) | **314.362**, thời gian chạy khoảng 893 giây |
+| Lỗi | **0** ở mọi bậc, kể cả ở 2.200 VU |
+| **Knee** | khoảng **1.456 VU**: p95 từ 6 ms vọt lên 206 ms |
+| **Throughput trần** | **khoảng 760 req/giây** ở 1.640–1.820 VU, không tăng thêm dù thêm VU |
+| p95 cao nhất theo mức tải | 1.228 ms (không vượt SLO 2.000 ms của Load) |
+| Cách hỏng | **Chậm dần (xếp hàng), không lỗi, không sập, không timeout** |
+| Hồi phục | p95 về mức bình thường (≤ 24 ms) chỉ **khoảng 15 giây** sau khi hạ tải |
+
+## Bảng theo mức tải (rút gọn)
+
+| VU | Throughput | p95 |
+|---:|---:|---:|
+| 546 | 306 req/s | 4 ms |
+| 910 | 487 req/s | 12 ms |
+| 1.274 | 651 req/s | 24 ms |
+| **1.456** (knee) | 728 req/s | **206 ms** |
+| 1.820 | **760 req/s** | 1.033 ms |
+| 2.002 | 716 req/s | 1.228 ms |
+
+Từ 1.456 VU trở lên, thêm người dùng **không tăng throughput**, chỉ làm thời gian phản hồi dài ra: đó là dấu hiệu quá tải điển hình. Ở giây tệ nhất (khoảng 2.000 VU), p95 chạm 2.046 ms, tức vượt SLO một lúc rất ngắn.
+
+## Giải thích vì sao trần ở khoảng 760 req/giây
+
+Backend tốn khoảng 1,85 ms CPU cho mỗi request (số đo từ Load). Nhân với 760 req/giây ra khoảng **1,4 nhân CPU**. Khớp với số đo: CPU đỉnh của backend là **139% của một nhân (11,6% cả máy)**. Nghĩa là luồng JavaScript của Node (cộng các luồng nền của SQLite) đã dùng hết công suất.
+
+## Tài nguyên
+
+| Process | CPU đỉnh | RAM |
+|---|---|---|
+| backend (`node`) | 11,6% máy | 60 → **220 MB** đỉnh → 86 MB cuối |
+| JMeter (`java`) | 22,5% máy | 837 → **1.468 MB** đỉnh |
+
+- **JMeter không phải điểm nghẽn:** CPU trung bình chỉ 2%, bộ nhớ 1,5 GB trong 4 GB cho phép. Số đo phản ánh đúng giới hạn của backend.
+- **RAM backend không chỉ tăng:** nó giảm từ 220 MB về 86 MB ở cuối. Điều này quan trọng cho Soak: độ dốc RAM trung bình (6,4 MB/phút) không đủ kết luận rò rỉ; phải nhìn xu hướng dài hạn.
+
+## Kiểm tra chéo (khớp)
+Cuối lần chạy, trạng thái SUT cho **28.342 đơn** và **22.507 lượt dùng mã**, đúng bằng số mẫu `10 Checkout` và `11 Coupon usage` trong `.jtl`. Có **51 tài khoản bị khóa** và 769 tài khoản có lượt sai.
+
+## Hai điều mình đã sửa trong bảng phân tích
+1. **Bỏ kết luận "SLO PASS" cho cả lần chạy Stress.** Nó trộn mọi mức tải nên vô nghĩa, và trái với việc Stress không có SLO cứng. Thay bằng bảng theo mức tải, throughput đỉnh và dòng "SLO không bị vượt ở mức nào".
+2. **Thêm mục Hồi phục** (trước đó bị bỏ qua vì kịch bản Stress không có chặng "giữ").
+
+## Dung lượng `.jtl`
+**49,4 MB**, vượt giới hạn 20 MB. Mình thử nén thì chỉ còn **3,8 MB** (zip). Nén là đủ, không cần cắt dòng.
+
+## Còn lại với Stress (việc của bạn)
+1. **Reset lockout** (backend vẫn đang chạy nên mình **chưa động vào backend và DB**): chạy `status` (đang thấy 51 tài khoản bị khóa), `reset-lockout`, `status`, chụp 3 ảnh vào `evidence/lockout-reset/`.
+2. Chụp ảnh: Task Manager lúc bậc cao nhất, terminal cuối lần chạy, JMeter Summary Report, HTML dashboard.
+
+## Bước tiếp theo: Spike và Soak
+- **Soak** nên chạy ở khoảng **70% của knee**, tức khoảng **1.000 VU**. Mức này tạo khoảng 500 req/giây, và `.jtl` sẽ lớn tương tự (cần nén).
+- Soak cần khoảng 34.000 tài khoản (hơn 32.000 hiện có) nên mình sẽ nâng bộ dữ liệu Stress lên khoảng 40.000.
+
+Bạn xong phần reset lockout và ảnh thì gửi mình, rồi mình chuẩn bị Spike và Soak.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (11)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: List Stress outputs and check JMeter log for OOM`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Stress_20261201.md`
+- `Bash: Locate SLO and recovery code in jtl_stats.py`
+- `Bash: Read lockout state log and estimate zipped jtl size`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\jtl_stats.py`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\jtl_stats.py`
+- `Bash: Patch analysis script and regenerate Stress analysis`
+- `Bash: Per-second view around the end of the peak`
+- `Bash: Commit Stress results and analysis script improvements`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 02:23:08+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:23:08+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:23:18+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa bạn đọc mấy cái mức tải đó ở đâu vậy
+```
+
+### Output của AI
+
+```text
+Mình đọc từ **file phân tích** do script `jtl_stats.py` tạo ra từ file `.jtl` của lần Stress:
+
+- **File:** [hw05/results/analysis/23120354_Stress_20261201.md](hw05/results/analysis/23120354_Stress_20261201.md)
+- **Mục:** "Response time theo mức tải (concurrency)", khoảng dòng 47 trở xuống. Cùng dữ liệu đó có trong bản `.json` và trong biểu đồ `…_concurrency.png`.
+
+## Cách script tính ra bảng đó
+
+Không có ai gõ tay các con số. Script làm như sau:
+
+1. Đọc từng dòng trong `.jtl` (mỗi dòng là một request).
+2. Mỗi request có cột **`allThreads`** = số VU đang chạy lúc request đó được gửi.
+3. Gom các request vào nhóm theo số VU (mỗi nhóm cách nhau khoảng 182 VU, đó là các mốc 546, 910, 1.274, 1.456…).
+4. Với mỗi nhóm, tính throughput, p50, p95, p99 và tỉ lệ lỗi từ **chính các request trong nhóm**.
+
+Nhờ vậy, mỗi dòng của bảng đọc là "khi hệ thống có khoảng N VU đang chạy, thì p95 của các request lúc đó là bao nhiêu".
+
+## Những con số khác ở chỗ nào
+
+| Con số mình nêu | Lấy từ đâu |
+|---|---|
+| Knee 1.456 VU, throughput trần 760 req/s | Cùng file `.md`, ngay dưới bảng theo mức tải |
+| 314.362 mẫu, 0 lỗi | Mục "Theo từng request" cùng file |
+| CPU đỉnh 11,6%, RAM 220 MB, JMeter 1.468 MB | Mục "Tài nguyên" (tính từ file `monitor/…_resources.csv`) |
+| 51 tài khoản bị khóa, 28.342 đơn, 22.507 lượt dùng mã | `results/logs/23120354_Stress_20261201_state.log` |
+| Hồi phục ~15 giây, p95 tệ nhất 2.046 ms | Mình chạy thêm một đoạn tính **từng giây** trực tiếp từ `.jtl`, không nằm trong file `.md` |
+| Dung lượng 49,4 MB và nén 3,8 MB | Mình nén thử file `.jtl` rồi đo |
+
+## Cách bạn tự kiểm tra
+
+- Mở file `.md` ở trên để đối chiếu từng dòng.
+- So với **HTML report** của JMeter: tab **Charts** có biểu đồ "Active Threads Over Time" và "Response Times Over Time", cho thấy cùng xu hướng.
+- Hoặc lấy file `.jtl` tự tính p95 theo số VU bằng công cụ khác: số liệu phải khớp, vì mọi con số đều bắt nguồn từ file đó.
+
+Riêng con số "hồi phục khoảng 15 giây" là kết quả mình tính thêm, chưa nằm trong file nộp. Nếu bạn muốn dùng trong báo cáo, mình sẽ thêm phần tính từng giây đó vào `jtl_stats.py` để có số liệu tự động và kiểm chứng được.
+```
+
+---
+
+## 2026-12-02 02:23:54+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:23:54+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:24:15+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà làm sao để đọc được cái jemeter của cái Stress này
+```
+
+### Output của AI
+
+````text
+Bạn mở file kết quả Stress trong **JMeter GUI**, ở listener **Summary Report**, giống cách đã làm với Load. Khác biệt là file Stress lớn hơn nhiều (49 MB, khoảng 347.000 dòng), nên cần chú ý bộ nhớ.
+
+## Bước 1: mở JMeter GUI (cấp thêm bộ nhớ)
+
+Trong PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`, chạy cả ba phần trong **cùng một lệnh**:
+
+```powershell
+$env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; $env:HEAP = "-Xms1g -Xmx3g -XX:MaxMetaspaceSize=256m"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Stress_20261201.jmx
+```
+
+- Dòng `$env:HEAP` cấp 3 GB bộ nhớ cho JMeter. Mặc định chỉ 1 GB có thể không đủ khi nạp file lớn.
+- Cờ `-t` chỉ nạp plan để xem, **không chạy test**.
+- Mở plan Stress mất khoảng 10–30 giây vì có 36 nhóm luồng.
+
+## Bước 2: chọn Summary Report và nạp file
+
+1. Ở cây bên trái, cuộn xuống **cuối cùng**, bấm vào **Summary Report**.
+2. Ở ô **Filename**, bấm **Browse…**
+3. Chọn `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\jtl\23120354_Stress_20261201.jtl`
+4. Đợi **khoảng 30–60 giây** để JMeter đọc xong 49 MB. Cửa sổ có thể đứng hình một lúc, đừng bấm lung tung.
+
+## Bước 3: đọc bảng
+
+Summary Report khác Aggregate Report ở Load: **không có percentile (p90/p95/p99)**. Các cột bạn thấy:
+
+| Cột | Ý nghĩa |
+|---|---|
+| `# Samples` | Số request của từng loại |
+| `Average` | Thời gian phản hồi trung bình (ms) |
+| `Min`, `Max` | Nhanh nhất, chậm nhất |
+| `Std. Dev.` | Độ dao động |
+| `Error %` | Tỉ lệ lỗi |
+| `Throughput` | Request mỗi giây |
+| `Received KB/sec`, `Sent KB/sec` | Lưu lượng mạng |
+| `Avg. Bytes` | Dung lượng phản hồi trung bình |
+
+Những điều bạn sẽ thấy trong bảng Stress:
+- **Hai dòng `SETUP regist…`:** việc đăng ký tài khoản, khoảng 33.000 mẫu, không phải tải thật.
+- **Các dòng từ `01 Login` đến `12 My orders`:** mỗi dòng khoảng 28.000–30.000 mẫu (riêng `02` và `11` ít hơn).
+- **`Error %` bằng 0** ở mọi dòng.
+- **`Average` của từng request cao hơn nhiều so với Load**: khoảng 50–217 ms (ví dụ `09 Apply co…` khoảng 217 ms), vì trung bình này tính cả đoạn hệ thống chậm ở 1.600–2.200 VU.
+- **Dòng `TOTAL`:** tính cả setUp, nên số mẫu khoảng 347.000 (314.362 + 33.000), khác với bảng phân tích đã loại setUp.
+
+## Vì sao nên dùng thêm các file khác để đọc
+
+Summary Report chỉ cho **trung bình**, mà trung bình che mất người dùng chậm nhất. Để thấy bức tranh đầy đủ của Stress, bạn kết hợp:
+
+| Muốn xem | Mở gì |
+|---|---|
+| **p95, p99, knee, hồi phục** | `hw05/results/analysis/23120354_Stress_20261201.md` |
+| **Biểu đồ trực quan** (số VU tăng, thời gian phản hồi tăng, throughput đạt trần) | `hw05/results/html/23120354_Stress_20261201/index.html` → mục **Charts** (xem "Active Threads Over Time", "Response Times Over Time", "Transactions Per Second"), hoặc ảnh `…_timeline.png` và `…_concurrency.png` trong `analysis/` |
+
+Cách nói ngắn trong video: "Summary Report cho em số mẫu, thời gian trung bình, tỉ lệ lỗi và throughput theo từng request. Percentile và điểm knee em lấy từ bảng phân tích tính từ cùng file jtl."
+
+## Lưu ý khi dùng GUI với file lớn
+- **Không dùng View Results Tree** cho file này: nó giữ chi tiết từng request và sẽ làm JMeter treo.
+- Khi đóng, nếu hỏi *Save?* thì chọn **No**.
+- Để chụp ảnh đúng yêu cầu, thu nhỏ cửa sổ JMeter rồi đặt **cạnh Task Manager** (có thể kéo bớt cột nếu bảng quá rộng), rồi lưu ảnh thành `hw05/evidence/runs/Stress_jmeter_summary.png`.
+````
+
+---
+
+## 2026-12-02 02:26:06+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:26:06+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:26:17+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái file 23120354_Stress_20261201.md này do ai tạo vậy
+```
+
+### Output của AI
+
+```text
+File này do **script `jtl_stats.py` tự sinh ra**, không phải bạn hay mình gõ tay từng con số. Script là một phần của skill `jmeter-perf-testing` (mình viết).
+
+## Nó được tạo ra thế nào
+
+1. Cuối lệnh `run_scenario.ps1`, bước cuối cùng gọi `jtl_stats.py` với file `.jtl` của lần chạy.
+2. Script **đọc từng dòng trong `.jtl`**, tính p50/p95/p99, tỉ lệ lỗi, throughput, bảng theo mức tải, knee, hồi phục, tài nguyên (từ file CPU/RAM), rồi **ghi ra file `.md`**.
+3. Lần đầu nó được tạo tự động lúc **02:17**, ngay khi lần chạy Stress của bạn kết thúc.
+4. Sau đó mình **chạy lại script một lần** để cập nhật file, vì mình sửa script (bỏ kết luận SLO sai cho Stress, thêm mục hồi phục và throughput đỉnh). Dữ liệu đầu vào là cùng một file `.jtl`, nên các con số cũ không đổi.
+
+## Ai làm phần nào
+
+| Thành phần | Ai tạo |
+|---|---|
+| **Các con số** (p95, lỗi, throughput, knee…) | **Tính từ `.jtl`** bằng code, không ai nhập tay |
+| **Khung chữ, tiêu đề, cách trình bày** (tiếng Việt, bảng, câu nhận xét) | Mình viết trong script |
+| **File `.jtl` gốc** | JMeter ghi lại lúc chạy thật (bằng chứng chính) |
+| **HTML report** | JMeter tự sinh (`-e -o`) |
+
+## Có ảnh hưởng gì đến yêu cầu "không AI làm giả"
+
+Mục 11 cấm AI **tạo hoặc làm giả** những thứ như tên test plan, `.jtl`, video, hardware report. File `.md` này **không thuộc nhóm đó**: nó là bản phân tích **suy ra** từ `.jtl` thật, và ai cũng kiểm tra được bằng cách chạy lại script hoặc tự tính từ `.jtl`.
+
+Để minh bạch, khi viết báo cáo bạn nên ghi một câu:
+
+> "Bảng phân tích `analysis/*.md` do script `jtl_stats.py` (trong Agent Skill) tính tự động từ file `.jtl` gốc; số liệu có thể kiểm chứng bằng cách chạy lại script."
+
+Và nếu TA hỏi trong oral defense, bạn trả lời đúng như trên: số liệu gốc nằm trong `.jtl`, còn `.md` là bản tính từ đó. Mình cũng sẽ đưa phần này vào AI Audit Report ở cuối bài.
+```
+
+---
+
+## 2026-12-02 02:27:08+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:27:08+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:27:24+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Mà kết quả trên đã ổn chưa có cần phải nâng mức không
+```
+
+### Output của AI
+
+```text
+Kết quả **đã ổn**, bạn **không cần nâng mức** nữa.
+
+## Vì sao đủ
+
+Bài Stress phải trả lời ba câu hỏi (slide 12), và lần chạy của bạn đã trả lời cả ba:
+
+| Câu hỏi | Trả lời từ số liệu |
+|---|---|
+| **Trần ở đâu?** | Knee khoảng **1.456 VU**; throughput đạt trần khoảng **760 req/giây** ở 1.640–1.820 VU |
+| **Hỏng thế nào?** | **Chậm dần do xếp hàng**, không lỗi, không timeout, không sập (p95 từ 6 ms lên hơn 1.000 ms) |
+| **Có hồi phục không?** | **Có**, p95 về mức bình thường sau khoảng 15 giây khi hạ tải |
+
+Hệ thống cũng **đã vượt qua điểm bão hòa**, không chỉ chạm tới nó: ở 2.002 VU throughput đã giảm (716 req/giây) trong khi p95 vẫn tăng (1.228 ms). Đó là dấu hiệu rõ ràng của quá tải. Nếu nâng lên 3.000–4.000 VU, bạn chỉ thấy cùng một xu hướng với p95 dài hơn, mà JMeter phải dùng thêm nhiều RAM.
+
+## Có người sẽ hỏi gì và bạn trả lời thế nào
+
+**"Không có lỗi nào thì sao gọi là hỏng?"**
+> "Backend Node và SQLite hỏng theo kiểu suy giảm dần: request xếp hàng chờ chứ không bị từ chối. Theo slide, đây là graceful degradation. Tiêu chí em dùng là p95 tăng gấp đôi, throughput ngừng tăng, và p95 vượt hơn một giây."
+
+Riêng với SLO: p95 theo mức tải cao nhất là 1.228 ms, **chưa vượt 2.000 ms** của bài Load, nên về định nghĩa nghiêm ngặt nhất "vượt SLO" thì chưa. Bạn nên nói thật điều này: **knee và bão hòa đã xảy ra, nhưng SLO 2 giây chưa bị phá**.
+
+## Hạn chế cần ghi vào báo cáo (trung thực)
+
+- **Chỉ chạy một lần**, chưa biết độ lặp lại của knee.
+- Tải **tăng dần liên tục**, nên điểm knee đo được có thể hơi cao hơn mức hệ thống chịu **ổn định lâu dài**. Bài Soak sẽ kiểm chứng điều này.
+- JMeter và backend **chạy chung một máy**, nhưng JMeter chỉ dùng khoảng 2% CPU trung bình nên không làm lệch số đo.
+- Mỗi nhóm số liệu theo mức tải là xấp xỉ (khoảng 182 VU mỗi nhóm), nên knee chính xác là "khoảng 1.300–1.500 VU".
+
+## Khi nào mới nên nâng
+
+Chỉ khi bạn muốn **làm hỏng thật sự** (có lỗi hoặc timeout) để quan sát kiểu hỏng khác. Với đề này, mình thấy không cần. Thời gian nên dành cho các việc còn lại tốt hơn.
+
+## Tiếp theo
+1. Hoàn tất bằng chứng Stress: reset lockout (3 ảnh) và các ảnh chụp màn hình.
+2. **Spike** (khoảng 4,5 phút).
+3. **Soak** ở khoảng 70% knee, tức khoảng **1.000 VU**, 12 phút, để kiểm chứng trần ổn định và theo dõi bộ nhớ.
+
+Bạn gửi mình ảnh Stress khi xong, mình lưu và chuẩn bị Spike với Soak.
+```
+
+---
+
+## 2026-12-02 02:28:28+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:28:28+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:28:40+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa giờ cần chụp các ảnh nào của stress vậy
+```
+
+### Output của AI
+
+````text
+Bạn cần **8 ảnh** cho lần Stress. Nếu bạn dán vào chat, mình sẽ lưu vào đúng thư mục và đúng tên như lần Load.
+
+## Ảnh cần chụp
+
+| # | Tên file | Lưu vào | Chụp cái gì | Lúc nào |
+|---|---|---|---|---|
+| 1 | `Stress_taskmgr_peak.png` | `hw05/evidence/resource-monitor/` | PowerShell + Task Manager cùng khung, thấy `node.exe` và `java.exe` với cột CPU và Memory | **Lúc đang chạy ở bậc cao nhất** (khoảng 2.000 VU, 10:50–12:50 của lần chạy). Nếu đã qua, cắt một khung hình từ video đúng đoạn đó |
+| 2 | `Stress_terminal_taskmgr.png` | `hw05/evidence/runs/` | PowerShell cuối lần chạy thấy `Done. jtl: …` + Task Manager bên cạnh | Sau khi chạy xong. Nếu cửa sổ PowerShell còn nguyên, chụp ngay |
+| 3 | `Stress_jmeter_summary.png` | `hw05/evidence/runs/` | JMeter GUI, listener **Summary Report** đã nạp file `.jtl`, **cạnh Task Manager** | Sau khi chạy xong, mở GUI theo hướng dẫn ở lượt trước |
+| 4 | `Stress_html_dashboard.png` | `hw05/evidence/runs/` | Trang **Dashboard** của HTML report: APDEX và Requests Summary | Mở `hw05/results/html/23120354_Stress_20261201/index.html` |
+| 5 | `Stress_html_statistics.png` | `hw05/evidence/runs/` | Bảng **Statistics** của HTML report (gồm cả mục Errors bên dưới nếu vừa khung) | Cùng trang trên, cuộn xuống |
+| 6 | `Stress_status_before.png` | `hw05/evidence/lockout-reset/` | Kết quả lệnh `status` **trước khi reset** (cột `locked_now` khác 0) | Ngay sau khi chạy xong |
+| 7 | `Stress_reset.png` | `hw05/evidence/lockout-reset/` | Kết quả lệnh `reset-lockout` | Liền sau ảnh 6 |
+| 8 | `Stress_status_after.png` | `hw05/evidence/lockout-reset/` | Kết quả lệnh `status` **sau khi reset** (`locked_now` về 0) | Liền sau ảnh 7 |
+
+## Ba lệnh cho ảnh 6, 7, 8
+
+Chạy **từng dòng một** trong PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`, chụp sau mỗi dòng:
+
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status
+```
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout
+```
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js status
+```
+
+Các lệnh này đọc trực tiếp database của backend (không cần backend đang chạy). Lần Stress của bạn có **51 tài khoản bị khóa** nên ảnh 6 phải thấy `locked_now` khoảng 51 và ảnh 8 là 0.
+
+## Ba lưu ý quan trọng
+
+1. **Đừng khởi động lại backend hay chạy lệnh nào khác trước khi chụp ảnh 6**, vì backend khởi động lại sẽ xóa sạch database, kéo theo mất trạng thái khóa tài khoản và mất bằng chứng. Mình cũng đang để nguyên backend và DB cho bạn.
+2. Ảnh 3 và 6–8 phải làm **sau khi chạy xong**, nhưng trước khi bạn chạy Spike (Spike sẽ khởi động lại backend).
+3. Ở ảnh 1, **mép phải cột Memory đừng bị cắt**: kéo rộng cột Memory trong Task Manager trước khi quay.
+
+## Việc tùy chọn (không bắt buộc)
+
+- `Stress_html_charts.png`: tab **Charts** trong HTML report, mục "Response Times Over Time" hoặc "Active Threads Over Time": đồ thị đẹp nên đưa vào báo cáo, nhưng đề không bắt buộc.
+
+Bạn chụp xong thì dán vào chat kèm lời nhắn ảnh nào là số mấy, mình sẽ lưu và commit.
+````
+
+---
+
+## 2026-12-02 02:29:17+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T02:29:17+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T02:29:31+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà tại sao phải chạy 3 cái reset vậy
+```
+
+### Output của AI
+
+````text
+**Thật ra bạn chỉ cần chạy một lệnh.** Mình hướng dẫn ba lệnh để mỗi bước có một ảnh riêng, nhưng lệnh `reset-lockout` tự in cả ba thứ, nên ba lệnh là thừa.
+
+## Vì sao có chuyện reset
+
+Khi chạy Stress, 5% số vòng đăng nhập sai mật khẩu bằng các tài khoản riêng. Do lỗi của SUT (`login_attempts` tăng 2 mỗi lần sai), mỗi tài khoản bị **khóa sau 2 lần sai**, mỗi lần khóa 180 giây. Lần Stress của bạn để lại **51 tài khoản bị khóa**.
+
+Đề yêu cầu rõ:
+
+> "When Stress/Spike runs trigger the 3-fail login lockout, **reset it between runs and document the steps**."
+
+Nghĩa là bạn phải **mở khóa** trước lần chạy kế tiếp và **ghi lại các bước đó**.
+
+## Một lệnh đã in đủ ba phần
+
+Khi bạn chạy:
+
+```powershell
+node .claude/skills/jmeter-perf-testing/scripts/sut_state.js reset-lockout
+```
+
+màn hình sẽ in ra theo thứ tự:
+
+1. **`Before:`** bảng trạng thái trước khi reset (`locked_now` khoảng 51),
+2. **`Reset N account(s).`** số tài khoản đã mở khóa,
+3. **`After:`** bảng trạng thái sau khi reset (`locked_now` = 0).
+
+Chụp **một ảnh** chụp trọn đoạn output đó là đủ bằng chứng "trước, hành động, sau". Bạn lưu thành `hw05/evidence/lockout-reset/Stress_reset.png`.
+
+Nếu muốn ảnh rõ từng bước hơn thì chạy thêm `status` ở đầu, nhưng không bắt buộc.
+
+## Điều đáng nói thêm cho trung thực
+
+Với cách bài này chạy, **bước reset này thực ra không cần để lần chạy sau đúng**: mỗi lần chạy, `run_scenario.ps1` khởi động lại backend và tạo lại database sạch, nên khóa tài khoản tự biến mất. Việc bạn reset thủ công là để **đáp ứng yêu cầu ghi lại bước reset của đề**. Trong báo cáo bạn nên ghi đúng như vậy:
+
+> "Reset khóa tài khoản bằng `sut_state.js reset-lockout` (có ảnh trước và sau). Ngoài ra mỗi lần chạy sau backend được khởi động lại với database sạch, nên khóa tài khoản cũng tự mất."
+
+## Việc cần làm
+
+| Thay đổi so với hướng dẫn trước | |
+|---|---|
+| Bỏ 2 lệnh `status` | Không cần |
+| Chỉ chạy **`reset-lockout` một lần** | Chụp một ảnh `Stress_reset.png` thấy đủ `Before` và `After` |
+
+Bạn nhớ vẫn **không khởi động lại backend** trước khi chạy lệnh này, vì trạng thái khóa nằm trong database.
+````
+
+---
+
+## 2026-12-02 02:30:42+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T02:30:42+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui reset xong rồi, nảy giờ chỉ là tui chạy test thui giờ bạn xóa hết những gì đã chạy để tui chạy lại
 ```
 
 ### Output của AI
