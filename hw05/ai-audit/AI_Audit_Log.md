@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:10:15+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T01:11:23+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -4252,6 +4252,58 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 01:10:15+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T01:10:15+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T01:10:33+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Đây dxxdiag
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình đã lưu ảnh System vào `hw05/evidence/hardware/dxdiag_system.png` và commit local `cecae1b`. Ảnh đạt yêu cầu: thấy rõ dòng **Computer Name: LAPTOP-M79V9ABJ**.
+
+## Mình thấy gì trong ảnh dxdiag
+- Hostname, máy Acer Nitro AN515-57, CPU i5-11400H (12 luồng), RAM 16 GB, đều khớp với bảng phần cứng mình đã ghi.
+- Windows là **build 26300**, còn lần thu thập đầu của mình ghi build 26200. Máy đã cập nhật Windows giữa hai ngày, nên mình sửa `Hardware_Spec.md` cho khớp dxdiag và ghi lý do.
+
+## Còn thiếu 2 ảnh Display
+Ảnh bạn gửi là tab **System**. Cửa sổ dxdiag của bạn có **hai tab Display** (máy có hai card đồ họa):
+
+| Tab | Card |
+|---|---|
+| **Display 1** | thường là Intel UHD Graphics |
+| **Display 2** | thường là NVIDIA GeForce RTX 3050 |
+
+Bạn bấm lần lượt từng tab, chụp rồi dán vào chat. Mình sẽ lưu thành `dxdiag_display1.png` và `dxdiag_display2.png` (tên đã ghi sẵn trong `Hardware_Spec.md`).
+
+Nếu bạn thấy lười, chỉ cần chụp tab **Display 2** (card NVIDIA) vì đó là card chính của máy. Nhưng nên có cả hai cho đầy đủ, và mình sẽ sửa lại tên file trong tài liệu nếu bạn chỉ gửi một ảnh.
+
+## Còn lại cho Load và hardware
+- Ảnh **Task Manager lúc hold** (cắt từ video) cho `Load_taskmgr_peak.png`.
+- Hai ảnh dxdiag Display.
+
+Xong hai việc đó mình qua phần sửa nhỏ (giờ trong HTML, mã hóa `state.log`) rồi bạn chạy **Stress**.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (3)</summary>
+
+- `PowerShell: Save dxdiag System screenshot`
+- `Edit: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\evidence\hardware\Hardware_Spec.md`
+- `Bash: Update hardware spec doc and commit`
+
+</details>
+
+---
+
+## 2026-12-02 01:10:15+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T01:10:15+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -4260,6 +4312,24 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ```text
 Đây dxxdiag
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 01:11:23+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T01:11:23+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa tui tường có trường computer name là đủ rồi
 ```
 
 ### Output của AI

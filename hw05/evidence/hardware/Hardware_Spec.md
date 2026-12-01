@@ -1,6 +1,6 @@
 # Hardware report — máy chạy cả SUT và JMeter
 
-Thu thập ngày 2026-11-30 bằng PowerShell (`Get-CimInstance Win32_ComputerSystem / Win32_Processor / Win32_PhysicalMemory / Win32_VideoController`, `Get-PhysicalDisk`). Ảnh `dxdiag` đặt cùng thư mục này: `dxdiag_system.png` (có Computer Name `LAPTOP-M79V9ABJ`) và ảnh các tab Display (`dxdiag_display1.png`, `dxdiag_display2.png`).
+Thu thập ngày 2026-11-30 bằng PowerShell (`Get-CimInstance Win32_ComputerSystem / Win32_Processor / Win32_PhysicalMemory / Win32_VideoController`, `Get-PhysicalDisk`). Ảnh `dxdiag` (tab System, có Computer Name `LAPTOP-M79V9ABJ`, CPU và RAM) đặt cùng thư mục này: `dxdiag_system.png`. Card đồ họa ghi trong bảng dưới theo kết quả PowerShell.
 
 | Thành phần | Thông số |
 |---|---|
