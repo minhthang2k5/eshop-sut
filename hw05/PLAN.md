@@ -94,9 +94,9 @@ Mỗi lần chạy bằng `run_scenario.ps1` (DB sạch, có file CPU/RAM theo g
 - Commit: `docs(hw05): AI analysis and misinterpretation hunt`
 
 ### GĐ 8 — Task 3: Continuous Performance Testing 🤖
-- [ ] `ci-proposal/Continuous_Perf_Testing.md`: theo dõi commit → lọc theo đường dẫn thay đổi → smoke perf ngắn (dùng hồ sơ Smoke của skill) → so p95 với baseline (ngưỡng % + chạy lại khi nghi ngờ) → gắn cờ regression.
-- [ ] Flow chart Mermaid, bảng trade-off (chi phí máy chạy, thời gian chờ, báo động giả và báo động sót).
-- [ ] Bonus nếu kịp: file workflow GitHub Actions mẫu.
+- [x] `ci-proposal/Continuous_Perf_Testing.md` (xong): theo dõi commit → lọc theo đường dẫn thay đổi → smoke perf ngắn (dùng hồ sơ Smoke của skill) → so p95 với baseline (ngưỡng % + chạy lại khi nghi ngờ) → gắn cờ regression.
+- [x] Flow chart Mermaid, bảng trade-off (chi phí máy chạy, thời gian chờ, báo động giả và báo động sót).
+- [x] Bonus: `perf-gate.yml.example` (phác, chưa chạy trên GitHub). Thêm `perf_gate.py` (should-run, compare, drift), hiệu chỉnh trên `.jtl` thật và 3 lượt smoke thật trên SUT (PASS khi không đổi code; chèn trễ 8 ms vào Apply coupon bị cờ đúng endpoint, FAIL ở chế độ 3 vs 3).
 - Commit: `docs(hw05): continuous performance testing proposal`
 
 ### GĐ 9 — Demo skill trên nhóm endpoint khác 🤖 · 🙋 quay video

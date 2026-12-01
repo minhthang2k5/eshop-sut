@@ -1,0 +1,8 @@
+== ci_candidate_unchanged vs ci_baseline_main  (2252 / 2243 samples in the hold)
+  1 run vs 1 run           verdict PASS  flagged: none
+  3 windows vs 3 windows   verdict WARN  flagged: 05 Product detail B (+1 ms, WARN)
+
+== ci_candidate_regressed_apply_coupon_8ms vs ci_baseline_main  (2252 / 2253 samples in the hold)
+  1 run vs 1 run           verdict WARN  flagged: 09 Apply coupon (+8 ms, WARN), ALL (+5 ms, WARN), 10 Checkout (+5 ms, WARN), 04 Product detail A (+4 ms, WARN)
+  3 windows vs 3 windows   verdict FAIL  flagged: 09 Apply coupon (+8 ms, FAIL), ALL (+5 ms, FAIL), 10 Checkout (+5 ms, FAIL), 12 My orders (+0 ms, WARN), 04 Product detail A (+0 ms, WARN)
+

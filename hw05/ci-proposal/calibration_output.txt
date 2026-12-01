@@ -1,0 +1,39 @@
+# A. Null experiment: Load hold at 100 VU (300 s), split into equal windows, every ordered pair (baseline, candidate)
+Load hold starts at 111 s; p95 over the whole hold = 4 ms
+
+| Window | Pairs | Naive rule (overall p95 > +10 %) false alarms | Gate rule, 1 run vs 1 run (WARN or FAIL) | Gate rule, 3 vs 3 runs (WARN or FAIL) |
+|---|---:|---:|---:|---:|
+| 20 s (15 windows) | 210 | 44 (21%) | 0 (0%) | 0 / 455 |
+| 50 s (6 windows) | 30 | 8 (27%) | 0 (0%) | 0 / 20 |
+| 100 s (3 windows) | 6 | 0 (0%) | 0 (0%) | n/a |
+
+Largest p95 increase between any two 50 s windows with NO code change (ms): {'01 Login': 1, '03 Search': 1, '04 Product detail A': 1, '05 Product detail B': 1, '06 Add to cart A': 0, '07 Add to cart B': 0, '08 Read cart': 0, '09 Apply coupon': 1, '10 Checkout': 1, '11 Coupon usage': 1, '12 My orders': 1, 'ALL': 1}
+Gate limit for an endpoint with a 4 ms p95 baseline: +3.0 ms; with a 100 ms baseline: +30.0 ms
+
+Other same-load comparisons that must PASS (different runs, nothing changed in the code):
+- Load hold (100 VU) vs Stress tail (100 VU, 2563 samples): overall p95 4 -> 4 ms, gate verdict PASS, naive rule fires: False
+- Spike baseline (50 VU, 1501 samples) vs Spike after the burst (2839 samples): overall p95 4 -> 4 ms, gate verdict PASS, naive rule fires: False
+
+# B. Detection delay on a real degradation: Soak, 1000 VU constant, baseline = minutes 1-3 of the hold, candidate = 3 minutes later in the run
+Soak hold starts at 56 s; per-minute overall p95 = [5, 5, 5, 5, 6, 8, 8, 8, 12, 13, 19, 20]
+
+| Candidate = minutes | Overall p95 base -> cand (ms) | Gate (3 vs 3 runs) | Endpoints flagged FAIL (3 vs 3) | Gate (1 vs 1 run, minute k vs minute 1) |
+|---|---|---|---|---|
+| 4-6 | 5 -> 6 | FAIL | 01, 02 | PASS |
+| 5-7 | 5 -> 7 | FAIL | 01, 02, 03, 09, 12, AL | WARN |
+| 6-8 | 5 -> 8 | FAIL | 01, 02, 03, 09, 11, 12, AL | WARN |
+| 7-9 | 5 -> 9 | FAIL | 01, 02, 03, 04, 05, 09, 10, 11, 12, AL | WARN |
+| 8-10 | 5 -> 11 | FAIL | 01, 02, 03, 04, 05, 09, 10, 11, 12, AL | WARN |
+| 9-11 | 5 -> 14 | FAIL | 01, 02, 03, 04, 05, 07, 09, 10, 11, 12, AL | WARN |
+| 10-12 | 5 -> 17 | FAIL | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, AL | WARN |
+
+Nightly drift check (last 2 min vs first 2 min of the hold, tolerance x1.5): {'first': 5, 'last': 19, 'ratio': 3.8, 'verdict': 'FAIL'}
+Same check on Load (5 min hold): {'first': 4, 'last': 4, 'ratio': 1.0, 'verdict': 'PASS'}
+
+# C. SYNTHETIC sensitivity: add X ms to every sample of ONE endpoint in the candidate windows (Load hold, 50 s windows, 3 vs 3)
+| Endpoint (baseline p95 ms) | Smallest delay caught (3 vs 3) | Smallest delay caught (1 vs 1) |
+|---|---:|---:|
+| 03 Search (2) | +3 ms | +2 ms |
+| 09 Apply coupon (3) | +3 ms | +2 ms |
+| 10 Checkout (5) | +3 ms | +2 ms |
+| 12 My orders (3) | +3 ms | +3 ms |

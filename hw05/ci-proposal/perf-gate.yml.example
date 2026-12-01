@@ -1,0 +1,94 @@
+# SKETCH of the continuous performance-testing workflow described in Continuous_Perf_Testing.md.
+# It is stored as *.example on purpose: it was NOT executed on GitHub Actions (no self-hosted runner in this homework).
+# What WAS executed locally: perf_gate.py should-run / compare / drift and the three CI-smoke runs in demo/.
+# To use it: copy to .github/workflows/perf-gate.yml and register a Windows runner labelled "perf" (see "cost" in the proposal).
+name: perf-gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 20 * * *"          # nightly 03:00 (UTC+7): Stress + Soak drift check
+
+jobs:
+  decide:                          # cheap job: should this change pay for a performance run?
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.d.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: d
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then echo "run=nightly" >> "$GITHUB_OUTPUT"; exit 0; fi
+          FILES=$(git diff --name-only origin/main...HEAD)
+          LABELS=$(echo '${{ toJSON(github.event.pull_request.labels.*.name) }}' | tr -d '[]"' | tr ',' '\n' | sed 's/^/--label /' | tr '\n' ' ')
+          set +e
+          python hw05/ci-proposal/perf_gate.py should-run $FILES $LABELS | tee decision.txt
+          [ "${PIPESTATUS[0]}" -eq 0 ] && echo "run=smoke" >> "$GITHUB_OUTPUT" || echo "run=none" >> "$GITHUB_OUTPUT"
+      - run: cat decision.txt >> "$GITHUB_STEP_SUMMARY"
+
+  smoke:                           # 2-minute, 50-VU A/B run, baseline = main, candidate = this commit, same machine
+    needs: decide
+    if: needs.decide.outputs.run == 'smoke'
+    runs-on: [self-hosted, windows, perf]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4                       # candidate
+        with: { path: cand }
+      - uses: actions/checkout@v4                       # baseline = target branch
+        with: { ref: main, path: base }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }   # JMeter 5.6.x needs Java 8-21
+      - name: Install backends
+        run: |
+          npm --prefix base/backend ci
+          npm --prefix cand/backend ci
+      - name: 3 interleaved runs (base, cand, base, cand, ...) so slow machine drift hits both sides
+        shell: powershell
+        run: |
+          foreach ($i in 1..3) {
+            foreach ($side in "base", "cand") {
+              & "$side/.claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1" `
+                -Plan "cand/hw05/ci-proposal/demo/ci_smoke.jmx" -Profile "cand/hw05/ci-proposal/ci_smoke.json" `
+                -Spec "cand/hw05/design/wf3.spec.json" -BackendDir "$side/backend" `
+                -ResultsDir "perf-results" -Name "${side}_$i" -Force
+            }
+          }
+      - name: Gate
+        shell: bash
+        run: |
+          python cand/hw05/ci-proposal/perf_gate.py compare \
+            --baseline perf-results/jtl/base_1.jtl perf-results/jtl/base_2.jtl perf-results/jtl/base_3.jtl \
+            --candidate perf-results/jtl/cand_1.jtl perf-results/jtl/cand_2.jtl perf-results/jtl/cand_3.jtl | tee gate.txt
+          code=${PIPESTATUS[0]}
+          cat gate.txt >> "$GITHUB_STEP_SUMMARY"
+          # 1 = WARN (one run over the line): do not block, ask for a re-run; 2 = FAIL: block the merge
+          [ "$code" -eq 2 ] && exit 1 || exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf-evidence, path: "perf-results/**/*.jtl" }
+
+  nightly:                         # what a 2-minute smoke cannot see: Stress knee and Soak drift
+    needs: decide
+    if: needs.decide.outputs.run == 'nightly'
+    runs-on: [self-hosted, windows, perf]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm --prefix backend ci
+      - name: Soak (1,000 VU, 12 min) then drift check
+        shell: powershell
+        run: |
+          .\.claude\skills\jmeter-perf-testing\scripts\run_scenario.ps1 -Plan hw05/test-plans/23120354_Soak_20261201.jmx `
+            -Profile hw05/design/profiles/soak.json -Spec hw05/design/wf3.soak.spec.json -ResultsDir perf-results -Force
+          python hw05/ci-proposal/perf_gate.py drift perf-results/jtl/23120354_Soak_20261201.jtl

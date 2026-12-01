@@ -1,0 +1,10 @@
+{
+  "type": "load",
+  "listener": "aggregate",
+  "stages": [
+    {"duration": "20s", "target": 50},
+    {"duration": "90s", "target": 50},
+    {"duration": "10s", "target": 0}
+  ],
+  "rationale": "CI perf smoke: 50 VU (half of the Load baseline, ~25 req/s), 20 s ramp, 90 s hold, 10 s ramp-down = 2 minutes. Short enough for a pull request; the p95 gate only reads the hold."
+}
