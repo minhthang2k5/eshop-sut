@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-01T19:30:14+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T00:24:08+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -1241,14 +1241,1699 @@ GĐ 4 sẽ chạy Load baseline trước (khoảng 9 phút). Bạn cần mở s�
 
 ## 2026-12-01 19:30:14+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-01T19:30:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:31:13+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Duyệt cả 4
+```
+
+### Output của AI
+
+```text
+Mình đã ghi nhận bạn duyệt cả 4 mục vào [bản review](hw05/review/AI_TestPlan_Review.md) và [PLAN](hw05/PLAN.md), rồi viết hướng dẫn chạy kèm quay video tại [RUN_GUIDE.md](hw05/RUN_GUIDE.md). Đã commit local `525e006`, chưa push.
+
+**Vì sao mình chưa chạy kịch bản nào:** đề yêu cầu video có giọng bạn, và JMeter cùng Task Manager phải nằm trong một khung hình. TA sẽ kiểm tra phần này, nên chính bạn phải chạy các lệnh lúc đang quay. Mình sẽ phân tích kết quả sau mỗi lần chạy.
+
+## Hướng dẫn gồm
+- **Chuẩn bị một lần:** cắm sạc, bật chế độ Best performance, đóng các ứng dụng nặng, chụp dxdiag (vẫn còn thiếu), và cách xếp Task Manager (tab Details, xem `node.exe` và `java.exe`) cạnh cửa sổ PowerShell để cùng vào khung quay.
+- **Thứ tự chạy:** Load (≈ 9 phút), Stress (≈ 13 phút), Spike (≈ 4,5 phút), Soak (≈ 14 phút). Mỗi lần có thêm khoảng 30 giây setUp ở đầu. Lệnh chạy cho từng kịch bản đã viết sẵn, chỉ cần copy và dán.
+- **Việc sau mỗi lần chạy:**
+  - Nạp file `.jtl` vào listener của kịch bản trong JMeter GUI và chụp cùng Task Manager.
+  - Chụp Task Manager lúc tải đỉnh.
+  - Với Stress và Spike: chụp 3 bước kiểm tra và reset khóa tài khoản.
+  - Chụp trang Dashboard của HTML report.
+- **Sau khi chạy xong cả bốn:** kiểm tra dung lượng `.jtl` (mỗi file ≤ 20 MB), upload video lên YouTube chế độ Unlisted, khôi phục `database.sqlite`.
+- **Bảng xử lý sự cố:** gồm các tình huống như `.jtl` rỗng, JMeter hết bộ nhớ, hoặc Stress chạy đến 800 VU mà chưa gãy.
+
+## Hai lưu ý quan trọng
+1. **Soak chỉ chạy sau Stress.** Số VU của Soak phải là khoảng 70% knee tìm được từ Stress. Con số 70 hiện tại chỉ là tạm. Khi có kết quả Stress, mình sẽ cùng bạn chỉnh lại rồi sinh lại plan Soak.
+2. **Chạy Load trước.** Đây là lần baseline đầu tiên. Khi xong, bạn báo mình "xong Load" để mình đọc [`results/analysis/`](hw05/results/analysis/), đối chiếu số liệu với SLO rồi commit.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (5)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Record the user's approval in review and plan`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\RUN_GUIDE.md`
+- `Bash: Update plan title and commit guide`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-01 19:31:55+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:31:55+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:32:04+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa đề kêu quay video chạy cái này hả
+```
+
+### Output của AI
+
+```text
+Đúng, đề yêu cầu quay video chạy các kịch bản. Ở Task 1 có ghi:
+
+> "Record a demo video. An unlisted YouTube video of at least 6 minutes total (you may split it into one clip per scenario), showing the tool and the resource monitor in the same frame, with your own Vietnamese narration."
+
+Mục 11 (Anti-AI-Cheat) cũng liệt video vào nhóm thứ **không được AI tạo hay làm giả**. TA sẽ kiểm tra: phải thấy công cụ và resource monitor **cùng một khung hình**, và nghe **giọng của bạn**.
+
+## Bạn cần quay những gì
+
+| Video | Yêu cầu | Nội dung |
+|---|---|---|
+| **Video 1: chạy test** | Tổng ≥ 6 phút, YouTube Unlisted. Có thể chia thành mỗi kịch bản một clip | Chạy Load, Stress, Spike (và Soak nếu tiện), JMeter + Task Manager cùng khung, thuyết minh tiếng Việt |
+| **Video 2: demo Agent Skill** | Mục 7 của đề; đây là video **riêng** | Dùng skill để làm trọn một nhóm endpoint (GĐ 9, về sau) |
+
+## Về thời lượng
+
+- Chỉ riêng lần chạy Load (≈ 9 phút) đã đủ 6 phút tối thiểu. Bạn không cần quay thêm gì để đạt số phút.
+- Không cần quay liên tục nếu không muốn. Có thể quay mỗi kịch bản một clip riêng như đề cho phép, nhưng mỗi clip phải có đủ JMeter, Task Manager và giọng bạn.
+- Khi quay, bạn nói ngắn gọn bằng tiếng Việt: đang chạy kịch bản nào, mục tiêu là gì, số VU, và quan sát CPU/RAM của `node.exe` và `java.exe` đang thế nào. Không cần kịch bản trước.
+
+## Lưu ý để khỏi bị trừ điểm
+
+- Video **phải có tiếng của bạn**. Nếu chỉ có hình mà không có giọng, hoặc dùng giọng đọc tự động, sẽ vi phạm mục 11.
+- Link YouTube để chế độ **Unlisted** (không phải Private hay Public).
+- Policies cũng cảnh báo lạm dụng link online sẽ bị 0 điểm, nên video chỉ là **một phần bằng chứng**. Ảnh chụp màn hình, `.jtl`, HTML report vẫn phải nộp kèm trong zip.
+
+Nếu chưa tiện quay lúc chạy, bạn vẫn có thể chạy trước để có số liệu rồi chạy lại khi quay. Nhưng lần được quay mới là lần được nộp làm bằng chứng, nên số liệu nộp phải khớp với video.
+```
+
+---
+
+## 2026-12-01 19:34:11+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:34:11+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:34:16+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Mục 11 ở file nào vậy
+```
+
+### Output của AI
+
+```text
+Mục 11 nằm trong file đề bài **`2026.HW05.Performance Testing_En.docx`** (ở thư mục `D:\HCMUS\Nam_4\Testing\HW\HW5\`), tiêu đề là **"11. Anti-AI-Cheat Constraints"**. Bản sao của file này cũng nằm trong repo: `eshop-sut/hw05/2026.HW05.Performance Testing_En.docx`.
+
+Nội dung mục đó, theo đúng đề:
+
+> "This homework relies on real, attributable execution evidence. The following must not be AI-generated or fabricated, and the TAs verify them during grading:
+> - The test-plan filenames, which must match `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
+> - The raw `.jtl` log files, attached in full — not only the summary.
+> - The demo video, which must show the tool and the resource monitor in the same frame with your own voice narration.
+> - The hardware report, whose hostname matches your previous homework deployments."
+
+File **`___2026.Homework.Policies.md`** là bộ quy định chung của môn, và nó **không** có mục số 11 này. Policies chỉ có phần "Compliance & Academic Integrity" nói chung về Anti-Cheat, không liệt kê chi tiết như đề HW05.
+
+Về tên file test plan: đề dùng `{StudentID}_{ScenarioType}_{YYYYMMDD}`, và bốn plan của bạn đã đặt đúng dạng `23120354_Load_20261201.jmx` (tương tự cho Stress, Spike, Soak).
+```
+
+---
+
+## 2026-12-01 19:34:52+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:34:52+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:35:18+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ hướng dẫn tui chạy Load test và kịch bản để thuyết minh
+```
+
+### Output của AI
+
+````text
+Dưới đây là cách chạy Load và kịch bản thuyết minh. Phần thuyết minh là gợi ý, bạn nên nói lại theo cách của mình, không cần đọc thuộc.
+
+## A. Chuẩn bị (5 phút, chưa quay)
+
+1. **Công cụ quay:** dùng **OBS Studio** (Display Capture, bật mic). Xbox Game Bar chỉ quay một cửa sổ, không quay được cả Terminal lẫn Task Manager trong cùng khung.
+2. **Cắm sạc**, đặt nguồn **Best performance**, đóng trình duyệt và các app nặng.
+3. **Sắp xếp màn hình:**
+   - Bên trái: cửa sổ PowerShell mở sẵn ở `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`.
+   - Bên phải: **Task Manager → tab Details**, sắp xếp theo cột Name, bật cột CPU và Memory (active private working set). Chuẩn bị nhìn thấy `node.exe` và `java.exe`; hai process này chỉ xuất hiện khi lệnh chạy bắt đầu.
+4. Chụp **dxdiag** nếu chưa chụp (Win+R → `dxdiag`).
+5. Chạy thử quay 10 giây để chắc có tiếng và thấy rõ cả hai cửa sổ.
+
+## B. Lệnh chạy
+
+Dán vào PowerShell khi bắt đầu quay:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+## C. Diễn biến lần chạy (tổng khoảng 10 phút)
+
+| Thời điểm | Chuyện xảy ra | Bạn nhìn vào đâu |
+|---|---|---|
+| 0:00–0:05 | Script khởi động lại backend (DB sạch) | Dòng `Backend up` |
+| 0:05–0:35 | **setUp:** đăng ký 10.300 tài khoản | `node.exe` bắt đầu có CPU |
+| 0:35–2:35 | **Ramp-up:** 0 → 100 VU | Cột `Active` trong dòng `summary +` tăng dần |
+| 2:35–7:35 | **Hold:** giữ 100 VU, đây là đoạn dùng để chấm SLO | `Active: 100`, `Err` gần 0 |
+| 7:35–9:35 | **Ramp-down:** 100 → 0 VU | `Active` giảm |
+| ~9:40 | JMeter tạo HTML report, rồi `jtl_stats.py` chạy | Dòng `Done` |
+
+Cứ 30 giây JMeter in một dòng dạng `summary + ... Avg: ... Err: ... Active: ...`. Dòng đó vừa là "công cụ" vừa là thứ để bạn đọc to khi nói.
+
+## D. Kịch bản thuyết minh
+
+**Mở đầu (trước khi bấm chạy, khoảng 30 giây)**
+> "Xin chào, em là Trịnh Hồ Minh Thắng, MSSV 23120354, nhóm 4, máy LAPTOP-M79V9ABJ. Đây là video chạy Load test cho bài HW05. Hệ thống em test là backend EShop viết bằng Node.js với SQLite. Em test luồng WF3: đăng nhập, tìm sản phẩm, xem chi tiết, thêm hai sản phẩm vào giỏ, áp mã giảm giá, checkout rồi xem lịch sử đơn. Luồng này đủ ba nhóm endpoint: đăng nhập là auth-heavy, tìm kiếm và xem chi tiết là read-heavy, giỏ hàng và checkout là transactional."
+
+**Giải thích kịch bản Load (khoảng 30 giây)**
+> "Theo lý thuyết trên lớp, Load test là tăng người dùng tới mức kỳ vọng rồi giữ ổn định để kiểm tra mục tiêu. Em giả định mức kỳ vọng là 100 người dùng đồng thời. Em tăng trong 2 phút, giữ 5 phút, rồi giảm 2 phút. Mục tiêu em đặt ra là p95 dưới 2 giây và tỉ lệ lỗi dưới 1 phần trăm. Em dùng percentile chứ không dùng trung bình, vì trung bình che mất người dùng chậm nhất."
+
+**Khi bấm chạy**
+> "Em bắt đầu chạy. Script tự khởi động lại backend để database sạch, bật công cụ ghi CPU và RAM mỗi giây, rồi gọi JMeter chạy không giao diện."
+>
+> "Bên phải là Task Manager. `node.exe` là backend, `java.exe` là JMeter. Em sẽ theo dõi hai process này vì JMeter và hệ thống đang chạy chung một máy."
+
+**Giai đoạn setUp (~30 giây)**
+> "Đây là giai đoạn setUp: JMeter đăng ký hơn 10 nghìn tài khoản test. Em cần nhiều tài khoản vì mỗi mã giảm giá chỉ dùng được một đến hai lần cho mỗi user. Giai đoạn này không tính vào số liệu."
+
+**Giai đoạn ramp-up (~2 phút)**
+> "Bây giờ số người dùng đang tăng dần, nhìn cột Active ở đây. Em thấy CPU của node là ... phần trăm, bộ nhớ là ... MB." *(đọc số thật bạn thấy)*
+
+**Giai đoạn hold (5 phút, nói vài lần, không cần nói liên tục)**
+> "Đã đủ 100 người dùng. Đây là đoạn dùng để đánh giá mức tải ổn định. Dòng cập nhật mới nhất cho thấy throughput khoảng ... request mỗi giây, thời gian trung bình ... ms, lỗi ... phần trăm." *(đọc số thật)*
+>
+> "CPU của node khoảng ... phần trăm. Node chạy JavaScript trên một luồng nên khó vượt một nhân. Bộ nhớ của node là ... MB, em sẽ xem nó có tăng dần không, vì giỏ hàng của SUT lưu trong RAM và không bao giờ bị xóa." *(nhắc lại một lần ở giữa và một lần cuối đoạn hold, để so sánh)*
+
+**Giai đoạn ramp-down**
+> "Tải đang giảm về 0. Em quan sát xem hệ thống có trở lại bình thường không."
+
+**Kết thúc lần chạy**
+> "Lần chạy đã xong. Script đã sinh file log thô `.jtl`, báo cáo HTML, file CPU và RAM theo giây, cùng bảng số liệu tính từ `.jtl`. Em mở báo cáo ra xem."
+
+Sau đó mở file `hw05/results/analysis/23120354_Load_20261201.md` và đọc nhanh:
+> "Ở chặng hold, p95 là ... ms, so với mục tiêu 2000 ms thì ĐẠT/KHÔNG ĐẠT. Tỉ lệ lỗi là ... phần trăm. Throughput ... request mỗi giây. Đây là mức baseline để so sánh với Stress, Spike và Soak ở các video sau."
+
+Nếu hôm đó có lỗi lạ hoặc số liệu bất thường, bạn cứ nói đúng những gì thấy, không cần che.
+
+## E. Sau khi quay xong
+
+1. **Chụp ảnh JMeter cùng Task Manager:**
+   ```powershell
+   $env:PATH = "C:\Program Files\Java\jre1.8.0_441\bin;$env:PATH"; & "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -t hw05/test-plans/23120354_Load_20261201.jmx
+   ```
+   Không bấm Start. Chọn listener **Aggregate Report**, ở ô Filename bấm Browse và mở `hw05/results/jtl/23120354_Load_20261201.jtl`. Chụp màn hình có cả bảng Aggregate Report và Task Manager, lưu vào `hw05/evidence/runs/Load_jmeter_taskmgr.png`.
+2. **Chụp trang Dashboard** của `hw05/results/html/23120354_Load_20261201/index.html`.
+3. Báo mình "xong Load". Mình sẽ đọc kết quả, đối chiếu SLO, phân tích và commit.
+
+**Nếu có sự cố** (không thấy `Backend up`, `.jtl` rỗng, JMeter báo lỗi): dừng quay, dán cho mình đoạn thông báo lỗi trong PowerShell, không cần chạy lại ngay.
+````
+
+---
+
+## 2026-12-01 19:35:58+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:35:58+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:36:32+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa tui tưởng cái Jmeter này nó có giao diện để mình chạy mà
+```
+
+### Output của AI
+
+```text
+Đúng, JMeter có giao diện (GUI). Mình thiết kế chạy bằng dòng lệnh (non-GUI) vì tài liệu chính thức của JMeter khuyến cáo **chỉ dùng GUI để thiết kế và debug, không dùng để đo tải**. GUI tốn CPU và RAM, mà máy bạn lại chạy chung cả backend lẫn JMeter, nên số liệu có thể lệch. Với Stress ở 800 VU thì GUI càng dễ làm méo kết quả.
+
+Tuy vậy, đề nói video phải **thấy công cụ**, và mình chưa chắc TA có chấp nhận cửa sổ terminal là "công cụ" hay không. Hiện có hai cách chạy, bạn chọn cách nào cũng được.
+
+| | **A. Non-GUI + mở GUI để xem kết quả** (cách hiện tại) | **B. Chạy ngay trong GUI** |
+|---|---|---|
+| Cách làm | Chạy lệnh trong terminal, xong thì mở JMeter GUI nạp file `.jtl` vào listener (Aggregate Report, Summary Report, View Results Tree) | Mở plan trong JMeter GUI, bấm nút Start (mũi tên xanh), xem listener cập nhật trực tiếp |
+| Thấy JMeter GUI trong video | Chỉ sau khi chạy xong | **Ngay lúc đang chạy** |
+| Độ chính xác số liệu | Tốt hơn | Kém hơn một chút, nhất là ở Stress |
+| Hiện đã sẵn sàng | Có (đã viết hướng dẫn) | **Chưa**, mình phải thêm một chế độ vào script và chỉnh lại 4 test plan |
+| Những gì tự động | Khởi động backend, ghi CPU/RAM, xuất `.jtl`, HTML report và bảng phân tích | Có thể giữ được phần lớn, nhưng chưa kiểm thử |
+
+## Gợi ý của mình
+- **Load (100 VU, tải nhẹ): dùng cách B** sẽ ổn, và video nhìn đúng hơn với kỳ vọng "thấy JMeter đang chạy". Nếu bạn muốn chắc, mình có thể làm cách B chỉ cho Load và Spike.
+- **Stress: nên giữ cách A.** Chạy GUI ở 800 VU dễ làm số liệu sai, và báo cáo của bạn khó giải thích được vì sao ngưỡng gãy thấp hơn thật.
+- Dù chọn cách nào, **báo cáo phải ghi rõ kịch bản nào chạy bằng GUI hay non-GUI**.
+
+Nếu bạn chọn cách B, mình cần thêm chế độ `-Gui` vào script và rebuild 4 plan, nên chưa thể chạy ngay trong buổi này. Cách A thì bạn chạy được liền.
+```
+
+---
+
+## 2026-12-01 19:39:47+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:39:47+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:40:07+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giải thích thêm về listerner và file .jtl cho tui, tui chưa hiểu lắm
+```
+
+### Output của AI
+
+````text
+Hiểu đơn giản: **file `.jtl` là dữ liệu thô** do JMeter ghi lại, còn **listener là các cách xem dữ liệu đó**. Cùng một dữ liệu, nhưng có nhiều "màn hình" để nhìn.
+
+## 1. File `.jtl` là gì
+
+Đó là một file văn bản dạng CSV, **mỗi dòng là một request mà JMeter đã gửi** (JMeter gọi đó là một *sample*). Chạy Load xong sẽ có khoảng vài chục nghìn dòng.
+
+Ví dụ một dòng thật từ lần chạy thử của mình:
+
+```
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,Latency,IdleTime,Connect
+1796050133082,50,GET products,200,OK,TG 1-1,true,,1210,123,1,1,46,0,35
+```
+
+| Cột | Ý nghĩa | Ví dụ ở trên |
+|---|---|---|
+| `timeStamp` | Thời điểm bắt đầu gửi (mili-giây tính từ năm 1970) | `1796050133082` |
+| `elapsed` | **Thời gian phản hồi (ms)**, số quan trọng nhất | `50` ms |
+| `label` | Tên request trong test plan | `GET products` |
+| `responseCode` | Mã HTTP | `200` |
+| `success` | Request tính là thành công hay không (sau khi chạy assertion) | `true` |
+| `failureMessage` | Lý do thất bại, nếu có | (trống) |
+| `bytes` / `sentBytes` | Dung lượng nhận / gửi | 1210 / 123 |
+| `allThreads` | Số VU đang chạy tại thời điểm đó | `1` |
+| `Latency`, `Connect` | Thời gian chờ byte đầu tiên, thời gian kết nối | 46 ms, 35 ms |
+
+Mọi con số bạn nói trong báo cáo (p95, error rate, throughput…) **đều được tính ra từ file này**. Vì vậy đề bắt nộp `.jtl` nguyên vẹn, không chỉ bản tóm tắt: TA có thể tự tính lại để kiểm tra bạn không bịa số.
+
+## 2. Listener là gì
+
+Listener là một thành phần trong test plan, **nhận kết quả của từng request và hiển thị hoặc ghi lại chúng**. Nó không gửi request nào, chỉ "nghe" kết quả.
+
+Đề yêu cầu ba kịch bản dùng **ba loại listener khác nhau**. Ba loại bạn đang dùng:
+
+| Listener | Hiển thị gì | Dùng ở |
+|---|---|---|
+| **Aggregate Report** | Một dòng cho mỗi request (label): số mẫu, trung bình, median, p90/p95/p99, min, max, error %, throughput | Load |
+| **Summary Report** | Gần giống nhưng ít cột hơn, **không có percentile**: số mẫu, trung bình, min, max, độ lệch chuẩn, error %, throughput | Stress |
+| **View Results Tree** | **Từng request một**: gửi gì, nhận gì, pass hay fail. Mình cấu hình chỉ ghi **lỗi** | Spike |
+| *Response Time Graph* | Biểu đồ thời gian phản hồi theo thời gian | Soak (kịch bản thêm) |
+
+Ba loại này không phải ba cách chạy khác nhau, chỉ là **ba cách nhìn khác nhau** vào kết quả.
+
+## 3. Hai thứ liên hệ với nhau thế nào
+
+```
+JMeter gửi request  →  mỗi request cho ra 1 kết quả
+                          ├─→ ghi vào file .jtl          (lệnh chạy có "-l", mọi lần chạy đều có)
+                          └─→ listener hiển thị          (chỉ thấy khi mở JMeter GUI)
+                                                              ↓
+                                         .jtl  →  HTML report, bảng p95 của jtl_stats.py
+```
+
+Điểm hay gây nhầm:
+
+- Khi chạy **non-GUI** (cách hiện tại của bạn), listener **không hiện gì cả**. Chạy xong, bạn có file `.jtl`; để thấy Aggregate Report, bạn mở JMeter GUI, chọn listener, bấm **Browse** rồi nạp file `.jtl` vào. Đó chính là việc "chụp ảnh listener" trong hướng dẫn.
+- Việc đó **chỉ là xem lại**, không chạy lại test. Số liệu nằm sẵn trong `.jtl`.
+- **HTML report** và **bảng phân tích** cũng được tạo từ `.jtl`, không phải từ listener.
+
+## 4. Vì sao Spike dùng View Results Tree "chỉ ghi lỗi"
+
+View Results Tree giữ **chi tiết từng request trong RAM**. Nếu bật cho tất cả, chạy tải lớn sẽ ngốn bộ nhớ và làm chậm chính JMeter. Nên mình chỉ cho nó ghi các request lỗi, đủ để bạn xem lỗi cụ thể khi spike.
+
+## 5. Tóm lại để nhớ
+
+- **`.jtl`** = nhật ký thô, nguồn sự thật, nộp bắt buộc.
+- **Listener** = màn hình xem nhật ký đó theo từng kiểu, mỗi kịch bản một kiểu theo đề.
+- Chạy non-GUI thì `.jtl` luôn có, còn listener chỉ hiện khi bạn **mở GUI và nạp `.jtl` vào**.
+````
+
+---
+
+## 2026-12-01 19:41:58+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:41:58+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:42:02+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa vậy cái .jtl là file kết quả đúng không á
+```
+
+### Output của AI
+
+```text
+Đúng, `.jtl` là file kết quả của JMeter, nhưng là **kết quả thô**, chưa phải bản tóm tắt.
+
+- **Bên trong có gì:** mỗi dòng là một request, ghi thời gian phản hồi, mã HTTP, thành công hay thất bại. Nó chưa có sẵn các con số như p95 hay tỉ lệ lỗi. Những con số đó phải được tính từ các dòng này.
+- **Ai tính ra bản tóm tắt:** việc đó do listener, HTML report và script `jtl_stats.py` làm. Cả ba đều đọc từ `.jtl`.
+
+Ví dụ: file `.jtl` có 30.000 dòng, mỗi dòng ghi thời gian phản hồi của một request. Muốn biết p95 thì phải sắp xếp 30.000 số đó, rồi lấy số ở vị trí 95%. Con số p95 là kết quả tóm tắt, còn 30.000 dòng là kết quả thô.
+
+Vì vậy đề bắt nộp `.jtl` đầy đủ: TA muốn xem dữ liệu gốc để kiểm tra các con số trong báo cáo của bạn có đúng không.
+```
+
+---
+
+## 2026-12-01 19:44:56+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:44:56+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:45:05+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà đề có yêu cầu JMETER phải dùng GUI k
+```
+
+### Output của AI
+
+```text
+**Đề không bắt buộc phải chạy test bằng GUI.** Mình đã tìm lại trong đề, không có câu nào ghi "chạy bằng giao diện" hay "chạy non-GUI". Nhưng đề có vài chỗ **ngầm cần thấy giao diện JMeter**:
+
+| Yêu cầu trong đề | Ý nghĩa |
+|---|---|
+| "capture, for each run, a screenshot **of the tool** together with the backend process's resource usage" | Mỗi lần chạy cần ảnh chụp công cụ. Ảnh JMeter GUI với listener đã nạp kết quả là cách rõ nhất |
+| "Use three different report views… three distinct **listener / report types** (e.g., View Results Tree, Summary Report, Aggregate Report)" | Listener là thành phần của giao diện JMeter, nên cần mở ra để chụp |
+| Video "showing **the tool** and the resource monitor in the same frame" | Đề không nói "công cụ" là cửa sổ nào. Terminal đang chạy JMeter có thể được tính, nhưng mình chưa chắc TA nghĩ vậy |
+| "Produce the raw `.jtl` logs and the HTML report folders" | Cả hai đều tạo được từ non-GUI |
+
+Vì vậy:
+
+- **Chạy non-GUI không vi phạm đề.** Hai sản phẩm bắt buộc (`.jtl` và HTML report) đều có đầy đủ.
+- **Rủi ro nhỏ nằm ở video**, nếu TA hiểu "the tool" là cửa sổ JMeter. Muốn chắc, bạn có thể làm cả hai: chạy non-GUI cho số liệu chính xác, rồi trong video mở JMeter GUI nạp `.jtl` để người xem thấy cả giao diện lẫn listener.
+- Nếu bạn muốn thấy JMeter chạy trực tiếp trong GUI ngay lúc quay, mình có thể thêm chế độ đó (đã nêu ở lượt trước). Với Load thì chấp nhận được.
+- Nếu bạn lo, cách an toàn nhất là **hỏi TA hoặc giảng viên trên Moodle**: "Video có chấp nhận chạy JMeter non-GUI (thấy terminal) không, hay phải thấy giao diện GUI?" Thư trả lời đó cũng là bằng chứng nếu bị hỏi lại khi chấm.
+```
+
+---
+
+## 2026-12-01 19:51:47+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:51:47+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:52:01+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà nếu quay xong thì tui còn bao nhiêu công việc nữa
+```
+
+### Output của AI
+
+```text
+"Quay xong" mình hiểu là xong video chạy test. Sau đó còn **khoảng 9 việc**, nhưng phần lớn là mình làm và bạn chỉ duyệt. Việc nào cần bạn tự làm, mình đánh dấu 🙋. Thời gian ước tính bên dưới là phỏng đoán của mình, chưa đo.
+
+## Còn lại sau khi quay xong video chạy test
+
+| # | Việc | Ai làm | Ước tính phần của bạn |
+|---|---|---|---|
+| 1 | Chạy tiếp Stress, Spike, Soak (nằm trong video 1). Mỗi lần sau khi chạy xong bạn chụp ảnh và báo mình | 🙋 chạy + quay · mình phân tích | ~1 giờ (chủ yếu chờ chạy) |
+| 2 | **Bug report** (GĐ 6): mình soạn nội dung các bug đã thấy, bạn duyệt rồi **tự đăng lên GitHub Issues** và chụp ảnh | 🙋 duyệt, đăng, chụp | ~30 phút |
+| 3 | **Task 2** (GĐ 7): cho AI phân tích `.jtl`, mình đối chiếu với số liệu tính từ `.jtl`, lập bảng AI đọc sai ở đâu và đề xuất tối ưu nào khả thi hay hallucinated. Bạn đọc lại để hiểu và bảo vệ được | mình làm · 🙋 đọc, duyệt | ~30 phút đọc |
+| 4 | **Task 3** (GĐ 8): đề xuất Continuous Performance Testing, flow chart và trade-off | mình làm · 🙋 đọc | ~20 phút đọc |
+| 5 | **Demo Agent Skill** (GĐ 9): chọn một nhóm endpoint **khác** WF3 và không trùng bạn trong nhóm, rồi **quay video thứ hai** chạy skill trọn quy trình | 🙋 hỏi nhóm, quay · mình hỗ trợ chạy | ~1 giờ |
+| 6 | **Peer review** (GĐ 11): đọc test plan hoặc kết quả của 1–2 bạn trong nhóm và góp ý có tính xây dựng. Mình có thể soạn checklist | 🙋 | ~30–45 phút |
+| 7 | **Báo cáo và đóng gói** (GĐ 12): Main Report, AI Audit Report, README, PDF, `GIT_COMMIT_LOG.txt`, zip. Riêng **AI Critique (200–300 từ) bạn tự viết** bằng giọng của mình | mình làm phần lớn · 🙋 viết AI Critique | ~30 phút |
+| 8 | **Nộp**: upload cả hai video lên YouTube chế độ Unlisted, dán link vào README, tự chấm điểm để đặt tên zip, nộp Moodle | 🙋 | ~20 phút |
+| 9 | **Oral defense** (nếu bị gọi, khoảng 30% sinh viên): 5–7 phút giải thích cách làm. Cần hiểu các con số và tham số của mình | 🙋 | chuẩn bị ~30 phút |
+
+**Việc tùy chọn:** bản **k6** cho Load (GĐ 10, điểm bonus), mình làm nếu còn thời gian.
+
+## Việc còn treo từ trước
+- Chụp **dxdiag** (bắt buộc, vì hostname phải khớp các HW trước).
+- Hỏi nhóm nhóm endpoint dùng cho demo skill.
+
+## Tóm lại
+Phần chỉ bạn làm được, ngoài việc quay video 1, gồm: đăng Issue, quay video demo skill, peer review, viết AI Critique, nộp bài, và chuẩn bị oral defense. Cộng lại bạn cần khoảng **4–5 giờ**; phần còn lại mình xử lý.
+
+Việc nặng nhất và dễ trễ nhất là **demo skill (video 2)** vì cần phối hợp với nhóm để chọn nhóm endpoint. Bạn nên hỏi nhóm sớm, ngay trong lúc đang chạy test.
+```
+
+---
+
+## 2026-12-01 19:55:34+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:55:34+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:55:47+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà sai K6 được không á hay phải sài JMETER
+```
+
+### Output của AI
+
+```text
+**Được, đề cho phép k6.** Nhưng mình khuyên bạn **giữ JMeter làm chính** và dùng k6 làm phần thêm.
+
+## Đề nói gì về k6
+
+| Chỗ trong đề | Nội dung |
+|---|---|
+| Mục 3 (Learning Outcomes) | "using JMeter **(or k6)**" |
+| Mục 6 (3 report views) | "(JMeter terminology; **k6 users provide the equivalent distinct outputs**.)" |
+| Mục 8 (Allowed Tools) | "**JMeter (default)** or **k6 (bonus)**" |
+
+Chữ **"bonus"** hơi mơ hồ, có hai cách hiểu: dùng k6 được cộng điểm thưởng, hoặc k6 là lựa chọn phụ ngoài JMeter. Đề không nói rõ k6 có **thay thế** JMeter hay không. Mình chưa thấy chỗ nào xác nhận, nên đây là điều nên hỏi TA.
+
+## Vì sao mình khuyên giữ JMeter
+
+1. **Đề được viết theo JMeter.** Các yêu cầu như listener, `.jtl`, HTML report folder đều là thuật ngữ JMeter. Với k6 bạn phải tự quy đổi ("equivalent outputs"), TA có thể chấm khó hơn và bạn dễ bị hỏi lại.
+2. **Công việc đã làm.** Skill, 4 test plan, script phân tích `.jtl`, hướng dẫn chạy đều xây quanh JMeter. Chuyển sang k6 nghĩa là viết lại gần hết: script sinh test, script đọc kết quả, cách ghi CPU/RAM, báo cáo HTML.
+3. **Điểm Agent Skill (10đ)** chấm trên skill của bạn; skill hiện tại đang là JMeter.
+
+## Phương án mình đề xuất
+
+Giữ JMeter cho cả ba kịch bản và soak, **thêm một bản k6 cho Load** (GĐ 10 trong kế hoạch):
+
+- k6 đã cài sẵn trên máy bạn (v2.1.0), và slide môn học chính là ví dụ k6, nên hợp với lý thuyết đã học.
+- Chạy cùng luồng WF3, rồi so p95 và error % với JMeter, giải thích chênh lệch (khác nhau về cách tính percentile, connection reuse, overhead).
+- Nếu "bonus" nghĩa là cộng điểm thưởng thì bạn được, còn nếu không thì cũng không mất gì.
+
+## Nếu bạn vẫn muốn dùng k6 làm chính
+
+Nên **hỏi TA trên Moodle trước**: "Em dùng k6 thay JMeter cho cả ba kịch bản thì `.jtl` và HTML report nộp ở dạng nào?" Mình sẽ không bắt tay viết lại cho tới khi có câu trả lời, vì chuyển giữa chừng rất tốn công mà lại có rủi ro bị chấm không khớp.
+```
+
+---
+
+## 2026-12-01 19:56:17+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T19:56:17+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T19:56:45+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Thí dụ K6 làm chính thì có phải sửa gì nhiều không
+```
+
+### Output của AI
+
+```text
+Nếu k6 làm chính thì **phải sửa khá nhiều ở phần công cụ, nhưng phần thiết kế và dữ liệu giữ nguyên được**. Mình ước tính khoảng 60% công việc đã làm dùng lại được. Đây là ước lượng thô của mình, chưa đo.
+
+## Giữ nguyên (không đụng)
+- `scope.md`: luồng WF3, mô hình workload, SLO.
+- Toàn bộ **CSV** và `gen_data.py`; `flow_check.js`, `sut_state.js`, `monitor_process.ps1`.
+- **Hồ sơ tải (profiles):** vốn viết theo `stages` kiểu k6 nên dùng thẳng được. Thậm chí đơn giản hơn: k6 tự bám đúng đường cong, không cần xấp xỉ bằng 24 thread group như với JMeter.
+- Các tài liệu review, checklist lỗi AI, bảng đối chiếu slide.
+
+## Sửa nhỏ
+- `run_scenario.ps1`: thay lệnh JMeter bằng `k6 run`. Phần này còn **đơn giản hơn**, vì k6 không phụ thuộc Java nên hết lỗi Groovy trên Java 25. Đổi chỗ theo dõi `java.exe` thành `k6.exe`.
+- `RUN_GUIDE.md`, `README`, tên file đổi `.jmx` thành `.js` (đặt tên `23120354_Load_20261201.js` vẫn đúng quy tắc).
+
+## Phải viết lại (phần tốn công nhất)
+| Việc | Vì sao phải làm lại |
+|---|---|
+| **Bộ sinh test plan** (`build_jmx.py` → sinh script k6 JavaScript) | k6 là code JS, không phải file XML. Mỗi phần tương đương JMeter đều viết khác: setUp tạo 10.300 user (k6 có `setup()` nhưng có giới hạn thời gian), đọc CSV (dùng `SharedArray`, chọn dòng theo số thứ tự vòng lặp), think-time, nhánh `if`, tỉ lệ 5% đăng nhập sai |
+| **12 đoạn assertion** | Hiện viết bằng Groovy; phải viết lại bằng JS (`check()`). Riêng mã 4xx hợp lệ (401, 400, 404) cần khai báo riêng, nếu không k6 coi là lỗi |
+| **Phân tích kết quả** (`jtl_stats.py`) | k6 không có `.jtl`. File thay thế là CSV hoặc JSON ghi **từng điểm số liệu**, định dạng khác hẳn. Phải viết lại bộ đọc và cách tính p95 theo từng request |
+| **Báo cáo HTML** | k6 có web dashboard xuất ra **một file HTML** (không phải thư mục như JMeter) |
+| Chạy lại **bài tự kiểm tra** của skill và cập nhật tài liệu skill | Để chắc skill k6 chạy đúng |
+
+## Hai rủi ro cần biết
+1. **Dung lượng file kết quả.** k6 ghi nhiều dòng cho mỗi request (thời gian chờ, kết nối, gửi, nhận…). Với Stress khoảng 120.000 request, file có thể lên **hàng trăm MB**, vượt hẳn giới hạn 20 MB, và đề cấm cắt dòng. Có thể nén zip (CSV nén tốt) nhưng phải kiểm tra từng file. JMeter hiện chỉ khoảng 13–14 MB.
+2. **Cách chấm.** Đề viết theo JMeter (`.jtl`, listener, HTML folder). Với k6 bạn phải tự giải thích "đây là bản tương đương", và ba loại "report view khác nhau" cũng phải tự quy đổi. Mình chưa biết TA chấp nhận ranh giới nào.
+
+## Điểm cộng của k6
+- Khớp với slide môn học (ví dụ trong slide đều là k6).
+- **Nhẹ hơn JMeter**, nên ít tranh CPU với backend trên cùng một máy.
+- Có web dashboard chạy trực tiếp trong trình duyệt khi đang test: hình ảnh rõ ràng cho video.
+
+## Mình ước tính
+Chuyển hẳn cần khoảng **2–3 giờ làm việc của mình** cộng thời gian kiểm thử lại. Phần việc của bạn gần như không đổi: vẫn chạy và quay video, vẫn có Issue, peer review, nộp bài.
+
+Nếu bạn quyết định theo k6, mình khuyên **hỏi TA về định dạng nộp trước**: "Dùng k6 thay JMeter thì `.jtl` và HTML report nộp dạng nào, kích thước file có vượt 20 MB thì xử lý ra sao?". Câu trả lời sẽ quyết định cách mình thiết kế. Trong lúc chờ trả lời, bạn vẫn chạy được Load bằng JMeter vì không mất gì.
+```
+
+---
+
+## 2026-12-01 23:20:27+07:00
+
+- **Công cụ AI:** Claude Code (<synthetic>)
+- **Ngày giờ (prompt):** 2026-12-01T23:20:27+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:21:50+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ cứ làm như cũ đi vẫn làm JMETER và không cần UI mà cho tui hỏi nếu vậy là vẫn FULL điểm đúng k á
+```
+
+### Output của AI
+
+```text
+No response requested.
+```
+
+---
+
+## 2026-12-01 23:21:50+07:00
+
+- **Công cụ AI:** Claude Code (<synthetic>)
+- **Ngày giờ (prompt):** 2026-12-01T23:21:50+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:25:08+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ cứ làm như cũ đi vẫn làm JMETER và không cần UI mà cho tui hỏi nếu vậy là vẫn FULL điểm đúng k á
+```
+
+### Output của AI
+
+```text
+No response requested.
+```
+
+---
+
+## 2026-12-01 23:25:08+07:00
+
+- **Công cụ AI:** Claude Code (<synthetic>)
+- **Ngày giờ (prompt):** 2026-12-01T23:25:08+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:32:20+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ cứ làm như cũ đi vẫn làm JMETER và không cần UI mà cho tui hỏi nếu vậy là vẫn FULL điểm đúng k á
+```
+
+### Output của AI
+
+```text
+Request timed out
+```
+
+---
+
+## 2026-12-01 23:33:14+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T23:33:14+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Try again
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-01 23:36:33+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:36:33+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:36:46+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ cứ làm như cũ đi vẫn làm JMETER và không cần UI mà cho tui hỏi nếu vậy là vẫn FULL điểm đúng k á
+```
+
+### Output của AI
+
+```text
+**Làm như cũ: JMeter, chạy non-GUI.** Việc này không làm bạn mất điểm, vì đề không bắt buộc GUI. Nhưng **không ai đảm bảo được "full điểm"**, kể cả mình, vì điểm do TA chấm. Mình chỉ chắc được là cách này **không vi phạm đề** và không tự tạo thêm rủi ro.
+
+## Chạy non-GUI có vẫn được trọn điểm không
+
+Đề không có tiêu chí nào ghi "phải chạy bằng giao diện". Điểm của Load, Stress, Spike chấm theo những thứ bạn nộp: test plan, CSV, `.jtl`, HTML report, ảnh, video, ngưỡng đo được. Tất cả đều làm được bằng non-GUI. Đề còn nhấn mạnh "quality over completion", tức chấm chất lượng bài làm chứ không chấm cách bấm nút.
+
+## Chỗ duy nhất còn rủi ro nhỏ
+
+Video phải "show the tool". Nếu TA hiểu "tool" là cửa sổ JMeter thì chỉ có terminal sẽ chưa đủ. Cách giảm rủi ro mà không cần chạy GUI:
+
+1. Trong video, sau khi chạy xong, **mở JMeter GUI và nạp file `.jtl` vào listener** (Aggregate Report, Summary Report, View Results Tree). Bạn đã phải làm việc này để chụp ảnh, nên chỉ cần **quay luôn lúc đó**, thêm vài phút.
+2. Nói rõ trong video và báo cáo: "Em chạy bằng JMeter dòng lệnh (non-GUI) theo khuyến cáo của JMeter để không làm sai lệch số liệu, rồi dùng GUI để xem kết quả."
+
+Làm vậy là đủ thấy công cụ và giải thích được lựa chọn của bạn.
+
+## Những gì quyết định điểm nhiều hơn chuyện GUI
+
+| Yếu tố | Tình trạng |
+|---|---|
+| Đủ ba kịch bản + soak có số liệu thật | Chờ bạn chạy |
+| Video ≥ 6 phút, giọng bạn, tool và Task Manager cùng khung | Chờ bạn quay |
+|
+```
+
+---
+
+## 2026-12-01 23:36:58+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-01T23:36:58+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tiếp tục
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-01 23:37:30+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:37:30+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:40:57+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tiếp tục
+```
+
+### Output của AI
+
+```text
+Mình viết lại từ chỗ bị ngắt.
+
+## Những yếu tố quyết định điểm nhiều hơn chuyện GUI
+
+| Yếu tố | Tình trạng |
+|---|---|
+| Ba kịch bản và soak có số liệu thật, `.jtl` nộp đầy đủ | Chờ bạn chạy |
+| Video ≥ 6 phút, giọng của bạn, JMeter và Task Manager cùng khung hình | Chờ bạn quay |
+| Ảnh chụp từng lần chạy, dxdiag có hostname `LAPTOP-M79V9ABJ` | Còn thiếu dxdiag |
+| Ngưỡng chịu tải của máy nêu bằng số cụ thể (RPS ổn định tối đa, RAM đỉnh) | Có sau khi chạy Stress và Soak |
+| Bug thật được đăng lên GitHub Issues kèm ảnh | Chờ bạn đăng |
+| Task 2: chỉ ra AI đọc sai ở đâu, kèm giá trị đúng trích từ `.jtl` | Mình làm sau khi có số liệu |
+| Task 3 và Agent Skill kèm video demo | Mình làm, bạn quay video |
+| Tên file đúng quy tắc, AI Audit Report, AI Critique tự viết, git log, README đầy đủ | Làm ở cuối |
+| Thiếu một tài liệu bắt buộc thì **0 điểm** (mục 17 của đề) | Mình sẽ kiểm tra lại danh sách trước khi nộp |
+
+## Câu trả lời thẳng
+
+- **Chọn non-GUI thì vẫn có thể đạt điểm tối đa**, miễn các mục trên đầy đủ và đúng.
+- Mình không dám hứa "chắc chắn 100". Điểm cuối do TA chấm, và Policies nói số test và số bug phát hiện được dùng để phân biệt giữa các sinh viên. Vì vậy cách chắc nhất là **làm sâu**, không phải chọn GUI hay non-GUI: số liệu thật, nhiều bug thật, phân tích sắc bén.
+- Rủi ro lớn nhất không nằm ở công cụ mà ở **việc nộp thiếu giấy tờ hoặc vi phạm điều khoản chống gian lận**. Mình sẽ giữ cho phần này sạch.
+
+## Tiếp theo
+
+Bạn cứ **chạy Load theo [RUN_GUIDE.md](hw05/RUN_GUIDE.md)** và nhớ thêm đoạn mở JMeter GUI nạp `.jtl` vào lúc quay. Xong thì báo mình "xong Load" để mình đọc số liệu.
+```
+
+---
+
+## 2026-12-01 23:45:15+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:45:15+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:45:26+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa những cái chuẩn bị kia có tác dụng gì vậy
+```
+
+### Output của AI
+
+```text
+Mỗi việc chuẩn bị đều có lý do riêng, chia thành hai nhóm: để **số liệu đo đúng** và để **video đạt yêu cầu**.
+
+## Để số liệu không bị sai lệch
+
+| Việc chuẩn bị | Tác dụng |
+|---|---|
+| **Cắm sạc + chế độ Best performance** | Khi chạy pin, laptop tự hạ xung CPU để tiết kiệm điện. Trong lúc test CPU bị bóp, thời gian phản hồi tăng lên mà không phải lỗi của hệ thống. Số liệu sẽ không lặp lại được giữa các lần chạy |
+| **Đóng trình duyệt nhiều tab, Teams, Zalo, các app nặng** | Máy bạn chạy chung backend, JMeter và các app khác. App khác chiếm CPU/RAM thì làm test chậm lây, và bạn không phân biệt được chậm do hệ thống hay do app khác |
+| **Tắt tạm Windows Update, antivirus quét** | Hai thứ này tự ý chiếm CPU/đĩa giữa chừng, có thể tạo ra một đợt chậm đột ngột trong biểu đồ mà không giải thích được |
+| **Không chạy gì khác trong lúc đo** | Slide có nói lần chạy chung hạ tầng dễ bị nhiễu và không lặp lại (slide 30: "noise & flakiness"). Mục tiêu là giữ máy yên để số liệu ổn định |
+
+Nếu bỏ qua, test vẫn chạy được, nhưng số bạn nộp có thể lệch và khó bảo vệ khi bị hỏi "tại sao p95 lúc này khác lúc kia".
+
+## Để video đạt yêu cầu của đề
+
+| Việc chuẩn bị | Tác dụng |
+|---|---|
+| **Xếp Task Manager cạnh PowerShell, tab Details, bật cột CPU và Memory** | Đề yêu cầu thấy công cụ **và** resource monitor trong cùng một khung. Tab Details cho thấy riêng `node.exe` (backend) và `java.exe` (JMeter), trong khi tab mặc định chỉ hiện tổng của cả máy |
+| **Dùng OBS quay toàn màn hình** | Quay được cả hai cửa sổ cùng lúc. Xbox Game Bar chỉ quay một cửa sổ nên không đạt yêu cầu "cùng một khung" |
+| **Quay thử 10 giây trước** | Kiểm tra có tiếng, thấy rõ chữ, và hai cửa sổ không che nhau. Quay 10 phút mới phát hiện mất tiếng thì phải chạy lại cả lần |
+| **Bật mic, nói tiếng Việt** | Đề cấm giọng AI. TA kiểm tra giọng thật của bạn |
+
+## Chuẩn bị chụp dxdiag
+
+Đề yêu cầu hardware report mà **hostname phải khớp các bài trước**. Ảnh dxdiag thấy dòng `Computer name: LAPTOP-M79V9ABJ` là bằng chứng. Việc này chỉ làm một lần, không liên quan đến từng lần chạy test.
+
+## Có thể bỏ việc nào nếu lười
+
+- **Bắt buộc:** OBS (hoặc phần mềm quay màn hình đủ cả hai cửa sổ), mic, dxdiag, xếp Task Manager.
+- **Nên làm nhưng bỏ cũng không vi phạm:** cắm sạc, đóng app, tắt update. Bỏ thì số liệu có thể nhiễu hơn, không sai luật.
+```
+
+---
+
+## 2026-12-01 23:47:34+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:47:34+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:47:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Mà nếu giờ tui muốn chuyển qua K6 hết thì có trọn điểm không tại tui thấy K6 nó không có GUI nên không cần phân vân á và tui cũng quen K6 hơn
+```
+
+### Output của AI
+
+```text
+**Có thể được trọn điểm với k6**, nhưng mình không dám khẳng định chắc, vì đề viết theo JMeter nên còn vài chỗ mơ hồ. Lý do "quen k6 hơn" là lý do hợp lý, nhất là nếu bạn bị gọi **oral defense** (30% sinh viên): hiểu công cụ mình dùng giúp bạn giải thích được từng dòng.
+
+## Đề cho phép k6, nhưng mơ hồ ở 3 chỗ
+
+Đề nói rõ k6 được dùng ("JMeter (default) or k6 (bonus)", "k6 users provide the equivalent distinct outputs"). Còn ba chỗ đề không giải thích:
+
+| Chỗ mơ hồ | Rủi ro với k6 |
+|---|---|
+| "bonus" là gì? | Có thể là cộng điểm thưởng nếu dùng k6, hoặc chỉ là lựa chọn phụ. Mình chưa thấy đề nói rõ |
+| Nộp `.jtl` và HTML report folder | k6 không có hai thứ này. Bạn phải nộp bản tương đương (CSV/JSON kết quả và một file HTML từ web dashboard) và tự giải thích |
+| Ba loại report view khác nhau cho ba kịch bản | Đề giải thích theo listener của JMeter. Với k6 phải quy đổi: console summary, web dashboard, file CSV/JSON… và TA phải chấp nhận cách quy đổi đó |
+
+Thêm một chuyện thực tế: **file kết quả của k6 rất lớn** (ghi từng chỉ số của từng request), có thể vượt 20 MB. Có thể nén zip, nhưng phải kiểm tra từng file.
+
+## Một điểm cần sửa trong cách nghĩ
+
+JMeter chạy dòng lệnh cũng **không cần GUI**, như bạn đã quyết định. Nên "k6 không có GUI" không phải là ưu thế riêng của k6. Ưu thế thật sự của k6 với bạn là: bạn quen, nhẹ hơn nên ít tranh CPU, khớp slide, và có web dashboard chạy trong trình duyệt để có hình ảnh khi quay video.
+
+## Mình đề xuất
+
+1. **Hỏi TA trước**, rồi mới chuyển. Mình soạn sẵn tin nhắn để bạn gửi trên Moodle:
+
+   > "Em chào thầy/cô. Em muốn dùng k6 làm công cụ chính cho cả ba kịch bản HW05 (Load, Stress, Spike) và soak. Em xin hỏi: (1) k6 làm công cụ chính thì có được tính điểm đầy đủ như JMeter không, hay chỉ là điểm bonus? (2) thay cho file .jtl và thư mục HTML report của JMeter, em nộp file kết quả CSV/JSON của k6 và báo cáo HTML từ k6 web dashboard thì có được chấp nhận không? (3) ba report view khác nhau, em có thể dùng: console summary, web dashboard HTML, và file CSV được không? Em cảm ơn."
+
+2. **Giữ lại phần JMeter đã làm** trong lúc chờ. Chúng không mất đi: nếu TA đồng ý k6 là chính, bản JMeter vẫn là kết quả phụ để đối chiếu hai công cụ.
+3. **Quyết định theo câu trả lời của TA:**
+   - TA đồng ý đầy đủ: mình chuyển sang k6 (khoảng 2–3 giờ của mình, phần việc của bạn gần như không đổi).
+   - TA nói k6 chỉ là bonus hoặc không rõ: giữ JMeter làm chính, thêm k6 cho Load như đã dự định.
+   - Không có phản hồi trước hạn: giữ JMeter làm chính cho an toàn.
+
+Nếu bạn muốn chuyển ngay không chờ TA, mình làm được, nhưng bạn tự chấp nhận rủi ro nộp bài khác với cách đề mô tả.
+```
+
+---
+
+## 2026-12-01 23:49:43+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:49:43+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:49:52+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Thôi giữ JMeter làm chính đi và tui hỏi là dùng GUI và non GUI để chạy JEMETER thì nó khác gì nhau
+```
+
+### Output của AI
+
+```text
+Đã chốt: **giữ JMeter làm chính**, kế hoạch không đổi.
+
+## GUI và non-GUI khác nhau thế nào
+
+Cả hai đều **chạy cùng một test plan** và gửi cùng các request. Khác nhau ở chỗ JMeter được điều khiển và hiển thị kết quả ra sao.
+
+| | **GUI** (giao diện) | **Non-GUI** (dòng lệnh) |
+|---|---|---|
+| Cách chạy | Mở JMeter, nạp file `.jmx`, bấm nút Start (mũi tên xanh) | Gõ lệnh `jmeter -n -t plan.jmx -l ket_qua.jtl -e -o thu_muc_html` |
+| Xem kết quả | **Trực tiếp**: listener cập nhật liên tục, thấy bảng, đồ thị | Chỉ có dòng `summary + …` trong terminal mỗi 30 giây; xem listener sau bằng cách mở GUI nạp `.jtl` |
+| Tốn tài nguyên | Nhiều: phải vẽ giao diện, giữ kết quả trong RAM để hiển thị | Ít hơn nhiều |
+| Ảnh hưởng đến số liệu | Có thể làm **chậm chính JMeter** khi tải cao, nên số đo có thể lệch | Sạch hơn, số đo đáng tin hơn |
+| Dùng khi nào | **Thiết kế, sửa, debug** test plan | **Chạy đo thật** |
+| Sinh HTML report | Phải tạo thêm bằng bước riêng | Tự động nếu thêm `-e -o` |
+| Chạy tự động, CI | Không phù hợp | Phù hợp (không cần màn hình) |
+
+Tài liệu chính thức của JMeter khuyến cáo rõ: **GUI chỉ để tạo và debug test, còn chạy tải thật thì dùng non-GUI**.
+
+## Vì sao khác nhau về số liệu
+
+JMeter và backend của bạn chạy chung một máy. Chế độ GUI vừa phải vẽ giao diện, vừa phải lưu mọi kết quả để hiển thị, nên nó chiếm thêm CPU và RAM. Khi tải lớn như Stress với 800 VU, phần tranh chấp này có thể khiến thời gian phản hồi đo được cao hơn thực tế mà không phải do backend chậm. Non-GUI loại bớt được nguồn nhiễu đó.
+
+## Với bài của bạn
+
+- **Chạy đo:** dùng non-GUI bằng script `run_scenario.ps1`, như kế hoạch.
+- **Chụp ảnh và quay phần xem kết quả:** mở GUI, nạp file `.jtl` vào listener để xem. Việc này chỉ là **xem lại dữ liệu đã đo**, không gửi request nào mới, nên không ảnh hưởng số liệu.
+- **Trong báo cáo:** ghi rõ "chạy đo bằng non-GUI, dùng GUI để xem kết quả", kèm lý do ở trên.
+```
+
+---
+
+## 2026-12-01 23:51:43+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:51:43+07:00
+- **Ngày giờ (kết thúc):** 2026-12-01T23:51:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái resource monitor là phải dùng task manager hả nếu dùng GUI thì JMETER có tích hợp lun k
+```
+
+### Output của AI
+
+```text
+**Không bắt buộc phải là Task Manager**, nhưng nên dùng nó cho đơn giản. Về JMeter GUI: **không, nó không có sẵn phần theo dõi CPU/RAM của hệ thống.**
+
+## Đề yêu cầu gì
+Đề nói "a resource monitor (htop / Task Manager / Activity Monitor)", tức là **bất kỳ công cụ giám sát tài nguyên nào của hệ điều hành**. Trên Windows có thể dùng:
+
+| Công cụ | Ghi chú |
+|---|---|
+| **Task Manager** (Ctrl+Shift+Esc) | Dễ nhất, ai cũng nhận ra, thấy được từng process ở tab Details |
+| Resource Monitor (`resmon`) | Chi tiết hơn về CPU, đĩa, mạng cho từng process |
+| Performance Monitor (`perfmon`) | Vẽ đồ thị theo thời gian, hơi phức tạp để thiết lập |
+
+Vì đề ghi "backend process's resource usage", bạn cần thấy **riêng process `node.exe`** (backend), không chỉ tổng CPU của cả máy. Task Manager tab Details làm được việc đó nhanh nhất.
+
+## JMeter GUI có theo dõi tài nguyên không
+- **Không có sẵn.** GUI chỉ hiển thị số luồng đang chạy và kết quả các request, không cho biết CPU hay RAM của backend.
+- Muốn có trong JMeter thì phải cài **plugin** (PerfMon Metrics Collector) và chạy thêm một chương trình phụ (ServerAgent) trên máy cần giám sát. Việc đó phức tạp, và không cần thiết khi đã có Task Manager.
+
+## Chúng ta đã có sẵn một lớp giám sát khác
+Script `run_scenario.ps1` tự chạy `monitor_process.ps1` để ghi **CPU và RAM của `node.exe` và `java.exe` mỗi giây** vào file CSV, rồi vẽ biểu đồ trong `hw05/results/analysis/`. Nó chạy ngầm dù bạn dùng GUI hay non-GUI.
+
+Hai thứ này bổ sung cho nhau:
+
+| | Task Manager | File CSV/biểu đồ của script |
+|---|---|---|
+| Dùng để | **Chứng minh trong video và ảnh chụp** (đề bắt buộc cùng khung hình) | Có **số liệu cụ thể** (CPU đỉnh, RAM đầu và đỉnh, độ tăng RAM theo phút) để viết vào báo cáo |
+
+Nên bạn vẫn cần mở Task Manager lúc quay, còn script lo phần số liệu chính xác.
+```
+
+---
+
+## 2026-12-01 23:59:48+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-01T23:59:48+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:00:06+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa dùng Task manager thì tui bật cái node.exr và java.exe như thế nào và tác dụng gì
+```
+
+### Output của AI
+
+```text
+## Cách bật trong Task Manager
+
+1. Mở Task Manager bằng **Ctrl + Shift + Esc**.
+2. Ở thanh bên trái, chọn tab **Details** (biểu tượng danh sách). Trên Windows 10 thì là tab "Details" ở phía trên.
+3. **Thêm cột** để xem đủ thông tin: bấm chuột phải vào hàng tiêu đề cột → chọn **Select columns**, rồi tích:
+   - **CPU**
+   - **Memory (active private working set)**
+   - **Threads**
+   - **Command line** (rất quan trọng, xem phần dưới)
+4. Bấm vào tiêu đề cột **Name** để sắp xếp theo tên, dễ tìm `node.exe` và `java.exe`.
+
+## Lưu ý: hai process này chỉ hiện khi bắt đầu chạy
+
+- `node.exe` (backend) chỉ xuất hiện sau khi script khởi động backend, ở dòng `Backend up`.
+- `java.exe` (JMeter) chỉ xuất hiện lúc JMeter bắt đầu chạy.
+
+Nên bạn mở Task Manager trước khi chạy, **bắt đầu chạy rồi mới thấy hai dòng đó xuất hiện**.
+
+## Phân biệt đúng process
+
+Máy bạn có thể có **nhiều** `node.exe` và `java.exe` (ví dụ, mình thấy Adobe cũng chạy một `node.exe`). Cột **Command line** giúp phân biệt:
+
+| Process | Command line chứa | Là gì |
+|---|---|---|
+| `node.exe` | `server.js` | **Backend EShop**, cái cần theo dõi |
+| `java.exe` | `ApacheJMeter` | **JMeter**, bộ sinh tải |
+
+Các `node.exe` hay `java.exe` khác (không có hai từ khóa đó) là của ứng dụng khác, bạn bỏ qua.
+
+## Tác dụng của từng process
+
+| Process | Là gì | Vì sao phải theo dõi |
+|---|---|---|
+| **`node.exe`** | Backend (hệ thống đang bị test) | Cho thấy backend chịu tải thế nào: CPU có chạm trần không, RAM có tăng dần không |
+| **`java.exe`** | JMeter | Cho thấy chính công cụ test tốn bao nhiêu tài nguyên, vì JMeter và backend chạy chung một máy |
+
+## Đọc số liệu thế nào
+
+- **CPU của `node.exe`:** Node chạy JavaScript trên **một luồng**, nên CPU của nó khó vượt khoảng **8%** trên máy bạn (12 luồng logic, 1/12 ≈ 8,3%). Nếu `node.exe` chạm khoảng 8% và p95 bắt đầu tăng, đó là dấu hiệu backend đã **nghẽn ở một nhân** dù CPU tổng của máy còn trống. Đây là điểm đáng nói trong thuyết minh.
+- **Memory của `node.exe`:** dùng để quan sát xem RAM có tăng đều theo thời gian không. Giỏ hàng của SUT lưu trong RAM và không bao giờ bị xóa, nên ở Soak bạn có thể thấy RAM tăng dần. Đó chính là bằng chứng rò rỉ bộ nhớ.
+- **CPU và Memory của `java.exe`:** nếu JMeter ngốn nhiều, nghĩa là bộ sinh tải đang tranh CPU với backend. Bạn ghi nhận điều này trong báo cáo như một hạn chế của môi trường.
+- **Threads:** số luồng của `java.exe` tăng khi số VU tăng, tương ứng với cột `Active` trong log JMeter.
+
+Nếu bạn chỉ cần một thứ để nhìn khi nói, hãy nhìn **CPU và Memory của `node.exe`**: hai số đó nói lên backend đang ra sao.
+```
+
+---
+
+## 2026-12-02 00:00:39+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:00:39+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:00:51+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Làm sao mà tìm kiếm 2 tên được tui thấy tìm kiếm đc 1 cái thui mà
+```
+
+### Output của AI
+
+```text
+Đúng, ô tìm kiếm của Task Manager chỉ nhập được **một từ khóa**, và thanh tìm kiếm chỉ có ở tab **Processes**, không có ở tab Details. Bạn không cần tìm kiếm, có hai cách đơn giản hơn.
+
+## Cách 1: sắp xếp theo CPU (dễ nhất)
+
+1. Vào tab **Details**.
+2. Bấm vào tiêu đề cột **CPU** để sắp xếp **giảm dần** (cái dùng nhiều nhất lên đầu).
+3. Khi test đang chạy, **`java.exe` (JMeter)** và **`node.exe` (backend)** sẽ nằm gần đầu danh sách vì cả hai đang bận. Lúc ngồi yên chúng ở dưới nên bạn chưa thấy.
+
+Bạn nhận ra bằng cột **Command line** (có `server.js` là backend, có `ApacheJMeter` là JMeter), như mình đã hướng dẫn.
+
+## Cách 2: dùng Resource Monitor để lọc nhiều process cùng lúc
+
+Resource Monitor cho phép **tích chọn nhiều process** và chỉ hiện những cái đã chọn ở đầu danh sách:
+
+1. Bấm **Win + R**, gõ `resmon`, Enter.
+2. Vào tab **CPU**.
+3. Trong bảng **Processes**, tích vào ô vuông ở đầu dòng của `node.exe` và `java.exe` (đã nhận ra qua cột "Command line" hoặc phần mô tả).
+4. Bên dưới sẽ có các bảng chi tiết chỉ dành cho các process bạn đã chọn.
+
+Resource Monitor hiển thị cả **đồ thị CPU theo thời gian**, nhìn khá trực quan khi quay video. Nhưng nó hiện nhiều thông tin hơn nên hơi rối mắt; nếu bạn muốn gọn thì dùng Cách 1.
+
+## Cách tìm riêng từng cái (khi cần)
+
+Ở tab **Processes**, gõ `node` rồi nhìn kết quả, sau đó xóa đi gõ `java`. Cách này chỉ để **tìm** process, còn khi quay bạn nên dùng Details, sắp xếp theo CPU để thấy cả hai cùng lúc.
+
+## Mẹo khi quay video
+
+- Mở Task Manager sẵn, **bắt đầu chạy xong mới sắp xếp theo CPU**, vì lúc đó cả hai process đã xuất hiện.
+- **Ghim Task Manager luôn nằm trên cùng**: Settings của Task Manager → "Always on top", để không bị cửa sổ khác che mất khi bạn thao tác.
+```
+
+---
+
+## 2026-12-02 00:02:16+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:02:16+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:02:23+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Là tui để power shell kế bên cái task manager đún k
+```
+
+### Output của AI
+
+````text
+Đúng, bạn để **PowerShell cạnh Task Manager**, cả hai cùng nằm trong khung quay.
+
+## Bố cục gợi ý
+
+```
+┌──────────────────────┬──────────────────────┐
+│     PowerShell       │    Task Manager      │
+│  (đang chạy JMeter)  │   (tab Details)      │
+│                      │                      │
+│  summary + ...       │  node.exe   CPU ...  │
+│  Active: 100  Err:0  │  java.exe   CPU ...  │
+└──────────────────────┴──────────────────────┘
+        màn hình đầy đủ, quay bằng OBS
+```
+
+Cách sắp xếp nhanh: bấm **Win + mũi tên trái** để dán PowerShell vào nửa trái màn hình, rồi **Win + mũi tên phải** để dán Task Manager vào nửa phải.
+
+## Mỗi bên cho người xem thấy gì
+
+| Cửa sổ | Người xem thấy |
+|---|---|
+| **PowerShell** | Công cụ đang chạy: các dòng `summary +` của JMeter mỗi 30 giây (số mẫu, thời gian phản hồi, lỗi, số VU đang chạy) |
+| **Task Manager** | CPU và RAM của `node.exe` (backend) và `java.exe` (JMeter) thay đổi theo thời gian |
+
+Đây chính là yêu cầu của đề: công cụ và resource monitor **cùng một khung hình**.
+
+## Mẹo nhỏ
+
+- **Phóng to chữ trong PowerShell** (Ctrl + lăn chuột) để video dễ đọc, vì video thường bị nén làm chữ nhỏ mờ đi.
+- **Cho Task Manager "Always on top"** để lỡ bạn bấm nhầm cửa sổ khác thì nó không bị che.
+- Quay thử 10 giây, xem lại, chắc chắn đọc được cả số trong dòng `summary +` lẫn cột CPU và Memory.
+- Đừng cuộn PowerShell hay gõ thêm lệnh khác trong lúc chạy, để người xem luôn thấy dòng mới nhất.
+
+Còn lúc **xem kết quả sau khi chạy xong** (mở JMeter GUI nạp `.jtl`), bạn thay cửa sổ PowerShell bằng JMeter GUI, vẫn để Task Manager bên cạnh. Như vậy ảnh chụp cũng có đủ cả công cụ và resource monitor trong một khung.
+````
+
+---
+
+## 2026-12-02 00:02:35+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:02:35+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:02:49+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Rồi giờ tui cần chạy gì để test trước
+```
+
+### Output của AI
+
+````text
+Bạn nên chạy một **buổi tập ngắn (khoảng 1 phút)** để kiểm tra mọi thứ hoạt động trước khi chạy Load thật 10 phút. Mình dùng bộ functional smoke đã có: nó chạy đúng luồng WF3 nhưng chỉ vài giây, không think-time.
+
+## Bước 1: kiểm tra công cụ đã sẵn sàng
+
+Mở PowerShell tại `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut` và chạy:
+
+```powershell
+node -v; python --version; & "C:\Program Files\Java\jre1.8.0_441\bin\java.exe" -version; Test-Path "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat"
+```
+
+Kỳ vọng: in ra phiên bản Node, Python, Java 1.8, và dòng cuối là `True`.
+
+## Bước 2: chạy buổi tập
+
+Bố trí sẵn PowerShell cạnh Task Manager (tab Details) và **bật quay thử** bằng OBS. Rồi chạy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/design/functional.jmx -Profile hw05/design/profiles/functional.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results/rehearsal -Name rehearsal -Force
+```
+
+Lần này **chỉ mất khoảng 45 giây**, trong đó khoảng 30 giây đầu là setUp đăng ký 10.300 tài khoản. Kết quả ghi vào thư mục riêng `hw05/results/rehearsal/`, không lẫn với kết quả thật.
+
+## Bước 3: kiểm tra bạn thấy gì
+
+| Cần kiểm tra | Kỳ vọng |
+|---|---|
+| Dòng `Backend up (PID ...)` | Có, trong vài giây đầu |
+| Task Manager, tab Details | Thấy `node.exe` (có `server.js` trong Command line) và `java.exe` (có `ApacheJMeter`) xuất hiện |
+| CPU của `node.exe` trong setUp | Tăng lên rõ rệt trong khoảng 30 giây đầu |
+| Cuối lần chạy | Dòng `Done. jtl: ...` và **không** có chữ `ERROR: the .jtl has no samples` màu đỏ |
+| Video quay thử | Có tiếng bạn, đọc được chữ trong PowerShell, thấy cả hai cửa sổ không che nhau |
+
+## Bước 4: kiểm tra kết quả được tạo ra
+
+```powershell
+Get-ChildItem hw05/results/rehearsal -Recurse -File | Select-Object -First 15 FullName
+Get-Content hw05/results/rehearsal/analysis/rehearsal.md -TotalCount 25
+```
+
+Kết quả mong đợi: thấy file `.jtl`, thư mục `html`, file CPU/RAM trong `monitor`, và bảng phân tích có 12 request, **0 lỗi**.
+
+## Sau buổi tập
+
+Dọn dẹp để chạy thật:
+
+```powershell
+Remove-Item -Recurse -Force hw05/results/rehearsal
+git restore backend/database.sqlite
+```
+
+Nếu có thông báo lỗi ở bước nào, bạn **dán nguyên văn lỗi cho mình**, mình xem giúp, đừng chạy lại nhiều lần. Chạy tập ổn thì bạn chuyển sang lệnh Load thật trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md).
+````
+
+---
+
+## 2026-12-02 00:06:44+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:06:44+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:07:14+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+<pasted_content id="ca74">
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> node -v; python --version; & "C:\Program Files\Java\jre1.8.0_441\bin\java.exe" -version; Test-Path "$HOME\tools\apache-jmeter-5.6.3\bin\jmeter.bat"
+v25.2.1
+Python 3.13.0
+java version "1.8.0_441"
+Java(TM) SE Runtime Environment (build 1.8.0_441-b07)
+Java HotSpot(TM) 64-Bit Server VM (build 25.441-b07, mixed mode)
+True
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/design/functional.jmx -Profile hw05/design/profiles/functional.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results/rehearsal -Name rehearsal -Force
+[00:05:07] Restarting backend on port 3000 (database is re-seeded on start)
+[00:05:14] Backend up (PID 20584)
+[00:05:14] Resource monitor started -> hw05\results\rehearsal\monitor\rehearsal_resources.csv
+[00:05:14] JMeter with Java at C:\Program Files\Java\jre1.8.0_441 : hw05/design/functional.jmx
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using hw05/design/functional.jmx
+Starting standalone test @ December 2, 2026 12:05:16 AM ICT (1796144716581)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   8556 in 00:00:13 =  656.0/s Avg:    14 Min:     4 Max:   245 Err:     0 (0.00%) Active: 10 Started: 11 Finished: 1
+summary +   2395 in 00:00:04 =  669.2/s Avg:     9 Min:     0 Max:    66 Err:     0 (0.00%) Active: 0 Started: 3 Finished: 3
+summary =  10951 in 00:00:17 =  658.8/s Avg:    13 Min:     0 Max:   245 Err:     0 (0.00%)
+Tidying up ...    @ December 2, 2026 12:05:33 AM ICT (1796144733580)
+... end of run
+[00:05:36] JMeter finished in 22 s (exit 0)
+Wrote hw05\results\rehearsal\analysis\rehearsal.md
+[00:05:39] Done. jtl: hw05\results\rehearsal\jtl\rehearsal.jtl | html: hw05\results\rehearsal\html\rehearsal\index.html | analysis: hw05\results\rehearsal\analysis\rehearsal.md
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> Get-ChildItem hw05/results/rehearsal -Recurse -File | Select-Object -First 15 FullName
+
+FullName
+--------
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\analysis\...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\analysis\...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\analysis\...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\analysis\...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\html\rehe...
+
+
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> Get-Content hw05/results/rehearsal/analysis/rehearsal.md -TotalCount 25
+# Káº¿t quáº£ phÃ¢n tÃ­ch `rehearsal.jtl`
+
+- Sá»‘ máº«u (khÃ´ng tÃ­nh setUp): **651** Â· thá»i gian cháº¡y â‰ˆ **1 s** Â· há»“ sÆ¡ táº£i: **smoke**
+- Percentile tÃ­nh theo cÃ¡ch cá»§a JMeter HTML dashboard (pÂ·(n+1)); Ä‘Æ¡n vá»‹ thá»i gian: ms.
+
+## Theo tá»«ng request (toÃ n bá»™ láº§n cháº¡y)
+
+| Label | Máº«u | Lá»—i | Error % | p50 | p90 | p95 | p99 | Min | Avg | Max | Throughput (req/s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 01 Login | 60 | 0 | 0.00 | 3 | 6 | 12 | 13 | 1 | 3.5 | 13 | 50.04 |
+| 02 Login wrong password (5%) | 3 | 0 | 0.00 | 3 | 4 | 4 | 4 | 2 | 3.0 | 4 | 2.50 |
+| 03 Search | 60 | 0 | 0.00 | 2 | 4 | 5 | 7 | 1 | 2.2 | 7 | 50.04 |
+| 04 Product detail A | 60 | 0 | 0.00 | 2 | 3 | 3 | 4 | 0 | 1.8 | 4 | 50.04 |
+| 05 Product detail B | 60 | 0 | 0.00 | 2 | 3 | 3 | 7 | 0 | 1.9 | 7 | 50.04 |
+| 06 Add to cart A | 60 | 0 | 0.00 | 1 | 3 | 4 | 5 | 0 | 1.5 | 5 | 50.04 |
+| 07 Add to cart B | 60 | 0 | 0.00 | 1 | 2 | 3 | 3 | 0 | 1.2 | 3 | 50.04 |
+| 08 Read cart | 60 | 0 | 0.00 | 1 | 2 | 2 | 3 | 0 | 1.1 | 3 | 50.04 |
+| 09 Apply coupon | 60 | 0 | 0.00 | 3 | 5 | 62 | 66 | 1 | 6.2 | 66 | 50.04 |
+| 10 Checkout | 60 | 0 | 0.00 | 5 | 7 | 8 | 9 | 3 | 5.1 | 9 | 50.04 |
+| 11 Coupon usage | 48 | 0 | 0.00 | 4 | 6 | 7 | 8 | 2 | 4.7 | 8 | 40.03 |
+| 12 My orders | 60 | 0 | 0.00 | 2 | 4 | 5 | 6 | 1 | 2.5 | 6 | 50.04 |
+| **TOTAL** | **651** | **0** | **0.00** | **2** | **5** | **6** | **11** | 0 | 2.8 | 66 | **542.95** |
+
+## Kiá»ƒm tra SLO (toÃ n bá»™ láº§n cháº¡y)
+
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut>
+
+
+
+
+
+                                            Remove-Item -Recurse -Force hw05/results/rehearsal
+Remove-Item : Cannot remove item D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\logs\rehearsal_backend.log: The process cannot access the
+file 'rehearsal_backend.log' because it is being used by another process.
+At line:1 char:1
++ Remove-Item -Recurse -Force hw05/results/rehearsal
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (rehearsal_backend.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot remove item D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal\logs: The directory is not empty.
+At line:1 char:1
++ Remove-Item -Recurse -Force hw05/results/rehearsal
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (logs:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot remove item D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\rehearsal: The directory is not empty.
+At line:1 char:1
++ Remove-Item -Recurse -Force hw05/results/rehearsal
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (D:\HCMUS\Nam_4\...sults\rehearsal:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut> git restore backend/database.sqlite
+Unlink of file 'backend/database.sqlite' failed. Should I try again? (y/n) y
+Unlink of file 'backend/database.sqlite' failed. Should I try again? (y/n) y
+Unlink of file 'backend/database.sqlite' failed. Should I try again? (y/n) y
+Unlink of file 'backend/database.sqlite' failed. Should I try again? (y/n) y
+Unlink of file 'backend/database.sqlite' failed. Should I try again? (y/n) error: unable to unlink old 'backend/database.sqlite': Invalid argument
+PS D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut>
+</pasted_content id="ca74">
+```
+
+### Output của AI
+
+````text
+Buổi tập chạy tốt: 651 mẫu, 0 lỗi, và các file kết quả đều được tạo ra. Lỗi xóa thư mục là do backend vẫn đang chạy và giữ khóa các file đó. Mình dọn giúp bạn luôn.
+
+Buổi tập xong và đã dọn sạch: backend đã tắt, thư mục `rehearsal` đã xóa, `database.sqlite` đã khôi phục (`git status` chỉ còn các file log AI). Mọi thứ đã sẵn sàng để chạy Load thật.
+
+## Kết quả buổi tập
+| Kiểm tra | Kết quả |
+|---|---|
+| Công cụ (Node, Python, Java 8, JMeter) | Đều có |
+| Backend khởi động lại, DB sạch | Có (`Backend up`) |
+| setUp đăng ký tài khoản | Chạy tốt, hơn 10 nghìn mẫu ở tốc độ khoảng 656 mẫu/giây |
+| 12 request của luồng WF3 | Chạy hết, **0 lỗi** |
+| Sinh `.jtl`, HTML report, file CPU/RAM, bảng phân tích | Đủ |
+
+Các con số trong buổi tập chỉ là kiểm tra chức năng (không think-time, 3 VU), không dùng làm kết quả.
+
+## Hai điều bạn thấy trong output
+- **Chữ tiếng Việt hiện lộn xộn** (`Káº¿t quáº£...`): chỉ là PowerShell 5.1 đọc file UTF-8 không đúng. File bên trong **vẫn đúng**. Khi xem trong terminal, dùng `Get-Content <file> -Encoding UTF8`, hoặc mở bằng VS Code thì đọc bình thường.
+- **Lỗi khi xóa thư mục**: backend vẫn chạy sau mỗi lần `run_scenario.ps1` và giữ khóa file log và DB. Từ lần sau, nếu muốn dọn, **tắt backend trước**:
+  ```powershell
+  Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+  ```
+  Còn lúc chạy kịch bản thật thì không cần làm gì, vì mỗi lần chạy đều tự khởi động lại backend.
+
+## Chạy Load thật
+
+Bật OBS, sắp xếp PowerShell cạnh Task Manager (tab Details, sắp xếp theo CPU), rồi chạy lệnh Load trong [RUN_GUIDE.md](hw05/RUN_GUIDE.md) (hoặc phần B của hướng dẫn mình gửi trước):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+Xong thì báo mình "xong Load".
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `PowerShell: Stop backend, remove rehearsal results, restore DB`
+
+</details>
+
+---
+
+## 2026-12-02 00:08:22+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:08:22+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:08:40+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ bạn giải thích những lệnh bạn đưa tui để chạy cái load test
+```
+
+### Output của AI
+
+````text
+Mình giải thích từng lớp: lệnh bạn gõ, rồi những gì script chạy bên trong.
+
+## 1. Lệnh bạn gõ
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Load_20261201.jmx -Profile hw05/design/profiles/load.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
+```
+
+| Phần | Ý nghĩa |
+|---|---|
+| `powershell` | Mở một tiến trình PowerShell mới để chạy script |
+| `-ExecutionPolicy Bypass` | Windows mặc định chặn chạy file `.ps1`. Cờ này cho phép chạy script này **chỉ trong lần này**, không đổi cài đặt máy |
+| `-File .../run_scenario.ps1` | Script chạy trọn một kịch bản (tên "skill" của mình) |
+| `-Plan ...Load_20261201.jmx` | **Test plan** để JMeter chạy: luồng WF3, 100 VU, dữ liệu CSV |
+| `-Profile ...load.json` | File mô tả hình dạng tải (2 phút tăng, giữ 5 phút, 2 phút giảm). JMeter **không đọc** file này (đã nhúng vào plan), dùng để bước phân tích biết chặng nào là "giữ" |
+| `-Spec ...wf3.spec.json` | File mô tả luồng và SLO (p95 < 2000 ms, lỗi < 1%). Cũng dùng cho bước phân tích, để so với SLO |
+| `-ResultsDir hw05/results` | Thư mục lưu kết quả |
+
+## 2. Những việc script làm theo thứ tự
+
+| # | Việc | Vì sao |
+|---|---|---|
+| 1 | **Chọn Java 8–21** cho JMeter | JMeter 5.6.3 không chạy được trên Java 25 (lỗi Groovy), nên script dùng Java 8 của bạn |
+| 2 | **Tắt backend cũ, bật backend mới** (`node server.js`) | Mỗi lần khởi động, backend xóa và tạo lại database. Mỗi lần chạy đều bắt đầu từ trạng thái sạch |
+| 3 | Chờ backend **trả lời cổng 3000** | Đảm bảo hệ thống đã lên rồi mới test (dòng `Backend up`) |
+| 4 | **Ghi trạng thái SUT lúc trước chạy** (`sut_state.js status`) | Số user, số tài khoản bị khóa, số đơn: để biết chạy xong thay đổi gì |
+| 5 | **Bật bộ ghi CPU/RAM** (`monitor_process.ps1`) | Ghi CPU và RAM của `node.exe` và `java.exe` mỗi giây vào file CSV |
+| 6 | **Chạy JMeter** (xem phần 3) | Gửi tải thật |
+| 7 | **Tắt bộ ghi CPU/RAM**, ghi trạng thái SUT sau khi chạy | Để so sánh trước và sau |
+| 8 | **Kiểm tra `.jtl` không rỗng** | Nếu rỗng nghĩa là JMeter đã lỗi dù báo thành công, script báo đỏ |
+| 9 | **Chạy `jtl_stats.py`** | Tính p50/p95/p99, error rate, throughput theo chặng, kiểm tra SLO, vẽ biểu đồ CPU/RAM |
+
+## 3. Lệnh JMeter thật sự chạy bên trong (bước 6)
+
+```
+jmeter -n -t <plan.jmx> -l <ket_qua.jtl> -e -o <thu_muc_html> -j <log> -q <properties>
+```
+
+| Cờ | Ý nghĩa |
+|---|---|
+| `-n` | **Non-GUI**: chạy dòng lệnh, không mở giao diện |
+| `-t` | **T**est plan cần chạy |
+| `-l` | **L**og: file `.jtl` lưu kết quả thô từng request |
+| `-e` | Sau khi chạy, **e**xport báo cáo HTML |
+| `-o` | **O**utput: thư mục chứa báo cáo HTML |
+| `-j` | File log hoạt động của JMeter (để tra lỗi) |
+| `-q` | Nạp file **properties**: ở đây là cấu hình giúp `.jtl` gọn (CSV, bỏ body phản hồi) và cấu hình HTML report |
+
+## 4. Các lệnh mình đã đưa thêm
+
+| Lệnh | Ý nghĩa |
+|---|---|
+| `node -v; python --version; java -version; Test-Path ...jmeter.bat` | Kiểm tra công cụ đã cài đủ: Node (chạy backend), Python (chạy phân tích), Java 8 (chạy JMeter), file JMeter có tồn tại |
+| `$env:PATH = "...jre1.8.0_441\bin;$env:PATH"; & ...jmeter.bat -t plan.jmx` | Mở **JMeter GUI** với Java 8 để xem kết quả. Dòng `$env:PATH=...` đặt Java 8 lên đầu để JMeter dùng nó. `-t` chỉ nạp plan, **không chạy** |
+| `node .../sut_state.js status` / `reset-lockout` | Xem trạng thái SUT / mở khóa các tài khoản bị khóa (dùng sau Stress và Spike) |
+| `Get-NetTCPConnection -LocalPort 3000 ... Stop-Process` | Tìm process đang lắng nghe cổng 3000 (backend) rồi tắt nó |
+| `git restore backend/database.sqlite` | Backend ghi vào file database trong repo khi chạy; lệnh này đưa file về như lúc commit để repo sạch |
+
+Nếu bạn cần giải thích cho TA khi oral defense, ba ý đáng nhớ nhất là: **chạy non-GUI để số liệu không bị nhiễu**, **mỗi lần chạy đều khởi động lại backend để DB sạch**, và **`.jtl` là dữ liệu thô, mọi số liệu đều tính ra từ đó**.
+````
+
+---
+
+## 2026-12-02 00:10:14+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:10:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:10:42+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giải thích về file run_scenario.ps1 và file Load_20261201.jmx
+```
+
+### Output của AI
+
+````text
+Mình xem nhanh cấu trúc thật của file `.jmx` để giải thích cho đúng.
+
+## 1. `run_scenario.ps1`: người điều phối cả lần chạy
+
+Đây là script PowerShell, giống một "kịch bản trước ống kính". Nó **không tự gửi request**, mà chỉ chuẩn bị, bật các công cụ, gọi JMeter, rồi thu dọn.
+
+| Phần trong script | Nó làm gì |
+|---|---|
+| **Tham số** (`-Plan`, `-Profile`, `-Spec`, `-Name`, `-ResultsDir`, `-Force`…) | Nhận thông tin từ lệnh bạn gõ. Tên kết quả mặc định lấy từ tên file `.jmx` |
+| **Chọn Java** | Tìm bản Java 8–21 trên máy (bạn có JRE 1.8) vì JMeter 5.6.3 lỗi trên Java 25 |
+| **Tạo thư mục kết quả** | `jtl/`, `html/`, `analysis/`, `monitor/`, `logs/`. Nếu đã có kết quả cùng tên mà không có `-Force` thì **dừng lại** để không ghi đè bằng chứng cũ |
+| **Khởi động lại backend** | Tắt tiến trình đang giữ cổng 3000, bật `node server.js` tách hẳn khỏi cửa sổ (để không bị treo), chờ tới khi backend trả lời |
+| **Ghi trạng thái SUT** | Gọi `sut_state.js status` lúc trước và sau, lưu vào `logs/*_state.log` |
+| **Bật bộ ghi CPU/RAM** | Chạy `monitor_process.ps1` ở cửa sổ ẩn, ghi `node.exe` và `java.exe` mỗi giây vào `monitor/*.csv` |
+| **Chạy JMeter** | Gọi `jmeter -n -t … -l … -e -o …` (đã giải thích ở lượt trước). Bọc trong khối `try/finally` để dù JMeter lỗi hay bạn bấm Ctrl+C, bộ ghi CPU/RAM vẫn được tắt |
+| **Kiểm tra `.jtl` rỗng** | Nếu chỉ có dòng tiêu đề, in chữ đỏ báo lỗi và trả mã thoát 2. Khối này thêm vào sau khi mình gặp lỗi đường dẫn CSV |
+| **Phân tích** | Gọi `jtl_stats.py` với `.jtl`, file CPU/RAM, profile và spec → `analysis/*.md`, `*.json` và biểu đồ |
+
+Script chỉ là lớp bọc; nếu bạn gõ thẳng `jmeter -n -t … -l …` cũng được, nhưng sẽ thiếu hết các bước ghi CPU/RAM, DB sạch, phân tích tự động.
+
+## 2. `23120354_Load_20261201.jmx`: bản mô tả bài test mà JMeter đọc
+
+Đây là file XML (dài khoảng 20.000 dòng, 1,1 MB) mô tả **toàn bộ bài test**. Nó **do mình sinh tự động** từ `wf3.spec.json` và `load.json` bằng `build_jmx.py`, không viết tay.
+
+### Cấu trúc bên trong (đếm từ file thật)
+
+```
+TestPlan (1)
+├── HTTP Request Defaults        địa chỉ SUT: localhost:3000, timeout kết nối 5 s, phản hồi 30 s
+├── HTTP Header Manager          Content-Type: application/json
+├── setUp Thread Group 1         10 luồng đăng ký 10.000 tài khoản từ users.csv
+├── setUp Thread Group 2         1 luồng đăng ký 300 tài khoản từ lockout_users.csv
+├── Thread Group "batch 01"  ┐
+├── Thread Group "batch 02"  │  24 nhóm, mỗi nhóm chứa
+├── …                         │  cùng luồng WF3 (12 request)
+├── Thread Group "batch 24"  ┘
+└── Aggregate Report (1)         listener của kịch bản Load
+```
+
+### Vì sao có 24 Thread Group, không phải 1
+Thread Group của JMeter chỉ biết "tăng đều lên N luồng, giữ, rồi dừng hết cùng lúc". Muốn có hình **tăng 2 phút → giữ 5 phút → giảm 2 phút** (đúng theo slide), mình xấp xỉ bằng nhiều nhóm xuất phát và dừng ở thời điểm khác nhau:
+
+- Batch 01 có 8 VU, bắt đầu ở giây 2, chạy tới giây 535.
+- Các batch sau (4 VU mỗi nhóm) bắt đầu muộn dần từ giây 11 đến 117: đó là **chặng tăng**.
+- Các nhóm dừng sớm dần, từ giây 422 đến 535: đó là **chặng giảm**.
+- Ở khoảng giữa, đủ 100 VU cùng chạy: đó là **chặng giữ**.
+
+Tổng cộng đỉnh là 100 VU, đúng mục tiêu. Nếu mở bằng GUI bạn sẽ thấy 24 nhóm này trong cây bên trái.
+
+### Mỗi nhóm chứa gì (một vòng lặp của một VU)
+12 request của WF3, mỗi request gồm:
+
+| Thành phần | Số lượng | Làm gì |
+|---|---|---|
+| **HTTP Request** | 290 (12 × 24 + 2 setUp) | Gửi request tới SUT |
+| **CSV Data Set** | 146 (6 file × 24 nhóm + 2 setUp) | Đọc tiếp một dòng từ users, search_terms, coupons… mỗi vòng |
+| **JSON Extractor** | 216 | Trích `token`, `user_id`, `orderId`, `coupon_id`… từ phản hồi để dùng ở bước sau |
+| **JSR223 Assertion** | 290 | Kiểm tra nội dung phản hồi bằng Groovy: có token không, danh sách có đủ kết quả không, mã giảm giá trả đúng mã lỗi kỳ vọng không |
+| **Uniform Random Timer** | 288 | Think-time ngẫu nhiên 1–3 giây sau mỗi bước |
+| **JSR223 Pre/PostProcessor** | 24 mỗi loại | Tính tổng tiền giỏ trước khi áp mã, và quyết định tổng thanh toán sau khi áp mã |
+| **If Controller** | 24 | Chỉ gọi `coupon-usage` khi áp mã thành công |
+| **Throughput Controller** | 24 | Chỉ chạy bước "đăng nhập sai" ở 5% số vòng |
+| **Header Manager** | 145 | Gắn `Authorization: Bearer <token>` cho các bước cần đăng nhập |
+
+Mỗi nhóm lặp lại đủ bộ phận trên, nên file lớn (1,1 MB) và có nhiều chi tiết giống nhau.
+
+### Những điều cần nhớ
+- **Đừng sửa tay file `.jmx`**: muốn đổi thì sửa `wf3.spec.json` hoặc `load.json` rồi sinh lại bằng `build_jmx.py`, như vậy 24 nhóm luôn đồng nhất.
+- **Đừng di chuyển file `.jmx`** sang chỗ khác sau khi sinh: đường dẫn tới CSV là tương đối theo vị trí của nó, di chuyển sẽ làm JMeter không tìm thấy dữ liệu (lỗi mà mình đã gặp ở lần kiểm tra).
+- Tên file phải giữ đúng `23120354_Load_20261201.jmx` (theo quy tắc `{StudentID}_{ScenarioType}_{YYYYMMDD}` của đề).
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `Bash: Summarize structure of the Load jmx`
+
+</details>
+
+---
+
+## 2026-12-02 00:17:24+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:17:24+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:18:02+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà cái luồng chạy của jmx là gì và các thông số cho bài LOAD test ra sao
+```
+
+### Output của AI
+
+```text
+Mình dựa trên hai file đã dùng để sinh ra plan này: `wf3.spec.json` (luồng) và `load.json` (thông số tải).
+
+## 1. Luồng chạy của mỗi virtual user (VU)
+
+Mỗi VU lặp đi lặp lại vòng này, như một khách hàng mua hàng từ đầu đến cuối:
+
+| # | Request | Nhóm | Chi tiết |
+|---|---|---|---|
+| 1 | `POST /api/login` | Auth | Đăng nhập bằng tài khoản từ `users.csv`; lấy `token` và `user_id` |
+| 2 | `POST /api/login` sai mật khẩu | Auth | Chỉ ở **5%** số vòng, dùng tài khoản riêng từ `lockout_users.csv`; kỳ vọng 401 hoặc 403 |
+| 3 | `GET /api/products?search=…` | Read | Từ khóa từ `search_terms.csv`; kiểm tra đủ số kết quả tối thiểu |
+| 4 | `GET /api/products/{id}` (món A) | Read | Lấy tên và giá |
+| 5 | `GET /api/products/{id}` (món B) | Read | Lấy tên và giá |
+| 6 | `POST /api/cart` (món A) | Transactional | Thêm vào giỏ, kèm số lượng |
+| 7 | `POST /api/cart` (món B) | Transactional | Thêm vào giỏ |
+| 8 | `GET /api/cart` | Transactional | Kiểm tra giỏ có ít nhất 2 món |
+| 9 | `POST /api/apply-coupon` | Transactional | Mã từ `coupons.csv`; kết quả phải khớp cột `expected` (hợp lệ, hết hạn, không tồn tại) |
+| 10 | `POST /api/checkout` | Transactional | Tổng tiền (sau giảm giá nếu có) + địa chỉ từ `addresses.csv`; lấy `orderId` |
+| 11 | `POST /api/coupon-usage` | Transactional | Chỉ khi **áp mã thành công** |
+| 12 | `GET /api/orders/my-orders` | Read | Kiểm tra đơn vừa tạo có trong lịch sử |
+
+Một vòng có khoảng **10,85 request** (10 bước luôn chạy, bước 2 chiếm 5%, bước 11 khoảng 80%). Nếu một bước lỗi nghiêm trọng thì VU bỏ phần còn lại của vòng và bắt đầu vòng mới (`startnextloop`).
+
+## 2. Thông số bài Load
+
+### Hình dạng tải
+
+| Chặng | Thời gian | Số VU | Mục đích |
+|---|---|---|---|
+| Ramp-up | 2 phút | 0 → 100 | Khởi động dần, tránh sốc ban đầu (warm-up) |
+| **Hold** | **5 phút** | **100** | **Đoạn dùng để chấm SLO** |
+| Ramp-down | 2 phút | 100 → 0 | Giảm tải dần |
+
+Tổng khoảng 9 phút. Trước đó có khoảng 30 giây setUp (không tính vào số liệu).
+
+### Con số chính và lý do
+
+| Thông số | Giá trị | Lý do |
+|---|---|---|
+| Mức tải kỳ vọng | **100 VU** | **Giả định** của bạn về giờ cao điểm một shop nhỏ (ghi ở `scope.md`), vừa với laptop chạy chung SUT và JMeter |
+| Think-time | Ngẫu nhiên **1–3 giây** | Người dùng thật dừng đọc và chọn giữa các thao tác |
+| Đăng nhập sai | **5%** số vòng | Chạm cơ chế khóa tài khoản mà không khóa người mua |
+| Phân bố mã giảm giá | SAVE10 30%, BIGBUY 25%, VIP100 25%, hết hạn 10%, không tồn tại 10% | Phần lớn dùng mã hợp lệ, một phần nhập sai |
+| Mô hình tải | **Closed model** (số VU cố định) | Theo cách Thread Group của JMeter hoạt động |
+| Timeout | kết nối 5 s, phản hồi 30 s | Tránh một request treo mãi |
+| Dữ liệu | 10.000 tài khoản người mua + 300 tài khoản đăng nhập sai | Mỗi mã giảm giá chỉ dùng được 1–2 lần/user nên cần nhiều user |
+| Listener | **Aggregate Report** | Mỗi kịch bản một loại listener khác nhau, theo đề |
+
+### Mục tiêu cần đạt (SLO)
+
+| SLI | SLO | Đo ở đâu |
+|---|---|---|
+| p95 thời gian phản hồi | **< 2000 ms** | Chặng hold |
+| Tỉ lệ lỗi | **< 1%** | Chặng hold |
+
+Phản hồi nghiệp vụ hợp lệ (401/403 khi đăng nhập sai, 400 mã hết hạn hoặc đã dùng hết lượt, 404 mã không tồn tại) **không tính là lỗi**.
+
+## 3. Mình ước tính trước khi chạy (chưa đo)
+
+Nếu mỗi vòng mất khoảng 22 giây (10,85 bước × think-time trung bình 2 giây):
+- Mỗi VU gửi khoảng **0,5 request/giây**, nên 100 VU ở chặng hold tạo khoảng **50 req/giây**.
+- Cả lần chạy khoảng **1.700–1.900 vòng mua hàng**, tương đương khoảng **20.000 request**.
+- File `.jtl` khoảng 2–3 MB, nhỏ so với giới hạn 20 MB.
+
+Đây chỉ là ước lượng từ phép tính. Con số thật chỉ biết sau khi chạy, và nếu khác nhiều so với ước tính thì đó là thông tin đáng đưa vào báo cáo.
+
+Vì tải này khá nhẹ so với một backend đơn giản, rất có thể Load sẽ **đạt SLO dễ dàng**. Điều đó bình thường: Load là baseline, còn việc tìm giới hạn thực sự là việc của Stress.
+```
+
+---
+
+## 2026-12-02 00:19:11+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T00:19:11+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T00:19:28+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà 100 VU nó có quá ít cho ứng dụng EShop là mua hàng ở mức tải bình thường không
+```
+
+### Output của AI
+
+```text
+Con số 100 VU là **giả định của bạn, không phải số đo thật**. EShop là ứng dụng demo nên không có lưu lượng thực để đối chiếu. Giả định này bảo vệ được, nhưng bạn nên hiểu nó ngầm nói gì.
+
+## Quy đổi 100 VU ra thực tế
+
+Mỗi VU lặp luồng **mua hàng trọn vẹn** (có checkout) khoảng mỗi 22 giây. Vì vậy 100 VU tương đương:
+
+| Đại lượng | Giá trị ước tính |
+|---|---|
+| Số đơn hàng được tạo | khoảng **4,5 đơn mỗi giây** |
+| Số đơn mỗi giờ | khoảng **16.000 đơn** |
+| Tổng request | khoảng 50 req/giây |
+
+Nếu nhìn từ phía **mua hàng**, đây là mức **khá cao** so với một shop nhỏ. Lý do là mô hình của mình cho mọi VU đều mua (tỉ lệ chuyển đổi 100%). Ngoài đời, đa số khách chỉ **xem**, tỉ lệ chốt đơn chỉ vài phần trăm.
+
+## Nhìn từ phía lượng người xem thì sao
+
+Slide môn học (slide 9) lấy ví dụ cho Load test của eShop: **5.000 người đang xem + 500 người checkout** giờ cao điểm. Tức khoảng 10 người xem trên 1 người mua. Với tỉ lệ đó thì 100 VU toàn người mua là **ít người xem nhưng nhiều người mua**: lệch về phía giao dịch, nhẹ về phía đọc.
+
+## Điều đáng nhớ
+
+1. **Không có con số "đúng"** cho mức tải kỳ vọng nếu không có dữ liệu thật. Điều quan trọng là bạn **nêu giả định và lý do**, đúng như slide nói (slide 18: mô hình workload phải có lý do).
+2. **Load test chỉ trả lời "đạt mục tiêu tại mức này không"**. Câu hỏi "chịu được tối đa bao nhiêu" là việc của **Stress** (đến 800 VU) và Soak.
+3. Với máy này, 100 VU gần như chắc chắn đạt SLO. Điều đó **không sai**: đây là baseline để so sánh. Nếu bạn muốn Load có "độ khó" hơn thì chỉ cần đổi con số.
+
+## Ba cách xử lý, tùy bạn chọn
+
+| Cách | Mô tả | Khi nào hợp |
+|---|---|---|
+| **A. Giữ 100 VU** (mặc định) | Ghi giả định: "shop nhỏ, 100 người dùng đồng thời giờ cao điểm, mỗi người hoàn tất một đơn" | Muốn bám đúng kế hoạch đã duyệt, đơn giản |
+| **B. Chỉnh sau khi biết knee** | Chạy Stress trước, rồi đặt Load ở khoảng 50–70% knee hoặc một con số có lý do, chạy lại Load | Muốn Load có ý nghĩa hơn: "mức bình thường, còn dư X% công suất" |
+| **C. Đổi mô hình** | Thêm các VU chỉ xem (không mua) để đúng tỉ lệ người xem/người mua | Muốn thực tế hơn, nhưng phải sửa spec và sinh lại plan |
+
+Mình khuyên **chạy Load với 100 VU như cũ** (cách A) để có baseline ngay, rồi sau khi có kết quả Stress thì nhìn lại. Nếu số liệu cho thấy 100 VU quá nhẹ so với giới hạn thật, bạn viết đúng vào báo cáo: "mức 100 VU là giả định; Stress cho thấy knee ở X VU nên mức Load chiếm Y% công suất". Nói thật như vậy trong báo cáo thuyết phục hơn là ép con số cho đẹp.
+```
+
+---
+
+## 2026-12-02 00:23:30+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:23:30+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ bạn vẽ các luồng chạy ra md cùng với các thông số cho bài LOAD test này để tui quay giới thiệu cái này xong tui mới quay luồng chạy
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 00:24:08+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T00:24:08+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Không cần vẽ hình đâu làm mermaid trong md á đưa mấy cái thông số vào md luôn
 ```
 
 ### Output của AI
