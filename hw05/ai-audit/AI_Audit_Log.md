@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:04:22+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T03:06:27+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -6422,6 +6422,84 @@ Nếu lần này lại cần chạy lại, bạn cứ báo mình, mình xóa và
 
 ## 2026-12-02 03:04:22+07:00
 
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T03:04:22+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T03:05:48+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Tui chạy stress test xong rồi gửi bạn các kết quả đó bạn check thử xem đủ chưa
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+[image attached]
+```
+
+### Output của AI
+
+```text
+Mình đã xác nhận: **bảng phân tích của mình đúng**, còn dòng Total của HTML report cho percentile sai. Giờ mình tắt backend, khôi phục DB và commit kết quả.
+
+**Bằng chứng Stress đã đủ.** Mình đã lưu 6 ảnh của bạn và commit kết quả (`3372239`, local, chưa push). Backend đã tắt và database đã khôi phục.
+
+## Bằng chứng so với yêu cầu
+| Cần | Có chưa |
+|---|---|
+| Test plan, `.jtl` (26,7 MB), HTML report, CPU/RAM theo giây, phân tích | ✅ |
+| Ảnh Task Manager **lúc đang chạy ở tải cao** (khung từ video, CPU của `java.exe` 13 và `node.exe` 10) | ✅ `resource-monitor/Stress_taskmgr_peak.png` (mình đã đổi từ webp sang png) |
+| Ảnh terminal cuối lần chạy + Task Manager | ✅ `runs/Stress_terminal_taskmgr.png` |
+| Ảnh JMeter Summary Report | ✅ `runs/Stress_jmeter_summary.png` |
+| Ảnh HTML dashboard và statistics | ✅ |
+| Bước reset lockout (Before, reset, After trong một ảnh) | ✅ `lockout-reset/Stress_reset.png` |
+
+Ảnh reset cho thấy `locked_now = 0` ở cả hai bảng vì các khóa 180 giây đã hết hạn (bạn reset sau khi chạy khoảng 6 phút); điều bị xóa là **550 tài khoản có bộ đếm nhập sai** (`with_failed_attempts` 550 → 0). Vẫn là bằng chứng hợp lệ.
+
+## Kết quả (khác lần thử trước)
+| Chỉ số | Giá trị |
+|---|---|
+| Số mẫu (không tính setUp) | **166.342**, 0 lỗi |
+| Throughput cao nhất | **940 req/giây** ở khoảng 1.990 VU (p95 158 ms) |
+| p95 cao nhất theo mức tải | 158 ms (không vượt SLO 2.000 ms) |
+| Knee (theo script) | khoảng **1.810 VU** (throughput ngừng tăng), p95 tăng vọt từ khoảng 1.990 VU |
+| Hồi phục | p95 về 4–7 ms ngay sau khi hạ tải |
+| Backend | CPU đỉnh 12,6% máy (152% một nhân); RAM 60 → 196 MB |
+| JMeter | CPU đỉnh 20,3%; RAM đỉnh 1,4 GB (4 GB là đủ) |
+
+## Điều cần biết (quan trọng, đưa vào báo cáo)
+
+**1. Kết quả này khác lần thử bậc 2 phút trước.** Lần thử cho knee khoảng 1.450 VU, trần khoảng 760 req/giây và p95 hơn 1 giây ở 1.800 VU. Lần này, với bậc 1 phút, hệ thống **chưa bão hòa rõ** (940 req/giây và p95 chỉ 158 ms). Đúng như mình cảnh báo: **tải tăng nhanh gấp đôi nên hàng đợi chưa kịp dài ra**, và knee đọc cao hơn. Đây là một phát hiện thật: tốc độ leo thang ảnh hưởng đến điểm knee nhìn thấy. Bạn nên ghi vào báo cáo: "knee khoảng 1.800–2.000 VU với ramp 1 phút/bậc; một lần thử với ramp 2 phút/bậc cho knee thấp hơn khoảng 1.450 VU" (lần thử nằm trong lịch sử Git ở commit `8beccb0`).
+
+**2. Dòng Total trong HTML report cho percentile sai.** Ảnh Statistics ghi Total p50 13, p90 112, p95 149, p99 209. Mình tính trực tiếp từ `.jtl` (166.342 mẫu): **p50 3, p90 23, p95 49, p99 144**. Bảng phân tích của mình khớp số tính tay; còn HTML Total sai, vì p50 tổng thể không thể cao hơn p50 của mọi request riêng lẻ (đều ≤ 4). Các dòng từng request và giá trị trung bình (10,03 ms) trong HTML thì đúng. Mình chưa kiểm chứng nguyên nhân (có thể là cách JMeter gộp percentile cho dòng Total). Khi viết báo cáo, hãy dùng **từng request hoặc bảng phân tích**, và coi đây là một ví dụ tốt cho Task 2: kết quả của công cụ cũng phải đối chiếu với `.jtl`.
+
+**3. Dung lượng `.jtl` 26,7 MB** vượt giới hạn 20 MB; nén zip là đủ (khoảng 2–3 MB).
+
+## Còn lại với Stress
+Không cần làm thêm. Bạn upload video lên YouTube (Unlisted) và ghi link khi có.
+
+## Tiếp theo: chọn mức tải cho Soak
+Hai ước lượng knee khác nhau, nên mình đề xuất lấy mức **thận trọng**, vì Soak giữ tải liên tục 12 phút (gần với kết quả bậc 2 phút hơn):
+- 70% của 1.450 VU ≈ **1.000 VU**.
+
+Soak ở 1.000 VU cần khoảng 34.000 tài khoản (hơn 32.000 hiện có), nên mình nâng bộ dữ liệu Stress lên khoảng 40.000, sinh lại plan Soak rồi chuẩn bị cho bạn quay. **Spike** làm trước hay Soak trước đều được; Soak dài hơn (khoảng 14 phút) nên làm sau. Bạn muốn mình chuẩn bị Spike trước không?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (4)</summary>
+
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\results\analysis\23120354_Stress_20261201.md`
+- `PowerShell: Save Stress screenshots; convert webp frame to png`
+- `Bash: Recompute overall percentiles directly from the .jtl`
+- `PowerShell: Stop backend, restore DB, commit Stress results and evidence`
+
+</details>
+
+---
+
+## 2026-12-02 03:04:22+07:00
+
 - **Công cụ AI:** Claude Code
 - **Ngày giờ (prompt):** 2026-12-02T03:04:22+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
@@ -6430,6 +6508,24 @@ Nếu lần này lại cần chạy lại, bạn cứ báo mình, mình xóa và
 
 ```text
 Tui chạy stress test xong rồi gửi bạn các kết quả đó bạn check thử xem đủ chưa
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 03:06:27+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T03:06:27+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Chuẩn bị Spike trước đi
 ```
 
 ### Output của AI

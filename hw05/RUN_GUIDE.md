@@ -18,7 +18,7 @@ Tất cả lệnh chạy trong PowerShell, tại thư mục `D:\HCMUS\Nam_4\Test
 |---|---|---|---|---|
 | 1 | **Load** | ≈ 9 phút + 30 s setUp | Baseline: kiểm tra SLO ở 100 VU | – |
 | 2 | **Stress** | ≈ 8,5 phút + 50 s setUp | Tìm knee và cách hệ thống hỏng | Xem kết quả Load: nếu SUT còn rất dư (p95 vài ms) thì không sao, Stress sẽ cho biết giới hạn |
-| 3 | **Spike** | ≈ 4,5 phút + 30 s | Chịu cú tăng đột ngột, đo hồi phục | Nếu Stress cho thấy knee thấp hơn 300 VU, báo mình để chỉnh biên độ |
+| 3 | **Spike** | ≈ 4,5 phút + 20 s setUp | Chịu cú tăng đột ngột, đo hồi phục | Nếu Stress cho thấy knee thấp hơn 300 VU, báo mình để chỉnh biên độ |
 | 4 | **Soak** | ≈ 14 phút + 30 s | Ngưỡng bền vững, rò rỉ bộ nhớ | **Bắt buộc** chỉnh số VU = 70% knee từ Stress (mình làm cùng bạn) |
 
 Mỗi lần chạy **tự khởi động lại backend** (DB sạch) và tạo lại 10.300 tài khoản trong setUp (≈ 30 s đầu, chưa tính vào số liệu).
@@ -36,8 +36,9 @@ $env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Stress_20261201.jmx -Profile hw05/design/profiles/stress.json -Spec hw05/design/wf3.stress.spec.json -ResultsDir hw05/results
 ```
 
-Spike:
+Spike (đỉnh 2.000 VU; đặt bộ nhớ JMeter 4 GB trước, trong cùng cửa sổ PowerShell):
 ```powershell
+$env:HEAP = "-Xms1g -Xmx4g -XX:MaxMetaspaceSize=256m"
 powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/run_scenario.ps1 -Plan hw05/test-plans/23120354_Spike_20261201.jmx -Profile hw05/design/profiles/spike.json -Spec hw05/design/wf3.spec.json -ResultsDir hw05/results
 ```
 
