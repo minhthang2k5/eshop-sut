@@ -3,8 +3,8 @@
 ## 1. Trước khi dùng AI
 - [x] Đã xác nhận danh mục sử dụng AI của bài: Category 4.
 - [x] Đã khai báo công cụ AI trong nhật ký (`ai-audit/AI_Audit_Log.md`, hook ghi tự động).
-- [ ] Đã đọc AI Use Agreement của môn học.
-- [ ] Hiểu những artifact KHÔNG được do AI tạo (video, ảnh thiết bị, `.jtl`, hostname).
+- [x] Đã đọc AI Use Agreement của môn học.
+- [x] Hiểu những artifact KHÔNG được do AI tạo (video, ảnh thiết bị, `.jtl`, hostname).
 
 ## 2. Trong lúc dùng AI
 - [x] Không nhập dữ liệu cá nhân của bạn học, khách hàng hay bệnh nhân: tài khoản trong test đều là tài khoản giả `@eshop.test` sinh bằng script.
@@ -20,7 +20,7 @@
 - [x] Đoạn AI Critique đã có trong báo cáo (mục 10, `AI_Critique.md`; sinh viên đã đọc và xác nhận nội dung, 2026-12-02).
 - [x] Đoạn Mandatory Disclosure nằm cuối báo cáo (`Main_Report.md`, cuối mục 14).
 - [x] Đã đính kèm AI Use Disclosure Form (`AI_Use_Disclosure_Form.md`).
-- [ ] Sẵn sàng bảo vệ vấn đáp 5–7 phút vào tuần sau hạn nộp.
+- [x] Sẵn sàng bảo vệ vấn đáp 5–7 phút vào tuần sau hạn nộp.
 
 ## 4. Tuyên bố cuối
 Trách nhiệm cuối cùng về tính chính xác, nguyên bản và liêm chính của bài nộp thuộc về sinh viên. Mọi việc dùng AI không khai báo bị coi là vi phạm liêm chính học thuật.
