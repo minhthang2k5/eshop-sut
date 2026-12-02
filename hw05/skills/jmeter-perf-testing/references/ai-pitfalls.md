@@ -48,6 +48,7 @@ Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi
 | C10 | Giải thích triệu chứng bằng **cơ chế không có trong SUT** (WAL checkpoint khi SUT dùng journal mặc định; session lưu trong RAM khi SUT dùng JWT không trạng thái) khi AI chưa thấy mã nguồn | Đọc code: `grep -i pragma`, danh sách thư viện trong `package.json`, tìm biến trạng thái ở cấp module |
 | C11 | Gợi ý cách kiểm tra **không làm được** với SUT ("khởi động lại server nhưng giữ DB" khi `initDatabase()` DROP mọi bảng lúc khởi động) | Kiểm tra vòng đời dữ liệu của SUT trước khi tin quy trình AI đưa |
 | C12 | Coi **knee là hằng số** của hệ thống dù nó phụ thuộc độ dốc ramp (SUT này: ≈ 1.990 VU với ramp 1 phút/bậc, ≈ 1.450 VU với 2 phút/bậc) | Ghi kèm hình dạng ramp; nếu cần so sánh, dùng cùng profile |
+| C13 | Tự tính cửa sổ **hold** từ mẫu đầu tiên làm mốc 0 → lệch 1 s so với công cụ (501 mẫu / 16,70 req/s, không phải 494 / 16,47) vì `jtl_stats.py` lấy mốc = mẫu đầu trừ delay của nhóm VU đầu (thêm 2026-12-02, Load nhóm hồ sơ và đơn hàng) | Dùng số của công cụ làm chính thức; nếu AI tự tính, tính lại với cùng mốc (`jtl_stats.py:151-155`) trước khi so |
 
 ## D. Lỗi môi trường chạy (thêm 2026-12-01, từ lần tự kiểm tra skill)
 
@@ -67,3 +68,4 @@ Dùng ở Bước 3 (review test plan) và Bước 6 (review phân tích). Mỗi
 | E1 | Dò knee bằng "throughput không tăng giữa hai nhóm VU kề nhau" trên ramp liên tục → knee giả (các nhóm là trung bình theo thời gian, nhiễu) | `jtl_stats.py` chỉ coi là plateau khi **throughput mỗi VU** giảm dưới 85% so với nền |
 | E2 | Báo throughput đỉnh bằng **trung bình của nhóm VU** (940 req/s) trong khi cửa sổ 10 s thật là 1.037,7 req/s | Báo thêm đỉnh theo cửa sổ 10 s và 1 s; số theo nhóm VU chỉ để so mức tải |
 | E3 | Báo động giả của cổng CI khi dùng "p95 tăng > 10%" (p95 = 4 ms nên +1 ms = +25%) | Sàn tuyệt đối (3 ms) cộng ngưỡng tương đối; xem `perf_gate.py` |
+| E4 | Công cụ chỉ có SLO **toàn cục** (`slo.p95_ms`, `error_rate`), không có SLO theo từng request; SLO riêng của một request (ví dụ checkout < 1000 ms) không được gate tự động (thêm 2026-12-02, Load nhóm hồ sơ và đơn hàng) | Kiểm thủ công từ bảng per-label của `jtl_stats.py` và ghi rõ trong báo cáo; nếu cần tự động thì mở rộng `jtl_stats.py` |

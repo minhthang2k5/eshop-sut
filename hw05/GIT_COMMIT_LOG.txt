@@ -1,0 +1,47 @@
+HW05 Performance Testing - Git commit log (23120354)
+Repository: https://github.com/minhthang2k5/eshop-sut   Branch: HW5_THMTHANG
+Commits since 2026-11-28 (one commit per step: skill, data, each scenario, bug report, Task 2, Task 3, reports)
+Format: hash | date | author | subject
+----------------------------------------------------------------------------------------------------
+289a416 | 2026-11-30 21:49:14 +0700 | minh thang | feat(ai-audit-log): auto-detect newest hwNN folder, drop summary table and numbering
+9a38241 | 2026-11-30 21:49:14 +0700 | minh thang | chore(hw05): scaffold HW05 folder, JMeter result config and hardware spec
+a01ee01 | 2026-12-01 18:31:50 +0700 | minh thang | docs(hw05): add plan to reach 100/100
+ec67e97 | 2026-12-01 18:40:37 +0700 | minh thang | docs(hw05): scope and test data design for WF3
+6339552 | 2026-12-01 18:49:48 +0700 | minh thang | docs(hw05): switch plan to skill-first (build jmeter-perf-testing, then use it for WF3)
+0be4777 | 2026-12-01 19:15:11 +0700 | minh thang | feat(hw05): jmeter-perf-testing agent skill
+8748b22 | 2026-12-01 19:25:31 +0700 | minh thang | docs(hw05): AI-drafted WF3 spec and profiles, review, 4 test plans
+525e006 | 2026-12-01 19:31:02 +0700 | minh thang | docs(hw05): record review approval and add run/recording guide for phase 4
+8ea94f2 | 2026-12-02 00:24:42 +0700 | minh thang | docs(hw05): Load test intro with mermaid flow and parameters for the video
+26c9b72 | 2026-12-02 00:52:22 +0700 | minh thang | test(hw05): Load run 23120354_Load_20261201 (100 VU, hold 5 min)
+37fe2d7 | 2026-12-02 01:09:26 +0700 | minh thang | test(hw05): add Load run screenshots (JMeter GUI + Task Manager, terminal, HTML dashboard)
+cecae1b | 2026-12-02 01:10:27 +0700 | minh thang | docs(hw05): add dxdiag System screenshot; update OS build in hardware spec
+2534165 | 2026-12-02 01:11:30 +0700 | minh thang | docs(hw05): hardware spec refers to the System dxdiag screenshot only
+65b2f83 | 2026-12-02 01:16:31 +0700 | minh thang | chore(hw05): remove trial Load run before the recorded run
+d81919d | 2026-12-02 01:19:17 +0700 | minh thang | fix(hw05): HTML report Start/End time and plain-ASCII SUT state log
+d88a821 | 2026-12-02 01:35:00 +0700 | minh thang | test(hw05): recorded Load run (100 VU, hold 5 min): p95 4 ms, 0 errors, 50.02 req/s in hold
+4230565 | 2026-12-02 01:37:43 +0700 | minh thang | docs(hw05): Stress test intro with mermaid flow and parameters; Stress run sets JMeter heap
+26d5e70 | 2026-12-02 01:52:02 +0700 | minh thang | feat(hw05): Stress raised to 2,200 VU with its own data pools and spec
+8beccb0 | 2026-12-02 02:21:46 +0700 | minh thang | test(hw05): Stress run 23120354_Stress_20261201 (peak 2,200 VU): knee ~1,456 VU, 0 errors, recovery in ~15 s
+b81ce3e | 2026-12-02 02:31:01 +0700 | minh thang | chore(hw05): remove trial Stress run before the recorded run
+b57744b | 2026-12-02 02:32:45 +0700 | minh thang | feat(hw05): shorten Stress steps to 1 minute (run ~8.5 min instead of ~15)
+3372239 | 2026-12-02 03:05:34 +0700 | minh thang | test(hw05): recorded Stress run (peak 2,200 VU, 1-minute steps): 0 errors, peak 940 req/s, p95 <= 158 ms per level
+cc2a75d | 2026-12-02 03:09:54 +0700 | minh thang | feat(hw05): Spike profile 50 -> 2,000 VU in 10 s, Spike_Intro and run guide
+3024b21 | 2026-12-02 03:20:15 +0700 | minh thang | test(hw05): recorded Spike run (50 -> 2,000 VU in 10 s): 0 errors in 83,906 samples; burst p95 23 ms; JMeter View Results Tree (errors only) is empty
+e96b368 | 2026-12-02 03:23:56 +0700 | minh thang | chore(hw05): remove trial Spike run before the recorded run
+627da87 | 2026-12-02 03:36:40 +0700 | minh thang | test(hw05): recorded Spike run (50 -> 2,000 VU in 10 s): 0 errors, burst ~994 req/s, p95 46 ms, immediate recovery
+3b08ede | 2026-12-02 03:37:59 +0700 | minh thang | test(hw05): add Spike View Results Tree screenshot (errors only, empty: no failed requests)
+1c548d7 | 2026-12-02 03:44:55 +0700 | minh thang | feat(hw05): Soak at 1,000 VU for 12 minutes with its own data pools and soak-specific analysis
+ccd0fc8 | 2026-12-02 04:15:48 +0700 | minh thang | test(hw05): recorded Soak run (1,000 VU, 12-minute hold): 500 req/s, 1 client-side socket error in 389,166 samples, p95 drifts 5 -> 20 ms
+5808182 | 2026-12-02 04:20:25 +0700 | minh thang | docs(hw05): bug report draft - 14 reproducible functional/security bugs and 2 performance issues
+9fc4d4f | 2026-12-02 04:23:16 +0700 | minh thang | docs(hw05): ready-to-paste GitHub issue texts (14 bugs, 2 performance issues)
+70ec6ae | 2026-12-02 04:36:47 +0700 | minh thang | docs(hw05): 16 GitHub issues posted (#49-#64); link them in the bug report, add issues list screenshot
+8abc5f3 | 2026-12-02 04:36:55 +0700 | minh thang | docs(hw05): link the 16 posted issues (#49-#64) in the bug report
+f2b1927 | 2026-12-02 04:59:57 +0700 | minh thang | docs(hw05): Task 2 package - step-by-step prompts for an external AI and ground-truth numbers from the raw .jtl
+c62dec1 | 2026-12-02 05:27:00 +0700 | minh thang | HW05 Task 2: AI analysis review, optimization verdicts, verbatim transcript
+a7b6a3b | 2026-12-02 05:44:03 +0700 | minh thang | docs(hw05): continuous performance testing proposal (Task 3)
+8ae1479 | 2026-12-02 05:46:40 +0700 | minh thang | feat(skill): add Task 2/3 lessons and perf_gate.py; copy skill to hw05/skills for submission
+a33a6bd | 2026-12-02 09:35:19 +0700 | minh thang | docs(hw05): skill demo video script + rehearsal of the profile/order-lifecycle endpoint group
+5a42d86 | 2026-12-02 09:42:19 +0700 | minh thang | docs(hw05): add demo video links for Load, Stress, Spike, Soak
+2fd4422 | 2026-12-02 09:47:01 +0700 | minh thang | feat(skill): quick demo mode, quick_run.ps1 one-command pipeline, slim 5-step demo group
+343d79e | 2026-12-02 09:55:00 +0700 | minh thang | docs(hw05): Main_Report (MD + PDF) and README with test summary and self-assessment
+c764291 | 2026-12-02 10:11:03 +0700 | minh thang | docs(hw05): AI Audit Report, Disclosure Form, Privacy Checklist, AI Critique draft; drop HW03/HW04 audit logs
