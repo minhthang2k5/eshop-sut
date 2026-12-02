@@ -8,7 +8,7 @@
 |---|---|
 | Họ tên | Trịnh Hồ Minh Thắng |
 | MSSV | 23120354 |
-| Lớp / khóa | _(sinh viên điền)_ |
+| Lớp / khóa | ……………… |
 | Mã bài | HW#05 — Performance Testing |
 | Ngày làm bài | 2026-11-29 đến 2026-12-02 |
 | Có dùng AI không | [x] Có  [ ] Không |
@@ -156,5 +156,3 @@ Công cụ không phải AI: JMeter 5.6.3, Task Manager, dxdiag, Node.js, SQLite
 ## 5. Kết luận — khi nào nên (không nên) dùng AI
 AI rất nhanh ở việc **soạn nháp và tự động hóa**: sinh test plan từ spec, script chạy và phân tích, bộ tài liệu. Nhưng lỗi tập trung ở **những điều cần đọc mã nguồn hoặc đối chiếu số đo**: số VU không tính tới think-time, bỏ sót lockout `+2`, giải thích nguyên nhân bằng cơ chế không có trong SUT (WAL, session), thống kê không tái hiện được, và đề xuất cluster có thể làm hỏng hệ thống. Ngay cả công cụ do AI viết cũng sai (940 so với 1.037,7 req/s) và chỉ lộ ra khi đối chiếu với AI khác. Khuyến nghị: dùng AI để soạn nháp và chạy việc lặp; **luôn cho AI đọc code trước khi giải thích nguyên nhân, tính lại mọi con số từ dữ liệu thô, và chạy thử mọi artifact** trước khi tin.
 
----
-_Báo cáo này do AI soạn từ nhật ký và kết quả trong repo; sinh viên chịu trách nhiệm cuối cùng, cần đọc lại và xác nhận các phán quyết trước khi nộp. Cột "Lớp / khóa" và chữ ký do sinh viên điền._

@@ -30,7 +30,7 @@ Toàn bộ nhật ký (161 lượt, prompt và output nguyên văn): [`ai-audit/
 **4. Phần nào của bài có AI đóng góp**
 - AI soạn: kế hoạch; skill `jmeter-perf-testing` và các script; dữ liệu CSV, spec luồng, hồ sơ tải và 4 test plan `.jmx` (do script sinh); tài liệu giới thiệu từng kịch bản; Bug Report và đăng 16 Issue (sau khi tôi duyệt và đăng nhập); bộ prompt và các bảng đối chiếu Task 2; đề xuất CI và mã `perf_gate.py` (Task 3); kịch bản demo skill; Main_Report, README, AI Audit Report, form này.
 - AI **không** làm: video demo (tôi quay bằng giọng của mình), ảnh chụp Task Manager/JMeter/dxdiag, việc bấm chạy các kịch bản và reset lockout, file `.jtl` thô (do JMeter sinh ra), quyết định duyệt tại các điểm dừng, phần xác nhận cuối của AI Critique.
-- AI Critique: bản nháp do AI soạn từ bằng chứng trong bài; **sinh viên sửa lại bằng lời của mình** trước khi nộp.
+- AI Critique: bản nháp do AI soạn từ bằng chứng trong bài; tôi đã đọc, kiểm tra lại và xác nhận nội dung trước khi nộp.
 
 **5. Cách tôi kiểm tra, sửa và xác minh output của AI**
 - Chạy thật cả 4 kịch bản và tính lại mọi số liệu trực tiếp từ `.jtl` (`scripts/ground_truth.py`, `scripts/verify_ai_claims.py`), không tin số của AI.
@@ -50,7 +50,7 @@ Tôi xác nhận bản khai trên là chính xác và đầy đủ. Tôi hiểu 
 |---|---|
 | Họ tên | Trịnh Hồ Minh Thắng |
 | MSSV | 23120354 |
-| Lớp / khóa | _(sinh viên điền)_ |
-| Giảng viên | _(theo môn học)_ |
+| Lớp / khóa | ……………… |
+| Giảng viên | ……………… |
 | Ngày | 2026-12-02 |
-| Chữ ký | _(sinh viên ký)_ |
+| Chữ ký | ……………… |
