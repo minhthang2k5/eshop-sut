@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:50:54+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T10:10:49+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -8878,8 +8878,9 @@ Backend đã tắt và `database.sqlite` đã khôi phục sau lần chạy th�
 
 ## 2026-12-02 09:50:53+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T09:50:53+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T09:55:11+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
@@ -8890,4 +8891,330 @@ Làm Main_Report và README đi
 
 ### Output của AI
 
+```text
+Main_Report đã viết xong (421 dòng). Giờ mình viết README rồi kiểm tra link và thử xuất PDF.
+
+Mình đã viết xong [Main_Report.md](hw05/Main_Report.md) (có bản [PDF](hw05/Main_Report.pdf)) và [README.md](hw05/README.md), đã commit (`343d79e`, chưa push).
+
+**Main_Report gồm 14 mục:**
+- Thiết kế và tham số, review test plan của AI, bằng chứng, kết quả 4 kịch bản.
+- Ngưỡng bền vững: 1.000 VU ≈ 499,6 req/s trong 12 phút, RAM backend +14 MB.
+- 16 issue, Task 2, và Task 3 nằm trong phần kết luận (có sơ đồ Mermaid và trade-off), như đề yêu cầu.
+- Skill và các hạn chế. Mình ghi thẳng cả những điểm chưa đẹp, như Stress chưa tới điểm gãy thật.
+
+**README** có test summary (kịch bản, nhóm endpoint, endurance, số bug, link video) và bảng tự chấm.
+
+Cần bạn làm:
+1. **Viết AI Critique (mục 10 của báo cáo):** mình để khung trống và vài gợi ý ý có bằng chứng thật, vì đề yêu cầu đoạn 200–300 từ phải là của bạn. Viết xong thì dán vào mục 10, rồi chạy lại PDF bằng [md_to_pdf.py](hw05/scripts/md_to_pdf.py). PDF hiện tại vẫn chứa khung trống đó.
+2. **Xác nhận điểm tự chấm:** mình ghi tạm 89 (28 + 18 + 18 + 8 + 9 + 8). Con số này quyết định tên file zip, nên bạn tự chốt rồi sửa cả README lẫn tên zip.
+3. **Video demo skill:** dòng link trong README đang ghi "to be added".
+
+Mình đã kiểm tra mọi link tương đối trong cả hai file và đều trỏ đúng. Các số mình tự đối chiếu với báo cáo phân tích đều khớp. Mình chưa xem từng trang PDF, chỉ biết sơ đồ Mermaid render không lỗi.
+
+Phần còn lại là AI Audit Report (MD + PDF), `GIT_COMMIT_LOG.txt`, push nhánh và đóng gói zip. Mình làm AI Audit Report và `GIT_COMMIT_LOG.txt` tiếp nhé?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (16)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Read ground truth summary, hardware spec, bug report header`
+- `Bash: Read AI test-plan review and scenario intros`
+- `Bash: Extract phases, SLO, knee, resource data from analyses`
+- `Bash: Get Soak drift table and check PDF tooling and data docs`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\Main_Report.md`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Fix three unverified phrasings in the report`
+- `Bash: Write README sections and check relative links in both files`
+- `Bash: Render Main_Report to PDF via headless Edge`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\Main_Report.pdf`
+- `Bash: Check that Mermaid rendered with no syntax error and tables exist`
+- `Read: C:\Users\MINHTH~1\AppData\Local\Temp\claude\440d19128dfadbe9\16587c16-f326-45e5-84e3-b68e58798420\scratchpad\shot.png`
+- `Bash: Save PDF script and commit report and README`
+- `mcp__ccd_turn__update_plan`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 09:57:07+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T09:57:07+07:00
+- **Session:** `3f04eead-4733-497c-a87f-0537c0259087`
+
+### Prompt
+
+```text
+/jmeter-perf-testing Demo nhanh, chạy hết một lượt không dừng: nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders), làm trong hw05/demo-skill. Viết scope ngắn, sinh dữ liệu và spec 5 bước, rồi chạy quick_run.ps1, tóm tắt p95 và SLO từ báo cáo. chạy demo đưa vào folder demo-skill-quick cho tui
+```
+
+### Output của AI
+
 _Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 09:59:55+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T09:59:55+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T10:02:13+07:00
+- **Session:** `42fcdf13-e8cf-4db1-a2a1-df5d4a607e52`
+
+### Prompt
+
+```text
+/jmeter-perf-testing Demo cho nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders), làm trong hw05/demo-skill. Viết scope ngắn, sinh dữ liệu và spec 5 bước, rồi chạy quick_run.ps1, tóm tắt p95 và SLO từ báo cáo. chạy demo đưa vào folder demo-skill cho tui
+```
+
+### Output của AI
+
+```text
+Lệnh `/jmeter-perf-testing` không có trong session này, nên tôi sẽ làm trực tiếp bằng các công cụ sẵn có. Đầu tiên tôi xem thư mục hw05.
+
+Dữ liệu và spec đã xong, lint không lỗi. Giờ tôi chạy `quick_run.ps1`.
+
+Demo cho nhóm "hồ sơ cá nhân và đơn hàng" đã chạy xong trong `hw05/demo-skill`. Cả hai SLO đều đạt. Smoke 1 VU qua hết, Load 10 VU (ramp 10 s, hold 30 s, ramp-down 5 s) không có lỗi nào.
+
+`/jmeter-perf-testing` không có trong session dưới dạng lệnh, nên tôi làm theo `SKILL.md` của skill nằm trong repo và dùng đúng `quick_run.ps1`. Tôi lấy bản nháp có sẵn ở `demo-skill-quick` làm gốc, kiểm tra lại endpoint với `backend/server.js` rồi chép sang `demo-skill`.
+
+**Đã tạo**
+- [scope.md](hw05/demo-skill/scope.md): bảng request theo nhóm, 5 đặc tính SUT lấy từ code, workload và SLO.
+- [gen_data.py](hw05/demo-skill/gen_data.py): sinh `users.csv` và `profiles.csv` (200 dòng mỗi file, seed cố định).
+- [profile_orders.spec.json](hw05/demo-skill/design/profile_orders.spec.json): luồng 5 bước login → `GET /api/users/me` → `PUT /api/users/me` → checkout → `GET /api/orders/my-orders`. Bước cuối kiểm tra `orderId` vừa tạo có trong danh sách.
+- `test-plans/` và `results/` (jtl, html, monitor, analysis): do `quick_run.ps1` sinh ra.
+
+**Kết quả Load, cửa sổ hold 10 VU (số lấy từ báo cáo `jtl_stats.py`)**
+
+| Request | Mẫu | p95 (ms) |
+|---|---:|---:|
+| 01 Login | 105 | 8 |
+| 02 Read profile | 102 | 8 |
+| 03 Update profile | 99 | 12 |
+| 04 Checkout | 96 | 12 |
+| 05 Order history | 95 | 7 |
+| **Tổng** | **497** | **11** |
+
+| SLO | Ngưỡng | Đo được | Kết quả |
+|---|---|---|---|
+| p95 | < 2000 ms | 11 ms | ✅ PASS |
+| Error rate | < 1% | 0,00% | ✅ PASS |
+
+Hai request ghi (cập nhật hồ sơ, checkout) chậm nhất, p95 12 ms, đúng với việc SQLite xử lý ghi tuần tự. Nhưng mức chênh chỉ vài ms và tải chỉ 10 VU nên chưa kết luận được là nút cổ chai.
+
+**So với quy trình đầy đủ**
+- Không có điểm dừng để người duyệt.
+- Tải ngắn (10 VU, 30 s), chưa chạy Stress, Spike, Soak.
+- Chưa chụp ảnh JMeter cùng Task Manager.
+- Với p95 chỉ 11 ms, SLO 2000 ms quá rộng. Khi làm thật nên đặt SLO chặt hơn và tăng tải.
+
+Thư mục `demo-skill-quick` có sẵn từ trước, tôi giữ nguyên. Bạn xóa đi nếu không cần.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (15)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5" && ls -la && find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git/*' | head -100`
+- `Read: C:\Users\Minh Thang\.claude\projects\D--HCMUS-Nam-4-Testing-HW-HW5\memory\course-perf-slides.md`
+- `Read: C:\Users\Minh Thang\.claude\projects\D--HCMUS-Nam-4-Testing-HW-HW5\memory\hw05-workflow-choice.md`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut" && ls -la hw05 hw05/demo-skill hw05/demo-skill-quick; ls -R .claude/skills hw05/skills 2>/de...`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\SKILL.md`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\spec-format.md`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\scripts\quick_run.ps1`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\examples\catalog_cart.spec.json`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut/hw05/demo-skill-quick" && cat scope.md gen_data.py; ls -R design`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut" && cat hw05/demo-skill-quick/design/profile_orders_quick.spec.json; grep -n "users/me\|my-or...`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut" && sed -n 105,135p backend/server.js; sed -n 295,325p backend/server.js`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut/hw05" && mkdir -p demo-skill/design && cp demo-skill-quick/scope.md demo-skill/scope.md && cp...`
+- `PowerShell: Run quick_run.ps1 demo pipeline`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 10:04:07+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T10:04:07+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T10:04:17+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa khoang giờ đưa tui một câu prompt để tui chạy cái demo skill tui không muốn demo nhanh nữa nó vẫn có các điểm dừng mà chỉ có 1 câu prompt và wf nhỏ để làm nhanh
+```
+
+### Output của AI
+
+````text
+Đây là một câu prompt duy nhất. Skill sẽ chạy theo quy trình đầy đủ và dừng ở 3 điểm 🛑 để bạn duyệt. Luồng chỉ có 5 request, tải 10 VU trong 30 giây, nên chạy nhanh.
+
+**Gõ vào Claude Code (ở thư mục `eshop-sut`):**
+```text
+/jmeter-perf-testing Chạy quy trình ĐẦY ĐỦ (không dùng chế độ demo nhanh) cho nhóm endpoint "hồ sơ cá nhân và đơn hàng" của EShop, làm trong hw05/demo-skill. Luồng nhỏ 5 bước: POST /api/login, GET /api/users/me, PUT /api/users/me, POST /api/checkout, GET /api/orders/my-orders (nhóm auth, read, transactional). Tải nhỏ để chạy nhanh: Load 10 VU, ramp 10s, giữ 30s, hạ 5s, think-time 0,5–1s, 150 tài khoản CSV seed cố định. Làm đủ Bước 1–6 nhưng chỉ dừng ở 3 điểm 🛑: (1) sau Bước 1 MODEL, (2) sau Bước 3 spec và profile, (3) sau Bước 6 ANALYZE. Các bước còn lại làm liền. Mỗi điểm dừng chỉ tóm tắt tối đa 10 dòng và hỏi mình duyệt. Lưu bản nháp vào ai-draft, review vào review, test plan tên 23120354_{Loại}_{YYYYMMDD}, chạy bằng run_scenario.ps1 (smoke trước, rồi Load), chỉ dùng số trong báo cáo jtl_stats, không bịa số.
+```
+
+**Ở mỗi điểm dừng, bạn chỉ cần trả lời ngắn:**
+1. Sau Bước 1: `Duyệt scope, tiếp.` (nên thêm một câu của bạn, ví dụ đồng ý SLO p95 dưới 2 giây, để thấy bạn có duyệt thật)
+2. Sau Bước 3: `Duyệt spec và profile, tiếp.`
+3. Sau Bước 6: `Duyệt kết quả.`
+
+**Thời gian dự kiến:** phần JMeter khoảng 2 phút (smoke cộng Load), phần AI sinh file và các lần dừng thêm vài phút. Đây là ước lượng, mình chưa chạy thử đúng prompt này.
+
+Mình thấy hai điều cần lưu ý:
+- Nếu AI sinh spec lỗi, bạn vẫn có thể dùng bản chuẩn bị sẵn ở `hw05/demo-skill-quick/` (spec và dữ liệu đã chạy thử đúng). Nói rõ trong video là bản chuẩn bị trước.
+- Xóa `hw05/demo-skill/` trước khi quay nếu đã có, để bắt đầu từ trạng thái trống.
+````
+
+---
+
+## 2026-12-02 10:05:19+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T10:05:19+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T10:05:26+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa sao nó có cái skill rồi mà sao bạn không kếu nó đọc skill làm mà cghi prompt nhiều vậy
+```
+
+### Output của AI
+
+````text
+Bạn đúng, prompt dài là thừa. Skill đã mô tả sẵn quy trình, các điểm dừng 🛑 và các script, nên `/jmeter-perf-testing` chỉ cần được cho biết **làm gì, cho nhóm nào, cỡ nhỏ**. Mình đã nhét cả những thứ skill tự biết vào prompt, như thứ tự các bước, chỗ lưu bản nháp, tên file, cách chạy, và nó làm prompt lộn xộn.
+
+Prompt gọn hơn:
+
+```text
+/jmeter-perf-testing Làm cho nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders) trong hw05/demo-skill. Cỡ nhỏ để chạy nhanh: luồng 5 bước, Load 10 VU giữ 30 giây, 150 tài khoản. Theo đúng quy trình đầy đủ và dừng ở các điểm 🛑.
+```
+
+Một lưu ý để khỏi bị bất ngờ khi quay: skill của bạn hiện có **ba** điểm 🛑 (sau Bước 1, sau Bước 3 và sau Bước 6), nên prompt không cần nói số điểm dừng. Nếu AI không dừng ở đâu đó thì chỉ cần nhắc "dừng lại cho mình duyệt". Chữ "Theo đúng quy trình đầy đủ" có ý ngăn AI tự chuyển sang chế độ demo nhanh, vì mình đã thêm mục đó vào `SKILL.md`.
+
+Phần "cỡ nhỏ" thì skill không tự biết, nên vẫn phải nói trong prompt. Mình chưa chạy thử đúng prompt gọn này, nên chưa chắc AI hiểu "cỡ nhỏ" như mong muốn (nó có thể tự chọn Load 100 VU như WF3). Nếu thấy AI chọn tải lớn thì bạn nhắc "10 VU giữ 30 giây" ngay ở điểm dừng đầu tiên.
+````
+
+---
+
+## 2026-12-02 10:06:14+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T10:06:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T10:06:25+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+cái /jmeter-perf-testing sao tui mở session khác nó k có
+```
+
+### Output của AI
+
+````text
+Nguyên nhân là skill nằm trong thư mục `eshop-sut/.claude/skills/`, nên Claude Code chỉ thấy nó khi session được mở **với thư mục làm việc là `eshop-sut`** (hoặc thư mục con của nó). Mình vừa kiểm tra: ở thư mục cha `HW5` chỉ có `.claude/` rỗng, không có skill nào, và `~/.claude/skills` cũng chưa có gì. Nếu bạn mở session ở `HW5` thì sẽ không thấy `/jmeter-perf-testing`.
+
+Cách sửa, chọn một:
+
+1. **Mở session đúng thư mục (khuyên dùng):** mở Claude Code với thư mục làm việc là `D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut`. Gõ `/` sẽ thấy `jmeter-perf-testing`. Cách này cũng đúng với cảnh quay, vì các đường dẫn `hw05/...` trong prompt đều tính từ `eshop-sut`.
+2. **Cài skill dùng chung cho mọi session:** chép skill vào thư mục cá nhân, rồi mở session mới:
+```powershell
+Copy-Item -Recurse "D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing" "$env:USERPROFILE\.claude\skills\jmeter-perf-testing"
+```
+Cách này tiện nhưng sẽ có hai bản skill (nhớ cập nhật cả hai nếu sửa), và các đường dẫn `.claude/skills/...` trong `SKILL.md` vẫn cần chạy từ `eshop-sut`.
+
+Lưu ý: bản chép ở `hw05/skills/` là bản **để nộp**, Claude Code không tự nhận từ đó. Skill chỉ được nạp khi session khởi động, nên sau khi chép hoặc đổi thư mục phải mở session mới. Nếu đã mở đúng thư mục mà vẫn không thấy thì báo mình, vì khi đó có thể là lỗi khác.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (1)</summary>
+
+- `Bash: Check where the skill is discoverable from`
+
+</details>
+
+---
+
+## 2026-12-02 10:07:23+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T10:07:23+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Dựa vào AI_TEMPATE làm ghi nốt các phần AI còn thiếu cho tui còn cái AI_LOG xóa các log của hw trước chỉ để log của hw5
+```
+
+### Output của AI
+
+_Chưa có output (lượt đang chạy hoặc bị ngắt)._
+
+---
+
+## 2026-12-02 10:09:47+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T10:09:47+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T10:10:47+07:00
+- **Session:** `9c6651c1-c023-47be-af23-fb321515e2fc`
+
+### Prompt
+
+```text
+Dựa vào skill jmeter-perf-testingLàm cho nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders) trong hw05/demo-skill. Cỡ nhỏ để chạy nhanh: luồng 5 bước, Load 10 VU giữ 30 giây, 150 tài khoản. Theo đúng quy trình đầy đủ và dừng ở các điểm 🛑.
+```
+
+### Output của AI
+
+```text
+Tôi sẽ tìm skill `jmeter-perf-testing` và thư mục `hw05/demo-skill` trước.
+
+Tôi đã xong Bước 1 và đang dừng ở điểm 🛑 đầu tiên để bạn duyệt scope. Chưa có CSV, spec hay test plan nào được tạo.
+
+**Đã làm:** viết [scope.md](scope.md) trong `hw05/demo-skill`, đối chiếu từng route với `backend/server.js`.
+
+- **Luồng 5 bước:** login → `GET /users/me` → `PUT /users/me` → `POST /checkout` → `GET /orders/my-orders`. Cả 5 route đều có trong code.
+- **Đặc tính SUT ảnh hưởng thiết kế:**
+  - DB bị DROP và seed lại mỗi lần khởi động, nên 150 tài khoản phải đăng ký lại trong setUp.
+  - Đăng nhập sai một lần là khóa 180 s, nên luồng chỉ dùng mật khẩu đúng.
+  - `email` không UNIQUE.
+  - `my-orders` trả toàn bộ đơn, không phân trang.
+  - `PUT /users/me` nhận cả `role`, nên spec sẽ không gửi trường này.
+- **Workload:** think-time 0,5–1 s, mỗi vòng lấy một dòng CSV mới. Load ramp 10 s → 10 VU → giữ 30 s → ramp-down 5 s. Smoke là 1 VU × 1 vòng.
+- **SLO:** p95 < 2000 ms và lỗi < 1% trên cửa sổ giữ tải. Tôi đề xuất thêm p95 của checkout < 1000 ms.
+- **Ngoài phạm vi:** Stress, Spike và Soak bị bỏ vì cỡ nhỏ.
+- **Bản cũ:** scope demo nhanh trước đó được lưu ở `scope.quick-backup.md`. Các CSV, kết quả và test plan cũ trong thư mục vẫn còn, sẽ được ghi đè khi sang Bước 2.
+
+**Cần bạn quyết:**
+1. Mỗi vòng lấy một dòng CSV mới (tôi đề xuất), hay mỗi VU gắn một tài khoản cố định? Cách thứ hai làm `my-orders` dài dần theo số vòng.
+2. Có giữ SLO riêng cho checkout (< 1000 ms) không?
+3. Có giữ MSSV `23120354` để đặt tên file như các lần chạy trước không?
+
+Bạn trả lời hoặc đồng ý là tôi sang Bước 2: sinh 150 tài khoản bằng seed cố định, CSV và `data/README.md`. Đến điểm 🛑 tiếp theo ở Bước 3 tôi sẽ dừng lại.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (14)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Glob: **/*jmeter-perf-testing*/**`
+- `Glob: hw05/**/*`
+- `Glob: **/SKILL.md`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\SKILL.md`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut" && ls; ls hw05; ls hw05/demo-skill 2>&1 | head -30; diff -rq .claude/skills/jmeter-perf-test...`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut/hw05" && find demo-skill demo-skill-quick -maxdepth 3 | head -60; echo ---; head -60 demo-ski...`
+- `Grep: users/me|my-orders|checkout|/api/auth/login`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\backend\server.js`
+- `Read: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\.claude\skills\jmeter-perf-testing\references\ai-pitfalls.md`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut/hw05/demo-skill" && sed -n 60,200p scope.md; echo ----; head -5 data/users.csv data/profiles....`
+- `Bash: cd "D:/HCMUS/Nam_4/Testing/HW/HW5/eshop-sut/backend" && grep -n -i -E "CREATE TABLE|DROP|users|orders|PRAGMA|verbose|sqlite3.Database|INS...`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\demo-skill\scope.md`
+- `mcp__ccd_turn__wrap_up`
+
+</details>

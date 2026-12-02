@@ -284,7 +284,7 @@ Khi đối chiếu, script phân tích của skill báo throughput đỉnh **940
 
 ## 10. AI Critique
 
-> **[CẦN SINH VIÊN TỰ VIẾT — 200–300 từ, giọng của bạn.]** Đề yêu cầu một đoạn 200–300 từ trả lời: AI sai, thiên lệch hoặc thiếu chỗ nào; vì sao AI không phát hiện; bạn rút ra nguyên tắc gì khi cộng tác với AI. Chèn đoạn đã viết vào đây (và vào `AI_Critique.md` / PDF theo yêu cầu nộp bài).
+> **[CẦN SINH VIÊN TỰ VIẾT — 200–300 từ, giọng của bạn. Bản nháp: [`AI_Critique.md`](AI_Critique.md).]** Đề yêu cầu một đoạn 200–300 từ trả lời: AI sai, thiên lệch hoặc thiếu chỗ nào; vì sao AI không phát hiện; bạn rút ra nguyên tắc gì khi cộng tác với AI. Chèn đoạn đã viết vào đây (và vào `AI_Critique.md` / PDF theo yêu cầu nộp bài).
 >
 > *Gợi ý các ý có bằng chứng thật trong bài này (chọn và viết lại bằng lời của bạn, không chép nguyên):*
 > - AI đọc số đúng nhưng **giải thích nguyên nhân bằng cơ chế không có trong SUT** (WAL, session) vì chưa thấy code (mục 9.2, E2/E3).
@@ -419,3 +419,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scri
 
 ### 14.3 Chống gian lận
 Tên test plan theo mẫu, raw `.jtl` đầy đủ, video có giọng và có Task Manager cùng khung, hostname `LAPTOP-M79V9ABJ` khớp các bài trước. Các tệp đó do sinh viên tạo/quay/ghi; AI chỉ soạn nháp, chạy script và tài liệu hóa.
+
+### 14.4 Khai báo sử dụng AI (Mandatory Disclosure)
+
+**I use AI tools for the following tasks.** Tôi dùng Claude Code (các model `claude-opus-5-5`, `claude-sonnet-5-5`) và Claude.ai (chỉ cho Task 2) để: lập kế hoạch, xây Agent Skill, sinh dữ liệu, spec và test plan JMeter, chạy script và tính số liệu từ `.jtl`, soạn Bug Report và đăng Issue sau khi tôi duyệt, đối chiếu và phân loại đề xuất tối ưu (Task 2), đề xuất CI hiệu năng (Task 3), soạn kịch bản demo, báo cáo và các tài liệu AI. Tôi không dùng AI cho: video demo, ảnh chụp Task Manager/JMeter/dxdiag, việc chạy kịch bản và reset lockout, file `.jtl` thô, và quyết định duyệt ở các điểm dừng. Chi tiết: [`AI_Audit_Report.md`](AI_Audit_Report.md), [`ai-audit/AI_Audit_Log.md`](ai-audit/AI_Audit_Log.md), [`AI_Use_Disclosure_Form.md`](AI_Use_Disclosure_Form.md), [`AI_Privacy_Checklist.md`](AI_Privacy_Checklist.md).
