@@ -48,3 +48,5 @@ c764291 | 2026-12-02 10:11:03 +0700 | minh thang | docs(hw05): AI Audit Report, 
 72e3b4c | 2026-12-02 10:26:36 +0700 | minh thang | docs(hw05): GIT_COMMIT_LOG.txt, Bug_Report.pdf, submission packaging script, sync skill lessons C13/E4
 63e7b49 | 2026-12-02 10:26:42 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
 9516eb6 | 2026-12-02 10:43:41 +0700 | minh thang | docs(hw05): add Agent Skill demo video link
+c32bb87 | 2026-12-02 10:43:47 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
+b0bb223 | 2026-12-02 10:48:20 +0700 | minh thang | docs(hw05): final AI Critique (student-reviewed) in Main_Report section 10
