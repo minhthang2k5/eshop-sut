@@ -8,4 +8,4 @@ Task 1 - one clip per scenario (JMeter/terminal and Task Manager in the same fra
 - Soak test:   https://youtu.be/tnAacr8e6nY
 
 Agent Skill demo (jmeter-perf-testing)
-- TODO: add the link after recording (script: hw05/presentation/Skill_Demo_Script.md)
+- Agent Skill demo: https://youtu.be/bjos-kH4aaw

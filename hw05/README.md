@@ -82,7 +82,7 @@
 - Stress: https://youtu.be/yr_QoH2H6ec
 - Spike: https://youtu.be/dZhZgUCkFFY
 - Soak: https://youtu.be/tnAacr8e6nY
-- Agent Skill demo: *(to be added after recording)*
+- Agent Skill demo: https://youtu.be/bjos-kH4aaw
 
 ## Self-assessment
 

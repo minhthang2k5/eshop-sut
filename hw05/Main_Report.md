@@ -371,7 +371,7 @@ Skill **`jmeter-perf-testing`** ([`skills/jmeter-perf-testing/`](skills/jmeter-p
 | `perf_gate.py` | cổng CI của Task 3 |
 | `references/ai-pitfalls.md` | danh sách lỗi AI hay gặp (A: dữ liệu SUT, B: test plan, C: đọc kết quả, D: môi trường, E: lỗi công cụ), được bổ sung từ chính bài này |
 
-**Dùng lại cho nhóm endpoint khác:** chỉ cần một file spec mới. Đã thử trên nhóm "hồ sơ cá nhân và vòng đời đơn hàng" ([`demo-skill-quick/`](demo-skill-quick/): smoke + Load 10 VU, 488 mẫu, 0 lỗi, p95 10 ms) và ví dụ tự kiểm tra ([`skills/jmeter-perf-testing/examples/SELFTEST.md`](skills/jmeter-perf-testing/examples/SELFTEST.md)). Video demo skill: xem `Link_video_demo.txt` (kịch bản: [`presentation/Skill_Demo_Script.md`](presentation/Skill_Demo_Script.md)).
+**Dùng lại cho nhóm endpoint khác:** chỉ cần một file spec mới. Đã thử trên nhóm "hồ sơ cá nhân và vòng đời đơn hàng" ([`demo-skill-quick/`](demo-skill-quick/): smoke + Load 10 VU, 488 mẫu, 0 lỗi, p95 10 ms) và ví dụ tự kiểm tra ([`skills/jmeter-perf-testing/examples/SELFTEST.md`](skills/jmeter-perf-testing/examples/SELFTEST.md)). Video demo skill: https://youtu.be/bjos-kH4aaw (kịch bản: [`presentation/Skill_Demo_Script.md`](presentation/Skill_Demo_Script.md)).
 
 ---
 
