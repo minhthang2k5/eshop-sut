@@ -29,7 +29,7 @@ Trách nhiệm cuối cùng về tính chính xác, nguyên bản và liêm chí
 |---|---|
 | Họ tên | Trịnh Hồ Minh Thắng |
 | MSSV | 23120354 |
-| Lớp / khóa | ……………… |
+| Lớp / khóa | Kiểm thử phần mềm - CQ2023/3 |
 | Môn | CS423 / CSC13003 – Software Testing |
 | Ngày | 2026-12-02 |
 | Chữ ký | ……………… |

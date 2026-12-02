@@ -50,7 +50,7 @@ Tôi xác nhận bản khai trên là chính xác và đầy đủ. Tôi hiểu 
 |---|---|
 | Họ tên | Trịnh Hồ Minh Thắng |
 | MSSV | 23120354 |
-| Lớp / khóa | ……………… |
+| Lớp / khóa | Kiểm thử phần mềm - CQ2023/3 |
 | Giảng viên | ……………… |
 | Ngày | 2026-12-02 |
 | Chữ ký | ……………… |

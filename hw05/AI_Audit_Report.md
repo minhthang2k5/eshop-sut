@@ -8,7 +8,7 @@
 |---|---|
 | Họ tên | Trịnh Hồ Minh Thắng |
 | MSSV | 23120354 |
-| Lớp / khóa | ……………… |
+| Lớp / khóa | Kiểm thử phần mềm - CQ2023/3 |
 | Mã bài | HW#05 — Performance Testing |
 | Ngày làm bài | 2026-11-29 đến 2026-12-02 |
 | Có dùng AI không | [x] Có  [ ] Không |
