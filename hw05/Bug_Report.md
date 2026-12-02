@@ -29,6 +29,8 @@
 ### Đã kiểm tra trùng với các Issue cũ (#1–#48 trong tài liệu HW02–HW04)
 Không đăng lại: **#13** (API `/api/admin/*` không kiểm tra role), **#22 và #47** (tìm kiếm ghép chuỗi SQL), **#7 và #48** (giỏ hàng không gộp sản phẩm trùng), **#21** (địa chỉ giao hàng render thành HTML). B11 **khác** #13: #13 nói về `/api/admin/*`, còn B11 là `/api/products` (không có middleware nào). Danh sách Issue trên GitHub không tra cứu được tự động (kết nối `gh` bị chặn), nên **trước khi đăng hãy tìm nhanh trên trang Issues các từ khóa**: `coupon`, `checkout`, `lockout`, `orders`, `password`, để chắc không trùng.
 
+> **Ảnh chụp terminal của từng bug (B01–B14)** đã được đính vào Issue tương ứng dưới dạng comment (ảnh nằm ở [`bug-evidence/screens/`](bug-evidence/screens/), sinh bằng [`scripts/capture_bug_screens.ps1`](scripts/capture_bug_screens.ps1) chạy `bug_repro.js` trong cửa sổ terminal thật, có tên máy, giờ, lệnh và kết quả).
+
 ## 2. Cách chụp ảnh cho từng Issue
 Bật backend (`cd backend && node server.js`), rồi chạy riêng từng bug và chụp terminal (có dòng `>>> BUG CONFIRMED`):
 
