@@ -1,0 +1,11 @@
+HW05 - Performance Testing - 23120354 - Trinh Ho Minh Thang
+Demo videos (YouTube, Unlisted)
+
+Task 1 - one clip per scenario (JMeter/terminal and Task Manager in the same frame, Vietnamese narration)
+- Load test:   https://youtu.be/YwkoqrhTJUE
+- Stress test: https://youtu.be/yr_QoH2H6ec
+- Spike test:  https://youtu.be/dZhZgUCkFFY
+- Soak test:   https://youtu.be/tnAacr8e6nY
+
+Agent Skill demo (jmeter-perf-testing)
+- TODO: add the link after recording (script: hw05/presentation/Skill_Demo_Script.md)
