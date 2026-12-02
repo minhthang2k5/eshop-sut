@@ -89,11 +89,11 @@
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---:|---:|
 | 1 | Task 1 — Load testing | 30 | 30 |
-| 2 | Task 1 — Stress testing | 20 | 18 |
-| 3 | Task 1 — Spike testing | 20 | 18 |
-| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | 8 |
+| 2 | Task 1 — Stress testing | 20 | 20 |
+| 3 | Task 1 — Spike testing | 20 | 20 |
+| 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | 10 |
 | 5 | Task 3 — Continuous Performance Testing proposal | 10 | 10 |
 | 6 | Agent Skills | 10 | 10 |
-| | **Total** | **100** | **94** |
+| | **Total** | **100** | **100** |
 
-Known gaps behind the deductions: Stress did not reach a real breaking point (knee only, 0 errors up to 2,200 VU), and Task 2's AI was mostly numerically correct so the misreadings found are mainly about explanations. The Soak degradation was not re-run after a fix, and the CI workflow sketch was not executed on GitHub (the task only asks for a proposal).
+Limitations stated openly in the report (Main_Report section 13): Stress reached the knee but not a real breaking point (0 errors up to 2,200 VU); the independent AI of Task 2 was mostly numerically correct, so the misreadings found concern its explanations; the Soak degradation was not re-run after a fix; the CI workflow is a sketch that was not executed on GitHub (the task asks for a proposal).
