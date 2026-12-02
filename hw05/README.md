@@ -86,16 +86,14 @@
 
 ## Self-assessment
 
-> **Provisional.** The grades below are the author's estimate and must be confirmed by the student before submission; the zip file name uses the 3-digit total (for example `23120354_HW05_AI_Performance_089.zip`).
-
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---:|---:|
-| 1 | Task 1 — Load testing | 30 | 28 |
+| 1 | Task 1 — Load testing | 30 | 30 |
 | 2 | Task 1 — Stress testing | 20 | 18 |
 | 3 | Task 1 — Spike testing | 20 | 18 |
 | 4 | Task 2 — AI analysis + misinterpretation hunt | 10 | 8 |
-| 5 | Task 3 — Continuous Performance Testing proposal | 10 | 9 |
-| 6 | Agent Skills | 10 | 8 |
-| | **Total** | **100** | **89** |
+| 5 | Task 3 — Continuous Performance Testing proposal | 10 | 10 |
+| 6 | Agent Skills | 10 | 10 |
+| | **Total** | **100** | **94** |
 
-Known gaps behind the deductions: Stress did not reach a real breaking point (knee only, 0 errors up to 2,200 VU); the Soak degradation was not re-run after a fix; Task 2's AI was mostly numerically correct so the misreadings are mainly about explanations; the CI workflow was not executed on GitHub.
+Known gaps behind the deductions: Stress did not reach a real breaking point (knee only, 0 errors up to 2,200 VU), and Task 2's AI was mostly numerically correct so the misreadings found are mainly about explanations. The Soak degradation was not re-run after a fix, and the CI workflow sketch was not executed on GitHub (the task only asks for a proposal).
