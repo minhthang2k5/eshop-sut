@@ -56,3 +56,6 @@ ea71f71 | 2026-12-02 10:49:37 +0700 | minh thang | docs(hw05): refresh GIT_COMMI
 3421fcc | 2026-12-02 10:50:17 +0700 | minh thang | docs(hw05): fill class/cohort in AI forms
 3d6bbcd | 2026-12-02 10:50:22 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
 d0f2934 | 2026-12-02 10:51:14 +0700 | minh thang | docs(hw05): tick remaining privacy checklist items (student confirmed)
+c3a5c86 | 2026-12-02 10:51:20 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
+a208dca | 2026-12-02 10:55:45 +0700 | minh thang | docs(hw05): real terminal screenshots of bug reproductions B01-B14 and capture script
+6c5bd57 | 2026-12-02 11:01:46 +0700 | minh thang | docs(hw05): note terminal screenshots attached to Issues B01-B14
