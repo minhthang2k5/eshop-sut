@@ -284,15 +284,9 @@ Khi đối chiếu, script phân tích của skill báo throughput đỉnh **940
 
 ## 10. AI Critique
 
-> **[CẦN SINH VIÊN TỰ VIẾT — 200–300 từ, giọng của bạn. Bản nháp: [`AI_Critique.md`](AI_Critique.md).]** Đề yêu cầu một đoạn 200–300 từ trả lời: AI sai, thiên lệch hoặc thiếu chỗ nào; vì sao AI không phát hiện; bạn rút ra nguyên tắc gì khi cộng tác với AI. Chèn đoạn đã viết vào đây (và vào `AI_Critique.md` / PDF theo yêu cầu nộp bài).
->
-> *Gợi ý các ý có bằng chứng thật trong bài này (chọn và viết lại bằng lời của bạn, không chép nguyên):*
-> - AI đọc số đúng nhưng **giải thích nguyên nhân bằng cơ chế không có trong SUT** (WAL, session) vì chưa thấy code (mục 9.2, E2/E3).
-> - AI báo **thống kê không tái hiện được** (tự tương quan 0,82, thực tế 0,31) và con số làm tròn không khớp (660.000 so với 649.872).
-> - AI đề xuất **cluster làm hỏng SUT** (giỏ hàng trong RAM, `DROP` DB mỗi lần khởi động) và `used_count` không có trong schema.
-> - Bản nháp test plan của AI: thiếu tính **quy mô dữ liệu theo số vòng lặp**, bỏ sót lỗi lockout `+2` (mục 4).
-> - **Công cụ của mình cũng sai** (940 so với 1.037,7 req/s) và chỉ lộ ra khi đối chiếu với AI khác.
-> - Nguyên tắc: *đối chiếu mọi con số với dữ liệu thô; cho AI đọc code trước khi để nó giải thích nguyên nhân; số đo luôn kèm điều kiện đo.*
+Điểm AI làm sai rõ nhất trong bài không nằm ở phép tính mà ở lời giải thích. AI độc lập (Claude.ai) đọc đúng hầu hết số liệu từ file `.jtl`, nhưng khi giải thích vì sao Soak chậm dần thì nó dùng những cơ chế không tồn tại trong SUT: nó nói do checkpoint file WAL trong khi SUT không bật WAL, và nói do session lưu trong RAM trong khi hệ thống dùng JWT không trạng thái. Nó cũng báo tự tương quan 0,82 ở Spike mà tôi tính lại chỉ ra 0,31, và đề xuất chạy nhiều worker bằng cluster, thứ sẽ làm hỏng giỏ hàng lưu trong RAM và xóa database mỗi lần worker khởi động. Bản nháp test plan của AI cũng bỏ sót lỗi khóa tài khoản sau 2 lần sai và đặt tải quá thấp so với trần của backend.
+
+AI không bắt được những lỗi này vì nó không đọc mã nguồn mà suy ra từ triệu chứng, và nó trình bày giả thuyết bằng giọng chắc chắn. Chính công cụ phân tích do AI viết cho tôi cũng báo throughput đỉnh thấp hơn thực tế (940 so với 1.037,7 req/s), và chỉ lộ ra khi tôi đối chiếu với một AI khác.
 
 ---
 

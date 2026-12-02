@@ -19,7 +19,7 @@
 - [x] Mọi artifact do AI tạo được gắn thẻ trong AI Audit Report (`AI_Audit_Report.md`, 12 artifact).
 - [x] Mọi trích dẫn/số liệu từ AI đã được kiểm chứng: số liệu từ `.jtl` thô; các nhận định về mã nguồn có dẫn dòng code; **không có trích dẫn nguồn ngoài** do AI đưa ra.
 - [x] Mọi mã do AI sinh đã được chạy và kiểm tra (4 kịch bản, smoke, `bug_repro.js`, `perf_gate.py`, `quick_run.ps1`). Riêng workflow GitHub Actions (`perf-gate.yml.example`) **chưa chạy** và được ghi rõ trong báo cáo.
-- [ ] Đoạn AI Critique 200–300 từ đã có trong báo cáo _(bản nháp ở `AI_Critique.md`; sinh viên viết lại và xác nhận)_.
+- [x] Đoạn AI Critique đã có trong báo cáo (mục 10, `AI_Critique.md`; sinh viên đã đọc và xác nhận nội dung, 2026-12-02).
 - [x] Đoạn Mandatory Disclosure nằm cuối báo cáo (`Main_Report.md`, cuối mục 14).
 - [x] Đã đính kèm AI Use Disclosure Form (`AI_Use_Disclosure_Form.md`).
 - [ ] Sẵn sàng bảo vệ vấn đáp 5–7 phút vào tuần sau hạn nộp _(sinh viên xác nhận)_.
