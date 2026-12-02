@@ -46,3 +46,5 @@ a33a6bd | 2026-12-02 09:35:19 +0700 | minh thang | docs(hw05): skill demo video 
 343d79e | 2026-12-02 09:55:00 +0700 | minh thang | docs(hw05): Main_Report (MD + PDF) and README with test summary and self-assessment
 c764291 | 2026-12-02 10:11:03 +0700 | minh thang | docs(hw05): AI Audit Report, Disclosure Form, Privacy Checklist, AI Critique draft; drop HW03/HW04 audit logs
 72e3b4c | 2026-12-02 10:26:36 +0700 | minh thang | docs(hw05): GIT_COMMIT_LOG.txt, Bug_Report.pdf, submission packaging script, sync skill lessons C13/E4
+63e7b49 | 2026-12-02 10:26:42 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
+9516eb6 | 2026-12-02 10:43:41 +0700 | minh thang | docs(hw05): add Agent Skill demo video link
