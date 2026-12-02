@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ap = argparse.ArgumentParser()
 ap.add_argument("--grade", default="089")
 ap.add_argument("--since", default="2026-11-28")
-ap.add_argument("--limit-mb", type=float, default=20.0)
+ap.add_argument("--limit-mb", type=float, default=1e9)
 a = ap.parse_args()
 
 # ---- Git commit log (text) -------------------------------------------------------------------------------------------
@@ -37,10 +37,9 @@ INCLUDE = ["Main_Report.md", "Main_Report.pdf", "README.md", "AI_Audit_Report.md
            "Bug_Report.md", "Bug_Report.pdf", "GIT_COMMIT_LOG.txt", "Link_video_demo.txt", "scope.md", "PLAN.md", "RUN_GUIDE.md",
            "test-plans", "data", "design", "review", "ai-draft", "analysis", "ci-proposal", "presentation", "scripts", "skills", "evidence",
            "bug-evidence", "ai-audit", "demo-skill-quick",
-           "results/jtl", "results/html", "results/analysis", "results/monitor", "results/logs"]
+           "results/jtl", "results/html", "results/analysis", "results/monitor", "results/logs", "results/smoke"]
 SKIP_PARTS = {"__pycache__", "node_modules", ".gitkeep"}
-# keeps the zip under the Moodle 20 MB limit; all of it stays in the Git repository
-SKIP_PREFIX = ("ci-proposal/demo/results", "ai-audit/sessions", "demo-skill-quick/results", "results/html/23120354_Soak_20261201")
+SKIP_PREFIX = ()  # nothing is left out: the zip is complete (submitted by another route if it exceeds the Moodle limit)
 files = []
 for item in INCLUDE:
     p = HW / item
