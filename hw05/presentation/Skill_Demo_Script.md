@@ -4,6 +4,32 @@
 > **Cách làm đề xuất:** quay trên một nhóm endpoint **khác WF3** để chứng minh skill dùng lại được. Nhóm chọn là **"Hồ sơ cá nhân và vòng đời đơn hàng"** (không trùng WF1/WF2/WF3 của nhóm): login → xem hồ sơ → sửa hồ sơ → kiểm tra → checkout → lịch sử đơn → chi tiết đơn → hủy đơn.
 > **Thời lượng:** khoảng 8–10 phút (đề không đặt mức tối thiểu cho video này, nhưng cần thấy đủ vòng Model → Script → Run → Analyze). Giọng của bạn, tiếng Việt. Khung hình: **Claude Code (hoặc terminal) bên trái, Task Manager bên phải** như các video trước.
 
+## 0b. BẢN NHANH (khuyên dùng nếu muốn gọn: 3–5 phút, không phải gõ từng bước)
+
+Luồng rút gọn còn **5 request** (login → xem hồ sơ → sửa hồ sơ → checkout → lịch sử đơn), tải **10 VU, giữ 30 giây**. Đã chạy thử đầu-cuối: khoảng **2 phút**, 0 lỗi, p95 = 10 ms, SLO PASS. Dữ liệu và spec chuẩn bị sẵn ở `hw05/demo-skill-quick/`.
+
+### Cách A — Chỉ một câu lệnh gõ vào Claude Code (skill tự làm hết, không dừng)
+```text
+/jmeter-perf-testing Demo nhanh, chạy hết một lượt không dừng: nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders), làm trong hw05/demo-skill. Viết scope ngắn, sinh dữ liệu và spec 5 bước, rồi chạy quick_run.ps1, tóm tắt p95 và SLO từ báo cáo.
+```
+Skill có sẵn "Chế độ demo nhanh" nên AI bỏ các điểm dừng. Thời gian thực tế phụ thuộc AI (vài phút); phần chạy JMeter khoảng 2 phút. Nếu AI sinh spec lỗi, sao chép `hw05/demo-skill-quick/` sang `hw05/demo-skill/` rồi chạy cách B và nói rõ là bản chuẩn bị trước.
+
+### Cách B — Chạy đúng một lệnh PowerShell (không cần AI, ổn định nhất)
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/quick_run.ps1 -Spec hw05/demo-skill-quick/design/quick.spec.json
+```
+Lệnh tự làm: tạo profile smoke và Load, sinh `.jmx` (tên `{MSSV}_{Loại}_{YYYYMMDD}`), chạy smoke (phải pass hết), chạy Load, in bảng p95 từng request và kết quả SLO. Chạy lại dữ liệu nếu cần: `python hw05/demo-skill-quick/gen_data.py`.
+
+### Lời thoại bản nhanh (khoảng 4 phút)
+1. **(0:00–0:40)** Giới thiệu: tên, MSSV, skill làm vòng Model → Script → Run → Analyze, hôm nay dùng cho nhóm endpoint mới. Mở `SKILL.md` phần "Chế độ demo nhanh".
+2. **(0:40–1:10)** Mở `quick.spec.json`: chỉ ra 5 bước, 3 nhóm (auth, read, transactional), một assertion (lịch sử đơn phải chứa mã đơn vừa tạo) và dữ liệu 150 tài khoản.
+3. **(1:10–3:10)** Bấm lệnh (cách A hoặc B), để Task Manager cùng khung: `java.exe` là JMeter, `node.exe` là backend. Nói rõ từng chặng khi banner hiện ra: "profiles", "build", "smoke", "Load", "summary".
+4. **(3:10–4:00)** Đọc bảng kết quả trên màn hình (p95 từng request, SLO), mở thư mục `results/` thấy `.jtl`, HTML, monitor. Kết: nhắc đây là bản nhanh, bản đầy đủ có điểm dừng để duyệt và đã dùng cho WF3 (Load, Stress, Spike, Soak).
+
+> Phải nói thật trong video: bản nhanh **bỏ bước người duyệt** và chỉ chạy Load ngắn; quy trình đầy đủ ở các phần dưới và các video Load/Stress/Spike/Soak.
+
+---
+
 ## 0. Đã kiểm tra trước (diễn tập)
 Mình đã chạy thật nhóm này bằng chính skill, kết quả nằm ở `hw05/demo-skill-rehearsal/` (làm **dự phòng**). Diễn tập cho thấy:
 

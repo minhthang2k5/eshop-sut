@@ -1,0 +1,193 @@
+{
+  "jtl": "D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\demo-skill-quick\\results\\jtl\\23120354_Load_20261202.jtl",
+  "percentile_method": "dashboard",
+  "profile_type": "load",
+  "overall": {
+    "samples": 488,
+    "errors": 0,
+    "error_rate": 0.0,
+    "avg": 6.112704918032787,
+    "min": 2,
+    "p50": 5.0,
+    "p90": 9.0,
+    "p95": 10.0,
+    "p99": 13.0,
+    "max": 15,
+    "throughput": 11.417074140794984,
+    "seconds": 42.743
+  },
+  "labels": {
+    "01 Login": {
+      "samples": 101,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.2772277227722775,
+      "min": 3,
+      "p50": 5.0,
+      "p90": 7.0,
+      "p95": 9.799999999999983,
+      "p99": 14.980000000000004,
+      "max": 15,
+      "throughput": 2.3629600168448635,
+      "seconds": 42.743
+    },
+    "02 Read profile": {
+      "samples": 99,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 4.353535353535354,
+      "min": 3,
+      "p50": 4.0,
+      "p90": 6.0,
+      "p95": 7.0,
+      "p99": 14,
+      "max": 14,
+      "throughput": 2.3161687293825888,
+      "seconds": 42.743
+    },
+    "03 Update profile": {
+      "samples": 98,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 8.438775510204081,
+      "min": 6,
+      "p50": 8.0,
+      "p90": 10.0,
+      "p95": 10.0,
+      "p99": 13,
+      "max": 13,
+      "throughput": 2.2927730856514517,
+      "seconds": 42.743
+    },
+    "04 Checkout": {
+      "samples": 96,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 8.479166666666666,
+      "min": 6,
+      "p50": 8.0,
+      "p90": 10.0,
+      "p95": 10.149999999999991,
+      "p99": 13,
+      "max": 13,
+      "throughput": 2.245981798189177,
+      "seconds": 42.743
+    },
+    "05 Order history": {
+      "samples": 94,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 4.0212765957446805,
+      "min": 2,
+      "p50": 4.0,
+      "p90": 5.0,
+      "p95": 5.25,
+      "p99": 8,
+      "max": 8,
+      "throughput": 2.1991905107269027,
+      "seconds": 42.743
+    }
+  },
+  "phases": [
+    {
+      "kind": "ramp-up",
+      "from": 0.0,
+      "to": 10.0,
+      "t0": 0,
+      "t1": 10,
+      "name": "ramp-up 0→10 VU",
+      "samples": 69,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 6.739130434782608,
+      "min": 3,
+      "p50": 6.0,
+      "p90": 10.0,
+      "p95": 12.0,
+      "p99": 15,
+      "max": 15,
+      "throughput": 6.9,
+      "seconds": 10
+    },
+    {
+      "kind": "hold",
+      "from": 10.0,
+      "to": 10.0,
+      "t0": 10,
+      "t1": 40,
+      "name": "hold 10 VU",
+      "samples": 394,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 6.032994923857868,
+      "min": 2,
+      "p50": 5.0,
+      "p90": 9.0,
+      "p95": 10.0,
+      "p99": 11.050000000000011,
+      "max": 14,
+      "throughput": 13.133333333333333,
+      "seconds": 30
+    },
+    {
+      "kind": "ramp-down",
+      "from": 10.0,
+      "to": 0.0,
+      "t0": 40,
+      "t1": 45,
+      "name": "ramp-down 10→0 VU",
+      "samples": 25,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.64,
+      "min": 3,
+      "p50": 4.0,
+      "p90": 9.0,
+      "p95": 9.0,
+      "p99": 9,
+      "max": 9,
+      "throughput": 5.0,
+      "seconds": 5
+    }
+  ],
+  "slo": {
+    "window": "hold 10 VU",
+    "checks": [
+      {
+        "sli": "p95 latency",
+        "slo": "< 2,000 ms",
+        "measured": "10 ms",
+        "pass": true
+      },
+      {
+        "sli": "error rate",
+        "slo": "< 1.00%",
+        "measured": "0.00%",
+        "pass": true
+      }
+    ]
+  },
+  "peak_rps_1s": 18,
+  "resources": {
+    "backend": {
+      "samples": 48,
+      "cpu_avg": 0.545625,
+      "cpu_max": 2.12,
+      "cpu_core_max": 25.4,
+      "mem_start": 57.4,
+      "mem_peak": 58.3,
+      "mem_end": 54.0,
+      "mem_slope_mb_min": -3.1587381193229174
+    },
+    "jmeter": {
+      "samples": 47,
+      "cpu_avg": 1.2757446808510637,
+      "cpu_max": 11.49,
+      "cpu_core_max": 137.9,
+      "mem_start": 308.6,
+      "mem_peak": 421.2,
+      "mem_end": 421.2,
+      "mem_slope_mb_min": 79.37434468509483
+    }
+  }
+}

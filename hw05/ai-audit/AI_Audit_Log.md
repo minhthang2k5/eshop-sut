@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:30:22+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:44:33+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -8685,14 +8685,152 @@ Mình ước lượng phần nội dung đang ở khoảng **85–93/100**, như
 
 ## 2026-12-02 09:30:22+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T09:30:22+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T09:35:26+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Giờ bạn lên kịch bản demo phần skill cho tui
+```
+
+### Output của AI
+
+```text
+Mình đọc phạm vi, quy trình của skill và ví dụ tự kiểm tra trước, để kịch bản bám đúng những gì skill làm được.
+
+Mình đã soạn kịch bản demo skill và commit (`a33a6bd`, chưa push): [Skill_Demo_Script.md](hw05/presentation/Skill_Demo_Script.md).
+
+**Nhóm endpoint cho demo:** "Hồ sơ cá nhân và vòng đời đơn hàng", gồm login, xem hồ sơ, sửa hồ sơ, kiểm tra lại, checkout, lịch sử đơn, chi tiết đơn, hủy đơn. Nhóm này không trùng WF1/WF2/WF3 và vẫn phủ cả auth, read và transactional. Quay trên nhóm khác WF3 để chứng minh skill dùng lại được. Nếu bạn muốn quay trên WF3 thì cần sửa kịch bản.
+
+**Kịch bản có 7 cảnh, khoảng 8–10 phút.** Mỗi cảnh có lệnh để gõ vào Claude Code, thứ cần thấy trên màn hình và lời thoại tiếng Việt gợi ý. Các cảnh lần lượt là:
+1. Mở đầu.
+2. Bước MODEL.
+3. Dữ liệu và spec.
+4. Sinh test plan và chạy smoke.
+5. Chạy Load, đặt Task Manager cùng khung.
+6. Phân tích.
+7. Học thêm và cổng CI.
+
+Mỗi điểm dừng có một câu bạn phải nói (duyệt hoặc sửa gì), để chứng minh bạn chịu trách nhiệm.
+
+**Mình đã diễn tập thật bằng chính skill** để mọi lệnh trong kịch bản chạy được. Lint không cảnh báo. Smoke có 7 request đều trả 200. Load 20 VU cho 750 mẫu, 0 lỗi, p95 7 ms, SLO PASS. Kết quả nằm ở `hw05/demo-skill-rehearsal/` làm bản dự phòng, nếu AI sinh lỗi quá lâu khi quay live. Trong kịch bản có dặn nói rõ nếu dùng bản chuẩn bị sẵn. Số liệu video của bạn sẽ gần giống nhưng không giống hệt.
+
+Các điểm cần lưu ý:
+- Bước hủy đơn chỉ chạy 40% số vòng, nên smoke 1 vòng có thể không thấy bước đó.
+- Backend và `database.sqlite` đã được dọn sau diễn tập.
+- Sau khi quay, tải video lên YouTube chế độ Unlisted rồi ghi link vào `hw05/Link_video_demo.txt`.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (11)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Read scope and the skill's step-by-step flow`
+- `Bash: Read profile endpoints, spec format and example spec`
+- `Bash: Look at the real WF3 spec style and existing bug coverage`
+- `Bash: Check CSV header and quoting handling in the builder`
+- `Bash: Create demo data, spec and profiles, then lint the plan`
+- `Bash: Build both plans and run the smoke scenario`
+- `Bash: Check smoke results then run the demo Load scenario`
+- `Bash: Read demo Load numbers, stop backend, restore DB`
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\presentation\Skill_Demo_Script.md`
+- `Bash: Commit the demo script and rehearsal`
+
+</details>
+
+---
+
+## 2026-12-02 09:37:38+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T09:37:38+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T09:37:46+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa mà cái clip về task 1 tui nên gộp chung đăng 1 clip hay đăng riêng vậy
+```
+
+### Output của AI
+
+```text
+Nên **đăng riêng từng clip**, rồi ghi tất cả link vào `hw05/Link_video_demo.txt`.
+
+Đề cho phép cả hai cách: video Task 1 phải dài ít nhất 6 phút tổng cộng, và "you may split it into one clip per scenario". Mình khuyên đăng riêng vì:
+
+- **Không mất công ghép:** các clip Load, Stress, Spike, Soak đã quay riêng, ghép lại phải dựng phim và dễ vỡ giọng hoặc khung hình.
+- **TA dễ kiểm tra:** mỗi clip gắn với một kịch bản, họ có thể nhảy thẳng vào clip họ cần xem, ví dụ để xác minh Task Manager cùng khung và giọng thật.
+- **Lỡ sai một clip thì quay lại clip đó thôi,** không phải tải lại cả video dài.
+- **Tổng thời lượng** chỉ cần cộng lại đủ 6 phút. Clip Soak 12 phút một mình đã vượt mức này, nhưng nên cắt bớt đoạn chờ và ghi chú trong mô tả để người xem khỏi phải xem hết.
+
+Cách làm cụ thể:
+
+1. Tải mỗi clip lên YouTube chế độ **Unlisted**, đặt tên rõ: `HW05 23120354 - Load test`, `... - Stress test`, `... - Spike test`, `... - Soak test`, `... - Agent Skill demo`.
+2. Trong mô tả mỗi clip ghi mốc thời gian chính (bắt đầu chạy, thấy Task Manager, kết quả), nhất là clip dài.
+3. Ghi vào `hw05/Link_video_demo.txt` theo dòng, mỗi clip một link kèm tên kịch bản. README và bản nộp Moodle cũng dùng danh sách này.
+
+Một điều cần lưu ý: đề nói "an unlisted YouTube demo video link" ở số ít, nên nếu muốn chắc ăn, bạn có thể thêm một **playlist Unlisted** chứa cả 5 clip và ghi thêm link playlist đó lên đầu file. Như vậy TA chỉ cần mở một link, và bạn vẫn giữ các clip riêng.
+
+Mình có thể tạo sẵn khung `Link_video_demo.txt` để bạn chỉ việc dán link vào, nếu bạn muốn.
+```
+
+---
+
+## 2026-12-02 09:42:14+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T09:42:14+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T09:42:22+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Đây là các link bạn đưa vào cho tui 
+
+<pasted_content id="ca74">
+load_test: https://youtu.be/YwkoqrhTJUE
+soak_test: https://youtu.be/tnAacr8e6nY
+spike_test: https://youtu.be/dZhZgUCkFFY
+stress_test: https://youtu.be/yr_QoH2H6ec
+</pasted_content id="ca74">
+```
+
+### Output của AI
+
+```text
+Mình đã lưu 4 link vào [Link_video_demo.txt](hw05/Link_video_demo.txt) và commit (`5a42d86`, chưa push).
+
+Mình chưa mở từng link để kiểm tra, nên bạn nhớ xác nhận cả 4 video đang để chế độ Unlisted và phát được khi chưa đăng nhập.
+
+Dòng cho video demo Agent Skill vẫn để TODO, vì video đó chưa quay. Quay xong thì gửi link, mình thêm vào file.
+
+Việc cần làm tiếp để nộp được bài: Main_Report, README, AI Critique, AI Audit Report, `GIT_COMMIT_LOG.txt`, rồi push nhánh. Mình làm Main_Report và README trước nhé?
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (2)</summary>
+
+- `Write: D:\HCMUS\Nam_4\Testing\HW\HW5\eshop-sut\hw05\Link_video_demo.txt`
+- `Bash: Commit the video links file`
+
+</details>
+
+---
+
+## 2026-12-02 09:44:32+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T09:44:32+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa cái skill là tui phải demo từng prompt hả có cách nào gõ một cái skill nó tự làm không, và làm gọn lại cái wf cho tui tại tui muốn demo skill nhanh
 ```
 
 ### Output của AI

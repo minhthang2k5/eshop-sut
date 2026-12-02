@@ -124,3 +124,6 @@
 {"time": "2026-12-02T05:45:55+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa phần Agen skill đã làm rồi mà"}
 {"time": "2026-12-02T05:47:45+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa giờ bạn thử chấm điểm thử coi tui đang được bao nhiêu điểm rồi"}
 {"time": "2026-12-02T09:30:22+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Giờ bạn lên kịch bản demo phần skill cho tui"}
+{"time": "2026-12-02T09:37:38+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa mà cái clip về task 1 tui nên gộp chung đăng 1 clip hay đăng riêng vậy"}
+{"time": "2026-12-02T09:42:14+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Đây là các link bạn đưa vào cho tui \n\n<pasted_content id=\"ca74\">\nload_test: https://youtu.be/YwkoqrhTJUE\nsoak_test: https://youtu.be/tnAacr8e6nY\nspike_test: https://youtu.be/dZhZgUCkFFY\nstress_test: https://youtu.be/yr_QoH2H6ec\n</pasted_content id=\"ca74\">\n"}
+{"time": "2026-12-02T09:44:32+07:00", "session_id": "16587c16-f326-45e5-84e3-b68e58798420", "prompt": "Ủa cái skill là tui phải demo từng prompt hả có cách nào gõ một cái skill nó tự làm không, và làm gọn lại cái wf cho tui tại tui muốn demo skill nhanh"}

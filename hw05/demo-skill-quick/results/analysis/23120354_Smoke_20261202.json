@@ -1,0 +1,111 @@
+{
+  "jtl": "D:\\HCMUS\\Nam_4\\Testing\\HW\\HW5\\eshop-sut\\hw05\\demo-skill-quick\\results\\jtl\\23120354_Smoke_20261202.jtl",
+  "percentile_method": "dashboard",
+  "profile_type": "smoke",
+  "overall": {
+    "samples": 5,
+    "errors": 0,
+    "error_rate": 0.0,
+    "avg": 8.6,
+    "min": 5,
+    "p50": 8.0,
+    "p90": 14,
+    "p95": 14,
+    "p99": 14,
+    "max": 14,
+    "throughput": 19.011406844106464,
+    "seconds": 0.263
+  },
+  "labels": {
+    "01 Login": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 14.0,
+      "min": 14,
+      "p50": 14,
+      "p90": 14,
+      "p95": 14,
+      "p99": 14,
+      "max": 14,
+      "throughput": 3.8022813688212924,
+      "seconds": 0.263
+    },
+    "02 Read profile": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 8.0,
+      "min": 8,
+      "p50": 8,
+      "p90": 8,
+      "p95": 8,
+      "p99": 8,
+      "max": 8,
+      "throughput": 3.8022813688212924,
+      "seconds": 0.263
+    },
+    "03 Update profile": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 7.0,
+      "min": 7,
+      "p50": 7,
+      "p90": 7,
+      "p95": 7,
+      "p99": 7,
+      "max": 7,
+      "throughput": 3.8022813688212924,
+      "seconds": 0.263
+    },
+    "04 Checkout": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 9.0,
+      "min": 9,
+      "p50": 9,
+      "p90": 9,
+      "p95": 9,
+      "p99": 9,
+      "max": 9,
+      "throughput": 3.8022813688212924,
+      "seconds": 0.263
+    },
+    "05 Order history": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.0,
+      "min": 5,
+      "p50": 5,
+      "p90": 5,
+      "p95": 5,
+      "p99": 5,
+      "max": 5,
+      "throughput": 3.8022813688212924,
+      "seconds": 0.263
+    }
+  },
+  "phases": [],
+  "slo": {
+    "window": "all",
+    "checks": [
+      {
+        "sli": "p95 latency",
+        "slo": "< 2,000 ms",
+        "measured": "14 ms",
+        "pass": true
+      },
+      {
+        "sli": "error rate",
+        "slo": "< 1.00%",
+        "measured": "0.00%",
+        "pass": true
+      }
+    ]
+  },
+  "peak_rps_1s": 5,
+  "resources": {}
+}

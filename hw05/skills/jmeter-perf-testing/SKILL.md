@@ -82,6 +82,16 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scri
 - Thêm bài học mới vào `references/ai-pitfalls.md` (ghi ngày, nguồn), commit riêng.
 - **Gắn vào CI (tùy chọn):** `scripts/perf_gate.py should-run <file đổi>` quyết định có chạy test hay không; `compare --baseline … --candidate …` gắn cờ p95 regression (sàn 3 ms, 30%, xác nhận 2/3 lượt, đo cùng máy); `drift` kiểm tra Soak. Ngưỡng phải hiệu chỉnh lại trên máy mới (xem `hw05/ci-proposal/calibrate_gate.py` làm mẫu).
 
+## Chế độ demo nhanh (khi người dùng nói "demo nhanh", "chạy hết một lượt", "không cần dừng")
+
+Dùng để trình diễn skill trong vài phút. **Bỏ các điểm dừng 🛑**, vẫn làm đủ Bước 1–6 trong **một lượt**, theo thứ tự, không hỏi lại:
+
+1. `scope.md` ngắn (bảng request theo nhóm, 3-5 đặc tính SUT lấy từ code, workload, SLO).
+2. Sinh CSV (seed cố định) + `design/<flow>.spec.json` gọn (5 bước, think-time 0,5-1 s) + `build_jmx.py --lint-only`.
+3. Chạy trọn bằng **một lệnh**: `powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/quick_run.ps1 -Spec <spec>` (profile smoke + Load 10 VU/30 s, test plan, smoke, Load, tóm tắt).
+4. Đọc `results/analysis/*.md`, tóm tắt p95 từng request + SLO, **chỉ dùng số trong báo cáo**.
+5. Cuối cùng nói rõ những gì đã bỏ so với quy trình đầy đủ (không có người duyệt, tải ngắn, chưa Stress/Spike/Soak). Quy tắc cứng 3-6 vẫn giữ nguyên.
+
 ## Script
 
 | Script | Việc làm |
@@ -90,6 +100,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scri
 | `scripts/run_scenario.ps1` | chạy trọn một kịch bản và giữ mọi bằng chứng |
 | `scripts/monitor_process.ps1` | CPU/RAM của backend và JMeter mỗi giây → CSV |
 | `scripts/jtl_stats.py` | số liệu gốc từ `.jtl` + biểu đồ; `--gate` trả mã lỗi khi vi phạm SLO (dùng cho CI) |
+| `scripts/quick_run.ps1` | demo nhanh một lệnh: profile → plan → smoke → Load → tóm tắt (từ spec đã có) |
 | `scripts/perf_gate.py` | cổng CI: `should-run` (bộ lọc đường dẫn), `compare` (p95 từng endpoint, baseline vs candidate), `drift` (Soak). Mã thoát 0 PASS / 1 WARN / 2 FAIL |
 | `scripts/sut_state.js` | xem / reset khóa tài khoản của EShop |
 | `templates/jmeter-user.properties` | `.jtl` dạng CSV gọn (~110 byte/mẫu), không lưu body; `run_scenario.ps1` dùng mặc định |
