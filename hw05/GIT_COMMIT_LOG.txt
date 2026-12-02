@@ -52,3 +52,5 @@ c32bb87 | 2026-12-02 10:43:47 +0700 | minh thang | docs(hw05): refresh GIT_COMMI
 b0bb223 | 2026-12-02 10:48:20 +0700 | minh thang | docs(hw05): final AI Critique (student-reviewed) in Main_Report section 10
 b549dbd | 2026-12-02 10:48:26 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
 82d1fe1 | 2026-12-02 10:49:32 +0700 | minh thang | docs(hw05): remove helper notes from AI documents, regenerate PDFs
+ea71f71 | 2026-12-02 10:49:37 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
+3421fcc | 2026-12-02 10:50:17 +0700 | minh thang | docs(hw05): fill class/cohort in AI forms
