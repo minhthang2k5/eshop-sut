@@ -54,3 +54,5 @@ b549dbd | 2026-12-02 10:48:26 +0700 | minh thang | docs(hw05): refresh GIT_COMMI
 82d1fe1 | 2026-12-02 10:49:32 +0700 | minh thang | docs(hw05): remove helper notes from AI documents, regenerate PDFs
 ea71f71 | 2026-12-02 10:49:37 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
 3421fcc | 2026-12-02 10:50:17 +0700 | minh thang | docs(hw05): fill class/cohort in AI forms
+3d6bbcd | 2026-12-02 10:50:22 +0700 | minh thang | docs(hw05): refresh GIT_COMMIT_LOG.txt
+d0f2934 | 2026-12-02 10:51:14 +0700 | minh thang | docs(hw05): tick remaining privacy checklist items (student confirmed)
