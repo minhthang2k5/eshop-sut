@@ -1,0 +1,160 @@
+{
+  "jtl": "hw05\\demo-skill-rehearsal\\results\\jtl\\23120354_Smoke_demo.jtl",
+  "percentile_method": "dashboard",
+  "profile_type": "smoke",
+  "overall": {
+    "samples": 7,
+    "errors": 0,
+    "error_rate": 0.0,
+    "avg": 10.428571428571429,
+    "min": 5,
+    "p50": 10.0,
+    "p90": 24,
+    "p95": 24,
+    "p99": 24,
+    "max": 24,
+    "throughput": 7.446808510638299,
+    "seconds": 0.94
+  },
+  "labels": {
+    "01 Login": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 24.0,
+      "min": 24,
+      "p50": 24,
+      "p90": 24,
+      "p95": 24,
+      "p99": 24,
+      "max": 24,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "02 Read profile": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 11.0,
+      "min": 11,
+      "p50": 11,
+      "p90": 11,
+      "p95": 11,
+      "p99": 11,
+      "max": 11,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "03 Update profile": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 12.0,
+      "min": 12,
+      "p50": 12,
+      "p90": 12,
+      "p95": 12,
+      "p99": 12,
+      "max": 12,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "04 Verify profile": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.0,
+      "min": 5,
+      "p50": 5,
+      "p90": 5,
+      "p95": 5,
+      "p99": 5,
+      "max": 5,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "05 Checkout": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 10.0,
+      "min": 10,
+      "p50": 10,
+      "p90": 10,
+      "p95": 10,
+      "p99": 10,
+      "max": 10,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "06 Order history": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 6.0,
+      "min": 6,
+      "p50": 6,
+      "p90": 6,
+      "p95": 6,
+      "p99": 6,
+      "max": 6,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    },
+    "07 Order detail": {
+      "samples": 1,
+      "errors": 0,
+      "error_rate": 0.0,
+      "avg": 5.0,
+      "min": 5,
+      "p50": 5,
+      "p90": 5,
+      "p95": 5,
+      "p99": 5,
+      "max": 5,
+      "throughput": 1.0638297872340425,
+      "seconds": 0.94
+    }
+  },
+  "phases": [],
+  "slo": {
+    "window": "all",
+    "checks": [
+      {
+        "sli": "p95 latency",
+        "slo": "< 2,000 ms",
+        "measured": "24 ms",
+        "pass": true
+      },
+      {
+        "sli": "error rate",
+        "slo": "< 1.00%",
+        "measured": "0.00%",
+        "pass": true
+      }
+    ]
+  },
+  "peak_rps_1s": 7,
+  "resources": {
+    "backend": {
+      "samples": 5,
+      "cpu_avg": 0.0,
+      "cpu_max": 0.0,
+      "cpu_core_max": 0.0,
+      "mem_start": 52.0,
+      "mem_peak": 52.0,
+      "mem_end": 52.0,
+      "mem_slope_mb_min": 0.0
+    },
+    "jmeter": {
+      "samples": 3,
+      "cpu_avg": 8.106666666666667,
+      "cpu_max": 17.57,
+      "cpu_core_max": 210.8,
+      "mem_start": 323.9,
+      "mem_peak": 359.9,
+      "mem_end": 356.2,
+      "mem_slope_mb_min": 749.6114527599345
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"type": "smoke", "threads": 1, "loops": 1, "ramp_s": 0, "listener": "tree", "think_time_ms": {"min": 0, "max": 0},
+ "rationale": "1 VU x 1 iteration, no think-time: checks the script and data, not a performance result."}

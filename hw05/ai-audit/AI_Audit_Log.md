@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T05:45:55+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:30:22+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -8573,14 +8573,126 @@ _Chưa có output (lượt đang chạy hoặc bị ngắt)._
 
 ## 2026-12-02 05:45:55+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T05:45:55+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T05:46:50+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Ủa phần Agen skill đã làm rồi mà
+```
+
+### Output của AI
+
+```text
+Mình đã cập nhật skill và chép bản nộp sang `hw05/skills/jmeter-perf-testing/`. Việc này đã commit (`8ae1479`, chưa push). Mình mới chạy thử `perf_gate.py should-run` trên bản chép, kết quả đúng. Các script còn lại chưa chạy lại sau lần cập nhật.
+
+Skill được thêm:
+- **Pitfall C9–C12:** các lỗi khi AI đọc kết quả mà Task 2 đã bắt được (thống kê không tái hiện được, cơ chế không có trong SUT, cách kiểm tra không làm được, knee phụ thuộc độ dốc ramp).
+- **Pitfall E1–E3:** các lỗi của chính công cụ phân tích (dò knee giả, đỉnh throughput báo thấp, báo động giả của quy tắc "+10%").
+- **`scripts/perf_gate.py`:** cổng CI của Task 3, kèm một dòng hướng dẫn trong `SKILL.md`.
+
+Mục 7 của đề còn thiếu đúng một việc là video demo YouTube, và việc này của bạn. Bạn quay trên WF3 hay chọn nhóm endpoint khác thì bạn quyết định, vì đề yêu cầu "một nhóm endpoint hoàn chỉnh". Khi bạn chọn, mình soạn kịch bản quay từng bước theo cách Load, Stress, Spike và Soak đã làm. Nếu chọn WF3 thì mình dựng kịch bản từ chính lần chạy đã có, không cần dữ liệu mới.
+
+Việc khác còn lại cho bài:
+- **Báo cáo tổng hợp:** `Main_Report` (MD và PDF).
+- **README:** có bảng tự chấm điểm và test summary.
+- **Nộp bài:** `GIT_COMMIT_LOG.txt`, đóng gói zip, nộp Moodle.
+- **Phần bạn viết:** AI Critique 200–300 từ theo giọng của bạn, và AI Audit Report.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (9)</summary>
+
+- `Bash: Re-read Agent Skill requirement and check what exists`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Inspect skill structure and end of ai-pitfalls`
+- `Bash: View end of SKILL.md`
+- `Bash: Add lessons and perf_gate to the skill`
+- `Bash: Verify table placement, copy skill into hw05/skills, and test copy`
+- `Bash: Polish wording, tick PLAN, commit the skill update`
+- `mcp__ccd_turn__update_plan`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 05:47:44+07:00
+
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
+- **Ngày giờ (prompt):** 2026-12-02T05:47:44+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T05:50:44+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Ủa giờ bạn thử chấm điểm thử coi tui đang được bao nhiêu điểm rồi
+```
+
+### Output của AI
+
+```text
+Mình chấm theo đúng đề và đối chiếu với những gì đang có trong repo. Trước hết đọc lại các tiêu chí chấm và danh sách tài liệu bắt buộc.
+
+Mình ước lượng phần nội dung đang ở khoảng **85–93/100**, nhưng nếu nộp ngay hôm nay thì có nguy cơ rơi vào quy tắc "thiếu tài liệu bắt buộc là 0 điểm". Đây là ước lượng của mình theo bảng điểm trong đề, không phải rubric thật của thầy cô.
+
+## Điểm nội dung theo từng mục
+
+| Mục | Tối đa | Ước lượng | Lý do |
+|---|---:|---:|---|
+| Task 1 — Load | 30 | 27–30 | Đủ bộ: luồng WF3 phủ 3 nhóm endpoint, dữ liệu CSV, `.jmx` đặt tên đúng, review lỗi của AI, ảnh Task Manager và dxdiag (hostname khớp các bài trước), `.jtl` và HTML, 16 issue, Soak 12 phút có số cụ thể. Còn thiếu video ≥ 6 phút của bạn, và ảnh terminal gắn vào từng issue. |
+| Task 1 — Stress | 20 | 18–20 | Chạy tới 2.200 VU, có reset lockout kèm ảnh, 0 lỗi. Điểm trừ nhỏ: ramp 1 phút/bậc nên knee phụ thuộc độ dốc, mình đã ghi rõ trong tài liệu. |
+| Task 1 — Spike | 20 | 18–20 | 50 → 2.000 VU trong 10 giây, ghi nhận thời gian hồi phục, listener khác Load và Stress. |
+| Task 2 | 10 | 8–9 | Có bản ghi nguyên văn cuộc trò chuyện, 6 lỗi thật kèm giá trị đúng từ `.jtl`, và phân loại feasible hay hallucinated cho cả 10 đề xuất, có dẫn code. Trừ vì AI đọc số khá đúng nên danh sách lỗi toàn là lỗi giải thích nguyên nhân. |
+| Task 3 | 10 | 9–10 | Có sơ đồ Mermaid, quy tắc p95, trade-off, ngưỡng đo trên dữ liệu thật và 3 lượt chạy thật. Đề yêu cầu nằm "trong phần kết luận", nên phải đưa vào Main_Report. |
+| Agent Skills | 10 | 5–6 hiện tại | Skill đã hoàn chỉnh. Đề yêu cầu nộp kèm video YouTube, nên chưa có video thì chỉ được khoảng một nửa. Sau khi có video thì khoảng 9–10. |
+| **Tổng** | 100 | **85–93** | Tùy chất lượng video và ảnh bằng chứng của bạn. |
+
+## Vì sao nộp hôm nay vẫn có thể bị 0
+Đề ghi rõ "Missing any required document results in 0 points". Hiện còn thiếu:
+- **Main_Report** (MD và PDF) chưa có. Đây cũng là chỗ phải có phần kết luận cho Task 3.
+- **AI Critique** 200–300 từ chưa có, bạn tự viết.
+- **AI Audit Report** (MD và PDF) mới có log tự động, chưa thành báo cáo. Nó phải khai cả Claude.ai đã dùng cho Task 2.
+- **README** vẫn ghi "Chưa chạy", bảng tự chấm trống, thiếu endurance threshold, số bug, link video.
+- **`GIT_COMMIT_LOG.txt`** chưa có.
+- **Link video YouTube** chưa có (file `Link_video_demo.txt` chưa tạo).
+- **GitHub:** nhánh `HW5_THMTHANG` chưa push, mà đề cần link repo công khai chứa test plan và dữ liệu.
+
+## Phần còn lại ngoài bản nộp
+- Gói zip: file `.jtl` tổng khoảng 99 MB, Soak 59,7 MB, nên phải nén và chia nhỏ theo giới hạn Moodle (20 file × 20 MB). Tên file zip phải theo mẫu `23120354_HW05_AI_Performance_<điểm>.zip`.
+- Thư mục `hw05/resultsclear/` đang rỗng và chưa được Git theo dõi, xóa đi cho gọn cũng được.
+
+Đây là các việc mình làm được ngay (trừ video, AI Critique và push), và mình đề xuất bắt đầu từ Main_Report vì nó chặn nhiều thứ khác.
+```
+
+<details><summary>Thao tác công cụ AI đã chạy (8)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Extract the assignment's task requirements and deliverable list`
+- `Bash: Survey deliverables present in the repo`
+- `Bash: Check README completeness, hostname consistency, review files, and remote branch`
+- `Bash: Check stray resultsclear folder and bug evidence`
+- `mcp__ccd_turn__update_plan`
+- `mcp__ccd_turn__update_plan`
+- `mcp__ccd_turn__wrap_up`
+
+</details>
+
+---
+
+## 2026-12-02 09:30:22+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T09:30:22+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Giờ bạn lên kịch bản demo phần skill cho tui
 ```
 
 ### Output của AI
