@@ -2,7 +2,7 @@
 
 > I use AI tools for the following tasks.
 
-_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:44:33+07:00._
+_Tự động ghi bởi hook `audit_hook.py` (UserPromptSubmit + Stop). Giờ theo UTC+07:00. Cập nhật lần cuối: 2026-12-02T09:50:54+07:00._
 
 Mỗi mục gồm: **tên công cụ AI**, **ngày giờ**, **prompt** (nguyên văn) và **output của AI** (toàn bộ văn bản AI trả lời trong lượt đó). Các thao tác công cụ AI đã chạy được liệt kê kèm theo để đối chiếu.
 
@@ -8823,14 +8823,69 @@ Việc cần làm tiếp để nộp được bài: Main_Report, README, AI Crit
 
 ## 2026-12-02 09:44:32+07:00
 
-- **Công cụ AI:** Claude Code
+- **Công cụ AI:** Claude Code (claude-sonnet-5-5)
 - **Ngày giờ (prompt):** 2026-12-02T09:44:32+07:00
+- **Ngày giờ (kết thúc):** 2026-12-02T09:47:08+07:00
 - **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
 
 ### Prompt
 
 ```text
 Ủa cái skill là tui phải demo từng prompt hả có cách nào gõ một cái skill nó tự làm không, và làm gọn lại cái wf cho tui tại tui muốn demo skill nhanh
+```
+
+### Output của AI
+
+````text
+Có, mình làm hai cách: một câu lệnh duy nhất cho skill tự chạy hết các bước (chế độ demo nhanh), và một lệnh PowerShell chạy sẵn đầu-cuối. Đồng thời mình rút gọn luồng xuống 5 bước và tải ngắn.
+
+Giờ mình thêm phần "bản nhanh" vào đầu kịch bản demo rồi commit.
+
+Có. Mình đã rút gọn luồng và làm hai cách chạy gọn, đã commit (`2fd4422`, chưa push). Mình đã chạy thật cách B từ đầu đến cuối; cách A, nơi AI tự sinh spec rồi chạy, thì chưa chạy thử.
+
+**Luồng rút gọn:** còn 5 request (login → xem hồ sơ → sửa hồ sơ → checkout → lịch sử đơn), tải 10 VU giữ 30 giây, đủ 3 nhóm auth, read và transactional. Chạy thật mất khoảng 2 phút, kết quả 488 mẫu, 0 lỗi, p95 10 ms, SLO PASS.
+
+**Cách A, một câu gõ vào Claude Code, skill tự làm hết:**
+```text
+/jmeter-perf-testing Demo nhanh, chạy hết một lượt không dừng: nhóm "hồ sơ cá nhân và đơn hàng" của EShop (login, GET/PUT /api/users/me, checkout, GET /api/orders/my-orders), làm trong hw05/demo-skill. Viết scope ngắn, sinh dữ liệu và spec 5 bước, rồi chạy quick_run.ps1, tóm tắt p95 và SLO từ báo cáo.
+```
+Mình đã thêm vào `SKILL.md` mục "Chế độ demo nhanh". Khi bạn nói "demo nhanh" hay "không cần dừng", AI bỏ các điểm dừng 🛑 và làm đủ các bước trong một lượt. Các quy tắc cứng như không bịa số liệu vẫn giữ nguyên. Thời gian phụ thuộc AI, nên mất vài phút.
+
+**Cách B, một lệnh PowerShell, không cần AI, ổn định nhất:**
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/skills/jmeter-perf-testing/scripts/quick_run.ps1 -Spec hw05/demo-skill-quick/design/quick.spec.json
+```
+Lệnh tự tạo profile smoke và Load, sinh test plan đúng tên `{MSSV}_{Loại}_{YYYYMMDD}`, chạy smoke (phải pass hết), chạy Load rồi in bảng p95 và SLO.
+
+Nếu cách A bị lỗi lúc quay, dùng cách B và nói thật là "bản em chuẩn bị trước".
+
+Kịch bản video bản nhanh khoảng 4 phút đã nằm ở đầu [Skill_Demo_Script.md](hw05/presentation/Skill_Demo_Script.md). Bản nhanh bỏ bước người duyệt và chỉ chạy Load ngắn, bạn nên nói thật điều này trong video. Bản skill nộp ở `hw05/skills/` đã được cập nhật theo.
+
+Backend đã tắt và `database.sqlite` đã khôi phục sau lần chạy thử. Khi quay xong, gửi link video demo skill để mình thêm vào `Link_video_demo.txt`.
+````
+
+<details><summary>Thao tác công cụ AI đã chạy (5)</summary>
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Create the slim demo spec/data and quick_run.ps1, then run it end to end`
+- `Bash: Stop backend, add quick mode to SKILL.md, sync skill copy`
+- `Bash: Add the quick-version section to the demo script and commit`
+- `mcp__ccd_turn__update_plan`
+
+</details>
+
+---
+
+## 2026-12-02 09:50:53+07:00
+
+- **Công cụ AI:** Claude Code
+- **Ngày giờ (prompt):** 2026-12-02T09:50:53+07:00
+- **Session:** `16587c16-f326-45e5-84e3-b68e58798420`
+
+### Prompt
+
+```text
+Làm Main_Report và README đi
 ```
 
 ### Output của AI
