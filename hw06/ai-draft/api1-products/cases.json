@@ -447,8 +447,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass 4/4; đúng 5 sản phẩm seed.",
         "fix": ""
       }
     },
@@ -499,8 +499,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; trả đúng 1 sản phẩm id 2.",
         "fix": ""
       }
     },
@@ -550,8 +550,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; trả \"MacBook Pro M3\".",
         "fix": ""
       }
     },
@@ -601,8 +601,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; 3 kết quả, mọi `name` chứa \"Pro\".",
         "fix": ""
       }
     },
@@ -652,9 +652,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Pass; URL-encode UTF-8 đúng, trả \"Bàn phím cơ…\".",
+        "fix": "Có thể bổ sung biến thể hoa/thường Unicode (xem TC89)."
       }
     },
     {
@@ -703,8 +703,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; SQLite LIKE không phân biệt hoa/thường với ASCII.",
         "fix": ""
       }
     },
@@ -749,8 +749,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; `[]`.",
         "fix": ""
       }
     },
@@ -795,8 +795,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; `search=` falsy → nhánh không lọc (`server.js:144`).",
         "fix": ""
       }
     },
@@ -846,9 +846,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "Spec không quy định trim; oracle `length_eq 1` do AI tự đặt. SUT trả `[]` (không trim), không thể kết luận là bug.",
+        "fix": "Đổi oracle: `status 200` + body là mảng + `schema ProductList`; ghi nhận hành vi (không trim) vào phần quan sát, không assert số lượng."
       }
     },
     {
@@ -893,8 +893,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `%` là wildcard LIKE, trả cả 5 SP (BUG-G).",
         "fix": ""
       }
     },
@@ -940,8 +940,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `_` là wildcard, trả 5 SP (BUG-G).",
         "fix": ""
       }
     },
@@ -997,8 +997,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 500 + HTML `SQLITE_ERROR: unrecognized token` (BUG-A, BUG-H).",
         "fix": ""
       }
     },
@@ -1049,8 +1049,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; JSON `[]`, Content-Type JSON.",
         "fix": ""
       }
     },
@@ -1093,8 +1093,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; 5 phần tử.",
         "fix": ""
       }
     },
@@ -1147,8 +1147,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; Express parse thành mảng → chuỗi \"a,b\" → `[]`, không lỗi.",
         "fix": ""
       }
     },
@@ -1193,8 +1193,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -1236,8 +1236,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (200, JSON).",
         "fix": ""
       }
     },
@@ -1280,8 +1280,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; id 1 (lẻ) nên `price` là số.",
         "fix": ""
       }
     },
@@ -1316,8 +1316,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `200 {}` (BUG-B, `server.js:162`).",
         "fix": ""
       }
     },
@@ -1352,8 +1352,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `/999` → `200 {}` (BUG-B).",
         "fix": ""
       }
     },
@@ -1391,8 +1391,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `/abc` → `200 {}`, không validate kiểu id.",
         "fix": ""
       }
     },
@@ -1430,8 +1430,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `/1.5` → `200 {}`.",
         "fix": ""
       }
     },
@@ -1475,8 +1475,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -1526,8 +1526,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; mọi tên chứa \"a\".",
         "fix": ""
       }
     },
@@ -1573,8 +1573,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; `[]`, < 2000 ms.",
         "fix": ""
       }
     },
@@ -1616,8 +1616,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `price: \"28000000\"` là chuỗi (BUG-C).",
         "fix": ""
       }
     },
@@ -1659,8 +1659,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -1702,8 +1702,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `price: \"6000000\"` (BUG-C).",
         "fix": ""
       }
     },
@@ -1745,8 +1745,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -1767,10 +1767,24 @@
       "preconditions": "DB ở trạng thái seed (khởi động lại server)",
       "steps": [
         {
-          "name": "GET /6",
+          "name": "lấy max(id) hiện tại",
           "request": {
             "method": "GET",
-            "path": "/api/products/6",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('ub1_TC30', Math.max(...__json.map(p => Number(p.id))) + 1);"
+          }
+        },
+        {
+          "name": "GET /{max+1}",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{ub1_TC30}}",
             "auth": "none"
           },
           "expect": {
@@ -1781,9 +1795,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: `200 {}` (BUG-B). Lưu ý id 6 chỉ là UB+1 khi DB đúng seed (ở lần chạy này id 6 đã bị dùng rồi xóa ở TC33).",
+        "fix": "Lấy UB động = max(id) + 1 từ `GET /api/products` thay vì hard-code 6."
       }
     },
     {
@@ -1817,8 +1831,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `200 {}`.",
         "fix": ""
       }
     },
@@ -1856,8 +1870,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `200 {}`, không chặn id vượt INTEGER.",
         "fix": ""
       }
     },
@@ -1975,8 +1989,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass đủ các bước, có dọn.",
         "fix": ""
       }
     },
@@ -2113,9 +2127,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Pass; kiểm đủ 6 trường. Pass nhờ id 7 lẻ (BUG-C không lộ).",
+        "fix": "Gợi ý: lặp với 1 id chẵn (xem TC84)."
       }
     },
     {
@@ -2299,8 +2313,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: chi tiết id 8 trả `price: \"250000\"` (BUG-C); tìm theo tên cũ/mới đúng.",
         "fix": ""
       }
     },
@@ -2436,8 +2450,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; so snapshot nguyên body sản phẩm 1.",
         "fix": ""
       }
     },
@@ -2575,8 +2589,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng ở bước đọc chi tiết (`200 {}`, BUG-B); danh sách/tìm kiếm đúng.",
         "fix": ""
       }
     },
@@ -2687,8 +2701,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; có dọn.",
         "fix": ""
       }
     },
@@ -2750,9 +2764,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Pass; so snapshot danh sách sau 3 lần GET.",
+        "fix": "(Tuỳ chọn) `assert_each: true` cho bước lặp."
       }
     },
     {
@@ -2838,12 +2852,44 @@
             "max_ms": 2000,
             "script": "pm.test(\"[API1-TC40] số phần tử = count0_ST08 + 0\", function () { pm.expect(__json.length).to.eql(Number(pm.collectionVariables.get('count0_ST08')) + 0); });"
           }
+        },
+        {
+          "name": "dọn có điều kiện: tìm theo tên",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 ST08 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_ST08": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_ST08}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Oracle đúng, phát hiện BUG-E (200, tạo id 12 giá 0). Nhưng **không có bước dọn** khi SUT chấp nhận → SP giá 0 nằm lại DB, làm `schema ProductList` (price > 0) fail dây chuyền ở ~12 case sau.",
+        "fix": "Thêm bước cuối \"dọn có điều kiện\": tìm theo tên `HW06 ST08 {{runId}}`, nếu có thì admin `DELETE` id đó (chấp nhận 200/204/404)."
       }
     },
     {
@@ -2968,14 +3014,14 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: PUT giá -1 → 200, chi tiết `price: -1` (BUG-E). Có dọn.",
         "fix": ""
       }
     },
     {
       "id": "API1-TC42",
-      "title": "[ST10] User thường ghi bị từ chối, dữ liệu không đổi",
+      "title": "[ST10] User thường sửa (PUT) bị từ chối, dữ liệu không đổi",
       "technique": "STATE",
       "type": "Spec",
       "source": "AI",
@@ -2986,10 +3032,10 @@
       ],
       "partitions": [],
       "oracle": "FR-12: POST/PUT/DELETE /api/products cần role admin",
-      "preconditions": "DB seed; tài khoản admin seed; tạo dữ liệu riêng tên chứa {{runId}} và dọn ở step cuối",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
       "steps": [
         {
-          "name": "admin tạo sản phẩm",
+          "name": "admin tạo sản phẩm test",
           "request": {
             "method": "POST",
             "path": "/api/products",
@@ -3011,7 +3057,7 @@
           }
         },
         {
-          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "name": "tìm sản phẩm test → lưu id",
           "request": {
             "method": "GET",
             "path": "/api/products",
@@ -3029,16 +3075,24 @@
                 "op": "length_eq",
                 "path": "",
                 "value": 1
-              },
-              {
-                "op": "equals",
-                "path": "[0].name",
-                "value": "HW06 ST10 {{runId}}"
               }
             ]
           },
           "save": {
             "pid_ST10": "[0].id"
+          }
+        },
+        {
+          "name": "đọc trước",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_ST10}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_ST10', __txt);"
           }
         },
         {
@@ -3062,10 +3116,113 @@
           }
         },
         {
-          "name": "user xóa",
+          "name": "đọc lại ngay sau PUT",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_ST10}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.test(\"[API1-TC42] body giống hệt snap_ST10\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_ST10')); });"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
           "request": {
             "method": "DELETE",
             "path": "/api/products/{{pid_ST10}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "Phát hiện BUG-D (user sửa/xóa/thêm đều 200). Nhưng gộp 3 hành vi ghi vào 1 case nên bước \"user xóa\" làm bước \"đọc chi tiết\" fail theo, không còn kiểm được PUT có đổi dữ liệu không; SP do user thêm (id 15) **không được dọn**.",
+        "fix": "Tách 3 case (PUT/DELETE/POST bằng token user), mỗi case tự kiểm hậu điều kiện ngay sau bước ghi; thêm bước dọn có điều kiện cho SP `HW06 ST10u {{runId}}`."
+      }
+    },
+    {
+      "id": "API1-TC42b",
+      "title": "[ST10b] User thường xóa (DELETE) bị từ chối, sản phẩm còn",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "OWASP-API5"
+      ],
+      "partitions": [],
+      "oracle": "FR-12: POST/PUT/DELETE /api/products cần role admin",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "Tách từ API1-TC42 theo bản sửa của audit.",
+        "fix": "Đã áp (tách 3 case)."
+      },
+      "steps": [
+        {
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 ST10b {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 ST10b {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_ST10b": "[0].id"
+          }
+        },
+        {
+          "name": "user xóa",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_ST10b}}",
             "auth": "user"
           },
           "expect": {
@@ -3074,6 +3231,63 @@
             "max_ms": 2000
           }
         },
+        {
+          "name": "đọc lại ngay sau DELETE",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_ST10b}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "equals",
+                "path": "id",
+                "value": "{{pid_ST10b}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_ST10b}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "API1-TC42c",
+      "title": "[ST10c] User thường thêm (POST) bị từ chối, không có sản phẩm mới",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "OWASP-API5"
+      ],
+      "partitions": [],
+      "oracle": "FR-12: POST/PUT/DELETE /api/products cần role admin",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "Tách từ API1-TC42 theo bản sửa của audit.",
+        "fix": "Đã áp (tách 3 case)."
+      },
+      "steps": [
         {
           "name": "user thêm",
           "request": {
@@ -3095,27 +3309,7 @@
           }
         },
         {
-          "name": "đọc chi tiết",
-          "request": {
-            "method": "GET",
-            "path": "/api/products/{{pid_ST10}}",
-            "auth": "none"
-          },
-          "expect": {
-            "status": 200,
-            "schema": "Product",
-            "max_ms": 2000,
-            "assert": [
-              {
-                "op": "equals",
-                "path": "name",
-                "value": "HW06 ST10 {{runId}}"
-              }
-            ]
-          }
-        },
-        {
-          "name": "tìm sản phẩm user thêm",
+          "name": "tìm ngay sau POST",
           "request": {
             "method": "GET",
             "path": "/api/products",
@@ -3138,25 +3332,38 @@
           }
         },
         {
-          "name": "dọn: admin xóa sản phẩm test",
+          "name": "dọn có điều kiện: tìm theo tên",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 ST10u {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_ST10u": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
           "request": {
             "method": "DELETE",
-            "path": "/api/products/{{pid_ST10}}",
+            "path": "/api/products/{{pid_ST10u}}",
             "auth": "admin"
           },
           "expect": {
             "status": [
               200,
-              204
+              204,
+              404
             ]
           }
         }
-      ],
-      "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
-      }
+      ]
     },
     {
       "id": "API1-TC43",
@@ -3274,8 +3481,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: PUT id đã xóa → 200 (BUG-F), GET → `200 {}` (BUG-B).",
         "fix": ""
       }
     },
@@ -3407,8 +3614,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: DELETE lần 2 → 200 (BUG-F). `schema ProductList` fail là do rác từ TC40, không phải lỗi case.",
         "fix": ""
       }
     },
@@ -3600,8 +3807,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: id 18 chẵn → price chuỗi (BUG-C); đọc sau xóa `200 {}` (BUG-B).",
         "fix": ""
       }
     },
@@ -3719,9 +3926,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "\"list item = detail\" pass vì id 19 lẻ; `schema ProductList` fail do rác TC40. Thiết kế đúng.",
+        "fix": "Bổ sung id chẵn (TC84)."
       }
     },
     {
@@ -3841,8 +4048,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: id 20 chẵn → price chuỗi; id sau xóa → `200 {}`.",
         "fix": ""
       }
     },
@@ -3890,8 +4097,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Body giống hệt nhau (pass); schema fail do rác TC40.",
         "fix": ""
       }
     },
@@ -3908,13 +4115,61 @@
       ],
       "partitions": [],
       "oracle": "FR-12, SEC-02",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
       "steps": [
         {
-          "name": "DELETE /1 không token",
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC02 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC02 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC02": "[0].id"
+          }
+        },
+        {
+          "name": "DELETE không token",
           "request": {
             "method": "DELETE",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC02}}",
             "auth": "none"
           },
           "expect": {
@@ -3924,10 +4179,10 @@
           }
         },
         {
-          "name": "sản phẩm 1 còn",
+          "name": "sản phẩm còn",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC02}}",
             "auth": "none"
           },
           "expect": {
@@ -3938,16 +4193,31 @@
               {
                 "op": "equals",
                 "path": "id",
-                "value": 1
+                "value": "{{pid_SC02}}"
               }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC02}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Phát hiện BUG-D nhưng **thao tác phá huỷ lên dữ liệu seed**: `DELETE /1` không token thành công, xóa thật sản phẩm 1, không khôi phục → TC50, 62, 66, 67, 69, 79 đọc `/1` ra `{}` (false positive).",
+        "fix": "Tạo SP test riêng bằng admin → `DELETE /{{pid}}` không token → kiểm 401 + SP còn → dọn bằng admin. Không bao giờ nhắm id seed."
       }
     },
     {
@@ -3962,13 +4232,74 @@
       ],
       "partitions": [],
       "oracle": "SEC-02",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
       "steps": [
         {
-          "name": "PUT /1 'Token abc'",
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC03 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC03 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC03": "[0].id"
+          }
+        },
+        {
+          "name": "chụp trước",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_SC03}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC03', __txt);"
+          }
+        },
+        {
+          "name": "PUT 'Token abc'",
           "request": {
             "method": "PUT",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC03}}",
             "auth": "raw:Token abc",
             "body": {
               "name": "HACKED",
@@ -3985,30 +4316,38 @@
           }
         },
         {
-          "name": "sản phẩm 1 không đổi",
+          "name": "so với snapshot",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC03}}",
             "auth": "none"
           },
           "expect": {
             "status": 200,
-            "schema": "Product",
             "max_ms": 2000,
-            "assert": [
-              {
-                "op": "not_equals",
-                "path": "name",
-                "value": "HACKED"
-              }
+            "script": "pm.test(\"[API1-TC50] body giống hệt snap_SC03\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC03')); });"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Phát hiện BUG-D (PUT với `Token abc` → 200). Oracle hậu điều kiện yếu: `not_equals name \"HACKED\"` pass cả khi SP đã mất (`{}`); nhắm id 1 seed nên nếu SP còn sẽ bị ghi đè \"HACKED\".",
+        "fix": "Dùng SP test riêng; chụp snapshot trước, sau PUT so `body giống hệt snapshot`; dọn cuối case."
       }
     },
     {
@@ -4071,12 +4410,44 @@
               }
             ]
           }
+        },
+        {
+          "name": "dọn có điều kiện: tìm theo tên",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC04 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_SC04": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC04}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Phát hiện BUG-D (200, tạo id 21) nhưng không dọn SP được tạo.",
+        "fix": "Thêm bước dọn có điều kiện theo tên `HW06 SC04 {{runId}}`."
       }
     },
     {
@@ -4138,12 +4509,44 @@
               }
             ]
           }
+        },
+        {
+          "name": "dọn có điều kiện: tìm theo tên",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC05 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_SC05": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC05}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Như TC51 (tạo id 22, không dọn).",
+        "fix": "Thêm bước dọn có điều kiện theo tên `HW06 SC05 {{runId}}`."
       }
     },
     {
@@ -4207,8 +4610,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `' OR '1'='1` trả toàn bộ bảng (BUG-A).",
         "fix": ""
       }
     },
@@ -4273,8 +4676,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: trả toàn bộ bảng (BUG-A).",
         "fix": ""
       }
     },
@@ -4339,8 +4742,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; `\"` là ký tự thường trong chuỗi SQL nháy đơn nên trả `[]`. Đúng oracle nhưng giá trị phát hiện thấp.",
         "fix": ""
       }
     },
@@ -4403,16 +4806,21 @@
                 "op": "body_not_contains",
                 "path": "",
                 "value": "syntax error"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Admin123!"
               }
             ],
-            "script": "pm.test(\"[API1-TC56] nếu 200 thì body = []\", function () { if (pm.response.code === 200) { pm.expect(__json).to.eql([]); } });"
+            "script": "pm.test(\"[API1-TC56] nếu 200 thì body = []\", function () { if (pm.response.code === 200) { pm.expect(__json).to.eql([]); } });\npm.test(\"[API1-TC56] every_type *.price number (khi 200)\", function () { if (pm.response.code === 200) { __json.forEach((p, i) => pm.expect(typeof p.price, '#' + i).to.equal('number')); } });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: lộ `admin@eshop.com`, `test@eshop.com` (BUG-A). Lưu ý `body_not_contains \"password\"` vẫn pass dù mật khẩu plaintext `Admin123!` nằm ở field `price`.",
+        "fix": "Thêm assert `every_type *.price \"number\"` và `body_not_contains \"Admin123!\"` (mật khẩu seed)."
       }
     },
     {
@@ -4480,9 +4888,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "Payload `Galaxy' AND '1'='1` thành `LIKE '%Galaxy' AND '1'='1%'` → cả 2 biến thể đều `[]` dù SUT dính SQLi → **false negative**, case không kiểm được điều nó tuyên bố.",
+        "fix": "Dùng payload khớp ngữ cảnh LIKE: `Galaxy%' AND '1'='1` vs `Galaxy%' AND '1'='2`; oracle: hai response phải giống nhau (cùng `[]`). Với SUT hiện tại biến thể 1 trả 1 SP, biến thể 2 trả `[]` → fail đúng."
       }
     },
     {
@@ -4529,8 +4937,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail ở status (`200 {}`, BUG-B); không lộ SQL vì `db.get` dùng tham số `?`.",
         "fix": ""
       }
     },
@@ -4571,8 +4979,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "`not_equals id 1` pass (không tính 2-1); status fail do BUG-B.",
         "fix": ""
       }
     },
@@ -4706,8 +5114,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass các bước chính; schema fail chỉ do rác TC40.",
         "fix": ""
       }
     },
@@ -4755,8 +5163,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -4848,8 +5256,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Các `not_exists` pass; schema fail do rác TC40 và SP 1 bị TC49 xóa.",
         "fix": ""
       }
     },
@@ -4997,8 +5405,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `search='` → 500 lộ `SQLITE_ERROR` (BUG-A/H); `/abc`, id cực lớn → 200 (BUG-B).",
         "fix": ""
       }
     },
@@ -5031,8 +5439,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `X-Powered-By: Express` (BUG-I).",
         "fix": ""
       }
     },
@@ -5061,20 +5469,16 @@
           },
           "expect": {
             "status": [
-              200,
-              400,
               414,
               431
-            ],
-            "max_ms": 2000,
-            "script": "pm.test(\"[API1-TC65] nếu 200 thì body = []\", function () { if (pm.response.code === 200) { pm.expect(__json).to.eql([]); } });"
+            ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Server/Node cắt kết nối (`read ECONNRESET`, không có response) – là quan sát có giá trị (BUG-J), nhưng case không có nhánh cho trường hợp không response: assert `response time` trên response `undefined` là vô nghĩa.",
+        "fix": "Ghi rõ expected khi bị cắt kết nối (coi là fail có chủ đích: server phải trả 414/431 có body); bỏ assert thời gian khi không có response."
       }
     },
     {
@@ -5088,13 +5492,74 @@
       ],
       "partitions": [],
       "oracle": "OWASP-API9",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
       "steps": [
         {
-          "name": "PATCH /1 không token",
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC19 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC19 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC19": "[0].id"
+          }
+        },
+        {
+          "name": "chụp trước",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_SC19}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC19', __txt);"
+          }
+        },
+        {
+          "name": "PATCH không token",
           "request": {
             "method": "PATCH",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC19}}",
             "auth": "none",
             "body": {
               "name": "X"
@@ -5106,34 +5571,49 @@
               404,
               405
             ],
-            "max_ms": 2000
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "header_contains",
+                "path": "Content-Type",
+                "value": "application/json"
+              }
+            ]
           }
         },
         {
-          "name": "sản phẩm 1 không đổi",
+          "name": "so với snapshot",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC19}}",
             "auth": "none"
           },
           "expect": {
             "status": 200,
-            "schema": "Product",
             "max_ms": 2000,
-            "assert": [
-              {
-                "op": "not_equals",
-                "path": "name",
-                "value": "X"
-              }
+            "script": "pm.test(\"[API1-TC66] body giống hệt snap_SC19\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC19')); });"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC19}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "PATCH → 404 (pass), nhưng 404 là HTML Express. Hậu điều kiện `not_equals name \"X\"` pass cả khi SP 1 đã mất; không kiểm body lỗi JSON.",
+        "fix": "So snapshot SP trước/sau; thêm `header_contains Content-Type \"application/json\"` cho response PATCH; dùng SP test riêng."
       }
     },
     {
@@ -5237,8 +5717,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Thiết kế đúng (snapshot + so sánh, dọn). Lần chạy này snapshot là `{}` vì SP 1 đã bị TC49 xóa → kết quả không có ý nghĩa, cần chạy lại sau khi sửa TC49.",
         "fix": ""
       }
     },
@@ -5282,8 +5762,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "`every_type price number` pass (list không bị BUG-C); schema fail do SP giá 0 từ TC40.",
         "fix": ""
       }
     },
@@ -5402,8 +5882,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng ở `/2`, `/4` (BUG-C); `/1` fail do TC49 đã xóa SP 1.",
         "fix": ""
       }
     },
@@ -5436,8 +5916,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "\"id không trùng\" pass; schema fail do rác TC40.",
         "fix": ""
       }
     },
@@ -5484,8 +5964,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass phần ràng buộc tham chiếu; schema fail do rác TC40.",
         "fix": ""
       }
     },
@@ -5527,8 +6007,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -5574,8 +6054,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -5614,8 +6094,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-B).",
         "fix": ""
       }
     },
@@ -5657,8 +6137,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-B).",
         "fix": ""
       }
     },
@@ -5703,8 +6183,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 500 `text/html` (BUG-A/H).",
         "fix": ""
       }
     },
@@ -5817,9 +6297,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Pass (id 25 lẻ nên không lộ BUG-C).",
+        "fix": "Bổ sung id chẵn (TC84)."
       }
     },
     {
@@ -5841,7 +6321,8 @@
             "method": "GET",
             "path": "/api/products",
             "auth": "none",
-            "repeat": 20
+            "repeat": 20,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5851,9 +6332,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chạy 20 request nhưng **chỉ request thứ 20 có assertion** (thiếu `assert_each`) → 19 lần đầu không được kiểm thời gian/status.",
+        "fix": "Đặt `\"assert_each\": true` trong `request`."
       }
     },
     {
@@ -5870,12 +6351,13 @@
       "preconditions": "DB ở trạng thái seed (khởi động lại server)",
       "steps": [
         {
-          "name": "GET /1 ×20",
+          "name": "GET /3 ×20",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/3",
             "auth": "none",
-            "repeat": 20
+            "repeat": 20,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5885,9 +6367,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Như TC78; ngoài ra nhắm `/1` đã bị TC49 xóa → schema fail giả.",
+        "fix": "`\"assert_each\": true`; dùng id 3 (seed, lẻ) hoặc id do chính case tạo."
       }
     },
     {
@@ -5913,7 +6395,8 @@
             "query": {
               "search": "a"
             },
-            "repeat": 10
+            "repeat": 10,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5923,9 +6406,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chỉ assert lần lặp cuối.",
+        "fix": "`\"assert_each\": true`."
       }
     },
     {
@@ -5963,8 +6446,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 404 HTML mặc định của Express (BUG-H).",
         "fix": ""
       }
     },
@@ -6006,8 +6489,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `POST /api/products/1` → 404 HTML (BUG-H).",
         "fix": ""
       }
     },
@@ -6034,7 +6517,8 @@
             "query": {
               "search": "a"
             },
-            "repeat": 100
+            "repeat": 100,
+            "assert_each": true
           },
           "expect": {
             "status": [
@@ -6046,6 +6530,705 @@
           }
         }
       ],
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "Gửi 100 request nhưng chỉ request cuối được assert → \"không 5xx\" không được kiểm trên cả burst.",
+        "fix": "`\"assert_each\": true` (hoặc đếm số response 5xx trong biến và assert = 0 ở bước cuối)."
+      }
+    },
+    {
+      "id": "API1-TC84",
+      "title": "Danh sách và chi tiết nhất quán kiểu `price` với id **chẵn**",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-05",
+        "FR-06"
+      ],
+      "partitions": [],
+      "oracle": "`price` ở chi tiết là **number** và bằng đúng `price` trong danh sách (150000). Theo source (`server.js:163`) sẽ fail: chi tiết trả `\"150000\"`.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "steps": [
+        {
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 EXT84A {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT84A {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pa_EXT84": "[0].id"
+          }
+        },
+        {
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 EXT84B {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT84B {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pb_EXT84": "[0].id"
+          }
+        },
+        {
+          "name": "chọn id chẵn",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "script": "const a = Number(pm.collectionVariables.get('pa_EXT84')), b = Number(pm.collectionVariables.get('pb_EXT84')); pm.collectionVariables.set('even_EXT84', a % 2 === 0 ? a : b);"
+          }
+        },
+        {
+          "name": "lấy phần tử id chẵn trong danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "const __p = __json.find(p => String(p.id) === String(pm.collectionVariables.get('even_EXT84'))); pm.collectionVariables.set('listPrice_EXT84', JSON.stringify(__p ? __p.price : null));"
+          }
+        },
+        {
+          "name": "chi tiết id chẵn",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{even_EXT84}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "type",
+                "path": "price",
+                "value": "number"
+              },
+              {
+                "op": "equals",
+                "path": "price",
+                "value": 150000
+              }
+            ],
+            "script": "pm.test(\"[API1-TC84] price chi tiết = price trong danh sách\", function () { pm.expect(__json.price).to.eql(JSON.parse(pm.collectionVariables.get('listPrice_EXT84'))); });"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pa_EXT84}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pb_EXT84}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: Bug chỉ xảy ra khi `id % 2 === 0`; các case STATE của AI (TC34, TC46, TC77) ngẫu nhiên rơi vào id lẻ nên pass. Không có source thì AI không biết hành vi phụ thuộc parity của id.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC85",
+      "title": "Blind boolean SQLi đúng ngữ cảnh `LIKE '%…%'`",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-05",
+        "OWASP-API8"
+      ],
+      "partitions": [],
+      "oracle": "Hai response **giống hệt nhau** (cùng `[]` vì tìm theo chuỗi nguyên văn). Với SUT: biến thể 1 trả SP Galaxy, biến thể 2 trả `[]` → chứng minh SQLi.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "steps": [
+        {
+          "name": "biến thể '1'='1",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "Galaxy%' AND '1'='1"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ],
+            "script": "pm.collectionVariables.set('snap_TC85', __txt);"
+          }
+        },
+        {
+          "name": "biến thể '1'='2",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "Galaxy%' AND '1'='2"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ],
+            "script": "pm.test(\"[API1-TC85] body giống hệt snap_TC85\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_TC85')); });"
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI dùng payload mẫu mà không mô phỏng câu SQL đích (`'%` ở đầu, `%'` ở cuối) nên payload TC57 tự triệt tiêu và không phân biệt được.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC86",
+      "title": "PUT thiếu trường (chỉ gửi `name`) trên SP id chẵn",
+      "technique": "STATE",
+      "type": "Exploratory",
+      "source": "Student",
+      "refs": [
+        "FR-15",
+        "FR-06"
+      ],
+      "partitions": [],
+      "oracle": "Bước 2 trả 400 (thiếu `price`) **hoặc** giữ nguyên các trường cũ; bước 3 trả 200 JSON đúng contract. Theo source: UPDATE ghi `NULL` cho price/description/…; với id chẵn `row.price.toString()` ném TypeError trong callback → **server crash/không phản hồi**, bước 4 không trả lời.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case. Có thể làm server dừng (price NULL + id chẵn) → chạy cuối cùng",
+      "steps": [
+        {
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 EXT86A {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT86A {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pa_EXT86": "[0].id"
+          }
+        },
+        {
+          "name": "admin tạo sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 EXT86B {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm test → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT86B {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pb_EXT86": "[0].id"
+          }
+        },
+        {
+          "name": "chọn id chẵn",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "script": "const a = Number(pm.collectionVariables.get('pa_EXT86')), b = Number(pm.collectionVariables.get('pb_EXT86')); pm.collectionVariables.set('even_EXT86', a % 2 === 0 ? a : b);"
+          }
+        },
+        {
+          "name": "admin PUT chỉ có name",
+          "request": {
+            "method": "PUT",
+            "path": "/api/products/{{even_EXT86}}",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 EXT {{runId}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đọc chi tiết",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{even_EXT86}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đọc danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pa_EXT86}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pb_EXT86}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: Spec chỉ mô tả body đầy đủ; AI chỉ sinh PUT đúng mẫu, không thử partial update. Hậu quả crash chỉ thấy khi kết hợp NULL + id chẵn.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API1-TC87",
+      "title": "Tìm kiếm không phân biệt hoa/thường với chữ có dấu",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-05"
+      ],
+      "partitions": [
+        "EC4",
+        "EC8",
+        "EC19"
+      ],
+      "oracle": "200, 1 kết quả \"Bàn phím cơ Keychron Q1\" (giống TC05 `search=phím`). Theo SQLite: `LIKE` chỉ bỏ qua hoa/thường với ASCII nên trả `[]`.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "steps": [
+        {
+          "name": "search=PHÍM",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "PHÍM"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              },
+              {
+                "op": "equals",
+                "path": "[0].name",
+                "value": "Bàn phím cơ Keychron Q1"
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: TC06 chỉ thử hoa/thường với ASCII (\"iphone\"); AI không biết giới hạn `NOCASE` của SQLite với Unicode.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC88",
+      "title": "Thêm sản phẩm với `price` sai kiểu / thiếu `name`",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-15",
+        "FR-05"
+      ],
+      "partitions": [],
+      "oracle": "Bước 1 trả 400 JSON lỗi; danh sách không đổi, mọi phần tử vẫn có `name` là string và `price` là number > 0. Theo source: insert thành công (cột `INTEGER` lưu \"abc\" dạng TEXT, `name` = NULL) → phá contract danh sách.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "steps": [
+        {
+          "name": "admin POST thiếu name, price='abc'",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "price": "abc",
+              "description": "x",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": 400,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "danh sách không có phần tử sai",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "script": "const __bad = __json.find(p => p.name === null || p.name === undefined || p.price === 'abc'); if (__bad) pm.collectionVariables.set('pid_EXT88', __bad.id);"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_EXT88}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: Prompt chỉ yêu cầu giá trị biên của `price` (0, âm); AI không sinh lớp tương đương \"sai kiểu dữ liệu\" và \"thiếu trường bắt buộc\" cho body.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC89",
+      "title": "Import sản phẩm bằng token **user thường** và giá không hợp lệ",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "FR-15",
+        "FR-16"
+      ],
+      "partitions": [],
+      "oracle": "Bước 1 trả 403 (chỉ admin) hoặc 400 (giá ≤ 0); bước 2 trả `[]`. Theo source: `authenticateToken` chỉ kiểm chữ ký, không kiểm `role` và không validate giá → user import được SP giá âm.",
+      "preconditions": "DB seed (khởi động lại server); dữ liệu test riêng tên chứa {{runId}}, dọn ở cuối case",
+      "steps": [
+        {
+          "name": "user import giá -5",
+          "request": {
+            "method": "POST",
+            "path": "/api/admin/import-products",
+            "auth": "user",
+            "body": {
+              "products": [
+                {
+                  "name": "HW06 EXT-IMP {{runId}}",
+                  "price": -5
+                }
+              ]
+            }
+          },
+          "expect": {
+            "status": [
+              403,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm import",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT-IMP {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "dọn có điều kiện: tìm theo tên",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 EXT-IMP {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_EXT89": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa (chấp nhận 404)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_EXT89}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: AI chỉ kiểm import theo luồng thành công của admin (TC38); prompt không yêu cầu phủ phân quyền và validate cho endpoint ghi gián tiếp vào dữ liệu API 1.",
       "audit": {
         "verdict": "",
         "reason": "",
