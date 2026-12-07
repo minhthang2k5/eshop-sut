@@ -1,0 +1,452 @@
+{
+  "api": "EXAMPLE",
+  "title": "POST /api/login (ví dụ minh họa định dạng — không phải bài nộp)",
+  "endpoints": [
+    "POST /api/login"
+  ],
+  "smoke": "GET /api/products",
+  "requirements": [
+    "FR-02",
+    "SEC-02",
+    "OWASP-API2",
+    "OWASP-API3"
+  ],
+  "target_min_cases": 8,
+  "variables": {
+    "baseUrl": "http://localhost:3000"
+  },
+  "auth_profiles": {
+    "probe": {
+      "register": {
+        "name": "Login Probe",
+        "email": "probe_{{runId}}@test.local",
+        "password": "Probe123!"
+      },
+      "login": {
+        "email": "probe_{{runId}}@test.local",
+        "password": "Probe123!"
+      }
+    },
+    "lockprobe": {
+      "register": {
+        "name": "Lock Probe",
+        "email": "lock_{{runId}}@test.local",
+        "password": "Lock1234!"
+      }
+    }
+  },
+  "schemas": {
+    "LoginOk": {
+      "type": "object",
+      "required": [
+        "token",
+        "user"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 10
+        },
+        "user": {
+          "type": "object",
+          "required": [
+            "id",
+            "email",
+            "role"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "partitions": [
+    {
+      "id": "EC1",
+      "param": "email",
+      "io": "Input",
+      "desc": "email của tài khoản tồn tại",
+      "class": "Valid"
+    },
+    {
+      "id": "EC2",
+      "param": "email",
+      "io": "Input",
+      "desc": "email không tồn tại",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC3",
+      "param": "password",
+      "io": "Input",
+      "desc": "mật khẩu đúng",
+      "class": "Valid"
+    },
+    {
+      "id": "EC4",
+      "param": "password",
+      "io": "Input",
+      "desc": "mật khẩu sai",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC5",
+      "param": "body",
+      "io": "Input",
+      "desc": "thiếu field password",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC6",
+      "param": "result",
+      "io": "Output",
+      "desc": "200 + token + user",
+      "class": "Valid"
+    },
+    {
+      "id": "EC7",
+      "param": "result",
+      "io": "Output",
+      "desc": "4xx + error, không token",
+      "class": "Invalid"
+    }
+  ],
+  "cases": [
+    {
+      "id": "EX-TC01",
+      "title": "Đăng nhập đúng trả token + user",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-02"
+      ],
+      "partitions": [
+        "EC1",
+        "EC3",
+        "EC6"
+      ],
+      "oracle": "FR-02: đăng nhập thành công trả về JWT token",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "probe_{{runId}}@test.local",
+              "password": "Probe123!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "LoginOk",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "equals",
+                "path": "user.email",
+                "value": "probe_{{runId}}@test.local"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Oracle từ FR-02, kiểm cả schema và giá trị",
+        "fix": ""
+      }
+    },
+    {
+      "id": "EX-TC02",
+      "title": "Email không tồn tại bị từ chối",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-02"
+      ],
+      "partitions": [
+        "EC2",
+        "EC3",
+        "EC7"
+      ],
+      "oracle": "Baseline slide 24: thông tin đăng nhập sai → 401",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "nobody_{{runId}}@test.local",
+              "password": "Probe123!"
+            }
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EX-TC03",
+      "title": "Thiếu password bị từ chối",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-02"
+      ],
+      "partitions": [
+        "EC1",
+        "EC5",
+        "EC7"
+      ],
+      "oracle": "Baseline slide 22/24: thiếu field bắt buộc → 400 (hoặc 401), không token",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "probe_{{runId}}@test.local"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              401
+            ],
+            "assert": [
+              {
+                "op": "json_body"
+              },
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EX-TC04",
+      "title": "Response đăng nhập không lộ mật khẩu",
+      "technique": "SEC",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "SEC-01",
+        "OWASP-API3"
+      ],
+      "partitions": [
+        "EC1",
+        "EC3",
+        "EC6"
+      ],
+      "oracle": "OWASP API3 (slide 26): không trả field nhạy cảm",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "probe_{{runId}}@test.local",
+              "password": "Probe123!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "user.password"
+              },
+              {
+                "op": "body_not_contains",
+                "value": "Probe123!"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EX-TC05",
+      "title": "SQL injection ở email không đăng nhập được",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-05",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC2",
+        "EC3",
+        "EC7"
+      ],
+      "oracle": "SEC-05: parameterized query — payload được xử lý như chuỗi thường",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "' OR '1'='1' --",
+              "password": "x"
+            }
+          },
+          "expect": {
+            "status": 401,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              },
+              {
+                "op": "body_not_contains",
+                "value": "SQLITE"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EX-TC06",
+      "title": "Body không phải JSON",
+      "technique": "BASELINE",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "NFR-ErrorHandling"
+      ],
+      "partitions": [
+        "EC7"
+      ],
+      "oracle": "Slide 22: lỗi phải là 4xx, không lộ stack trace",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "raw_body": "{\"email\": "
+          },
+          "expect": {
+            "status": 400,
+            "assert": [
+              {
+                "op": "body_not_contains",
+                "value": "at JSON.parse"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EX-TC07",
+      "title": "Mỗi lần sai tăng đúng 1 — lần sai thứ 2 chưa bị khóa",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-02"
+      ],
+      "partitions": [
+        "EC1",
+        "EC4",
+        "EC3"
+      ],
+      "oracle": "FR-02: bộ đếm +1 mỗi lần sai, khóa khi ≥ 3 lần liên tiếp → sau 2 lần sai, mật khẩu đúng vẫn đăng nhập được",
+      "missed_reason": "Model limitation: AI chỉ thiết kế request đơn, không mô hình hóa bộ đếm qua nhiều request",
+      "steps": [
+        {
+          "name": "sai lần 1",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "lock_{{runId}}@test.local",
+              "password": "Wrong123!"
+            }
+          },
+          "expect": {
+            "status": 401
+          }
+        },
+        {
+          "name": "sai lần 2",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "lock_{{runId}}@test.local",
+              "password": "Wrong123!"
+            }
+          },
+          "expect": {
+            "status": 401
+          }
+        },
+        {
+          "name": "đúng lần 3",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "lock_{{runId}}@test.local",
+              "password": "Lock1234!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "LoginOk"
+          }
+        }
+      ],
+      "preconditions": "Tài khoản riêng lock_{{runId}} (không dùng chung với case khác — tránh nhiễm bộ đếm)"
+    }
+  ]
+}
