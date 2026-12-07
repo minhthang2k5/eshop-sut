@@ -94,6 +94,7 @@ Một file cho mỗi API. Ba script (`coverage_check.py`, `build_collection.py`,
 | `body` | object/array → raw JSON + `Content-Type: application/json` |
 | `raw_body` | chuỗi gửi nguyên văn (JSON hỏng, text) — dùng thay `body` |
 | `repeat` | số lần lặp request giống hệt (rate-limit/idempotency); assert chạy trên lần cuối |
+| `assert_each` | `true` → assert chạy trên **mọi** lần lặp của `repeat` (ví dụ: không lần nào 5xx, mọi lần < `max_ms`) |
 
 ## 4. `expect`
 

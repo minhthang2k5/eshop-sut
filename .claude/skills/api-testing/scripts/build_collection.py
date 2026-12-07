@@ -248,9 +248,10 @@ def case_items(case: dict, schemas: dict) -> list[dict]:
     steps = case.get("steps") or []
     for si, step in enumerate(steps, 1):
         rep = int(step["request"].get("repeat", 1) or 1)
+        each = bool(step["request"].get("assert_each"))
         base_name = f"{cid} — {case.get('title', '')}" if len(steps) == 1 else f"{cid} · {si}. {step.get('name', '')}"
         for r in range(1, rep + 1):
-            last = r == rep
+            last = r == rep or each
             name = base_name if rep == 1 else f"{base_name} ({r}/{rep})"
             item = {"name": name, "event": [event("test", test_script(cid, step, schemas, assert_on=last) if last else [f"console.log('{cid} repeat {r}:', pm.response.code);"])],
                     "request": build_request(step["request"])}
@@ -268,6 +269,8 @@ def selected(case: dict, a) -> bool:
     if a.exclude and any(fnmatch.fnmatch(case["id"], p) for p in a.exclude):
         return False
     if a.exclude_known_bugs and case.get("known_bug"):
+        return False
+    if a.exclude_invalid and (case.get("audit") or {}).get("verdict") == "INVALID":
         return False
     return True
 
@@ -287,6 +290,7 @@ def main() -> int:
     ap.add_argument("--base-url")
     ap.add_argument("--include", action="append", default=[], help="chỉ lấy case có ID khớp glob (lặp được)")
     ap.add_argument("--exclude", action="append", default=[], help="bỏ case có ID khớp glob (lặp được)")
+    ap.add_argument("--exclude-invalid", action="store_true", help="bỏ case có audit.verdict = INVALID (đã loại ở Bước 8)")
     ap.add_argument("--exclude-known-bugs", action="store_true", help="bỏ case có trường known_bug (bộ regression xanh cho CI)")
     a = ap.parse_args()
 
