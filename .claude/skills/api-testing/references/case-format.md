@@ -81,6 +81,7 @@ Một file cho mỗi API. Ba script (`coverage_check.py`, `build_collection.py`,
 | `partitions` | id EC trong bảng `partitions` mà case phủ |
 | `audit.verdict` | `VALID`, `INVALID`, `INCOMPLETE` (để trống khi chưa audit) |
 | `missed_reason` | (chỉ case `Student`) vì sao AI bỏ sót |
+| `run_last` | `true` → đưa case vào folder cuối cùng `99 Run last` (case có thể làm sập server, ví dụ ghi `NULL` vào field bắt buộc) |
 | `known_bug` | link/ID GitHub Issue khi case đã xác nhận phát hiện bug; `build_collection.py --exclude-known-bugs` bỏ các case này để tạo bộ regression xanh cho CI |
 
 ## 3. `request`

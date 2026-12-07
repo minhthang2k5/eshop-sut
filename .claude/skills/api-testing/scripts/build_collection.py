@@ -26,7 +26,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import quote
 
-TECH_ORDER = ["EP", "BVA", "STATE", "SEC", "SCHEMA", "NFR", "BASELINE"]
+TECH_ORDER = ["EP", "BVA", "STATE", "SEC", "SCHEMA", "NFR", "BASELINE", "LAST"]
 TECH_NAME = {
     "EP": "01 Domain partitions (EP)",
     "BVA": "02 Boundary values (BVA)",
@@ -35,6 +35,7 @@ TECH_NAME = {
     "SCHEMA": "05 Schema & contract",
     "NFR": "06 Non-functional",
     "BASELINE": "07 Baseline",
+    "LAST": "99 Run last (may crash server)",
 }
 
 HELPERS = r"""
@@ -310,7 +311,8 @@ def main() -> int:
             items = case_items(case, schemas)
             n_cases += 1
             n_req += sum(len(i.get("item", [i])) for i in items)
-            by_tech.setdefault(case.get("technique", "BASELINE").upper(), []).extend(items)
+            key = "LAST" if case.get("run_last") else case.get("technique", "BASELINE").upper()
+            by_tech.setdefault(key, []).extend(items)
         folders = [setup_folder(doc)]
         for t in TECH_ORDER + sorted(set(by_tech) - set(TECH_ORDER)):
             if by_tech.get(t):
