@@ -107,7 +107,8 @@ def fmt_steps(case: dict) -> str:
     out = []
     for i, s in enumerate(case.get("steps") or [], 1):
         r = s.get("request") or {}
-        q = "&".join(f"{k}={v}" for k, v in (r.get("query") or {}).items())
+        qq = r.get("query") or {}
+        q = "&".join(f"{k}={v}" for k, v in (qq.items() if isinstance(qq, dict) else qq))
         line = f"{i}. {r.get('method', '')} {r.get('path', '')}{'?' + q if q else ''} [auth: {r.get('auth', 'none')}]"
         if r.get("body") is not None:
             line += f" body={json.dumps(r['body'], ensure_ascii=False)}"

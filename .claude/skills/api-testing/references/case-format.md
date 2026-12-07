@@ -88,7 +88,7 @@ Một file cho mỗi API. Ba script (`coverage_check.py`, `build_collection.py`,
 | Trường | Ý nghĩa |
 |---|---|
 | `method`, `path` | `path` dùng được biến: `/api/admin/users/{{newUserId}}` |
-| `query` | object; giá trị được percent-encode, giữ nguyên `{{biến}}` |
+| `query` | object; giá trị được percent-encode, giữ nguyên `{{biến}}`. Cần lặp key (`search=a&search=b`) thì dùng mảng cặp `[["search","a"],["search","b"]]` |
 | `headers` | object header thêm/ghi đè |
 | `auth` | `none` · `<profile>` (Bearer `{{token_<profile>}}`) · `invalid` (chuỗi rác) · `malformed` (chỉ chữ `Bearer`) · `forged:<role>` (JWT `{id:1, role}` ký bằng khóa sai) · `alg_none:<role>` · `{{bien}}` (Bearer giá trị biến) |
 | `body` | object/array → raw JSON + `Content-Type: application/json` |

@@ -91,7 +91,9 @@ def build_request(req: dict) -> dict:
     method = req.get("method", "GET").upper()
     path = req.get("path", "/")
     segs = [s for s in path.split("/") if s]
-    query = [{"key": k, "value": enc(v)} for k, v in (req.get("query") or {}).items()]
+    q = req.get("query") or {}
+    pairs = q.items() if isinstance(q, dict) else [tuple(p) for p in q]  # list of [key, value] allows repeated keys
+    query = [{"key": k, "value": enc(v)} for k, v in pairs]
     raw = "{{baseUrl}}" + path + ("?" + "&".join(f"{q['key']}={q['value']}" for q in query) if query else "")
     headers = []
     ah = auth_header(req.get("auth"))
