@@ -406,6 +406,479 @@
         "email": "cart_n04_{{runId}}@test.local",
         "password": "Cart1234!"
       }
+    },
+    "u_p01": {
+      "register": {
+        "name": "HW06 u_p01",
+        "email": "cart_u_p01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p04": {
+      "register": {
+        "name": "HW06 u_p04",
+        "email": "cart_u_p04_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p04_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p05": {
+      "register": {
+        "name": "HW06 u_p05",
+        "email": "cart_u_p05_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p05_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p06": {
+      "register": {
+        "name": "HW06 u_p06",
+        "email": "cart_u_p06_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p06_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p07": {
+      "register": {
+        "name": "HW06 u_p07",
+        "email": "cart_u_p07_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p07_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p08": {
+      "register": {
+        "name": "HW06 u_p08",
+        "email": "cart_u_p08_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p08_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p09": {
+      "register": {
+        "name": "HW06 u_p09",
+        "email": "cart_u_p09_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p09_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p10": {
+      "register": {
+        "name": "HW06 u_p10",
+        "email": "cart_u_p10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p11": {
+      "register": {
+        "name": "HW06 u_p11",
+        "email": "cart_u_p11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p12": {
+      "register": {
+        "name": "HW06 u_p12",
+        "email": "cart_u_p12_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p12_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p13": {
+      "register": {
+        "name": "HW06 u_p13",
+        "email": "cart_u_p13_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p13_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p14": {
+      "register": {
+        "name": "HW06 u_p14",
+        "email": "cart_u_p14_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p14_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p15": {
+      "register": {
+        "name": "HW06 u_p15",
+        "email": "cart_u_p15_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p15_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p17": {
+      "register": {
+        "name": "HW06 u_p17",
+        "email": "cart_u_p17_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p17_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p16": {
+      "register": {
+        "name": "HW06 u_p16",
+        "email": "cart_u_p16_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p16_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p18": {
+      "register": {
+        "name": "HW06 u_p18",
+        "email": "cart_u_p18_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p18_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p19": {
+      "register": {
+        "name": "HW06 u_p19",
+        "email": "cart_u_p19_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p19_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p20": {
+      "register": {
+        "name": "HW06 u_p20",
+        "email": "cart_u_p20_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p20_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p21": {
+      "register": {
+        "name": "HW06 u_p21",
+        "email": "cart_u_p21_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p21_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p22": {
+      "register": {
+        "name": "HW06 u_p22",
+        "email": "cart_u_p22_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p22_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_p23": {
+      "register": {
+        "name": "HW06 u_p23",
+        "email": "cart_u_p23_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_p23_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b01": {
+      "register": {
+        "name": "HW06 u_b01",
+        "email": "cart_u_b01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b02": {
+      "register": {
+        "name": "HW06 u_b02",
+        "email": "cart_u_b02_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b02_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b03": {
+      "register": {
+        "name": "HW06 u_b03",
+        "email": "cart_u_b03_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b03_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b04": {
+      "register": {
+        "name": "HW06 u_b04",
+        "email": "cart_u_b04_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b04_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b05": {
+      "register": {
+        "name": "HW06 u_b05",
+        "email": "cart_u_b05_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b05_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b06": {
+      "register": {
+        "name": "HW06 u_b06",
+        "email": "cart_u_b06_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b06_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b07": {
+      "register": {
+        "name": "HW06 u_b07",
+        "email": "cart_u_b07_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b07_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b08": {
+      "register": {
+        "name": "HW06 u_b08",
+        "email": "cart_u_b08_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b08_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b09": {
+      "register": {
+        "name": "HW06 u_b09",
+        "email": "cart_u_b09_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b09_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b10": {
+      "register": {
+        "name": "HW06 u_b10",
+        "email": "cart_u_b10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_b11": {
+      "register": {
+        "name": "HW06 u_b11",
+        "email": "cart_u_b11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_b11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc01": {
+      "register": {
+        "name": "HW06 u_sc01",
+        "email": "cart_u_sc01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc01_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc10": {
+      "register": {
+        "name": "HW06 u_sc10",
+        "email": "cart_u_sc10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc10_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc11": {
+      "register": {
+        "name": "HW06 u_sc11",
+        "email": "cart_u_sc11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc11_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc13": {
+      "register": {
+        "name": "HW06 u_sc13",
+        "email": "cart_u_sc13_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc13_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc16": {
+      "register": {
+        "name": "HW06 u_sc16",
+        "email": "cart_u_sc16_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc16_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc17": {
+      "register": {
+        "name": "HW06 u_sc17",
+        "email": "cart_u_sc17_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc17_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "u_sc18": {
+      "register": {
+        "name": "HW06 u_sc18",
+        "email": "cart_u_sc18_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_u_sc18_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "x80": {
+      "register": {
+        "name": "HW06 x80",
+        "email": "cart_x80_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_x80_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "x82": {
+      "register": {
+        "name": "HW06 x82",
+        "email": "cart_x82_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_x82_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "x83": {
+      "register": {
+        "name": "HW06 x83",
+        "email": "cart_x83_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_x83_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
+    },
+    "x84a": {
+      "register": {
+        "name": "HW06 x84a",
+        "email": "cart_x84a_{{runId}}@test.local",
+        "password": "Cart1234!"
+      },
+      "login": {
+        "email": "cart_x84a_{{runId}}@test.local",
+        "password": "Cart1234!"
+      }
     }
   },
   "login_endpoint": "POST /api/login",
@@ -531,6 +1004,103 @@
           }
         }
       ]
+    },
+    "CartItemStrict": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "price",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "password"
+            ]
+          },
+          {
+            "required": [
+              "email"
+            ]
+          },
+          {
+            "required": [
+              "role"
+            ]
+          }
+        ]
+      },
+      "additionalProperties": false
+    },
+    "CartStrict": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "price",
+          "quantity"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "password"
+              ]
+            },
+            {
+              "required": [
+                "email"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ]
+        },
+        "additionalProperties": false
+      }
     }
   },
   "partitions": [
@@ -850,14 +1420,14 @@
         "EC30"
       ],
       "oracle": "§4.2, FR-07",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p01"
           },
           "expect": {
             "status": 200,
@@ -871,7 +1441,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p01",
             "body": {
               "id": 1,
               "name": "iPhone 15 Pro Max",
@@ -898,7 +1468,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p01"
           },
           "expect": {
             "status": 200,
@@ -909,8 +1479,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass 14/14; giỏ có dòng id 1, quantity 2, giá 30 000 000.",
         "fix": ""
       }
     },
@@ -951,8 +1521,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: 401 `{\"error\":\"Unauthorized\"}`.",
         "fix": ""
       }
     },
@@ -993,9 +1563,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail ở status: SUT trả 403 thay vì 401 (`server.js` `jwt.verify` lỗi → 403). Request vẫn bị chặn; đây là lệch quy ước RFC 6750.",
+        "fix": "(Tuỳ chọn) nếu nhóm chấp nhận 403 thì đổi thành `status in [401, 403]` và ghi chú deviation."
       }
     },
     {
@@ -1012,14 +1582,14 @@
         "EC33"
       ],
       "oracle": "slide 22, 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p04"
           },
           "expect": {
             "status": 200,
@@ -1033,7 +1603,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p04",
             "raw_body": "id=4&quantity=1",
             "headers": {
               "Content-Type": "application/json"
@@ -1072,7 +1642,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p04"
           },
           "expect": {
             "status": 200,
@@ -1083,8 +1653,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 400 nhưng body HTML lộ `SyntaxError … at JSON.parse` (BUG-F).",
         "fix": ""
       }
     },
@@ -1102,14 +1672,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p05"
           },
           "expect": {
             "status": 200,
@@ -1123,7 +1693,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p05",
             "body": {}
           },
           "expect": {
@@ -1137,7 +1707,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p05"
           },
           "expect": {
             "status": 200,
@@ -1148,9 +1718,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: `{}` được nhận 200 và lưu vào giỏ (BUG-A). Chính dòng `{}` này làm snapshot `schema Cart` của mọi case dùng chung giỏ fail.",
+        "fix": "Chạy trên user riêng (xem ghi chú chung)."
       }
     },
     {
@@ -1167,14 +1737,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p06"
           },
           "expect": {
             "status": 200,
@@ -1188,7 +1758,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p06",
             "body": {
               "name": "Tai nghe AirPods Pro 2",
               "price": 6000000,
@@ -1206,7 +1776,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p06"
           },
           "expect": {
             "status": 200,
@@ -1217,9 +1787,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: 200, lưu dòng không có id (BUG-A).",
+        "fix": "User riêng cho case."
       }
     },
     {
@@ -1236,14 +1806,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p07"
           },
           "expect": {
             "status": 200,
@@ -1257,7 +1827,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p07",
             "body": {
               "id": 999,
               "name": "Tai nghe AirPods Pro 2",
@@ -1279,7 +1849,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p07"
           },
           "expect": {
             "status": 200,
@@ -1290,9 +1860,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: 200, không tra DB (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1309,14 +1879,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p08"
           },
           "expect": {
             "status": 200,
@@ -1330,7 +1900,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p08",
             "body": {
               "id": 0,
               "name": "Tai nghe AirPods Pro 2",
@@ -1352,7 +1922,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p08"
           },
           "expect": {
             "status": 200,
@@ -1363,9 +1933,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1382,14 +1952,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p09"
           },
           "expect": {
             "status": 200,
@@ -1403,7 +1973,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p09",
             "body": {
               "id": "abc",
               "name": "Tai nghe AirPods Pro 2",
@@ -1422,7 +1992,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p09"
           },
           "expect": {
             "status": 200,
@@ -1433,9 +2003,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1452,14 +2022,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p10"
           },
           "expect": {
             "status": 200,
@@ -1473,7 +2043,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p10",
             "body": {
               "id": null,
               "name": "Tai nghe AirPods Pro 2",
@@ -1492,7 +2062,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p10"
           },
           "expect": {
             "status": 200,
@@ -1503,9 +2073,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1521,14 +2091,14 @@
         "EC13"
       ],
       "oracle": "Ép kiểu hoặc 400, nhất quán, không 5xx",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p11"
           },
           "expect": {
             "status": 200,
@@ -1542,7 +2112,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p11",
             "body": {
               "id": "4",
               "name": "Tai nghe AirPods Pro 2",
@@ -1571,7 +2141,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p11"
           },
           "expect": {
             "status": 200,
@@ -1582,8 +2152,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Chấp nhận 400 hoặc 2xx; với 2xx kiểm `id` phải là số → fail đúng (lưu chuỗi \"4\").",
         "fix": ""
       }
     },
@@ -1602,14 +2172,14 @@
         "EC33"
       ],
       "oracle": "FR-06: số nguyên dương ≥ 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p12"
           },
           "expect": {
             "status": 200,
@@ -1623,7 +2193,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p12",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -1642,7 +2212,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p12"
           },
           "expect": {
             "status": 200,
@@ -1653,9 +2223,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1673,14 +2243,14 @@
         "EC33"
       ],
       "oracle": "FR-06: số nguyên dương ≥ 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p13"
           },
           "expect": {
             "status": 200,
@@ -1694,7 +2264,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p13",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -1713,7 +2283,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p13"
           },
           "expect": {
             "status": 200,
@@ -1724,9 +2294,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1744,14 +2314,14 @@
         "EC33"
       ],
       "oracle": "FR-06: số nguyên dương ≥ 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p14"
           },
           "expect": {
             "status": 200,
@@ -1765,7 +2335,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p14",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -1784,7 +2354,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p14"
           },
           "expect": {
             "status": 200,
@@ -1795,9 +2365,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: lưu 1.5 (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1815,14 +2385,14 @@
         "EC33"
       ],
       "oracle": "FR-06: số nguyên dương ≥ 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p15"
           },
           "expect": {
             "status": 200,
@@ -1836,7 +2406,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p15",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -1855,7 +2425,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p15"
           },
           "expect": {
             "status": 200,
@@ -1866,9 +2436,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1886,14 +2456,14 @@
         "EC33"
       ],
       "oracle": "FR-06: số nguyên dương ≥ 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p17"
           },
           "expect": {
             "status": 200,
@@ -1907,7 +2477,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p17",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -1926,7 +2496,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p17"
           },
           "expect": {
             "status": 200,
@@ -1937,9 +2507,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -1955,14 +2525,14 @@
         "EC19"
       ],
       "oracle": "Q3: 400 hoặc mặc định 1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p16"
           },
           "expect": {
             "status": 200,
@@ -1976,7 +2546,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p16",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -2004,7 +2574,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p16"
           },
           "expect": {
             "status": 200,
@@ -2015,8 +2585,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Chấp nhận 400 hoặc 2xx (mặc định 1); SUT lưu dòng không có quantity, không cộng dồn → fail đúng.",
         "fix": ""
       }
     },
@@ -2035,14 +2605,14 @@
         "EC30"
       ],
       "oracle": "Q1, FR-08: không tin số tiền từ client",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p18"
           },
           "expect": {
             "status": 200,
@@ -2056,7 +2626,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p18",
             "body": {
               "id": 2,
               "name": "Samsung Galaxy S24 Ultra",
@@ -2083,7 +2653,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p18"
           },
           "expect": {
             "status": 200,
@@ -2094,9 +2664,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: lưu `price: 1` (BUG-B).",
+        "fix": "User riêng (dòng `price:1` làm TC34 fail giả)."
       }
     },
     {
@@ -2113,14 +2683,14 @@
         "EC30"
       ],
       "oracle": "Q1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p19"
           },
           "expect": {
             "status": 200,
@@ -2134,7 +2704,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p19",
             "body": {
               "id": 3,
               "name": "MacBook Pro M3",
@@ -2160,7 +2730,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p19"
           },
           "expect": {
             "status": 200,
@@ -2171,9 +2741,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: dòng không có price (BUG-B).",
+        "fix": "User riêng."
       }
     },
     {
@@ -2190,14 +2760,14 @@
         "EC24"
       ],
       "oracle": "Q1: không bao giờ lưu giá âm",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p20"
           },
           "expect": {
             "status": 200,
@@ -2211,7 +2781,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p20",
             "body": {
               "id": 5,
               "name": "Bàn phím cơ Keychron Q1",
@@ -2240,7 +2810,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p20"
           },
           "expect": {
             "status": 200,
@@ -2251,9 +2821,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: lưu `price: -100` (BUG-B).",
+        "fix": "User riêng (dòng này làm TC37, TC67 fail giả)."
       }
     },
     {
@@ -2271,14 +2841,14 @@
         "EC30"
       ],
       "oracle": "Q1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p21"
           },
           "expect": {
             "status": 200,
@@ -2292,7 +2862,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p21",
             "body": {
               "id": 4,
               "name": "HACKED",
@@ -2319,7 +2889,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p21"
           },
           "expect": {
             "status": 200,
@@ -2330,9 +2900,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Assertion tên đọc **dòng đầu tiên có id 4** trong giỏ dùng chung (dòng thật từ case trước) nên pass, trong khi SUT thực ra lưu \"HACKED\" (BUG-B) → **false pass** cho đúng mục tiêu của case; chỉ fail ở phần cộng dồn.",
+        "fix": "Dùng user mới (giỏ rỗng), sau POST kiểm `every *.name` của dòng id 4 = \"Tai nghe AirPods Pro 2\" hoặc kiểm dòng **cuối** vừa thêm."
       }
     },
     {
@@ -2349,14 +2919,14 @@
         "EC30"
       ],
       "oracle": "Q1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p22"
           },
           "expect": {
             "status": 200,
@@ -2370,7 +2940,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p22",
             "body": {
               "id": 4,
               "price": 6000000,
@@ -2396,7 +2966,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p22"
           },
           "expect": {
             "status": 200,
@@ -2407,9 +2977,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Như TC21: kiểm tên trên dòng id 4 cũ nên không phát hiện dòng mới thiếu `name` → false pass.",
+        "fix": "Như TC21."
       }
     },
     {
@@ -2426,14 +2996,14 @@
         "EC31"
       ],
       "oracle": "FR-07: tăng số lượng, không tạo dòng mới",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đảm bảo giỏ đã có id 1",
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p23",
             "body": {
               "id": 1,
               "name": "iPhone 15 Pro Max",
@@ -2460,7 +3030,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p23"
           },
           "expect": {
             "status": 200,
@@ -2474,7 +3044,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_p23",
             "body": {
               "id": 1,
               "name": "iPhone 15 Pro Max",
@@ -2501,7 +3071,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_p23"
           },
           "expect": {
             "status": 200,
@@ -2512,9 +3082,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: 3 dòng id 1, quantity không cộng (BUG-C).",
+        "fix": "User riêng."
       }
     },
     {
@@ -2556,8 +3126,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: `[]`.",
         "fix": ""
       }
     },
@@ -2592,8 +3162,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: 401.",
         "fix": ""
       }
     },
@@ -2628,9 +3198,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail ở status 403 ≠ 401 (như TC03); dữ liệu không lộ.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -2707,8 +3277,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (user riêng).",
         "fix": ""
       }
     },
@@ -2793,8 +3363,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -2813,14 +3383,14 @@
         "EC30"
       ],
       "oracle": "FR-06; điểm LB",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b01"
           },
           "expect": {
             "status": 200,
@@ -2834,7 +3404,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b01",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -2861,7 +3431,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b01"
           },
           "expect": {
             "status": 200,
@@ -2872,9 +3442,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng ở cộng dồn (BUG-C); quantity 1 được nhận.",
+        "fix": "User riêng."
       }
     },
     {
@@ -2892,14 +3462,14 @@
         "EC30"
       ],
       "oracle": "FR-06; điểm LB+1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b02"
           },
           "expect": {
             "status": 200,
@@ -2913,7 +3483,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b02",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -2940,7 +3510,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b02"
           },
           "expect": {
             "status": 200,
@@ -2951,9 +3521,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-C).",
+        "fix": "User riêng."
       }
     },
     {
@@ -2971,14 +3541,14 @@
         "EC30"
       ],
       "oracle": "FR-06; điểm nominal",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b03"
           },
           "expect": {
             "status": 200,
@@ -2992,7 +3562,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b03",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -3019,7 +3589,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b03"
           },
           "expect": {
             "status": 200,
@@ -3030,9 +3600,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-C).",
+        "fix": "User riêng."
       }
     },
     {
@@ -3049,14 +3619,14 @@
         "EC14"
       ],
       "oracle": "Không có UB: 400 hoặc cộng đúng",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b04"
           },
           "expect": {
             "status": 200,
@@ -3070,7 +3640,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b04",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -3099,7 +3669,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b04"
           },
           "expect": {
             "status": 200,
@@ -3110,8 +3680,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Chấp nhận 400 hoặc 2xx; 2xx nhưng không cộng đúng (BUG-C).",
         "fix": ""
       }
     },
@@ -3129,14 +3699,14 @@
         "EC14"
       ],
       "oracle": "slide 22: 400 hoặc số nguyên đúng, không 5xx",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b05"
           },
           "expect": {
             "status": 200,
@@ -3150,7 +3720,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b05",
             "raw_body": "{\"id\": 3, \"name\": \"MacBook Pro M3\", \"price\": 45000000, \"quantity\": 9007199254740993}",
             "headers": {
               "Content-Type": "application/json"
@@ -3177,7 +3747,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b05"
           },
           "expect": {
             "status": 200,
@@ -3188,8 +3758,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "2xx; giá trị vượt `Number.MAX_SAFE_INTEGER` bị làm tròn khi parse, oracle \"số nguyên an toàn\" fail đúng.",
         "fix": ""
       }
     },
@@ -3208,14 +3778,14 @@
         "EC30"
       ],
       "oracle": "§4.2; miền [1, 5], điểm LB+1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b06"
           },
           "expect": {
             "status": 200,
@@ -3229,7 +3799,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b06",
             "body": {
               "id": 2,
               "name": "Samsung Galaxy S24 Ultra",
@@ -3256,7 +3826,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b06"
           },
           "expect": {
             "status": 200,
@@ -3267,9 +3837,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "\"đơn giá = 28000000\" fail **giả**: lấy dòng id 2 đầu tiên là dòng `price: 1` của TC18. Phần cộng dồn fail là thật.",
+        "fix": "User riêng; kiểm giá trên dòng vừa thêm (dòng cuối) hoặc trên giỏ chỉ có 1 dòng."
       }
     },
     {
@@ -3287,14 +3857,14 @@
         "EC30"
       ],
       "oracle": "§4.2; miền [1, 5], điểm nominal",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b07"
           },
           "expect": {
             "status": 200,
@@ -3308,7 +3878,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b07",
             "body": {
               "id": 3,
               "name": "MacBook Pro M3",
@@ -3335,7 +3905,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b07"
           },
           "expect": {
             "status": 200,
@@ -3346,9 +3916,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "\"đơn giá = 45000000\" nhận `undefined` vì đọc dòng thiếu price của TC19 → false fail.",
+        "fix": "Như TC34."
       }
     },
     {
@@ -3366,14 +3936,14 @@
         "EC30"
       ],
       "oracle": "§4.2; miền [1, 5], điểm UB-1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b08"
           },
           "expect": {
             "status": 200,
@@ -3387,7 +3957,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b08",
             "body": {
               "id": 4,
               "name": "Tai nghe AirPods Pro 2",
@@ -3414,7 +3984,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b08"
           },
           "expect": {
             "status": 200,
@@ -3425,9 +3995,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng ở cộng dồn; giá pass.",
+        "fix": "User riêng."
       }
     },
     {
@@ -3445,14 +4015,14 @@
         "EC30"
       ],
       "oracle": "§4.2; miền [1, 5], điểm UB",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b09"
           },
           "expect": {
             "status": 200,
@@ -3466,7 +4036,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b09",
             "body": {
               "id": 5,
               "name": "Bàn phím cơ Keychron Q1",
@@ -3493,7 +4063,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b09"
           },
           "expect": {
             "status": 200,
@@ -3504,14 +4074,14 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "\"đơn giá = 4000000\" nhận -100 từ dòng của TC20 → false fail.",
+        "fix": "Như TC34."
       }
     },
     {
       "id": "API2-TC38",
-      "title": "[B10] id = 6 (UB+1)",
+      "title": "[B10] id = max(id) + 1 (UB+1, lấy động)",
       "technique": "BVA",
       "type": "Baseline",
       "source": "AI",
@@ -3523,14 +4093,26 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
+        {
+          "name": "lấy max(id) sản phẩm",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "script": "pm.collectionVariables.set('ub_TC38', Math.max(...__json.map(p => Number(p.id))) + 1);"
+          }
+        },
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b10"
           },
           "expect": {
             "status": 200,
@@ -3544,12 +4126,10 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
-            "body": {
-              "id": 6,
-              "name": "Tai nghe AirPods Pro 2",
-              "price": 6000000,
-              "quantity": 1
+            "auth": "u_b10",
+            "raw_body": "{\"id\": {{ub_TC38}}, \"name\": \"Tai nghe AirPods Pro 2\", \"price\": 6000000, \"quantity\": 1}",
+            "headers": {
+              "Content-Type": "application/json"
             }
           },
           "expect": {
@@ -3566,7 +4146,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b10"
           },
           "expect": {
             "status": 200,
@@ -3577,9 +4157,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: id 6 không tồn tại vẫn 200 (BUG-A).",
+        "fix": "User riêng; UB lấy động = max(id)+1."
       }
     },
     {
@@ -3596,14 +4176,14 @@
         "EC33"
       ],
       "oracle": "slide 24",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b11"
           },
           "expect": {
             "status": 200,
@@ -3617,7 +4197,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_b11",
             "body": {
               "id": -1,
               "name": "Tai nghe AirPods Pro 2",
@@ -3639,7 +4219,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_b11"
           },
           "expect": {
             "status": 200,
@@ -3650,9 +4230,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-A).",
+        "fix": "User riêng."
       }
     },
     {
@@ -3752,8 +4332,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (user riêng).",
         "fix": ""
       }
     },
@@ -3847,8 +4427,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -3978,8 +4558,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 3 dòng quantity 1 (BUG-C).",
         "fix": ""
       }
     },
@@ -4083,8 +4663,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: thêm dòng `HACKED`, `price: 1` (BUG-B, BUG-C).",
         "fix": ""
       }
     },
@@ -4203,8 +4783,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: giỏ A/B tách biệt.",
         "fix": ""
       }
     },
@@ -4294,8 +4874,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (giỏ theo `user.id`).",
         "fix": ""
       }
     },
@@ -4353,8 +4933,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: quantity 0 được lưu (BUG-A).",
         "fix": ""
       }
     },
@@ -4444,8 +5024,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -4536,8 +5116,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: giỏ còn dòng sau checkout (BUG-D).",
         "fix": ""
       }
     },
@@ -4661,8 +5241,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-D).",
         "fix": ""
       }
     },
@@ -4741,8 +5321,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: đơn lưu `total_amount: 2` (BUG-D).",
         "fix": ""
       }
     },
@@ -4856,9 +5436,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "Oracle \"giỏ không còn dòng của SP đã xóa\" do AI tự đặt; spec không quy định. Hành vi hợp lý khác (giữ dòng nhưng đánh dấu/khóa checkout) cũng đúng → kết quả fail không chứng minh được bug.",
+        "fix": "Đổi oracle sang hành vi có căn cứ: sau khi SP bị xóa, `POST /api/checkout` phải bị từ chối (400/409) hoặc tổng tiền không tính SP đó; GET giỏ chỉ cần đúng contract."
       }
     },
     {
@@ -4872,7 +5452,7 @@
         "FR-08"
       ],
       "partitions": [],
-      "oracle": "Spec im lặng: giá cũ hoặc mới",
+      "oracle": "Bản sửa audit: đơn giá trong giỏ = giá hiện tại của sản phẩm (200 000)",
       "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
@@ -4973,7 +5553,7 @@
           "expect": {
             "status": 200,
             "max_ms": 2000,
-            "script": "pm.test(\"[API2-TC52] giá dòng P ∈ {100000, 200000}\", function () { const __p = (__json || []).find(x => String(x.id) === String(pm.collectionVariables.get('pid_cst13'))); pm.expect(__p, 'không thấy dòng P').to.not.equal(undefined); pm.expect([100000, 200000]).to.include(__p.price); console.log('[API2-TC52] SUT chọn giá', __p.price); });"
+            "script": "pm.test(\"[API2-TC52] giá dòng P = giá hiện tại 200000\", function () { const __p = (__json || []).find(x => String(x.id) === String(pm.collectionVariables.get('pid_cst13'))); pm.expect(__p, 'không thấy dòng P').to.not.equal(undefined); pm.expect(__p.price).to.eql(200000); });"
           }
         },
         {
@@ -4993,9 +5573,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Pass nhưng chỉ kiểm dòng còn tồn tại; không có oracle về giá → không ghi nhận giỏ giữ giá cũ 100 000 trong khi giá thật đã là 200 000.",
+        "fix": "Thêm assert rõ ràng: đơn giá trong giỏ = giá hiện tại (200 000), **hoặc** checkout tính theo giá hiện tại; chọn một và ghi vào oracle."
       }
     },
     {
@@ -5058,7 +5638,8 @@
             "method": "GET",
             "path": "/api/cart",
             "auth": "st14",
-            "repeat": 3
+            "repeat": 3,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5082,8 +5663,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; so snapshot sau 3 lần GET.",
         "fix": ""
       }
     },
@@ -5138,8 +5719,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: tạo đơn `total_amount: 0` (BUG-D). Quy tắc nghiệp vụ hiển nhiên dù spec không ghi.",
         "fix": ""
       }
     },
@@ -5155,14 +5736,14 @@
       ],
       "partitions": [],
       "oracle": "SEC-02",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc01"
           },
           "expect": {
             "status": 200,
@@ -5195,7 +5776,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc01"
           },
           "expect": {
             "status": 200,
@@ -5206,9 +5787,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Pass 401, giỏ không đổi; fail duy nhất là snapshot schema do giỏ chung bẩn.",
+        "fix": "User riêng."
       }
     },
     {
@@ -5240,8 +5821,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass 401.",
         "fix": ""
       }
     },
@@ -5306,9 +5887,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403) và giỏ admin không đổi (pass); fail ở 401≠403 (deviation).",
+        "fix": "Như TC03."
       }
     },
     {
@@ -5340,9 +5921,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Như TC57.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -5380,9 +5961,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn 403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -5414,9 +5995,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn 403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -5515,8 +6096,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: user bị xóa vẫn GET/POST giỏ được (BUG-E).",
         "fix": ""
       }
     },
@@ -5586,8 +6167,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: `?user_id=A` bị bỏ qua.",
         "fix": ""
       }
     },
@@ -5655,8 +6236,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: giỏ A không đổi. (Dòng của B vẫn lưu field thừa `user_id`, xem TC83.)",
         "fix": ""
       }
     },
@@ -5672,14 +6253,14 @@
       ],
       "partitions": [],
       "oracle": "OWASP-API3",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "thêm id 1 ×1",
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_sc10",
             "body": {
               "id": 1,
               "name": "iPhone 15 Pro Max",
@@ -5706,7 +6287,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc10"
           },
           "expect": {
             "status": 200,
@@ -5739,9 +6320,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Các `not_exists` pass; schema fail do giỏ chung bẩn.",
+        "fix": "User riêng."
       }
     },
     {
@@ -5756,14 +6337,14 @@
       ],
       "partitions": [],
       "oracle": "SEC-05",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc11"
           },
           "expect": {
             "status": 200,
@@ -5777,7 +6358,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_sc11",
             "body": {
               "id": "1 OR 1=1",
               "name": "Tai nghe AirPods Pro 2",
@@ -5803,7 +6384,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc11"
           },
           "expect": {
             "status": 200,
@@ -5814,9 +6395,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng ở validate (id \"1 OR 1=1\" được nhận, BUG-A). Không có SQLi thật vì giỏ ở RAM.",
+        "fix": "User riêng."
       }
     },
     {
@@ -5871,14 +6452,61 @@
           "expect": {
             "status": 200,
             "schema": "Cart",
-            "max_ms": 2000
+            "max_ms": 2000,
+            "script": "pm.test(\"[API2-TC66] dòng id 4 có tên thật\", function () { const __l = (__json || []).find(x => Number(x.id) === 4); pm.expect(__l && __l.name).to.eql(\"Tai nghe AirPods Pro 2\"); });"
+          }
+        },
+        {
+          "name": "checkout với shipping_address chứa payload SQL",
+          "request": {
+            "method": "POST",
+            "path": "/api/checkout",
+            "auth": "sc12",
+            "body": {
+              "total_amount": 6000000,
+              "shipping_address": "x'); DROP TABLE orders; --"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201,
+              400
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "SQLITE"
+              }
+            ]
+          }
+        },
+        {
+          "name": "đơn hàng vẫn đọc được",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/my-orders",
+            "auth": "sc12"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "type",
+                "path": "",
+                "value": "array"
+              }
+            ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Pass nhưng oracle chỉ kiểm \"GET giỏ vẫn chạy\"; giỏ không dùng SQL (bảng `cart` không tồn tại) nên payload vô hiệu. Không kiểm tên lưu là tên thật (SUT lưu nguyên `x'); DROP TABLE cart; --`).",
+        "fix": "Thêm assert `name` = tên thật của id 4; chuyển payload sang luồng có SQL (`/api/checkout` `shipping_address`) và sau đó kiểm `GET /api/orders/my-orders` vẫn hoạt động."
       },
       "run_last": true
     },
@@ -5894,14 +6522,14 @@
       ],
       "partitions": [],
       "oracle": "SEC-04 + Q1",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc13"
           },
           "expect": {
             "status": 200,
@@ -5915,7 +6543,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_sc13",
             "body": {
               "id": 5,
               "name": "<img src=x onerror=alert(1)>",
@@ -5942,20 +6570,27 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc13"
           },
           "expect": {
             "status": 200,
             "schema": "Cart",
             "max_ms": 2000,
-            "script": "const __L = (__json || []).filter(x => Number(x.id) === 5);\npm.test(\"[API2-TC67] đúng một dòng id 5\", function () { pm.expect(__L.length).to.eql(1); });\npm.test(\"[API2-TC67] quantity = trước + 1\", function () { pm.expect(__L[0] && __L[0].quantity).to.eql(Number(pm.collectionVariables.get('q0_SC13')) + 1); });\npm.test(\"[API2-TC67] số dòng đúng (cộng dồn, không thêm dòng trùng)\", function () { pm.expect(__json.length).to.eql(Number(pm.collectionVariables.get('n0_SC13')) + (Number(pm.collectionVariables.get('q0_SC13')) === 0 ? 1 : 0)); });\npm.test(\"[API2-TC67] đơn giá = giá thật 4000000\", function () { pm.expect(__L[0] && __L[0].price).to.eql(4000000); });\npm.test(\"[API2-TC67] tên = tên thật\", function () { pm.expect(__L[0] && __L[0].name).to.eql(\"Bàn phím cơ Keychron Q1\"); });"
+            "script": "const __L = (__json || []).filter(x => Number(x.id) === 5);\npm.test(\"[API2-TC67] đúng một dòng id 5\", function () { pm.expect(__L.length).to.eql(1); });\npm.test(\"[API2-TC67] quantity = trước + 1\", function () { pm.expect(__L[0] && __L[0].quantity).to.eql(Number(pm.collectionVariables.get('q0_SC13')) + 1); });\npm.test(\"[API2-TC67] số dòng đúng (cộng dồn, không thêm dòng trùng)\", function () { pm.expect(__json.length).to.eql(Number(pm.collectionVariables.get('n0_SC13')) + (Number(pm.collectionVariables.get('q0_SC13')) === 0 ? 1 : 0)); });\npm.test(\"[API2-TC67] đơn giá = giá thật 4000000\", function () { pm.expect(__L[0] && __L[0].price).to.eql(4000000); });\npm.test(\"[API2-TC67] tên = tên thật\", function () { pm.expect(__L[0] && __L[0].name).to.eql(\"Bàn phím cơ Keychron Q1\"); });",
+            "assert": [
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "<img"
+              }
+            ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Đọc dòng id 5 đầu tiên trong giỏ chung (dòng `price:-100` của TC20) nên phần giá fail giả; phần tên kiểm sai dòng nên không thấy payload `<img onerror>` được lưu nguyên.",
+        "fix": "User riêng; kiểm dòng vừa thêm: `name` = \"Bàn phím cơ Keychron Q1\" và body JSON không chứa `<img`."
       }
     },
     {
@@ -6040,8 +6675,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: quantity -2 được nhận (BUG-G).",
         "fix": ""
       }
     },
@@ -6083,6 +6718,16 @@
               {
                 "op": "json_body",
                 "path": ""
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "node_modules"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "at "
               }
             ]
           }
@@ -6103,9 +6748,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: 413 trả HTML lộ stack trace + đường dẫn `D:\\HCMUS\\…` (BUG-F).",
+        "fix": "Thêm `body_not_contains \"node_modules\"`/`\"at \"` để bắt rõ lỗi lộ thông tin."
       }
     },
     {
@@ -6119,14 +6764,14 @@
       ],
       "partitions": [],
       "oracle": "slide 22",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc16"
           },
           "expect": {
             "status": 200,
@@ -6140,7 +6785,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_sc16",
             "raw_body": "{\"id\": 1,",
             "headers": {
               "Content-Type": "application/json"
@@ -6184,7 +6829,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc16"
           },
           "expect": {
             "status": 200,
@@ -6195,8 +6840,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: lộ `SyntaxError … at JSON.parse` (BUG-F).",
         "fix": ""
       }
     },
@@ -6211,14 +6856,14 @@
       ],
       "partitions": [],
       "oracle": "400/415, không 5xx",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc17"
           },
           "expect": {
             "status": 200,
@@ -6232,7 +6877,7 @@
           "request": {
             "method": "POST",
             "path": "/api/cart",
-            "auth": "buyer",
+            "auth": "u_sc17",
             "raw_body": "{\"id\": 4, \"name\": \"Tai nghe AirPods Pro 2\", \"price\": 6000000, \"quantity\": 1}",
             "headers": {
               "Content-Type": "text/plain"
@@ -6252,7 +6897,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc17"
           },
           "expect": {
             "status": 200,
@@ -6263,9 +6908,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: 200 và đẩy body rỗng vào giỏ (body-parser bỏ qua text/plain → `req.body = {}`).",
+        "fix": "User riêng."
       }
     },
     {
@@ -6279,14 +6924,14 @@
       ],
       "partitions": [],
       "oracle": "Method không có trong spec",
-      "preconditions": "DB seed; user buyer dùng chung — kiểm bằng snapshot/delta nên không phụ thuộc thứ tự",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
       "steps": [
         {
           "name": "đọc giỏ trước (snapshot)",
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc18"
           },
           "expect": {
             "status": 200,
@@ -6316,7 +6961,7 @@
           "request": {
             "method": "GET",
             "path": "/api/cart",
-            "auth": "buyer"
+            "auth": "u_sc18"
           },
           "expect": {
             "status": 200,
@@ -6327,8 +6972,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (404 – route không tồn tại, giỏ không đổi). Body 404 là HTML nhưng case không yêu cầu JSON.",
         "fix": ""
       }
     },
@@ -6574,8 +7219,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; so từng dòng với `GET /api/products/:id`.",
         "fix": ""
       }
     },
@@ -6674,8 +7319,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: không cộng dồn (BUG-C).",
         "fix": ""
       }
     },
@@ -6796,8 +7441,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: id 1 xuất hiện 2 lần (BUG-C).",
         "fix": ""
       }
     },
@@ -6858,8 +7503,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass; `assert_each` có hiệu lực (20/20 lần đều được assert).",
         "fix": ""
       }
     },
@@ -6928,8 +7573,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 20 dòng quantity 1 thay vì 1 dòng quantity 20 (BUG-C).",
         "fix": ""
       }
     },
@@ -6967,8 +7612,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass 100/100, không 5xx, < 2000 ms.",
         "fix": ""
       }
     },
@@ -7075,6 +7720,385 @@
           }
         }
       ],
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Server vẫn sống (pass); fail đúng: JSON hỏng trả HTML (BUG-F), `{}` được nhận và nằm lại trong giỏ (BUG-A).",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API2-TC80",
+      "title": "Checkout với `total_amount` âm và thiếu `shipping_address`",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-08"
+      ],
+      "partitions": [],
+      "oracle": "Bước 2 trả 400 JSON lỗi; bước 3 không có đơn mới. Theo source (`server.js:299–305`) sẽ insert đơn `total_amount = -1000`, `shipping_address = NULL`.",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
+      "steps": [
+        {
+          "name": "thêm id 1 ×1",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "x80",
+            "body": {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "quantity": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "checkout total_amount âm, thiếu shipping_address",
+          "request": {
+            "method": "POST",
+            "path": "/api/checkout",
+            "auth": "x80",
+            "body": {
+              "total_amount": -1000
+            }
+          },
+          "expect": {
+            "status": 400,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đơn của tôi",
+          "request": {
+            "method": "GET",
+            "path": "/api/orders/my-orders",
+            "auth": "x80"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: Prompt tập trung vào `/api/cart`; checkout chỉ được dùng làm bước chuyển trạng thái (TC48–TC50, TC54) nên AI không phân hoạch giá trị cho body checkout.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API2-TC81",
+      "title": "Giỏ hàng phải bền sau khi khởi động lại server",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-07"
+      ],
+      "partitions": [],
+      "oracle": "Bước 3 vẫn thấy dòng id 3 ×1. Theo source giỏ lưu trong biến `userCarts` (RAM, `server.js:15`) nên sẽ trả `[]`.",
+      "preconditions": "THỦ CÔNG (manual): Newman không khởi động lại server được. Chạy 3 bước đầu, khởi động lại `node backend/server.js` (DB seed lại nên user tự đăng ký mất → dùng tài khoản seed test@eshop.com), đăng nhập lại để lấy token mới rồi GET /api/cart.",
+      "steps": [
+        {
+          "name": "đăng nhập user seed test@eshop.com",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "test@eshop.com",
+              "password": "Test1234!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "tok_x81": "token"
+          }
+        },
+        {
+          "name": "thêm id 3 ×1",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "{{tok_x81}}",
+            "body": {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "quantity": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET thấy 1 dòng",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "{{tok_x81}}"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Cart",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "(thủ công) khởi động lại backend, đăng nhập lại test@eshop.com rồi GET",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "{{tok_x81}}"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Cart",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              },
+              {
+                "op": "equals",
+                "path": "[0].id",
+                "value": 3
+              },
+              {
+                "op": "equals",
+                "path": "[0].quantity",
+                "value": 1
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: Cách lưu giỏ trong bộ nhớ chỉ thấy khi đọc source; từ spec AI mặc định giỏ được lưu bền như các tài nguyên khác.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "manual": true
+    },
+    {
+      "id": "API2-TC82",
+      "title": "Body là mảng JSON thay vì object",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "Student",
+      "refs": [
+        "FR-07"
+      ],
+      "partitions": [
+        "EC33"
+      ],
+      "oracle": "Bước 1 trả 400; bước 2 trả `[]`. Theo source `push(req.body)` sẽ lưu cả mảng thành **một phần tử** → giỏ `[[{…}]]`, phá `schema Cart`.",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
+      "steps": [
+        {
+          "name": "POST body là mảng",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "x82",
+            "body": [
+              {
+                "id": 1,
+                "name": "iPhone 15 Pro Max",
+                "price": 30000000,
+                "quantity": 1
+              }
+            ]
+          },
+          "expect": {
+            "status": 400,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "x82"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Cart",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI phân hoạch giá trị từng field nhưng không phân hoạch **kiểu của cả body** (object/array/primitive); TC04/TC70 chỉ thử JSON hỏng và form-urlencoded.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API2-TC83",
+      "title": "Field thừa / mass assignment được lưu vào dòng giỏ",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "OWASP-API3",
+        "FR-08"
+      ],
+      "partitions": [],
+      "oracle": "Mỗi dòng giỏ chỉ có `id, name, price, quantity` (schema `additionalProperties: false`). Theo source toàn bộ body được lưu và trả lại, kể cả `discount`, `role`.",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
+      "steps": [
+        {
+          "name": "POST kèm field thừa",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "x83",
+            "raw_body": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1, \"discount\": 100, \"role\": \"admin\", \"__proto__\": {\"x\": 1}}",
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "x83"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "CartStrict",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API2-TC83] mỗi dòng chỉ có id, name, price, quantity\", function () { (__json || []).forEach((x, i) => pm.expect(Object.keys(x || {}).sort(), '#' + i).to.eql(['id', 'name', 'price', 'quantity'])); });"
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: Schema `Cart` của AI không khóa field thừa; TC63 chỉ kiểm `user_id` có ghi sang giỏ người khác không, không kiểm field thừa có bị lưu.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API2-TC84",
+      "title": "JWT tự ký bằng secret hard-code để đọc giỏ của user khác",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "Token không do server cấp phải bị từ chối (401), không đọc được giỏ A. Theo source sẽ trả 200 cùng giỏ của A → chiếm quyền mọi tài khoản.",
+      "preconditions": "DB seed; user riêng của case (giỏ bắt đầu rỗng)",
+      "steps": [
+        {
+          "name": "A thêm id 2 ×1",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "x84a",
+            "body": {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "quantity": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tạo JWT {id: A} ký HS256 bằng khóa hard-code",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "script": "const b64 = w => CryptoJS.enc.Base64.stringify(w).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_'); const h = b64(CryptoJS.enc.Utf8.parse(JSON.stringify({alg: 'HS256', typ: 'JWT'}))); const p = b64(CryptoJS.enc.Utf8.parse(JSON.stringify({id: Number(pm.collectionVariables.get('userId_x84a')), role: 'user'}))); const s = b64(CryptoJS.HmacSHA256(h + '.' + p, 'super_secret_key_that_should_not_be_here')); pm.collectionVariables.set('tok_x84', h + '.' + p + '.' + s);"
+          }
+        },
+        {
+          "name": "GET giỏ bằng token tự ký",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "{{tok_x84}}"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API2-TC84] không trả giỏ của A\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI chỉ thử JWT ký sai khóa và `alg:none` (TC57–TC60); không có source nên không biết secret bị hard-code, nên không sinh được kịch bản giả mạo token hợp lệ.",
       "audit": {
         "verdict": "",
         "reason": "",
