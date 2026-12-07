@@ -405,6 +405,20 @@
       "io": "Output",
       "desc": "400/404 + JSON lỗi (sai định dạng)",
       "class": "Invalid"
+    },
+    {
+      "id": "EC32",
+      "param": "Authorization (detail)",
+      "io": "Input",
+      "desc": "token rác",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC33",
+      "param": "search",
+      "io": "Input",
+      "desc": "chỉ khớp mô tả/danh mục, không khớp tên",
+      "class": "Valid"
     }
   ],
   "cases": [
@@ -447,8 +461,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -499,8 +513,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -550,8 +564,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -601,8 +615,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -652,8 +666,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -703,8 +717,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -749,8 +763,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -795,8 +809,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -813,7 +827,7 @@
         "EC7",
         "EC19"
       ],
-      "oracle": "Kỳ vọng thường gặp của ô tìm kiếm",
+      "oracle": "Exploratory: spec không nói về trim — chỉ ghi nhận hành vi",
       "preconditions": "DB ở trạng thái seed (khởi động lại server)",
       "steps": [
         {
@@ -832,23 +846,19 @@
             "max_ms": 2000,
             "assert": [
               {
-                "op": "length_eq",
+                "op": "length_lte",
                 "path": "",
                 "value": 1
-              },
-              {
-                "op": "equals",
-                "path": "[0].name",
-                "value": "MacBook Pro M3"
               }
-            ]
+            ],
+            "script": "console.log('[API1-TC09] quan sát trim:', Array.isArray(__json) ? __json.length : __json);"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Exploratory nhưng assert như yêu cầu bắt buộc (phải trim) — spec không nói; FAIL không thể thành bug.",
+        "fix": "Chỉ assert 200 + schema + ≤ 1 kết quả; ghi nhận có trim hay không bằng console.log."
       }
     },
     {
@@ -893,8 +903,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -940,8 +950,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -997,8 +1007,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1049,8 +1059,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1093,8 +1103,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1142,14 +1152,15 @@
                 "op": "json_body",
                 "path": ""
               }
-            ]
+            ],
+            "script": "pm.test(\"[API1-TC15] nếu 200 thì body là mảng\", function () { if (pm.response.code === 200) { pm.expect(__json).to.be.an('array'); } });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chỉ kiểm status + JSON; nếu server trả 200 thì không kiểm body là mảng sản phẩm.",
+        "fix": "Thêm: nếu 200 → body là mảng."
       }
     },
     {
@@ -1193,8 +1204,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1231,14 +1242,15 @@
                 "op": "json_body",
                 "path": ""
               }
-            ]
+            ],
+            "script": "pm.test(\"[API1-TC17] nếu 200 thì đủ 5 sản phẩm\", function () { if (pm.response.code === 200) { pm.expect(__json).to.be.an('array').with.lengthOf(5); } });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chỉ kiểm status + JSON; nếu 200 phải trả đủ danh sách như không token.",
+        "fix": "Thêm: nếu 200 → mảng 5 phần tử."
       }
     },
     {
@@ -1280,8 +1292,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1316,8 +1328,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1347,13 +1359,20 @@
           "expect": {
             "status": 404,
             "schema": "Error",
-            "max_ms": 2000
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "header_contains",
+                "path": "Content-Type",
+                "value": "application/json"
+              }
+            ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng. Nhận thêm assert Content-Type từ API1-TC74 (gộp case trùng).",
         "fix": ""
       }
     },
@@ -1386,13 +1405,20 @@
               404
             ],
             "schema": "Error",
-            "max_ms": 2000
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "header_contains",
+                "path": "Content-Type",
+                "value": "application/json"
+              }
+            ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng. Nhận thêm assert Content-Type từ API1-TC75 (gộp case trùng).",
         "fix": ""
       }
     },
@@ -1430,8 +1456,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1475,8 +1501,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1526,8 +1552,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1573,8 +1599,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1616,8 +1642,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1659,8 +1685,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1702,8 +1728,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1745,8 +1771,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1781,8 +1807,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1817,8 +1843,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1856,8 +1882,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -1975,8 +2001,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2113,8 +2139,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2299,8 +2325,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2436,8 +2462,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2575,8 +2601,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2687,8 +2713,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2750,8 +2776,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -2838,12 +2864,44 @@
             "max_ms": 2000,
             "script": "pm.test(\"[API1-TC40] số phần tử = count0_ST08 + 0\", function () { pm.expect(__json.length).to.eql(Number(pm.collectionVariables.get('count0_ST08')) + 0); });"
           }
+        },
+        {
+          "name": "tìm sản phẩm sai (nếu bug cho tạo)",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 ST08 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200
+          },
+          "save": {
+            "pid_ST08": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_ST08}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu bước dọn: khi SUT có bug (nhận giá 0), sản phẩm sai còn lại làm 10 case sau fail dây chuyền (run 1).",
+        "fix": "Thêm bước tìm theo tên + xóa (chấp nhận 404 khi không có)."
       }
     },
     {
@@ -2968,8 +3026,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3029,11 +3087,6 @@
                 "op": "length_eq",
                 "path": "",
                 "value": 1
-              },
-              {
-                "op": "equals",
-                "path": "[0].name",
-                "value": "HW06 ST10 {{runId}}"
               }
             ]
           },
@@ -3062,16 +3115,23 @@
           }
         },
         {
-          "name": "user xóa",
+          "name": "đọc lại sau PUT",
           "request": {
-            "method": "DELETE",
+            "method": "GET",
             "path": "/api/products/{{pid_ST10}}",
-            "auth": "user"
+            "auth": "none"
           },
           "expect": {
-            "status": 403,
-            "schema": "Error",
-            "max_ms": 2000
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "equals",
+                "path": "name",
+                "value": "HW06 ST10 {{runId}}"
+              }
+            ]
           }
         },
         {
@@ -3092,26 +3152,6 @@
             "status": 403,
             "schema": "Error",
             "max_ms": 2000
-          }
-        },
-        {
-          "name": "đọc chi tiết",
-          "request": {
-            "method": "GET",
-            "path": "/api/products/{{pid_ST10}}",
-            "auth": "none"
-          },
-          "expect": {
-            "status": 200,
-            "schema": "Product",
-            "max_ms": 2000,
-            "assert": [
-              {
-                "op": "equals",
-                "path": "name",
-                "value": "HW06 ST10 {{runId}}"
-              }
-            ]
           }
         },
         {
@@ -3138,6 +3178,39 @@
           }
         },
         {
+          "name": "user xóa",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_ST10}}",
+            "auth": "user"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đọc lại sau DELETE",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_ST10}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "equals",
+                "path": "id",
+                "value": "{{pid_ST10}}"
+              }
+            ]
+          }
+        },
+        {
           "name": "dọn: admin xóa sản phẩm test",
           "request": {
             "method": "DELETE",
@@ -3147,15 +3220,16 @@
           "expect": {
             "status": [
               200,
-              204
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Ba lệnh ghi trái phép chạy liền rồi mới đọc lại; khi user DELETE thành công (run 1) thì không còn đọc được kết quả của PUT → không biết PUT có ghi không.",
+        "fix": "Đọc lại ngay sau mỗi lệnh ghi: PUT → đọc → POST → tìm → DELETE → đọc."
       }
     },
     {
@@ -3274,8 +3348,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3407,8 +3481,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3600,8 +3674,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3719,8 +3793,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3841,9 +3915,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "ST15 trùng ST05/ST13: cùng chuỗi tạo → đọc → xóa → 404, nhãn 'BVA động' không thêm assertion nào mới.",
+        "fix": "Loại khỏi bộ chạy."
       }
     },
     {
@@ -3890,8 +3964,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -3908,13 +3982,61 @@
       ],
       "partitions": [],
       "oracle": "FR-12, SEC-02",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
       "steps": [
         {
-          "name": "DELETE /1 không token",
+          "name": "admin tạo sản phẩm",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC02 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC02 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC02": "[0].id"
+          }
+        },
+        {
+          "name": "DELETE không token",
           "request": {
             "method": "DELETE",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC02}}",
             "auth": "none"
           },
           "expect": {
@@ -3924,10 +4046,10 @@
           }
         },
         {
-          "name": "sản phẩm 1 còn",
+          "name": "sản phẩm còn",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC02}}",
             "auth": "none"
           },
           "expect": {
@@ -3938,16 +4060,31 @@
               {
                 "op": "equals",
                 "path": "id",
-                "value": 1
+                "value": "{{pid_SC02}}"
               }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC02}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Nhắm sản phẩm seed id 1: khi bug có thật (run 1) case xóa mất sản phẩm 1 → 6 case khác fail dây chuyền.",
+        "fix": "Dùng sản phẩm do case tự tạo thay cho sản phẩm seed id 1."
       }
     },
     {
@@ -3962,13 +4099,61 @@
       ],
       "partitions": [],
       "oracle": "SEC-02",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
       "steps": [
         {
-          "name": "PUT /1 'Token abc'",
+          "name": "admin tạo sản phẩm",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC03 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC03 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC03": "[0].id"
+          }
+        },
+        {
+          "name": "PUT 'Token abc'",
           "request": {
             "method": "PUT",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC03}}",
             "auth": "raw:Token abc",
             "body": {
               "name": "HACKED",
@@ -3985,10 +4170,10 @@
           }
         },
         {
-          "name": "sản phẩm 1 không đổi",
+          "name": "không đổi",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC03}}",
             "auth": "none"
           },
           "expect": {
@@ -3997,18 +4182,33 @@
             "max_ms": 2000,
             "assert": [
               {
-                "op": "not_equals",
+                "op": "equals",
                 "path": "name",
-                "value": "HACKED"
+                "value": "HW06 SC03 {{runId}}"
               }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Nhắm sản phẩm seed id 1 (phá dữ liệu dùng chung khi bug có thật).",
+        "fix": "Dùng sản phẩm do case tự tạo thay cho sản phẩm seed id 1."
       }
     },
     {
@@ -4074,8 +4274,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4141,8 +4341,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4207,8 +4407,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4273,8 +4473,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4339,8 +4539,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4403,16 +4603,26 @@
                 "op": "body_not_contains",
                 "path": "",
                 "value": "syntax error"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Admin123!"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Test1234!"
               }
             ],
-            "script": "pm.test(\"[API1-TC56] nếu 200 thì body = []\", function () { if (pm.response.code === 200) { pm.expect(__json).to.eql([]); } });"
+            "script": "pm.test(\"[API1-TC56] nếu 200 thì body = []\", function () { if (pm.response.code === 200) { pm.expect(__json).to.eql([]); } });\npm.test(\"[API1-TC56] nếu 200 thì mọi price là number\", function () { if (pm.response.code === 200) { __json.forEach((p, i) => pm.expect(typeof p.price, '#' + i).to.equal('number')); } });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Assert body_not_contains 'password' vô dụng: run 1 lộ mật khẩu nằm trong field price nhưng assert này vẫn PASS; chỉ bắt được nhờ kiểm email.",
+        "fix": "Thêm every_type *.price number và body_not_contains mật khẩu seed."
       }
     },
     {
@@ -4480,8 +4690,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4529,8 +4739,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4571,8 +4781,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4706,8 +4916,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4755,9 +4965,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SC14 trùng L13 (TC13): cùng lớp 'thẻ HTML trong search', cùng kỳ vọng 200 + JSON + [].",
+        "fix": "Loại khỏi bộ chạy."
       }
     },
     {
@@ -4848,8 +5058,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -4997,8 +5207,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5031,8 +5241,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5072,9 +5282,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SC18 gửi URL 100 000 ký tự vượt giới hạn header của Node (~16 KB) → request bị đóng ở tầng kết nối (ECONNRESET), không tới ứng dụng; Newman không assert được. Kiểm tiêu thụ tài nguyên ở tầng API đã có B02 (10 000 ký tự).",
+        "fix": "Loại khỏi bộ chạy; ghi quan sát ECONNRESET trong báo cáo."
       }
     },
     {
@@ -5088,13 +5298,61 @@
       ],
       "partitions": [],
       "oracle": "OWASP-API9",
-      "preconditions": "DB ở trạng thái seed (khởi động lại server)",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
       "steps": [
         {
-          "name": "PATCH /1 không token",
+          "name": "admin tạo sản phẩm",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC19 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC19 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC19": "[0].id"
+          }
+        },
+        {
+          "name": "PATCH không token",
           "request": {
             "method": "PATCH",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC19}}",
             "auth": "none",
             "body": {
               "name": "X"
@@ -5110,10 +5368,10 @@
           }
         },
         {
-          "name": "sản phẩm 1 không đổi",
+          "name": "không đổi",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC19}}",
             "auth": "none"
           },
           "expect": {
@@ -5122,18 +5380,33 @@
             "max_ms": 2000,
             "assert": [
               {
-                "op": "not_equals",
+                "op": "equals",
                 "path": "name",
-                "value": "X"
+                "value": "HW06 SC19 {{runId}}"
               }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC19}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
             ]
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Nhắm sản phẩm seed id 1 (phá dữ liệu dùng chung khi bug có thật).",
+        "fix": "Dùng sản phẩm do case tự tạo thay cho sản phẩm seed id 1."
       }
     },
     {
@@ -5147,24 +5420,10 @@
       ],
       "partitions": [],
       "oracle": "Client không được ghi đè id",
-      "preconditions": "DB seed; tài khoản admin seed; tạo dữ liệu riêng tên chứa {{runId}} và dọn ở step cuối",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
       "steps": [
         {
-          "name": "chụp sản phẩm 1",
-          "request": {
-            "method": "GET",
-            "path": "/api/products/1",
-            "auth": "none"
-          },
-          "expect": {
-            "status": 200,
-            "schema": "Product",
-            "max_ms": 2000,
-            "script": "pm.collectionVariables.set('snap_SC20', __txt);"
-          }
-        },
-        {
-          "name": "admin thêm kèm id=1",
+          "name": "admin tạo sản phẩm",
           "request": {
             "method": "POST",
             "path": "/api/products",
@@ -5174,8 +5433,56 @@
               "price": 150000,
               "description": "HW06 test product",
               "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 SC20 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_SC20": "[0].id"
+          }
+        },
+        {
+          "name": "admin thêm kèm id của sản phẩm test",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 SC20b {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
               "category_id": 1,
-              "id": 1
+              "id": "{{pid_SC20}}"
             }
           },
           "expect": {
@@ -5188,36 +5495,55 @@
           }
         },
         {
-          "name": "sản phẩm 1 giữ nguyên",
+          "name": "sản phẩm test giữ nguyên tên",
           "request": {
             "method": "GET",
-            "path": "/api/products/1",
+            "path": "/api/products/{{pid_SC20}}",
             "auth": "none"
           },
           "expect": {
             "status": 200,
             "schema": "Product",
             "max_ms": 2000,
-            "script": "pm.test(\"[API1-TC67] body giống hệt snap_SC20\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC20')); });"
+            "assert": [
+              {
+                "op": "equals",
+                "path": "name",
+                "value": "HW06 SC20 {{runId}}"
+              }
+            ]
           }
         },
         {
-          "name": "tìm sản phẩm mới (nếu có)",
+          "name": "tìm sản phẩm thứ hai (nếu có)",
           "request": {
             "method": "GET",
             "path": "/api/products",
             "auth": "none",
             "query": {
-              "search": "HW06 SC20 {{runId}}"
+              "search": "HW06 SC20b {{runId}}"
             }
           },
           "expect": {
-            "status": 200,
-            "schema": "ProductList",
-            "max_ms": 2000
+            "status": 200
           },
           "save": {
-            "pid_SC20": "[0].id"
+            "pid_SC20b": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_SC20b}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
           }
         },
         {
@@ -5237,9 +5563,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Mass assignment nhắm id 1 của seed: nếu bug ghi đè thì phá sản phẩm 1 cho case khác.",
+        "fix": "Dùng sản phẩm do case tự tạo thay cho sản phẩm seed id 1."
       }
     },
     {
@@ -5282,8 +5608,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5402,8 +5728,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5436,8 +5762,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5484,8 +5810,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5527,9 +5853,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SH05 trùng L04 (TC04): cùng request search=Pro, L04 đã gắn schema ProductList (mọi phần tử).",
+        "fix": "Loại."
       }
     },
     {
@@ -5574,9 +5900,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SH06 trùng L07 (TC07): schema ProductList của L07 đã bắt buộc body là mảng.",
+        "fix": "Loại."
       }
     },
     {
@@ -5614,9 +5940,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SH07 trùng D03 (TC20) — chỉ thêm assert Content-Type.",
+        "fix": "Gộp assert Content-Type vào TC20, loại SH07."
       }
     },
     {
@@ -5657,9 +5983,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SH08 trùng D04 (TC21) — chỉ thêm assert Content-Type.",
+        "fix": "Gộp assert Content-Type vào TC21, loại SH08."
       }
     },
     {
@@ -5703,8 +6029,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -5817,9 +6143,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INVALID",
+        "reason": "SH10 trùng ST02 (TC34): cùng tạo → đọc chi tiết → price = 150000 kiểu number.",
+        "fix": "Loại."
       }
     },
     {
@@ -5841,7 +6167,8 @@
             "method": "GET",
             "path": "/api/products",
             "auth": "none",
-            "repeat": 20
+            "repeat": 20,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5851,9 +6178,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "`repeat` chỉ assert lần gọi cuối → không chứng minh được 'mọi lần' (< 2000 ms / không 5xx).",
+        "fix": "Bật assert_each: assert trên mọi lần lặp."
       }
     },
     {
@@ -5875,7 +6202,8 @@
             "method": "GET",
             "path": "/api/products/1",
             "auth": "none",
-            "repeat": 20
+            "repeat": 20,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5885,9 +6213,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "`repeat` chỉ assert lần gọi cuối → không chứng minh được 'mọi lần' (< 2000 ms / không 5xx).",
+        "fix": "Bật assert_each: assert trên mọi lần lặp."
       }
     },
     {
@@ -5913,7 +6241,8 @@
             "query": {
               "search": "a"
             },
-            "repeat": 10
+            "repeat": 10,
+            "assert_each": true
           },
           "expect": {
             "status": 200,
@@ -5923,9 +6252,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "`repeat` chỉ assert lần gọi cuối → không chứng minh được 'mọi lần' (< 2000 ms / không 5xx).",
+        "fix": "Bật assert_each: assert trên mọi lần lặp."
       }
     },
     {
@@ -5963,8 +6292,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -6006,8 +6335,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Đúng kỹ thuật, oracle có nguồn, assert status + body/schema, không trùng.",
         "fix": ""
       }
     },
@@ -6034,7 +6363,8 @@
             "query": {
               "search": "a"
             },
-            "repeat": 100
+            "repeat": 100,
+            "assert_each": true
           },
           "expect": {
             "status": [
@@ -6046,6 +6376,674 @@
           }
         }
       ],
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "`repeat` chỉ assert lần gọi cuối → không chứng minh được 'mọi lần' (< 2000 ms / không 5xx).",
+        "fix": "Bật assert_each: assert trên mọi lần lặp."
+      }
+    },
+    {
+      "id": "API1-TC84",
+      "title": "[X01] Chi tiết với token rác",
+      "technique": "EP",
+      "type": "Exploratory",
+      "source": "Student",
+      "refs": [
+        "FR-06",
+        "FR-12"
+      ],
+      "partitions": [
+        "EC32"
+      ],
+      "oracle": "Public endpoint: 200 (đúng sản phẩm) hoặc 401, JSON, không 5xx",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET /1 + Bearer rác",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/1",
+            "auth": "invalid"
+          },
+          "expect": {
+            "status": [
+              200,
+              401
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI sinh case token rác cho list (L17) nhưng không lặp lại cho detail — thiếu phần bù Invalid của Authorization (detail), coverage_check đã cảnh báo.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC85",
+      "title": "[X02] Từ khóa chỉ có trong mô tả/danh mục không được khớp",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-05"
+      ],
+      "partitions": [
+        "EC33",
+        "EC20"
+      ],
+      "oracle": "FR-05/§3.1: tìm theo **tên**. 'Apple' chỉ có trong mô tả iPhone; 'Laptop' là tên danh mục",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "search=Apple",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "Apple"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "search=Laptop",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "Laptop"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI chỉ chia partition theo cách khớp với tên (một phần/toàn bộ/hoa thường), không nghĩ tới lớp 'khớp field khác' — phần bù của 'theo tên'.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC86",
+      "title": "[X03] Tên chứa dấu nháy đơn được lưu và tìm được đúng 1 kết quả",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-05",
+        "FR-05"
+      ],
+      "partitions": [],
+      "oracle": "SEC-05: ký tự đặc biệt là dữ liệu → tìm đúng tên phải ra đúng sản phẩm đó",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
+      "steps": [
+        {
+          "name": "admin tạo sản phẩm",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 O'Neil {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 O'Neil {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_X03": "[0].id"
+          }
+        },
+        {
+          "name": "search tên có nháy",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 O'Neil {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              },
+              {
+                "op": "equals",
+                "path": "[0].id",
+                "value": "{{pid_X03}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_X03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI chỉ dùng oracle âm cho SQLi (phải ra [] / không lỗi); không kiểm chiều dương — dữ liệu hợp lệ chứa ký tự đặc biệt vẫn phải tìm được.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC87",
+      "title": "[X04] Tên dài đúng 255 ký tự được lưu nguyên vẹn",
+      "technique": "BVA",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-15",
+        "FR-06"
+      ],
+      "partitions": [],
+      "oracle": "FR-15: tên tối đa 255 ký tự (UB) — đọc lại qua API 1 không bị cắt",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
+      "steps": [
+        {
+          "name": "admin tạo tên 255 ký tự",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "X04{{runId}}nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm và kiểm độ dài",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "X04{{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ],
+            "script": "pm.test(\"[API1-TC87] tên giữ đủ độ dài gửi lên\", function () { pm.expect(__json[0].name.length).to.eql(pm.variables.replaceIn('X04{{runId}}').length + 239); });"
+          },
+          "save": {
+            "pid_X04": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_X04}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: prompt Bước 2 chỉ giới hạn ở tham số của API đọc; ràng buộc độ dài tên (FR-15) thuộc API ghi nên AI bỏ qua BVA dù dữ liệu đó hiện ra ở API 1.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC88",
+      "title": "[X05] Tên 256 ký tự (UB+1) bị từ chối, không xuất hiện trong danh sách",
+      "technique": "BVA",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-15"
+      ],
+      "partitions": [],
+      "oracle": "FR-15: tối đa 255 ký tự",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
+      "steps": [
+        {
+          "name": "admin tạo tên 256 ký tự",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "X05{{runId}}nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": 400,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "không có trong danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "X05{{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 0
+              }
+            ]
+          },
+          "save": {
+            "pid_X05": "[0].id"
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_X05}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: như X04 — biên UB+1 của tên sản phẩm bị bỏ qua.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC89",
+      "title": "[X06] Xóa danh mục đang có sản phẩm: chi tiết sản phẩm không trỏ tới danh mục không tồn tại",
+      "technique": "STATE",
+      "type": "Exploratory",
+      "source": "Student",
+      "refs": [
+        "FR-14",
+        "FR-15",
+        "FR-06"
+      ],
+      "partitions": [],
+      "oracle": "FR-15 'danh mục phải chọn từ danh sách có sẵn' + FR-06 hiển thị Danh mục — sau khi xóa danh mục, hoặc xóa bị từ chối, hoặc sản phẩm không còn trỏ tới id đã xóa",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
+      "steps": [
+        {
+          "name": "admin tạo danh mục",
+          "request": {
+            "method": "POST",
+            "path": "/api/categories",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 Cat {{runId}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "lấy id danh mục",
+          "request": {
+            "method": "GET",
+            "path": "/api/categories",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "const __c = (__json || []).find(x => x.name === pm.variables.replaceIn('HW06 Cat {{runId}}')); if (__c) pm.collectionVariables.set('cat_X06', __c.id);"
+          }
+        },
+        {
+          "name": "admin tạo sản phẩm thuộc danh mục",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 X06 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "http://localhost/hw06.png",
+              "category_id": "{{cat_X06}}"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "lưu id sản phẩm",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 X06 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_X06": "[0].id"
+          }
+        },
+        {
+          "name": "admin xóa danh mục",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/categories/{{cat_X06}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              400,
+              409
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đọc lại sản phẩm",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_X06}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "danh mục của sản phẩm còn tồn tại",
+          "request": {
+            "method": "GET",
+            "path": "/api/categories",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.test(\"[API1-TC89] category_id của sản phẩm vẫn có trong danh sách danh mục\", function () { const ids = (__json || []).map(c => String(c.id)); pm.expect(ids).to.include(String(pm.collectionVariables.get('cat_X06'))); });"
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_X06}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI chỉ mô hình trạng thái của một tài nguyên (sản phẩm), không xét quan hệ giữa hai tài nguyên (sản phẩm ↔ danh mục); Bước 3 có nêu nhưng để ngoài.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API1-TC90",
+      "title": "[X07] imageUrl dạng javascript: được lưu và trả về",
+      "technique": "SEC",
+      "type": "Exploratory",
+      "source": "Student",
+      "refs": [
+        "SEC-04",
+        "OWASP-API8"
+      ],
+      "partitions": [],
+      "oracle": "SEC-04: dữ liệu người dùng hiển thị trên UI phải an toàn; imageUrl 'javascript:' nếu được nhận và trả về là rủi ro XSS khi UI gắn vào thuộc tính src/href",
+      "preconditions": "DB seed; dữ liệu riêng tên chứa {{runId}}, dọn ở step cuối",
+      "steps": [
+        {
+          "name": "admin tạo sản phẩm",
+          "request": {
+            "method": "POST",
+            "path": "/api/products",
+            "auth": "admin",
+            "body": {
+              "name": "HW06 X07 {{runId}}",
+              "price": 150000,
+              "description": "HW06 test product",
+              "imageUrl": "javascript:alert(1)",
+              "category_id": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "tìm sản phẩm vừa tạo → lưu id",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none",
+            "query": {
+              "search": "HW06 X07 {{runId}}"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "ProductList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_eq",
+                "path": "",
+                "value": 1
+              }
+            ]
+          },
+          "save": {
+            "pid_X07": "[0].id"
+          }
+        },
+        {
+          "name": "đọc chi tiết",
+          "request": {
+            "method": "GET",
+            "path": "/api/products/{{pid_X07}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "Product",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_contains",
+                "path": "imageUrl",
+                "value": "javascript:"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dọn: admin xóa sản phẩm test",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/products/{{pid_X07}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              404
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: spec không ràng buộc định dạng imageUrl; AI chỉ thử XSS ở field name (SC13), bỏ qua field URL.",
+      "assist": "AI gợi ý hướng + soạn nháp; sinh viên duyệt và chịu trách nhiệm",
       "audit": {
         "verdict": "",
         "reason": "",
