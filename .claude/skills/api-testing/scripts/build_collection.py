@@ -265,6 +265,8 @@ def case_items(case: dict, schemas: dict) -> list[dict]:
 
 
 def selected(case: dict, a) -> bool:
+    if case.get("manual"):
+        return False  # needs a human step Newman cannot do (e.g. restart the server): kept in Excel, never built
     if a.include and not any(fnmatch.fnmatch(case["id"], p) for p in a.include):
         return False
     if a.exclude and any(fnmatch.fnmatch(case["id"], p) for p in a.exclude):
