@@ -92,7 +92,7 @@ function GENERATE_API_TESTS(spec_md, req_md, endpoint, workdir, student_id):
     cases ← APPLY_AUDIT(cases, audit)                  # chép nguyên văn, cài đặt bản sửa
 
     # Bước 9 — script + Newman
-    return BUILD_AND_RUN(cases, student_id, run_no = 1)
+    return BUILD_AND_RUN(cases, student_id, filters = {})
 
 
 function STEP(n, name, generator, inputs):
@@ -153,77 +153,40 @@ function NFR_CASES(model, cases):                      # Bước 6
     mark untestable NFR (availability, logging) "Không áp dụng" + lý do
 ```
 
-## 6. Kiểm độ phủ (script `coverage_check.py`)
+## 6. Kiểm độ phủ
 
 ```
 function COVERAGE_CHECK(cases, model):
-    errors, warns ← [], []
-    for each case c:
-        if missing required field / duplicate id / bad technique|type|source|verdict: errors += …
-        if c.partitions ∌ defined EC or step.schema undefined or op unsupported
-           or step.auth not a declared profile:                                errors += …
-        if only "status 2xx" asserted (no body/schema):                         warns += "not just 200"
-    if |AI cases| < target or |Student cases| < 5:                              warns += …
-    for each technique in {EP, BVA, STATE, SEC, SCHEMA, NFR} without a case:   warns += …
-    for each EC without a case; each parameter lacking Valid or Invalid class: warns += …
-    for each requirement in model without a case:                               warns += …
-    for each endpoint needing auth: if auth_matrix incomplete:                  warns += …
-    if admin endpoint has no "user token" case:                                 warns += "BFLA"
-    if two cases have identical request + expect:                               warns += "trùng"
-    if STATE case shares a profile with another case:                           warns += "phụ thuộc thứ tự"
-    return report(errors, warns)
+    ERROR   ← case sai cấu trúc: thiếu trường, trùng ID, giá trị nhãn không hợp lệ,
+              tham chiếu tới EC / schema / profile chưa định nghĩa
+    WARNING ← độ phủ còn hổng:
+              chưa đủ số case (AI ≥ target, Student ≥ 5), thiếu một kỹ thuật,
+              EC hoặc requirement chưa có case, tham số thiếu lớp Valid hay Invalid,
+              auth matrix chưa đủ (kể cả user thường gọi API admin),
+              case trùng nhau, case trạng thái dùng chung dữ liệu,
+              case chỉ kiểm "200" mà không kiểm body / schema
+    return report(ERROR, WARNING)        # ERROR phải sửa; WARNING phải sửa hoặc giải thích
 ```
 
-## 7. Build và chạy (script `build_collection.py`, Newman, `cases_to_xlsx.py`)
+## 7. Build và chạy
 
 ```
-function BUILD_AND_RUN(cases, student_id, run_no, filters = {}):
-    collection.prerequest ← "set header X-Student-Id = student_id; console.log(id, method, url)"
-    collection.items ← [ SETUP_FOLDER(cases.auth_profiles) ]
-    for each case c in cases:
-        if not SELECTED(c, filters): continue
-        folder ← "99 Run last" if c.run_last else FOLDER_OF(c.technique)
-        folder.add(CASE_ITEMS(c, cases.schemas))
-    order "99 Run last" by c.run_last number (true = 1), then by case order
-    env ← {baseUrl, studentId, runId}
-    SAVE(collection, env)
+function BUILD_AND_RUN(cases, student_id, filters):
+    selected ← cases bỏ đi: case cần thao tác tay, case INVALID,
+               case đang dính bug đã báo (khi cần bộ xanh), theo filters
+    collection ← SETUP (tạo user/token riêng cho từng case)
+                 + một folder cho mỗi kỹ thuật
+                 + folder "chạy cuối" cho case có thể phá dữ liệu
+    every request ← header X-Student-Id = student_id (pre-request cấp collection)
+    every step    ← request (auth theo ma trận: không token, token rác, JWT giả, alg:none, user, admin)
+                    + test: status, thời gian, JSON Schema, assertion, lưu biến cho step sau
 
-    RESTART_SUT()                                       # initDatabase() seed lại DB
-    result ← NEWMAN_RUN(collection, env, reporters = cli, htmlextra, json)
-    RESTORE_DB()
-    xlsx ← CASES_TO_XLSX(cases, newman = result)        # cột Result + bảng Executed/Passed/Failed
-    triage ← LLM_DESCRIBE_FAILS(result)                 # 09-run<n>.md: chỉ dữ kiện quan sát được
-    return result, xlsx, triage
-
-function SELECTED(c, filters):
-    if c.manual: return false                           # cần thao tác tay (vd. khởi động lại server)
-    if filters.include and c.id ∉ include: return false
-    if c.id ∈ filters.exclude: return false
-    if filters.exclude_invalid and c.audit.verdict = INVALID: return false
-    if filters.exclude_known_bugs and c.known_bug and c.id ∉ filters.allow_known_bug: return false
-    return true
-
-function SETUP_FOLDER(profiles):
-    smoke-call baseUrl; runId ← timestamp              # email duy nhất mỗi lần chạy
-    for each profile p:
-        if p.register: POST register(p.register with {{runId}})
-        POST login(p.login) → save token_<p>, userId_<p>
-
-function CASE_ITEMS(c, schemas):
-    for each step s in c.steps:
-        req ← URL(baseUrl + s.path + query) ; header Authorization ← AUTH_HEADER(s.auth)
-        if s.repeat: duplicate request N times (assert every time if assert_each, else only the last)
-        tests ← status check, max_ms, JSON-schema validate (every item), each assert op,
-                raw script ; prefix every test name with c.id
-        saves ← for each (var, path) in s.save: collectionVariables.set(var, body[path])
-    return items
-
-function AUTH_HEADER(auth):
-    none → no header ; malformed → "Bearer" ; invalid → "Bearer junk"
-    forged:<role>   → JWT {id, role} signed with a WRONG key
-    alg_none:<role> → JWT header {alg:"none"}, empty signature
-    raw:<text>      → header nguyên văn
-    <profile>       → "Bearer {{token_<profile>}}" ; "{{var}}" → "Bearer {{var}}"
+    reset SUT về dữ liệu seed
+    result ← NEWMAN_RUN(collection)       # báo cáo CLI + HTML + JSON
+    restore dữ liệu
+    EXPORT_EXCEL(cases, result)          # kết quả từng case + bảng tổng kết
+    DESCRIBE_FAILS(result)               # chỉ ghi dữ kiện quan sát được; kết luận bug do người làm
+    return result
 ```
 
 ## 8. Sau khi chạy: báo bug và CI
@@ -262,6 +225,6 @@ function REPORT_AND_CI(cases_of_all_apis, runs):
 | `TestCase`, `Step`, assertion `op` | `references/case-format.md` |
 | `COVERAGE_CHECK` | `scripts/coverage_check.py` |
 | `AUDIT_TEMPLATE`, nhãn | `references/audit-guide.md` |
-| `BUILD_AND_RUN`, `SELECTED`, `AUTH_HEADER` | `scripts/build_collection.py` (`selected`, `auth_header`, `make_jwt`, `setup_folder`, `case_items`) |
-| `CASES_TO_XLSX` | `scripts/cases_to_xlsx.py` |
+| `BUILD_AND_RUN` | `scripts/build_collection.py`, Newman |
+| `EXPORT_EXCEL` | `scripts/cases_to_xlsx.py` |
 | CI | `.github/workflows/hw06-api-tests.yml` |
