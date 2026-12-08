@@ -78,7 +78,7 @@ function GENERATE_API_TESTS(spec_md, req_md, endpoint, workdir, student_id):
 
     # Bước 7 — ghép + kiểm độ phủ (script) cho tới khi sạch ERROR
     cases ← MERGE_AND_NUMBER(parts.tests, states.tests, sec.tests, schemas.tests, nfr.tests)
-    cases.schemas ← schemas.json
+    cases.schemas ← schemas.definitions                # khối "schemas" nằm trong cases.json
     loop:
         report ← COVERAGE_CHECK(cases, model)
         if report.errors = ∅ and every warning is fixed or explained: break
