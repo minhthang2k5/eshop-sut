@@ -37,11 +37,15 @@ Kết quả: **92 case** (API 1: 37, API 2: 29, API 3: 26), 622 request + Setup.
 
 ### Run 1 — toàn bộ pass
 
-_(Ảnh chụp trang run: job xanh, bước "Run Newman" có bảng tổng kết 0 failed — `ci/img/run1.png`)_
+![Run 1 — Success](img/run1.png)
+
+Trang Summary của run #1 (commit `459f46b`): job `newman` xanh, Status **Success**, 51 s, 1 artifact.
 
 ### Run 2 — một case fail
 
-_(Ảnh chụp trang run: job đỏ, log bước "Run Newman" có `[API3-TC04] GET bằng token user thường: status 403` — `ci/img/run2.png`)_
+![Run 2 — Failure](img/run2.png)
+
+Trang Summary của run #2 (commit `9e45b7f`): job `newman` đỏ, Status **Failure**, 45 s, annotation `Process completed with exit code 1`; artifact vẫn được lưu. Case fail duy nhất (`API3-TC04`) xem trong log bước "Run Newman" hoặc `CI_run.html` của artifact.
 
 ## 3. Nhận xét
 
