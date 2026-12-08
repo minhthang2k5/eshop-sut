@@ -31,9 +31,9 @@ Kết quả: **92 case** (API 1: 37, API 2: 29, API 3: 26), 622 request + Setup.
 
 | # | Commit | Thay đổi | Kết quả mong đợi | Run | Kết quả thực tế |
 |---|---|---|---|---|---|
-| 1 | `<sha 1>` | Thêm workflow + bộ regression (`FAIL_DEMO_CASE: ""`) | Xanh — 92/92 case pass | `<link run 1>` | _(điền sau khi chạy)_ |
-| 2 | `<sha 2>` | `FAIL_DEMO_CASE: "API3-TC04"` | Đỏ — đúng 1 case fail (API3-TC04) | `<link run 2>` | _(điền sau khi chạy)_ |
-| 3 | `<sha 3>` | Trả `FAIL_DEMO_CASE` về `""` | Xanh trở lại | `<link run 3>` | _(điền sau khi chạy)_ |
+| 1 | [`459f46b`](https://github.com/minhthang2k5/eshop-sut/commit/459f46b1502419f9432eca4bc13ffae97a4c4b04) | Thêm workflow + bộ regression (`FAIL_DEMO_CASE: ""`) | Xanh — 92/92 case pass | [run 48016291343](https://github.com/minhthang2k5/eshop-sut/actions/runs/48016291343) | ✅ success — 10/10 bước pass; artifact `newman-report` |
+| 2 | [`9e45b7f`](https://github.com/minhthang2k5/eshop-sut/commit/9e45b7fcc83c2c25a3d53a22d023b35ba8ee5d53) | `FAIL_DEMO_CASE: "API3-TC04"` | Đỏ — đúng 1 case fail (API3-TC04) | [run 48016545442](https://github.com/minhthang2k5/eshop-sut/actions/runs/48016545442) | ❌ failure — chỉ bước "Run Newman" fail (`Process completed with exit code 1`); các bước khác pass, artifact vẫn được lưu |
+| 3 | [`efd6bdd`](https://github.com/minhthang2k5/eshop-sut/commit/efd6bdddc38fd73841017c1d7685e271d409c013) | Trả `FAIL_DEMO_CASE` về `""` | Xanh trở lại | [run 48016822331](https://github.com/minhthang2k5/eshop-sut/actions/runs/48016822331) | ✅ success |
 
 ### Run 1 — toàn bộ pass
 
@@ -44,6 +44,9 @@ _(Ảnh chụp trang run: job xanh, bước "Run Newman" có bảng tổng kết
 _(Ảnh chụp trang run: job đỏ, log bước "Run Newman" có `[API3-TC04] GET bằng token user thường: status 403` — `ci/img/run2.png`)_
 
 ## 3. Nhận xét
+
+- GitHub cảnh báo các action `@v4`/`@v5` đang chạy trên Node.js 20 (đã ngừng hỗ trợ) và bị ép chạy trên Node.js 24 — không ảnh hưởng kết quả.
+- Số case fail của run 2 kiểm trong log bước "Run Newman" (bảng tổng kết + danh sách failure chỉ có `[API3-TC04]`) hoặc trong `CI_run.html` của artifact.
 
 - Pipeline xanh **không** có nghĩa SUT không có bug: 30 bug đã báo được loại khỏi bộ regression bằng `known_bug`. Khi một bug được sửa, bỏ `known_bug` của các case liên quan để chúng quay lại bộ regression.
 - Bằng chứng chạy trên `localhost`: log Newman trong CI in `[X-Student-Id: 23120354] GET http://localhost:3000/…` cho mọi request (pre-request script cấp collection).
