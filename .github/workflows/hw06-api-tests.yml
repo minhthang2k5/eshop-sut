@@ -16,7 +16,7 @@ on:
 
 env:
   STUDENT_ID: "23120354"
-  FAIL_DEMO_CASE: ""
+  FAIL_DEMO_CASE: "API3-TC04"
 
 jobs:
   newman:
