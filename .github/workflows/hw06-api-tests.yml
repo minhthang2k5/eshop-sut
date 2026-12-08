@@ -1,0 +1,87 @@
+# HW06 — API regression (Newman) cho EShop: API 1 Products, API 2 Cart, API 3 Admin users.
+# Bộ chạy = mọi case đã audit (bỏ INVALID, manual) trừ case đang dính bug đã báo (known_bug) → kỳ vọng xanh.
+# Demo một lần chạy có case fail: đặt FAIL_DEMO_CASE = ID một case known bug (ví dụ API3-TC04).
+name: HW06 API tests (Newman)
+
+on:
+  push:
+    branches: [HW6_THMTHAN, main]
+    paths:
+      - "backend/**"
+      - "hw06/ai-draft/**/cases.json"
+      - "hw06/package*.json"
+      - ".claude/skills/api-testing/scripts/**"
+      - ".github/workflows/hw06-api-tests.yml"
+  workflow_dispatch:
+
+env:
+  STUDENT_ID: "23120354"
+  FAIL_DEMO_CASE: ""
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            hw06/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend
+        working-directory: backend
+        run: npm ci
+
+      - name: Start SUT (initDatabase seeds a fresh DB)
+        working-directory: backend
+        run: |
+          nohup node server.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/products > /dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/server.log"; exit 1
+
+      - name: Build regression collection from cases.json
+        run: |
+          EXTRA=""
+          if [ -n "$FAIL_DEMO_CASE" ]; then EXTRA="--allow-known-bug $FAIL_DEMO_CASE"; fi
+          python .claude/skills/api-testing/scripts/build_collection.py \
+            hw06/ai-draft/api1-products/cases.json \
+            hw06/ai-draft/api2-cart/cases.json \
+            hw06/ai-draft/api3-admin-users/cases.json \
+            --student-id "$STUDENT_ID" --exclude-invalid --exclude-known-bugs $EXTRA \
+            --name "HW06 CI regression (API1-3)" \
+            --out hw06/ci/CI_regression.postman_collection.json \
+            --env-out hw06/ci/CI.postman_environment.json
+
+      - name: Install Newman
+        working-directory: hw06
+        run: npm ci
+
+      - name: Run Newman
+        working-directory: hw06
+        run: >
+          npx newman run ci/CI_regression.postman_collection.json
+          -e ci/CI.postman_environment.json
+          -r cli,htmlextra,junit
+          --reporter-htmlextra-export newman-report/CI_run.html
+          --reporter-junit-export newman-report/CI_run.xml
+
+      - name: Upload Newman report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: |
+            hw06/newman-report/
+            ${{ runner.temp }}/server.log
