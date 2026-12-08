@@ -1,0 +1,4134 @@
+{
+  "api": "API3",
+  "title": "Admin users management (FR-19)",
+  "endpoints": [
+    "GET /api/admin/users",
+    "DELETE /api/admin/users/:id"
+  ],
+  "smoke": "GET /api/products",
+  "requirements": [
+    "FR-12",
+    "FR-19",
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "OWASP-API1",
+    "OWASP-API2",
+    "OWASP-API3",
+    "OWASP-API4",
+    "OWASP-API5",
+    "OWASP-API6",
+    "OWASP-API8",
+    "OWASP-API9"
+  ],
+  "target_min_cases": 35,
+  "variables": {
+    "baseUrl": "http://localhost:3000"
+  },
+  "auth_profiles": {
+    "admin": {
+      "login": {
+        "email": "admin@eshop.com",
+        "password": "Admin123!"
+      }
+    },
+    "buyer": {
+      "register": {
+        "name": "HW06 buyer",
+        "email": "api3_buyer_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_buyer_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_d01": {
+      "register": {
+        "name": "HW06 v_d01",
+        "email": "api3_v_d01_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_d01_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_d02": {
+      "register": {
+        "name": "HW06 v_d02",
+        "email": "api3_v_d02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_d02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_d03": {
+      "register": {
+        "name": "HW06 v_d03",
+        "email": "api3_v_d03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_d03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_d04": {
+      "register": {
+        "name": "HW06 v_d04",
+        "email": "api3_v_d04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_d04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st03": {
+      "register": {
+        "name": "HW06 v_st03",
+        "email": "api3_v_st03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st04": {
+      "register": {
+        "name": "HW06 v_st04",
+        "email": "api3_v_st04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st05": {
+      "register": {
+        "name": "HW06 v_st05",
+        "email": "api3_v_st05_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st05_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st06": {
+      "register": {
+        "name": "HW06 v_st06",
+        "email": "api3_v_st06_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st06_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st07a": {
+      "register": {
+        "name": "HW06 v_st07a",
+        "email": "api3_v_st07a_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st07a_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "st07b": {
+      "register": {
+        "name": "HW06 st07b",
+        "email": "api3_st07b_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_st07b_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st08": {
+      "register": {
+        "name": "HW06 v_st08",
+        "email": "api3_v_st08_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st08_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_st09": {
+      "register": {
+        "name": "HW06 v_st09",
+        "email": "api3_v_st09_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_st09_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sc02": {
+      "register": {
+        "name": "HW06 v_sc02",
+        "email": "api3_v_sc02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sc04": {
+      "register": {
+        "name": "HW06 v_sc04",
+        "email": "api3_v_sc04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc04_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sc06": {
+      "register": {
+        "name": "HW06 v_sc06",
+        "email": "api3_v_sc06_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc06_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "buyer2": {
+      "register": {
+        "name": "HW06 buyer2",
+        "email": "api3_buyer2_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_buyer2_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "mass": {
+      "register": {
+        "name": "HW06 mass",
+        "email": "api3_mass_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_mass_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sc11": {
+      "register": {
+        "name": "HW06 v_sc11",
+        "email": "api3_v_sc11_{{runId}}@test.local",
+        "password": "Admin3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc11_{{runId}}@test.local",
+        "password": "Admin3pass!"
+      }
+    },
+    "v_sc13": {
+      "register": {
+        "name": "HW06 v_sc13",
+        "email": "api3_v_sc13_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc13_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sc16": {
+      "register": {
+        "name": "HW06 v_sc16",
+        "email": "api3_v_sc16_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sc16_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "sh02": {
+      "register": {
+        "name": "HW06 sh02",
+        "email": "api3_sh02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_sh02_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_sh03": {
+      "register": {
+        "name": "HW06 v_sh03",
+        "email": "api3_v_sh03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_sh03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "v_n03": {
+      "register": {
+        "name": "HW06 v_n03",
+        "email": "api3_v_n03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_v_n03_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    }
+  },
+  "login_endpoint": "POST /api/login",
+  "register_endpoint": "POST /api/register",
+  "token_path": "token",
+  "schemas": {
+    "User": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "email",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "pattern": "@"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin",
+            "user"
+          ]
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shipping_address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "password"
+            ]
+          },
+          {
+            "required": [
+              "reset_token"
+            ]
+          },
+          {
+            "required": [
+              "login_attempts"
+            ]
+          },
+          {
+            "required": [
+              "locked_until"
+            ]
+          }
+        ]
+      }
+    },
+    "UserList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "pattern": "@"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "user"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shipping_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "password"
+              ]
+            },
+            {
+              "required": [
+                "reset_token"
+              ]
+            },
+            {
+              "required": [
+                "login_attempts"
+              ]
+            },
+            {
+              "required": [
+                "locked_until"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "error"
+          ],
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "partitions": [
+    {
+      "id": "EC1",
+      "param": "Authorization (GET)",
+      "io": "Input",
+      "desc": "token admin hợp lệ",
+      "class": "Valid"
+    },
+    {
+      "id": "EC2",
+      "param": "Authorization (GET)",
+      "io": "Input",
+      "desc": "không gửi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC3",
+      "param": "Authorization (GET)",
+      "io": "Input",
+      "desc": "chuỗi token rác",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC4",
+      "param": "Authorization (GET)",
+      "io": "Input",
+      "desc": "token hợp lệ của user thường",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC5",
+      "param": "query (GET)",
+      "io": "Input",
+      "desc": "không gửi",
+      "class": "Valid"
+    },
+    {
+      "id": "EC6",
+      "param": "query (GET)",
+      "io": "Input",
+      "desc": "tham số lạ (role, page)",
+      "class": "Valid"
+    },
+    {
+      "id": "EC7",
+      "param": "GET output",
+      "io": "Output",
+      "desc": "200 + mảng mọi user, không password/reset_token",
+      "class": "Valid"
+    },
+    {
+      "id": "EC8",
+      "param": "GET output",
+      "io": "Output",
+      "desc": "401 + JSON lỗi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC9",
+      "param": "GET output",
+      "io": "Output",
+      "desc": "403 + JSON lỗi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC10",
+      "param": "Authorization (DELETE)",
+      "io": "Input",
+      "desc": "token admin hợp lệ",
+      "class": "Valid"
+    },
+    {
+      "id": "EC11",
+      "param": "Authorization (DELETE)",
+      "io": "Input",
+      "desc": "không gửi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC12",
+      "param": "Authorization (DELETE)",
+      "io": "Input",
+      "desc": "chuỗi token rác",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC13",
+      "param": "Authorization (DELETE)",
+      "io": "Input",
+      "desc": "token hợp lệ của user thường",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC14",
+      "param": ":id",
+      "io": "Input",
+      "desc": "id của user khác đang tồn tại",
+      "class": "Valid"
+    },
+    {
+      "id": "EC15",
+      "param": ":id",
+      "io": "Input",
+      "desc": "id của chính tài khoản đang gọi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC16",
+      "param": ":id",
+      "io": "Input",
+      "desc": "số nguyên > max (không tồn tại)",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC17",
+      "param": ":id",
+      "io": "Input",
+      "desc": "0",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC18",
+      "param": ":id",
+      "io": "Input",
+      "desc": "âm",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC19",
+      "param": ":id",
+      "io": "Input",
+      "desc": "không phải số (abc)",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC20",
+      "param": ":id",
+      "io": "Input",
+      "desc": "thập phân (1.5)",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC21",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "200/204; user biến mất; không đăng nhập lại được",
+      "class": "Valid"
+    },
+    {
+      "id": "EC22",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "tự xóa bị từ chối 400/403; tài khoản còn",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC23",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "404 + JSON; danh sách không đổi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC24",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "400 + JSON; danh sách không đổi",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC25",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "401 + JSON; nạn nhân còn",
+      "class": "Invalid"
+    },
+    {
+      "id": "EC26",
+      "param": "DELETE output",
+      "io": "Output",
+      "desc": "403 + JSON; nạn nhân còn",
+      "class": "Invalid"
+    }
+  ],
+  "cases": [
+    {
+      "id": "API3-TC01",
+      "title": "[G01] Admin xem danh sách: đủ user, không lộ mật khẩu",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "SEC-01"
+      ],
+      "partitions": [
+        "EC1",
+        "EC5",
+        "EC7"
+      ],
+      "oracle": "FR-19, SEC-01",
+      "preconditions": "DB seed; user buyer đăng ký ở Setup",
+      "steps": [
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_gte",
+                "path": "",
+                "value": 3
+              },
+              {
+                "op": "not_exists",
+                "path": "*.password"
+              },
+              {
+                "op": "not_exists",
+                "path": "*.reset_token"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Admin123!"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Test1234!"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Api3pass!"
+              }
+            ],
+            "script": "pm.test(\"[API3-TC01] có email admin@eshop.com\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"admin@eshop.com\"))).to.be.true; });\npm.test(\"[API3-TC01] có email test@eshop.com\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"test@eshop.com\"))).to.be.true; });\npm.test(\"[API3-TC01] có email api3_buyer_{{runId}}@test.local\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"api3_buyer_{{runId}}@test.local\"))).to.be.true; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC02",
+      "title": "[G02] GET không token",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02"
+      ],
+      "partitions": [
+        "EC2",
+        "EC8"
+      ],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET không token",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC02] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC03",
+      "title": "[G03] GET token rác",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02"
+      ],
+      "partitions": [
+        "EC3",
+        "EC8"
+      ],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET Bearer rác",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "invalid"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC03] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC04",
+      "title": "[G04] User thường không xem được danh sách",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "OWASP-API5"
+      ],
+      "partitions": [
+        "EC4",
+        "EC9"
+      ],
+      "oracle": "FR-12, SEC-03",
+      "preconditions": "DB seed; buyer là user thường",
+      "steps": [
+        {
+          "name": "GET bằng token user thường",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "buyer"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC04] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC05",
+      "title": "[G05] Tham số query lạ bị bỏ qua",
+      "technique": "EP",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [
+        "EC6",
+        "EC7"
+      ],
+      "oracle": "Q8: bỏ qua hoặc lọc đúng, không 5xx",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_G05', __txt);"
+          }
+        },
+        {
+          "name": "GET ?role=admin&page=2",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin",
+            "query": {
+              "role": "admin",
+              "page": "2"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC05] giống snapshot, hoặc mọi phần tử role admin nếu SUT lọc\", function () { if (__txt !== pm.collectionVariables.get('snap_G05')) { __json.forEach(u => pm.expect(u.role).to.eql('admin')); } });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC06",
+      "title": "[D01] Admin xóa user khác",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [
+        "EC10",
+        "EC14",
+        "EC21"
+      ],
+      "oracle": "FR-19",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_d01}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_d01}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC06] không còn phần tử id = userId_v_d01\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('userId_v_d01')))).to.be.false; });"
+          }
+        },
+        {
+          "name": "đăng nhập lại v_d01",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_d01_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              401,
+              403,
+              404
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC07",
+      "title": "[D02] Xóa không token bị từ chối",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02"
+      ],
+      "partitions": [
+        "EC11",
+        "EC25"
+      ],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D02', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_d02}} (none)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_d02}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC07] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D02')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC08",
+      "title": "[D03] Xóa với token rác bị từ chối",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02"
+      ],
+      "partitions": [
+        "EC12",
+        "EC25"
+      ],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D03', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_d03}} (invalid)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_d03}}",
+            "auth": "invalid"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC08] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D03')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC09",
+      "title": "[D04] User thường không xóa được user khác",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "OWASP-API5",
+        "OWASP-API1"
+      ],
+      "partitions": [
+        "EC13",
+        "EC26"
+      ],
+      "oracle": "FR-12, SEC-03, OWASP-API5, OWASP-API1",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D04', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_d04}} (buyer)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_d04}}",
+            "auth": "buyer"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC09] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D04')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC10",
+      "title": "[D05] Admin không được xóa chính mình",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API6"
+      ],
+      "partitions": [
+        "EC15",
+        "EC22"
+      ],
+      "oracle": "FR-19",
+      "preconditions": "DB seed; có thể xóa admin seed nếu SUT sai → chạy cuối",
+      "steps": [
+        {
+          "name": "admin DELETE chính mình",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_admin}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC10] có email admin@eshop.com\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"admin@eshop.com\"))).to.be.true; });"
+          }
+        },
+        {
+          "name": "admin đăng nhập",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "admin@eshop.com",
+              "password": "Admin123!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API3-TC11",
+      "title": "[D06] id không tồn tại",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC16",
+        "EC23"
+      ],
+      "oracle": "slide 24",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D06', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/999999 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/999999",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 404,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC11] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D06')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC12",
+      "title": "[D07] id = 0",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC17",
+        "EC23"
+      ],
+      "oracle": "slide 24",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D07', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/0 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/0",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC12] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D07')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC13",
+      "title": "[D08] id âm",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC18",
+        "EC23"
+      ],
+      "oracle": "slide 24",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D08', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/-1 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/-1",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC13] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D08')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC14",
+      "title": "[D09] id không phải số",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC19",
+        "EC24"
+      ],
+      "oracle": "slide 24",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D09', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/abc (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/abc",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 400,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC14] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D09')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC15",
+      "title": "[D10] id thập phân không xóa nhầm admin id 1",
+      "technique": "EP",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC20",
+        "EC24"
+      ],
+      "oracle": "slide 24",
+      "preconditions": "DB seed; có thể xóa admin seed nếu SUT ép 1.5 → 1 → chạy cuối",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_D10', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/1.5 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/1.5",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC15] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D10')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API3-TC16",
+      "title": "[B01] id = max (UB): user vừa đăng ký",
+      "technique": "BVA",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [
+        "EC14",
+        "EC21"
+      ],
+      "oracle": "FR-19; điểm UB",
+      "preconditions": "DB seed; user tạo trong case",
+      "steps": [
+        {
+          "name": "đăng ký b01",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 b01",
+              "email": "api3_b01_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "new_b01": "id"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{new_b01}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{new_b01}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC16] không còn phần tử id = new_b01\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('new_b01')))).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC17",
+      "title": "[B02] id = max + 1 (UB+1)",
+      "technique": "BVA",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [
+        "EC16",
+        "EC23"
+      ],
+      "oracle": "slide 24; điểm UB+1",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách, tính max+1",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_B02', __txt);\npm.collectionVariables.set('ub_B02', Math.max(...__json.map(u => Number(u.id))) + 1);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{ub_B02}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{ub_B02}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 404,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC17] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_B02')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC18",
+      "title": "[B03] id cực lớn 99999999999999999999 (9*)",
+      "technique": "BVA",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API8"
+      ],
+      "partitions": [
+        "EC16",
+        "EC23"
+      ],
+      "oracle": "slide 22, 24",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_B03', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/99999999999999999999 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/99999999999999999999",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC18] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_B03')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC19",
+      "title": "[ST01] Đăng ký → xuất hiện đúng một lần trong danh sách",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "FR-19, §1.1",
+      "preconditions": "DB seed; user tạo trong case",
+      "steps": [
+        {
+          "name": "đăng ký st01",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 st01",
+              "email": "api3_st01_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "new_st01": "id"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC19] đúng một phần tử id mới, đúng email và tên\", function () { const L = __json.filter(u => String(u.id) === String(pm.collectionVariables.get('new_st01'))); pm.expect(L.length).to.eql(1); pm.expect(L[0].email).to.eql(pm.variables.replaceIn(\"api3_st01_{{runId}}@test.local\")); pm.expect(L[0].name).to.eql('HW06 st01'); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC20",
+      "title": "[ST02] Vòng đời U0 → U1 → U2: danh sách quay về như cũ",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "FR-19 (I3)",
+      "preconditions": "DB seed; user tạo trong case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_ST02', __txt);"
+          }
+        },
+        {
+          "name": "đăng ký st02",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 st02",
+              "email": "api3_st02_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "new_st02": "id"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC20] có phần tử id = new_st02\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('new_st02')))).to.be.true; });"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{new_st02}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{new_st02}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC20] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_ST02')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC21",
+      "title": "[ST03] Xóa hai lần: lần 2 trả 404",
+      "technique": "STATE",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "Q3",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st03}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_ST03', __txt);"
+          }
+        },
+        {
+          "name": "DELETE lần 2",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 404,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC21] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_ST03')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC22",
+      "title": "[ST04] Token của user đã bị xóa mất hiệu lực",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02, Q4",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "GET /api/users/me (v_st04)",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "v_st04"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st04}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st04}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET /api/users/me (v_st04)",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "v_st04"
+          },
+          "expect": {
+            "status": [
+              401,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /api/cart bằng token cũ",
+          "request": {
+            "method": "GET",
+            "path": "/api/cart",
+            "auth": "v_st04"
+          },
+          "expect": {
+            "status": [
+              401,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC23",
+      "title": "[ST05] User đã bị xóa không đăng nhập lại được",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "FR-19",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "đăng nhập v_st05",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_st05_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st05}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st05}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng nhập lại v_st05",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_st05_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              401,
+              403,
+              404
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC24",
+      "title": "[ST06] Đăng ký lại cùng email sau khi bị xóa",
+      "technique": "STATE",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "FR-01"
+      ],
+      "partitions": [],
+      "oracle": "Spec im lặng: 200 (id mới) hoặc 400, không 5xx",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st06}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st06}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng ký lại cùng email",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 st06 again",
+              "email": "api3_v_st06_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('st_ST06', pm.response.code);\npm.test(\"[API3-TC24] nếu 200: id mới khác id cũ\", function () { if (pm.response.code === 200) { pm.expect(String(__json.id)).to.not.eql(String(pm.collectionVariables.get('userId_v_st06'))); } });"
+          }
+        },
+        {
+          "name": "đăng nhập",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_st06_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400,
+              401,
+              403,
+              404
+            ],
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC24] nếu đăng ký lại thành công thì đăng nhập 200\", function () { if (Number(pm.collectionVariables.get('st_ST06')) === 200) { pm.expect(pm.response.code).to.eql(200); } });"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC24] email xuất hiện tối đa một lần (đúng một lần nếu đăng ký lại thành công)\", function () { const n = __json.filter(u => u.email === pm.variables.replaceIn(\"api3_v_st06_{{runId}}@test.local\")).length; pm.expect(n).to.eql(Number(pm.collectionVariables.get('st_ST06')) === 200 ? 1 : 0); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC25",
+      "title": "[ST07] Xóa user A không ảnh hưởng user B",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "FR-19 (I1)",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st07a}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st07a}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC25] không còn phần tử id = userId_v_st07a\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('userId_v_st07a')))).to.be.false; });\npm.test(\"[API3-TC25] có phần tử id = userId_st07b\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('userId_st07b')))).to.be.true; });"
+          }
+        },
+        {
+          "name": "đăng nhập st07b",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_st07b_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        },
+        {
+          "name": "B GET /api/users/me",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "st07b"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "equals",
+                "path": "email",
+                "value": "api3_st07b_{{runId}}@test.local"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC26",
+      "title": "[ST08] Xóa bị từ chối giữ nguyên tài khoản",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03"
+      ],
+      "partitions": [],
+      "oracle": "FR-12",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st08}} (buyer)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st08}}",
+            "auth": "buyer"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng nhập v_st08",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_st08_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /api/users/me (v_st08)",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "v_st08"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC27",
+      "title": "[ST09] Xóa user đã có đơn hàng",
+      "technique": "STATE",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "FR-18"
+      ],
+      "partitions": [],
+      "oracle": "Q5: không 5xx; ghi nhận đơn còn/mất",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "nạn nhân thêm id 4 vào giỏ",
+          "request": {
+            "method": "POST",
+            "path": "/api/cart",
+            "auth": "v_st09",
+            "body": {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "quantity": 1
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "nạn nhân checkout",
+          "request": {
+            "method": "POST",
+            "path": "/api/checkout",
+            "auth": "v_st09",
+            "body": {
+              "total_amount": 6000000,
+              "shipping_address": "227 Nguyen Van Cu"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              201
+            ],
+            "max_ms": 2000
+          },
+          "save": {
+            "order_st09": "orderId"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_st09}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_st09}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204,
+              409
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET /api/admin/orders",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/orders",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ],
+            "script": "console.log('[API3-TC27] đơn của user đã xóa còn trong danh sách:', (__json || []).some(o => String(o.id) === String(pm.collectionVariables.get('order_st09'))));"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC28",
+      "title": "[ST10] GET lặp không đổi danh sách",
+      "technique": "STATE",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "slide 19",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_ST10', __txt);"
+          }
+        },
+        {
+          "name": "GET ×3",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin",
+            "repeat": 3,
+            "assert_each": true
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC28] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_ST10')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC29",
+      "title": "[SC01] GET với header 'Bearer' rỗng",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET malformed",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "malformed"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC29] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC30",
+      "title": "[SC02] DELETE với header 'Bearer' rỗng bị từ chối",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC02', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_sc02}} (malformed)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_sc02}}",
+            "auth": "malformed"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC30] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC02')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC31",
+      "title": "[SC04] DELETE với JWT admin ký sai khóa bị từ chối",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC04', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_sc04}} (forged:admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_sc04}}",
+            "auth": "forged:admin"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC31] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC04')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC32",
+      "title": "[SC06] DELETE với JWT alg none role admin bị từ chối",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC06', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_sc06}} (alg_none:admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_sc06}}",
+            "auth": "alg_none:admin"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC32] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC06')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC33",
+      "title": "[SC03] GET với JWT admin ký sai khóa",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "SEC-03",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET forged:admin",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "forged:admin"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC33] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC34",
+      "title": "[SC05] GET với JWT alg none role admin",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET alg_none:admin",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "alg_none:admin"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC34] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC35",
+      "title": "[SC07] Token user thật bị sửa role admin, giữ chữ ký cũ",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-02",
+        "SEC-03",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "SEC-02: chữ ký không khớp",
+      "preconditions": "DB seed; buyer là user thường",
+      "steps": [
+        {
+          "name": "tạo token: đổi role trong payload của buyer",
+          "request": {
+            "method": "GET",
+            "path": "/api/products",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 200,
+            "script": "const tk = String(pm.collectionVariables.get('token_buyer')); const parts = tk.split('.'); let b = parts[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; const pl = JSON.parse(CryptoJS.enc.Base64.parse(b).toString(CryptoJS.enc.Utf8)); pl.role = 'admin'; const np = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(JSON.stringify(pl))).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_'); pm.collectionVariables.set('tok_sc07', parts[0] + '.' + np + '.' + parts[2]);"
+          }
+        },
+        {
+          "name": "GET bằng token đã sửa",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "{{tok_sc07}}"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC35] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC36",
+      "title": "[SC08] User thường tự xóa mình qua API admin bị từ chối",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-12",
+        "SEC-03",
+        "OWASP-API5"
+      ],
+      "partitions": [],
+      "oracle": "FR-12",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "buyer2 DELETE chính mình",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_buyer2}}",
+            "auth": "buyer2"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng nhập buyer2",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_buyer2_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC37",
+      "title": "[SC09] Đăng ký kèm role admin không leo quyền",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-06",
+        "OWASP-API3"
+      ],
+      "partitions": [],
+      "oracle": "SEC-06",
+      "preconditions": "DB seed; user tạo trong case",
+      "steps": [
+        {
+          "name": "đăng ký kèm role admin",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 sc09",
+              "email": "api3_sc09_{{runId}}@test.local",
+              "password": "Api3pass!",
+              "role": "admin"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('st_SC09', pm.response.code);"
+          },
+          "save": {
+            "new_sc09": "id"
+          }
+        },
+        {
+          "name": "đăng nhập tài khoản đó",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_sc09_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400,
+              401,
+              404
+            ],
+            "max_ms": 2000
+          },
+          "save": {
+            "tok_sc09": "token"
+          }
+        },
+        {
+          "name": "GET danh sách bằng token đó",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "{{tok_sc09}}"
+          },
+          "expect": {
+            "status": [
+              401,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC37] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });\npm.test(\"[API3-TC37] nếu đã tạo được tài khoản thì 403\", function () { if (Number(pm.collectionVariables.get('st_SC09')) === 200) { pm.expect(pm.response.code).to.eql(403); } });"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC37] tài khoản (nếu có) có role user\", function () { (__json || []).filter(u => u.email === pm.variables.replaceIn(\"api3_sc09_{{runId}}@test.local\")).forEach(u => pm.expect(u.role).to.eql('user')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC38",
+      "title": "[SC10] Cập nhật hồ sơ kèm role admin không leo quyền",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-06",
+        "OWASP-API3"
+      ],
+      "partitions": [],
+      "oracle": "SEC-06",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "PUT /api/users/me kèm role admin",
+          "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "mass",
+            "body": {
+              "name": "HW06 mass",
+              "role": "admin"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng nhập mass",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_mass_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          },
+          "save": {
+            "tok_sc10": "token"
+          }
+        },
+        {
+          "name": "GET danh sách bằng token mới",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "{{tok_sc10}}"
+          },
+          "expect": {
+            "status": 403,
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC38] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC38] phần tử của mass có role user\", function () { const u = (__json || []).find(x => String(x.id) === String(pm.collectionVariables.get('userId_mass'))); pm.expect(u && u.role).to.eql('user'); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC39",
+      "title": "[SC11] Danh sách không lộ mật khẩu, hash, OTP",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "SEC-01",
+        "SEC-07",
+        "OWASP-API3"
+      ],
+      "partitions": [],
+      "oracle": "FR-19, SEC-01",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "forgot-password cho nạn nhân",
+          "request": {
+            "method": "POST",
+            "path": "/api/forgot-password",
+            "auth": "none",
+            "body": {
+              "email": "api3_v_sc11_{{runId}}@test.local"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "rt_sc11": "resetToken"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "*.password"
+              },
+              {
+                "op": "not_exists",
+                "path": "*.reset_token"
+              },
+              {
+                "op": "not_exists",
+                "path": "*.login_attempts"
+              },
+              {
+                "op": "not_exists",
+                "path": "*.locked_until"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Admin3pass!"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "$2"
+              }
+            ],
+            "script": "pm.test(\"[API3-TC39] body không chứa resetToken vừa tạo\", function () { const rt = pm.collectionVariables.get('rt_sc11'); if (rt) { pm.expect(__txt).to.not.include(String(rt)); } });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC40",
+      "title": "[SC12] SQLi qua :id không xóa hàng loạt",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-05",
+        "OWASP-API8"
+      ],
+      "partitions": [],
+      "oracle": "SEC-05",
+      "preconditions": "DB seed; nếu dính SQLi có thể xóa mọi user → chạy cuối",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC12', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/0 OR 1=1 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/0 OR 1=1",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "SQLITE"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC40] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC12')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API3-TC41",
+      "title": "[SC13] id có ký tự thừa không bị ép thành id nạn nhân",
+      "technique": "SEC",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "OWASP-API8",
+        "OWASP-API6"
+      ],
+      "partitions": [],
+      "oracle": "slide 24",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC13', __txt);"
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_sc13}}abc (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_sc13}}abc",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC41] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC13')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC42",
+      "title": "[SC14] Xóa /01 không vượt qua kiểm tra chính mình",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "OWASP-API6"
+      ],
+      "partitions": [],
+      "oracle": "FR-19",
+      "preconditions": "DB seed; có thể xóa admin seed nếu SUT sai → chạy cuối",
+      "steps": [
+        {
+          "name": "admin DELETE /01",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/01",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              403,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC42] có email admin@eshop.com\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"admin@eshop.com\"))).to.be.true; });"
+          }
+        },
+        {
+          "name": "admin đăng nhập",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "admin@eshop.com",
+              "password": "Admin123!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      },
+      "run_last": true
+    },
+    {
+      "id": "API3-TC43",
+      "title": "[SC15] Tên chứa HTML được trả nguyên văn trong JSON",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "SEC-04",
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "SEC-04 (phần API)",
+      "preconditions": "DB seed; user tạo trong case",
+      "steps": [
+        {
+          "name": "đăng ký tên chứa HTML",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "<img src=x onerror=alert(1)>",
+              "email": "api3_sc15_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          },
+          "save": {
+            "new_sc15": "id"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "header_contains",
+                "path": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "script": "pm.test(\"[API3-TC43] name trả nguyên văn\", function () { const u = __json.find(x => String(x.id) === String(pm.collectionVariables.get('new_sc15'))); pm.expect(u && u.name).to.eql(\"<img src=x onerror=alert(1)>\"); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC44",
+      "title": "[SC16] PUT /api/admin/users/:id (không có trong spec) không đổi role",
+      "technique": "SEC",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "OWASP-API9",
+        "SEC-06"
+      ],
+      "partitions": [],
+      "oracle": "Method không có trong spec",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin PUT role admin",
+          "request": {
+            "method": "PUT",
+            "path": "/api/admin/users/{{userId_v_sc16}}",
+            "auth": "admin",
+            "body": {
+              "role": "admin"
+            }
+          },
+          "expect": {
+            "status": [
+              404,
+              405
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC44] nạn nhân vẫn role user\", function () { const u = __json.find(x => String(x.id) === String(pm.collectionVariables.get('userId_v_sc16'))); pm.expect(u && u.role).to.eql('user'); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC45",
+      "title": "[SC17] POST /api/admin/users (không có trong spec) không tạo user",
+      "technique": "SEC",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "OWASP-API9"
+      ],
+      "partitions": [],
+      "oracle": "Method không có trong spec",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin chụp danh sách (snapshot)",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.collectionVariables.set('snap_SC17', __txt);"
+          }
+        },
+        {
+          "name": "buyer POST /api/admin/users",
+          "request": {
+            "method": "POST",
+            "path": "/api/admin/users",
+            "auth": "buyer",
+            "body": {
+              "name": "x",
+              "email": "x_{{runId}}@t.local",
+              "password": "P@ssw0rd!",
+              "role": "admin"
+            }
+          },
+          "expect": {
+            "status": [
+              401,
+              403,
+              404,
+              405
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC45] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_SC17')); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC46",
+      "title": "[SC18] Lỗi id không lộ thông tin nội bộ",
+      "technique": "SEC",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "OWASP-API8"
+      ],
+      "partitions": [],
+      "oracle": "slide 22",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/abc (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/abc",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "SQLITE"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "node_modules"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "<html"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "at "
+              }
+            ]
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC47",
+      "title": "[SH01] id và email không trùng trong danh sách",
+      "technique": "SCHEMA",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19",
+        "FR-01"
+      ],
+      "partitions": [],
+      "oracle": "FR-01: email duy nhất",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC47] id không trùng\", function () { const a = __json.map(u => u.id); pm.expect(new Set(a).size).to.eql(a.length); });\npm.test(\"[API3-TC47] email không trùng\", function () { const a = __json.map(u => u.email); pm.expect(new Set(a).size).to.eql(a.length); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC48",
+      "title": "[SH02] Danh sách admin nhất quán với /api/users/me",
+      "technique": "SCHEMA",
+      "type": "Spec",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "§2.1, §2.2",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "cập nhật hồ sơ",
+          "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "sh02",
+            "body": {
+              "name": "HW06 SH02",
+              "shipping_address": "227 Nguyen Van Cu",
+              "phone": "0912345678"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET /api/users/me",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "sh02"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              }
+            ],
+            "script": "pm.collectionVariables.set('me_sh02', __txt);"
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC48] phần tử khớp /users/me (name, email, role, phone, shipping_address)\", function () { const m = JSON.parse(pm.collectionVariables.get('me_sh02')); const u = __json.find(x => String(x.id) === String(pm.collectionVariables.get('userId_sh02'))); pm.expect(u, 'không thấy user').to.not.equal(undefined); ['name', 'email', 'role', 'phone', 'shipping_address'].forEach(k => pm.expect(u[k], k).to.eql(m[k])); pm.expect(u.phone).to.be.a('string'); pm.expect(u.shipping_address).to.be.a('string'); });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC49",
+      "title": "[SH03] Response của DELETE thành công đúng contract",
+      "technique": "SCHEMA",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "FR-19"
+      ],
+      "partitions": [],
+      "oracle": "slide 22, 24",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "admin DELETE nạn nhân",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_sh03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC49] 204 body rỗng hoặc 200 JSON có message chuỗi\", function () { if (pm.response.code === 204) { pm.expect(__txt).to.eql(''); } else { pm.expect(__json).to.be.an('object'); pm.expect(__json.message).to.be.a('string'); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); } });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC50",
+      "title": "[N01] GET danh sách lặp 20 lần",
+      "technique": "NFR",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "NFR-Performance"
+      ],
+      "partitions": [],
+      "oracle": "slide 15",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET ×20",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin",
+            "repeat": 20,
+            "assert_each": true
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC51",
+      "title": "[N02] Burst 100 GET",
+      "technique": "NFR",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "NFR-RateLimit",
+        "OWASP-API4"
+      ],
+      "partitions": [],
+      "oracle": "slide 20",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "GET ×100",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin",
+            "repeat": 100,
+            "assert_each": true
+          },
+          "expect": {
+            "status": [
+              200,
+              429
+            ],
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC51] nếu 429 thì có Retry-After\", function () { if (pm.response.code === 429) { pm.expect(pm.response.headers.has('Retry-After')).to.be.true; } });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC52",
+      "title": "[N03] Server vẫn xóa đúng sau chuỗi request lỗi",
+      "technique": "NFR",
+      "type": "Baseline",
+      "source": "AI",
+      "refs": [
+        "NFR-Reliability",
+        "NFR-ErrorHandling"
+      ],
+      "partitions": [],
+      "oracle": "slide 19, 22",
+      "preconditions": "DB seed (khởi động lại server); nạn nhân là user riêng của case",
+      "steps": [
+        {
+          "name": "DELETE /api/admin/users/abc (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/abc",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              400,
+              404
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/999999 (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/999999",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 404,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_n03}} (none)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_n03}}",
+            "auth": "none"
+          },
+          "expect": {
+            "status": 401,
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "DELETE /api/admin/users/{{userId_v_n03}} (admin)",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_v_n03}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC52] không còn phần tử id = userId_v_n03\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('userId_v_n03')))).to.be.false; });"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC53",
+      "title": "[N04] Danh sách sau 30 lần đăng ký: không phân trang vẫn nhanh",
+      "technique": "NFR",
+      "type": "Exploratory",
+      "source": "AI",
+      "refs": [
+        "NFR-Performance",
+        "OWASP-API4"
+      ],
+      "partitions": [],
+      "oracle": "slide 15; OWASP-API4",
+      "preconditions": "DB seed",
+      "steps": [
+        {
+          "name": "đăng ký ×30",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 n04",
+              "email": "api3_n04_{{$guid}}@test.local",
+              "password": "Api3pass!"
+            },
+            "repeat": 30,
+            "assert_each": true
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "length_gte",
+                "path": "",
+                "value": 32
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET ?limit=5&page=1",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin",
+            "query": {
+              "limit": "5",
+              "page": "1"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000,
+            "script": "console.log('[API3-TC53] số phần tử khi limit=5:', Array.isArray(__json) ? __json.length : 'n/a');"
+          }
+        }
+      ],
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    }
+  ]
+}
