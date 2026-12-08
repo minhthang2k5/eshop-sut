@@ -271,7 +271,7 @@ def selected(case: dict, a) -> bool:
         return False
     if a.exclude and any(fnmatch.fnmatch(case["id"], p) for p in a.exclude):
         return False
-    if a.exclude_known_bugs and case.get("known_bug"):
+    if a.exclude_known_bugs and case.get("known_bug") and not any(fnmatch.fnmatch(case["id"], p) for p in a.allow_known_bug):
         return False
     if a.exclude_invalid and (case.get("audit") or {}).get("verdict") == "INVALID":
         return False
@@ -295,6 +295,7 @@ def main() -> int:
     ap.add_argument("--exclude", action="append", default=[], help="bỏ case có ID khớp glob (lặp được)")
     ap.add_argument("--exclude-invalid", action="store_true", help="bỏ case có audit.verdict = INVALID (đã loại ở Bước 8)")
     ap.add_argument("--exclude-known-bugs", action="store_true", help="bỏ case có trường known_bug (bộ regression xanh cho CI)")
+    ap.add_argument("--allow-known-bug", action="append", default=[], help="giữ lại case known_bug có ID khớp glob dù có --exclude-known-bugs (demo CI có đúng một case fail)")
     a = ap.parse_args()
 
     docs = [json.loads(p.read_text(encoding="utf-8")) for p in a.cases]

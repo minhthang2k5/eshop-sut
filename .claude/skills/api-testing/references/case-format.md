@@ -83,7 +83,7 @@ Một file cho mỗi API. Ba script (`coverage_check.py`, `build_collection.py`,
 | `missed_reason` | (chỉ case `Student`) vì sao AI bỏ sót |
 | `run_last` | `true` → đưa case vào folder cuối cùng `99 Run last` (case có thể làm sập server, ví dụ ghi `NULL` vào field bắt buộc). Số nguyên `n` → cũng vào folder cuối, xếp theo `n` tăng dần (`true` = 1): dùng khi một case phá dữ liệu mà case `run_last` khác cần, ví dụ xóa admin seed |
 | `manual` | `true` → case cần thao tác tay mà Newman không làm được (ví dụ khởi động lại server giữa các bước): `build_collection.py` luôn bỏ qua, case vẫn có trong Excel (cột Result để trống = Not run); ghi cách chạy tay trong `preconditions` |
-| `known_bug` | link/ID GitHub Issue khi case đã xác nhận phát hiện bug; `build_collection.py --exclude-known-bugs` bỏ các case này để tạo bộ regression xanh cho CI |
+| `known_bug` | link/ID GitHub Issue khi case đã xác nhận phát hiện bug; `build_collection.py --exclude-known-bugs` bỏ các case này để tạo bộ regression xanh cho CI; thêm `--allow-known-bug <glob>` để giữ lại đúng case muốn demo một lần chạy fail |
 
 ## 3. `request`
 
