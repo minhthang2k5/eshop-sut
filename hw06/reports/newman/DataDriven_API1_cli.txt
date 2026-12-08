@@ -1,0 +1,561 @@
+newman
+
+HW06 Data-driven — API1 Products
+
+Iteration 1/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC01] GET http://local
+  │ host:3000/api/products'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 38ms]
+  √  [API1-TC01] Danh sách không có search trả tất cả sản phẩm: status ∈ {200}
+  √  [API1-TC01] Danh sách không có search trả tất cả sản phẩm: thời gian < 2000 ms
+  √  [API1-TC01] Danh sách không có search trả tất cả sản phẩm: body là JSON
+  √  [API1-TC01] Danh sách không có search trả tất cả sản phẩm: đúng schema ProductList
+  √  [API1-TC01] Danh sách không có search trả tất cả sản phẩm: số kết quả = 5
+
+Iteration 2/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC08] GET http://local
+  │ host:3000/api/products?search='
+  └
+  GET http://localhost:3000/api/products?search= [200 OK, 1.24kB, 6ms]
+  √  [API1-TC08] search rỗng trả như không lọc: status ∈ {200}
+  √  [API1-TC08] search rỗng trả như không lọc: thời gian < 2000 ms
+  √  [API1-TC08] search rỗng trả như không lọc: body là JSON
+  √  [API1-TC08] search rỗng trả như không lọc: đúng schema ProductList
+  √  [API1-TC08] search rỗng trả như không lọc: số kết quả = 5
+
+Iteration 3/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC02] GET http://local
+  │ host:3000/api/products?search=Galaxy'
+  └
+  GET http://localhost:3000/api/products?search=Galaxy [200 OK, 480B, 2ms]
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): status ∈ {200}
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): thời gian < 2000 ms
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): body là JSON
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): đúng schema ProductList
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): số kết quả = 1
+  √  [API1-TC02] Tìm khớp một phần tên (Galaxy): mọi tên chứa "Galaxy" (không phân biệt hoa/thường)
+
+Iteration 4/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC03] GET http://local
+  │ host:3000/api/products?search=MacBook%20Pro%20M3'
+  └
+  GET http://localhost:3000/api/products?search=MacBook%20Pro%20M3 [200 OK, 450B, 3ms]
+  √  [API1-TC03] Tìm trùng toàn bộ tên: status ∈ {200}
+  √  [API1-TC03] Tìm trùng toàn bộ tên: thời gian < 2000 ms
+  √  [API1-TC03] Tìm trùng toàn bộ tên: body là JSON
+  √  [API1-TC03] Tìm trùng toàn bộ tên: đúng schema ProductList
+  √  [API1-TC03] Tìm trùng toàn bộ tên: số kết quả = 1
+  √  [API1-TC03] Tìm trùng toàn bộ tên: mọi tên chứa "MacBook Pro M3" (không phân biệt hoa/thường)
+
+Iteration 5/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC04] GET http://local
+  │ host:3000/api/products?search=Pro'
+  └
+  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 3ms]
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): status ∈ {200}
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): thời gian < 2000 ms
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): body là JSON
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): đúng schema ProductList
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): số kết quả = 3
+  √  [API1-TC04] Tìm khớp nhiều sản phẩm (Pro): mọi tên chứa "Pro" (không phân biệt hoa/thường)
+
+Iteration 6/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC05] GET http://local
+  │ host:3000/api/products?search=ph%C3%ADm'
+  └
+  GET http://localhost:3000/api/products?search=ph%C3%ADm [200 OK, 469B, 3ms]
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): status ∈ {200}
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): thời gian < 2000 ms
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): body là JSON
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): đúng schema ProductList
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): số kết quả = 1
+  √  [API1-TC05] Tìm Unicode tiếng Việt (phím): mọi tên chứa "phím" (không phân biệt hoa/thường)
+
+Iteration 7/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC06] GET http://local
+  │ host:3000/api/products?search=iphone'
+  └
+  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 4ms]
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): status ∈ {200}
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): thời gian < 2000 ms
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): body là JSON
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): đúng schema ProductList
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): số kết quả ≥ 1
+  √  [API1-TC06] Tìm khác hoa/thường (iphone): mọi tên chứa "iphone" (không phân biệt hoa/thường)
+
+Iteration 8/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC24] GET http://local
+  │ host:3000/api/products?search=a'
+  └
+  GET http://localhost:3000/api/products?search=a [200 OK, 1.04kB, 3ms]
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): status ∈ {200}
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): thời gian < 2000 ms
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): body là JSON
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): đúng schema ProductList
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): số kết quả ≥ 1
+  √  [API1-TC24] search độ dài 1 (8* extreme thấp): mọi tên chứa "a" (không phân biệt hoa/thường)
+
+Iteration 9/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC87] GET http://local
+  │ host:3000/api/products?search=PH%C3%8DM'
+  └
+  GET http://localhost:3000/api/products?search=PH%C3%8DM [200 OK, 267B, 2ms]
+  √  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: status ∈ {200} — known bug B10 (HW06, Issue mới)
+  √  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: thời gian < 2000 ms
+  √  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: body là JSON — known bug B10 (HW06, Issue mới)
+  √  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: đúng schema ProductList — known bug B10 (HW06, Issue mới)
+  1. [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: số kết quả = 1 — known bug B10 (HW06, Issue mới)
+  √  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: mọi tên chứa "phím" (không phân biệt hoa/thường) — known bug B10 (HW06, Issue mới)
+
+Iteration 10/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC07] GET http://local
+  │ host:3000/api/products?search=Nokia'
+  └
+  GET http://localhost:3000/api/products?search=Nokia [200 OK, 267B, 2ms]
+  √  [API1-TC07] Không có kết quả trả mảng rỗng: status ∈ {200}
+  √  [API1-TC07] Không có kết quả trả mảng rỗng: thời gian < 2000 ms
+  √  [API1-TC07] Không có kết quả trả mảng rỗng: body là JSON
+  √  [API1-TC07] Không có kết quả trả mảng rỗng: đúng schema ProductList
+  √  [API1-TC07] Không có kết quả trả mảng rỗng: số kết quả = 0
+
+Iteration 11/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC10] GET http://local
+  │ host:3000/api/products?search=%25'
+  └
+  GET http://localhost:3000/api/products?search=%25 [200 OK, 1.24kB, 2ms]
+  √  [API1-TC10] Ký tự % được coi là ký tự thường: status ∈ {200} — known bug B03 (#47)
+  √  [API1-TC10] Ký tự % được coi là ký tự thường: thời gian < 2000 ms
+  √  [API1-TC10] Ký tự % được coi là ký tự thường: body là JSON — known bug B03 (#47)
+  √  [API1-TC10] Ký tự % được coi là ký tự thường: đúng schema ProductList — known bug B03 (#47)
+  2. [API1-TC10] Ký tự % được coi là ký tự thường: số kết quả = 0 — known bug B03 (#47)
+
+Iteration 12/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC11] GET http://local
+  │ host:3000/api/products?search=_'
+  └
+  GET http://localhost:3000/api/products?search=_ [200 OK, 1.24kB, 1ms]
+  √  [API1-TC11] Ký tự _ được coi là ký tự thường: status ∈ {200} — known bug B03 (#47)
+  √  [API1-TC11] Ký tự _ được coi là ký tự thường: thời gian < 2000 ms
+  √  [API1-TC11] Ký tự _ được coi là ký tự thường: body là JSON — known bug B03 (#47)
+  √  [API1-TC11] Ký tự _ được coi là ký tự thường: đúng schema ProductList — known bug B03 (#47)
+  3. [API1-TC11] Ký tự _ được coi là ký tự thường: số kết quả = 0 — known bug B03 (#47)
+
+Iteration 13/28
+
+→ GET products (data-driven)
+  ┌
+  │ "[X-Student-Id: 23120354] [API1-TC12] GET http://local
+  │ host:3000/api/products?search='"
+  └
+  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 3ms]
+  4. [API1-TC12] Dấu nháy đơn không gây lỗi SQL: status ∈ {200} — known bug B02 (#22)
+  √  [API1-TC12] Dấu nháy đơn không gây lỗi SQL: thời gian < 2000 ms
+  5. [API1-TC12] Dấu nháy đơn không gây lỗi SQL: body là JSON — known bug B02 (#22)
+  6. [API1-TC12] Dấu nháy đơn không gây lỗi SQL: body không chứa "SQLITE" — known bug B02 (#22)
+  √  [API1-TC12] Dấu nháy đơn không gây lỗi SQL: body không chứa "syntax error" — known bug B02 (#22)
+
+Iteration 14/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC13] GET http://local
+  │ host:3000/api/products?search=%3Cb%3EiPhone%3C%2Fb%3E'
+  └
+  GET http://localhost:3000/api/products?search=%3Cb%3EiPhone%3C%2Fb%3E [200 OK, 267B, 3ms]
+  √  [API1-TC13] Thẻ HTML trong search trả JSON: status ∈ {200}
+  √  [API1-TC13] Thẻ HTML trong search trả JSON: thời gian < 2000 ms
+  √  [API1-TC13] Thẻ HTML trong search trả JSON: body là JSON
+  √  [API1-TC13] Thẻ HTML trong search trả JSON: đúng schema ProductList
+  √  [API1-TC13] Thẻ HTML trong search trả JSON: số kết quả = 0
+
+Iteration 15/28
+
+→ GET products (data-driven)
+  ┌
+  │ "[X-Student-Id: 23120354] [API1-TC53] GET http://local
+  │ host:3000/api/products?search='%20OR%20'1'%3D'1"
+  └
+  GET http://localhost:3000/api/products?search='%20OR%20'1'%3D'1 [200 OK, 1.24kB, 2ms]
+  √  [API1-TC53] SQLi tautology trong search: status ∈ {200, 400} — known bug B01 (HW06, Issue mới)
+  √  [API1-TC53] SQLi tautology trong search: thời gian < 2000 ms
+  √  [API1-TC53] SQLi tautology trong search: body là JSON — known bug B01 (HW06, Issue mới)
+  7. [API1-TC53] SQLi tautology trong search: số kết quả = 0 — known bug B01 (HW06, Issue mới)
+  √  [API1-TC53] SQLi tautology trong search: body không chứa "SQLITE" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC53] SQLi tautology trong search: body không chứa "syntax error" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC53] SQLi tautology trong search: body không chứa "node_modules" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC53] SQLi tautology trong search: body không chứa "<html" — known bug B01 (HW06, Issue mới)
+
+Iteration 16/28
+
+→ GET products (data-driven)
+  ┌
+  │ "[X-Student-Id: 23120354] [API1-TC56] GET http://local
+  │ host:3000/api/products?search=%25'%20UNION%20SELECT%20
+  │ id%2Cemail%2Cpassword%2Crole%2Cname%2C1%20FROM%20users
+  │ %20--"
+  └
+  GET http://localhost:3000/api/products?search=%25'%20UNION%20SELECT%20id%2Cemail%2Cpassword%2Crole%2Cname%2C1%20FROM%20users%20-- [200 OK, 1.47kB, 3ms]
+  √  [API1-TC56] SQLi UNION không lộ bảng users: status ∈ {200, 400} — known bug B01 (HW06, Issue mới)
+  √  [API1-TC56] SQLi UNION không lộ bảng users: thời gian < 2000 ms
+  √  [API1-TC56] SQLi UNION không lộ bảng users: body là JSON — known bug B01 (HW06, Issue mới)
+  8. [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "admin@eshop.com" — known bug B01 (HW06, Issue mới)
+  9. [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "test@eshop.com" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "password" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "SQLITE" — known bug B01 (HW06, Issue mới)
+  √  [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "syntax error" — known bug B01 (HW06, Issue mới)
+
+Iteration 17/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC18] GET http://local
+  │ host:3000/api/products/1'
+  └
+  GET http://localhost:3000/api/products/1 [200 OK, 451B, 2ms]
+  √  [API1-TC18] Chi tiết id hợp lệ: status ∈ {200}
+  √  [API1-TC18] Chi tiết id hợp lệ: thời gian < 2000 ms
+  √  [API1-TC18] Chi tiết id hợp lệ: body là JSON
+  √  [API1-TC18] Chi tiết id hợp lệ: đúng schema Product
+  √  [API1-TC18] Chi tiết id hợp lệ: id = 1
+
+Iteration 18/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC26] GET http://local
+  │ host:3000/api/products/2'
+  └
+  GET http://localhost:3000/api/products/2 [200 OK, 480B, 3ms]
+  √  [API1-TC26] id = 2 (LB+1): status ∈ {200} — known bug B07 (#56)
+  √  [API1-TC26] id = 2 (LB+1): thời gian < 2000 ms
+  √  [API1-TC26] id = 2 (LB+1): body là JSON — known bug B07 (#56)
+ 10. [API1-TC26] id = 2 (LB+1): đúng schema Product — known bug B07 (#56)
+  √  [API1-TC26] id = 2 (LB+1): id = 2 — known bug B07 (#56)
+
+Iteration 19/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC27] GET http://local
+  │ host:3000/api/products/3'
+  └
+  GET http://localhost:3000/api/products/3 [200 OK, 448B, 4ms]
+  √  [API1-TC27] id = 3 (nominal): status ∈ {200}
+  √  [API1-TC27] id = 3 (nominal): thời gian < 2000 ms
+  √  [API1-TC27] id = 3 (nominal): body là JSON
+  √  [API1-TC27] id = 3 (nominal): đúng schema Product
+  √  [API1-TC27] id = 3 (nominal): id = 3
+
+Iteration 20/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC28] GET http://local
+  │ host:3000/api/products/4'
+  └
+  GET http://localhost:3000/api/products/4 [200 OK, 461B, 1ms]
+  √  [API1-TC28] id = 4 (UB-1): status ∈ {200} — known bug B07 (#56)
+  √  [API1-TC28] id = 4 (UB-1): thời gian < 2000 ms
+  √  [API1-TC28] id = 4 (UB-1): body là JSON — known bug B07 (#56)
+ 11. [API1-TC28] id = 4 (UB-1): đúng schema Product — known bug B07 (#56)
+  √  [API1-TC28] id = 4 (UB-1): id = 4 — known bug B07 (#56)
+
+Iteration 21/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC29] GET http://local
+  │ host:3000/api/products/5'
+  └
+  GET http://localhost:3000/api/products/5 [200 OK, 467B, 3ms]
+  √  [API1-TC29] id = 5 (UB): status ∈ {200}
+  √  [API1-TC29] id = 5 (UB): thời gian < 2000 ms
+  √  [API1-TC29] id = 5 (UB): body là JSON
+  √  [API1-TC29] id = 5 (UB): đúng schema Product
+  √  [API1-TC29] id = 5 (UB): id = 5
+
+Iteration 22/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC19] GET http://local
+  │ host:3000/api/products/0'
+  └
+  GET http://localhost:3000/api/products/0 [200 OK, 267B, 2ms]
+ 12. [API1-TC19] id = 0 trả 404: status ∈ {404} — known bug B06 (#56)
+  √  [API1-TC19] id = 0 trả 404: thời gian < 2000 ms
+  √  [API1-TC19] id = 0 trả 404: body là JSON — known bug B06 (#56)
+ 13. [API1-TC19] id = 0 trả 404: đúng schema Error — known bug B06 (#56)
+
+Iteration 23/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC20] GET http://local
+  │ host:3000/api/products/999'
+  └
+  GET http://localhost:3000/api/products/999 [200 OK, 267B, 2ms]
+ 14. [API1-TC20] id không tồn tại trả 404: status ∈ {404} — known bug B06 (#56)
+  √  [API1-TC20] id không tồn tại trả 404: thời gian < 2000 ms
+  √  [API1-TC20] id không tồn tại trả 404: body là JSON — known bug B06 (#56)
+ 15. [API1-TC20] id không tồn tại trả 404: đúng schema Error — known bug B06 (#56)
+
+Iteration 24/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC31] GET http://local
+  │ host:3000/api/products/-1'
+  └
+  GET http://localhost:3000/api/products/-1 [200 OK, 267B, 4ms]
+ 16. [API1-TC31] id = -1 (âm): status ∈ {404} — known bug B06 (#56)
+  √  [API1-TC31] id = -1 (âm): thời gian < 2000 ms
+  √  [API1-TC31] id = -1 (âm): body là JSON — known bug B06 (#56)
+ 17. [API1-TC31] id = -1 (âm): đúng schema Error — known bug B06 (#56)
+
+Iteration 25/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC21] GET http://local
+  │ host:3000/api/products/abc'
+  └
+  GET http://localhost:3000/api/products/abc [200 OK, 267B, 3ms]
+ 18. [API1-TC21] id không phải số: status ∈ {400, 404} — known bug B06 (#56)
+  √  [API1-TC21] id không phải số: thời gian < 2000 ms
+  √  [API1-TC21] id không phải số: body là JSON — known bug B06 (#56)
+ 19. [API1-TC21] id không phải số: đúng schema Error — known bug B06 (#56)
+
+Iteration 26/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC22] GET http://local
+  │ host:3000/api/products/1.5'
+  └
+  GET http://localhost:3000/api/products/1.5 [200 OK, 267B, 3ms]
+ 20. [API1-TC22] id thập phân: status ∈ {400, 404} — known bug B06 (#56)
+  √  [API1-TC22] id thập phân: thời gian < 2000 ms
+  √  [API1-TC22] id thập phân: body là JSON — known bug B06 (#56)
+ 21. [API1-TC22] id thập phân: đúng schema Error — known bug B06 (#56)
+
+Iteration 27/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC32] GET http://local
+  │ host:3000/api/products/99999999999999999999'
+  └
+  GET http://localhost:3000/api/products/99999999999999999999 [200 OK, 267B, 2ms]
+ 22. [API1-TC32] id cực lớn 99999999999999999999 (9*): status ∈ {400, 404} — known bug B06 (#56)
+  √  [API1-TC32] id cực lớn 99999999999999999999 (9*): thời gian < 2000 ms
+  √  [API1-TC32] id cực lớn 99999999999999999999 (9*): body là JSON — known bug B06 (#56)
+ 23. [API1-TC32] id cực lớn 99999999999999999999 (9*): đúng schema Error — known bug B06 (#56)
+
+Iteration 28/28
+
+→ GET products (data-driven)
+  ┌
+  │ '[X-Student-Id: 23120354] [API1-TC58] GET http://local
+  │ host:3000/api/products/1%20OR%201=1'
+  └
+  GET http://localhost:3000/api/products/1%20OR%201=1 [200 OK, 267B, 3ms]
+ 24. [API1-TC58] SQLi trong path id: status ∈ {400, 404} — known bug B06 (#56)
+  √  [API1-TC58] SQLi trong path id: thời gian < 2000 ms
+  √  [API1-TC58] SQLi trong path id: body là JSON — known bug B06 (#56)
+ 25. [API1-TC58] SQLi trong path id: đúng schema Error — known bug B06 (#56)
+  √  [API1-TC58] SQLi trong path id: body không chứa "SQLITE" — known bug B06 (#56)
+  √  [API1-TC58] SQLi trong path id: body không chứa "syntax error" — known bug B06 (#56)
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              28 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             148 │              25 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 1508ms                                  │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 9.2kB (approx)                         │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 38ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                                           [39m
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 01.  AssertionError  [API1-TC87] Tìm kiếm không phân biệt hoa/thường với chữ có dấu: số kết quả = 1 — known bug B10 (HW06, Issue mới)                 
+      iteration: 9    expected +0 to equal 1                                                                                                           
+                      at assertion:4 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 02.  AssertionError  [API1-TC10] Ký tự % được coi là ký tự thường: số kết quả = 0 — known bug B03 (#47)                                               
+      iteration: 11   expected 5 to equal +0                                                                                                           
+                      at assertion:4 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 03.  AssertionError  [API1-TC11] Ký tự _ được coi là ký tự thường: số kết quả = 0 — known bug B03 (#47)                                               
+      iteration: 12   expected 5 to equal +0                                                                                                           
+                      at assertion:4 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 04.  AssertionError  [API1-TC12] Dấu nháy đơn không gây lỗi SQL: status ∈ {200} — known bug B02 (#22)                                                 
+      iteration: 13   expected [ 200 ] to include 500                                                                                                  
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 05.  AssertionError  [API1-TC12] Dấu nháy đơn không gây lỗi SQL: body là JSON — known bug B02 (#22)                                                   
+      iteration: 13   body không phải JSON: expected undefined to not equal undefined                                                                  
+                      at assertion:2 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 06.  AssertionError  [API1-TC12] Dấu nháy đơn không gây lỗi SQL: body không chứa "SQLITE" — known bug B02 (#22)                                       
+      iteration: 13   expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE'                                                        
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 07.  AssertionError  [API1-TC53] SQLi tautology trong search: số kết quả = 0 — known bug B01 (HW06, Issue mới)                                        
+      iteration: 15   expected 5 to equal +0                                                                                                           
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 08.  AssertionError  [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "admin@eshop.com" — known bug B01 (HW06, Issue mới)                  
+      iteration: 16   expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include 'admin@eshop.com'                                               
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 09.  AssertionError  [API1-TC56] SQLi UNION không lộ bảng users: body không chứa "test@eshop.com" — known bug B01 (HW06, Issue mới)                   
+      iteration: 16   expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include 'test@eshop.com'                                                
+                      at assertion:4 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 10.  AssertionError  [API1-TC26] id = 2 (LB+1): đúng schema Product — known bug B07 (#56)                                                             
+      iteration: 18   expected data to satisfy schema but found following errors:                                                                      
+                      data.price should be number                                                                                                      
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 11.  AssertionError  [API1-TC28] id = 4 (UB-1): đúng schema Product — known bug B07 (#56)                                                             
+      iteration: 20   expected data to satisfy schema but found following errors:                                                                      
+                      data.price should be number                                                                                                      
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 12.  AssertionError  [API1-TC19] id = 0 trả 404: status ∈ {404} — known bug B06 (#56)                                                                 
+      iteration: 22   expected [ 404 ] to include 200                                                                                                  
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 13.  AssertionError  [API1-TC19] id = 0 trả 404: đúng schema Error — known bug B06 (#56)                                                              
+      iteration: 22   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 14.  AssertionError  [API1-TC20] id không tồn tại trả 404: status ∈ {404} — known bug B06 (#56)                                                       
+      iteration: 23   expected [ 404 ] to include 200                                                                                                  
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 15.  AssertionError  [API1-TC20] id không tồn tại trả 404: đúng schema Error — known bug B06 (#56)                                                    
+      iteration: 23   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 16.  AssertionError  [API1-TC31] id = -1 (âm): status ∈ {404} — known bug B06 (#56)                                                                   
+      iteration: 24   expected [ 404 ] to include 200                                                                                                  
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 17.  AssertionError  [API1-TC31] id = -1 (âm): đúng schema Error — known bug B06 (#56)                                                                
+      iteration: 24   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 18.  AssertionError  [API1-TC21] id không phải số: status ∈ {400, 404} — known bug B06 (#56)                                                          
+      iteration: 25   expected [ 400, 404 ] to include 200                                                                                             
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 19.  AssertionError  [API1-TC21] id không phải số: đúng schema Error — known bug B06 (#56)                                                            
+      iteration: 25   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 20.  AssertionError  [API1-TC22] id thập phân: status ∈ {400, 404} — known bug B06 (#56)                                                              
+      iteration: 26   expected [ 400, 404 ] to include 200                                                                                             
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 21.  AssertionError  [API1-TC22] id thập phân: đúng schema Error — known bug B06 (#56)                                                                
+      iteration: 26   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 22.  AssertionError  [API1-TC32] id cực lớn 99999999999999999999 (9*): status ∈ {400, 404} — known bug B06 (#56)                                      
+      iteration: 27   expected [ 400, 404 ] to include 200                                                                                             
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 23.  AssertionError  [API1-TC32] id cực lớn 99999999999999999999 (9*): đúng schema Error — known bug B06 (#56)                                        
+      iteration: 27   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 24.  AssertionError  [API1-TC58] SQLi trong path id: status ∈ {400, 404} — known bug B06 (#56)                                                        
+      iteration: 28   expected [ 400, 404 ] to include 200                                                                                             
+                      at assertion:0 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                  [39m
+ 25.  AssertionError  [API1-TC58] SQLi trong path id: đúng schema Error — known bug B06 (#56)                                                          
+      iteration: 28   expected data to satisfy schema but found following errors:                                                                      
+                      data should have required property 'error', data should have required property 'message', data should match some schema in anyOf 
+                      at assertion:3 in test-script                                                                                                    
+                      inside "GET products (data-driven)"                                                                                              

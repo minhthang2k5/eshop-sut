@@ -1,0 +1,103 @@
+{
+  "info": {
+    "_postman_id": "14dac657-2f53-4cfc-9f2a-2d77db30f634",
+    "name": "HW06 Data-driven — API1 Products",
+    "description": "Collection Runner + data file: mỗi dòng của data/API1_products.csv là một iteration. Oracle chép từ ai-draft/api1-products/cases.json (đã audit). Cột known_bug đánh dấu dòng fail do bug đã báo trong Bug_Report.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": "23120354"
+    },
+    {
+      "key": "schemas",
+      "value": "{\"Product\": {\"type\": \"object\", \"required\": [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"], \"properties\": {\"id\": {\"type\": \"integer\", \"minimum\": 1}, \"name\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 255}, \"price\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"description\": {\"type\": \"string\"}, \"imageUrl\": {\"type\": \"string\"}, \"category_id\": {\"type\": \"integer\", \"minimum\": 1}}, \"not\": {\"anyOf\": [{\"required\": [\"password\"]}, {\"required\": [\"email\"]}, {\"required\": [\"role\"]}]}}, \"ProductList\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"], \"properties\": {\"id\": {\"type\": \"integer\", \"minimum\": 1}, \"name\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 255}, \"price\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"description\": {\"type\": \"string\"}, \"imageUrl\": {\"type\": \"string\"}, \"category_id\": {\"type\": \"integer\", \"minimum\": 1}}, \"not\": {\"anyOf\": [{\"required\": [\"password\"]}, {\"required\": [\"email\"]}, {\"required\": [\"role\"]}]}}}, \"Error\": {\"type\": \"object\", \"anyOf\": [{\"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}}, {\"required\": [\"message\"], \"properties\": {\"message\": {\"type\": \"string\"}}}]}}"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Data-driven: dựng URL từ dòng CSV hiện tại, rồi gắn X-Student-Id (bằng chứng chống gian lận)",
+          "const d = pm.iterationData;",
+          "const base = pm.variables.get('baseUrl');",
+          "let url = base + encodeURI(d.get('path'));",
+          "const search = d.get('search');",
+          "if (search !== '<none>') url += '?search=' + encodeURIComponent(search ?? '');",
+          "pm.request.url.update(url);",
+          "const sid = pm.variables.get('studentId');",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });",
+          "console.log(`[X-Student-Id: ${sid}] [${d.get('case_id')}] ${pm.request.method} ${url}`);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "GET products (data-driven)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d = pm.iterationData;",
+              "const id = d.get('case_id');",
+              "const kb = d.get('known_bug') ? ` — known bug ${d.get('known_bug')}` : '';",
+              "const tag = `[${id}] ${d.get('title')}`;",
+              "const SCHEMAS = JSON.parse(pm.collectionVariables.get('schemas'));",
+              "const expected = String(d.get('expected_status')).split('|').map(Number);",
+              "",
+              "pm.test(`${tag}: status ∈ {${expected.join(', ')}}${kb}`, () => pm.expect(expected).to.include(pm.response.code));",
+              "pm.test(`${tag}: thời gian < 2000 ms`, () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "",
+              "let body;",
+              "try { body = pm.response.json(); } catch (e) { body = undefined; }",
+              "pm.test(`${tag}: body là JSON${kb}`, () => pm.expect(body, 'body không phải JSON').to.not.equal(undefined));",
+              "",
+              "const schema = d.get('schema');",
+              "if (schema && body !== undefined && (schema === 'Error' || pm.response.code === 200)) {",
+              "    pm.test(`${tag}: đúng schema ${schema}${kb}`, () => pm.response.to.have.jsonSchema(SCHEMAS[schema]));",
+              "}",
+              "if (pm.response.code === 200 && Array.isArray(body)) {",
+              "    const n = d.get('expected_count'), m = d.get('min_count'), sub = d.get('name_contains');",
+              "    if (n !== '' && n !== undefined) pm.test(`${tag}: số kết quả = ${n}${kb}`, () => pm.expect(body.length).to.equal(Number(n)));",
+              "    if (m !== '' && m !== undefined) pm.test(`${tag}: số kết quả ≥ ${m}${kb}`, () => pm.expect(body.length).to.be.at.least(Number(m)));",
+              "    if (sub) pm.test(`${tag}: mọi tên chứa \"${sub}\" (không phân biệt hoa/thường)${kb}`, () =>",
+              "        body.forEach(p => pm.expect(String(p.name).toLowerCase()).to.include(sub.toLowerCase())));",
+              "}",
+              "const eid = d.get('expected_id');",
+              "if (eid !== '' && eid !== undefined && body && !Array.isArray(body)) {",
+              "    pm.test(`${tag}: id = ${eid}${kb}`, () => pm.expect(body.id).to.equal(Number(eid)));",
+              "}",
+              "const forbid = d.get('forbid');",
+              "if (forbid) forbid.split('|').forEach(s => pm.test(`${tag}: body không chứa \"${s}\"${kb}`,",
+              "    () => pm.expect(pm.response.text()).to.not.include(s)));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

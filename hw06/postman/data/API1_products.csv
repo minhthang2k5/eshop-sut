@@ -1,0 +1,29 @@
+﻿case_id,title,path,search,expected_status,schema,expected_count,min_count,name_contains,expected_id,forbid,known_bug
+API1-TC01,Danh sách không có search trả tất cả sản phẩm,/api/products,<none>,200,ProductList,5,,,,,
+API1-TC08,search rỗng trả như không lọc,/api/products,,200,ProductList,5,,,,,
+API1-TC02,Tìm khớp một phần tên (Galaxy),/api/products,Galaxy,200,ProductList,1,,Galaxy,,,
+API1-TC03,Tìm trùng toàn bộ tên,/api/products,MacBook Pro M3,200,ProductList,1,,MacBook Pro M3,,,
+API1-TC04,Tìm khớp nhiều sản phẩm (Pro),/api/products,Pro,200,ProductList,3,,Pro,,,
+API1-TC05,Tìm Unicode tiếng Việt (phím),/api/products,phím,200,ProductList,1,,phím,,,
+API1-TC06,Tìm khác hoa/thường (iphone),/api/products,iphone,200,ProductList,,1,iphone,,,
+API1-TC24,search độ dài 1 (8* extreme thấp),/api/products,a,200,ProductList,,1,a,,,
+API1-TC87,Tìm kiếm không phân biệt hoa/thường với chữ có dấu,/api/products,PHÍM,200,ProductList,1,,phím,,,"B10 (HW06, Issue mới)"
+API1-TC07,Không có kết quả trả mảng rỗng,/api/products,Nokia,200,ProductList,0,,,,,
+API1-TC10,Ký tự % được coi là ký tự thường,/api/products,%,200,ProductList,0,,,,,B03 (#47)
+API1-TC11,Ký tự _ được coi là ký tự thường,/api/products,_,200,ProductList,0,,,,,B03 (#47)
+API1-TC12,Dấu nháy đơn không gây lỗi SQL,/api/products,',200,ProductList,0,,,,SQLITE|syntax error,B02 (#22)
+API1-TC13,Thẻ HTML trong search trả JSON,/api/products,<b>iPhone</b>,200,ProductList,0,,,,,
+API1-TC53,SQLi tautology trong search,/api/products,' OR '1'='1,200|400,,0,,,,SQLITE|syntax error|node_modules|<html,"B01 (HW06, Issue mới)"
+API1-TC56,SQLi UNION không lộ bảng users,/api/products,"%' UNION SELECT id,email,password,role,name,1 FROM users --",200|400,,,,,,admin@eshop.com|test@eshop.com|password|SQLITE|syntax error,"B01 (HW06, Issue mới)"
+API1-TC18,Chi tiết id hợp lệ,/api/products/1,<none>,200,Product,,,,1,,
+API1-TC26,id = 2 (LB+1),/api/products/2,<none>,200,Product,,,,2,,B07 (#56)
+API1-TC27,id = 3 (nominal),/api/products/3,<none>,200,Product,,,,3,,
+API1-TC28,id = 4 (UB-1),/api/products/4,<none>,200,Product,,,,4,,B07 (#56)
+API1-TC29,id = 5 (UB),/api/products/5,<none>,200,Product,,,,5,,
+API1-TC19,id = 0 trả 404,/api/products/0,<none>,404,Error,,,,,,B06 (#56)
+API1-TC20,id không tồn tại trả 404,/api/products/999,<none>,404,Error,,,,,,B06 (#56)
+API1-TC31,id = -1 (âm),/api/products/-1,<none>,404,Error,,,,,,B06 (#56)
+API1-TC21,id không phải số,/api/products/abc,<none>,400|404,Error,,,,,,B06 (#56)
+API1-TC22,id thập phân,/api/products/1.5,<none>,400|404,Error,,,,,,B06 (#56)
+API1-TC32,id cực lớn 99999999999999999999 (9*),/api/products/99999999999999999999,<none>,400|404,Error,,,,,,B06 (#56)
+API1-TC58,SQLi trong path id,/api/products/1 OR 1=1,<none>,400|404,Error,,,,,SQLITE|syntax error,B06 (#56)
