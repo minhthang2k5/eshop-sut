@@ -307,14 +307,19 @@ def main() -> int:
                 variables[k] = v
         schemas = doc.get("schemas") or {}
         by_tech: dict[str, list] = {}
+        last: list = []
         for case in doc.get("cases", []):
             if not selected(case, a):
                 continue
             items = case_items(case, schemas)
             n_cases += 1
             n_req += sum(len(i.get("item", [i])) for i in items)
-            key = "LAST" if case.get("run_last") else case.get("technique", "BASELINE").upper()
-            by_tech.setdefault(key, []).extend(items)
+            if case.get("run_last"):
+                last.append((int(case["run_last"]), len(last), items))  # run_last: true = 1; a larger number runs later
+                continue
+            by_tech.setdefault(case.get("technique", "BASELINE").upper(), []).extend(items)
+        for _, _, items in sorted(last, key=lambda x: x[:2]):
+            by_tech.setdefault("LAST", []).extend(items)
         folders = [setup_folder(doc)]
         for t in TECH_ORDER + sorted(set(by_tech) - set(TECH_ORDER)):
             if by_tech.get(t):
