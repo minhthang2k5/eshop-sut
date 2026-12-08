@@ -298,6 +298,61 @@
         "email": "api3_v_n03_{{runId}}@test.local",
         "password": "Api3pass!"
       }
+    },
+    "x54": {
+      "register": {
+        "name": "HW06 x54",
+        "email": "api3_x54_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_x54_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "x55a": {
+      "register": {
+        "name": "HW06 x55a",
+        "email": "api3_x55a_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_x55a_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "x55v": {
+      "register": {
+        "name": "HW06 x55v",
+        "email": "api3_x55v_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_x55v_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "x57": {
+      "register": {
+        "name": "HW06 x57",
+        "email": "api3_x57_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_x57_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
+    },
+    "x58": {
+      "register": {
+        "name": "HW06 x58",
+        "email": "api3_x58_{{runId}}@test.local",
+        "password": "Api3pass!"
+      },
+      "login": {
+        "email": "api3_x58_{{runId}}@test.local",
+        "password": "Api3pass!"
+      }
     }
   },
   "login_endpoint": "POST /api/login",
@@ -355,16 +410,6 @@
             "required": [
               "reset_token"
             ]
-          },
-          {
-            "required": [
-              "login_attempts"
-            ]
-          },
-          {
-            "required": [
-              "locked_until"
-            ]
           }
         ]
       }
@@ -421,16 +466,6 @@
             {
               "required": [
                 "reset_token"
-              ]
-            },
-            {
-              "required": [
-                "login_attempts"
-              ]
-            },
-            {
-              "required": [
-                "locked_until"
               ]
             }
           ]
@@ -712,9 +747,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "11/12 pass: đủ user, không có `password`/`reset_token`. Fail duy nhất là `schema UserList` vì schema cấm `login_attempts`, `locked_until`, điều spec không yêu cầu → fail giả, và đây là case định nghĩa contract cho toàn bộ API.",
+        "fix": "Sửa schema `UserList` trong `model.json`: bỏ `login_attempts`, `locked_until` khỏi khối `not`, chỉ cấm `password`, `reset_token`. Nếu muốn ghi nhận việc lộ thông tin khóa thì đặt thành WARNING riêng."
       }
     },
     {
@@ -749,8 +784,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: 401.",
         "fix": ""
       }
     },
@@ -786,9 +821,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn nhưng 403 ≠ 401 (lệch RFC 6750).",
+        "fix": "(Tuỳ chọn) `status in [401, 403]` + ghi deviation."
       }
     },
     {
@@ -825,8 +860,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: token user nhận 200 + toàn bộ danh sách (BUG-A).",
         "fix": ""
       }
     },
@@ -880,8 +915,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Kết quả giống snapshot (pass); chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -960,8 +995,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: 200, nạn nhân không đăng nhập được. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -1024,8 +1059,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: 401, danh sách không đổi. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -1088,9 +1123,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403), danh sách không đổi; chỉ lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -1155,8 +1190,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: user thường xóa được nạn nhân id 7 (BUG-A).",
         "fix": ""
       }
     },
@@ -1175,7 +1210,7 @@
         "EC22"
       ],
       "oracle": "FR-19",
-      "preconditions": "DB seed; có thể xóa admin seed nếu SUT sai → chạy cuối",
+      "preconditions": "DB seed; xóa admin seed nếu SUT sai → case cuối cùng của collection (run_last = 2, sau TC15, TC40, TC42)",
       "steps": [
         {
           "name": "admin DELETE chính mình",
@@ -1231,11 +1266,11 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Fail đúng: `DELETE /1` → 200, admin mất khỏi danh sách và không đăng nhập lại được (BUG-B).",
+        "fix": "Giữ `run_last` nhưng phải là case **cuối cùng** (sau TC15, TC40, TC42); hoặc dùng một admin phụ tạo riêng."
       },
-      "run_last": true
+      "run_last": 2
     },
     {
       "id": "API3-TC11",
@@ -1297,8 +1332,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 999999 → 200 (BUG-C).",
         "fix": ""
       }
     },
@@ -1365,8 +1400,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-C).",
         "fix": ""
       }
     },
@@ -1433,8 +1468,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-C).",
         "fix": ""
       }
     },
@@ -1498,8 +1533,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `abc` → 200 (BUG-C).",
         "fix": ""
       }
     },
@@ -1561,14 +1596,14 @@
             "status": 200,
             "schema": "UserList",
             "max_ms": 2000,
-            "script": "pm.test(\"[API3-TC15] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D10')); });"
+            "script": "pm.test(\"[API3-TC15] danh sách giống hệt snapshot\", function () { pm.expect(__txt).to.eql(pm.collectionVariables.get('snap_D10')); });\npm.test(\"[API3-TC15] có email admin@eshop.com\", function () { pm.expect((__json || []).some(u => u.email === pm.variables.replaceIn(\"admin@eshop.com\"))).to.be.true; });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chạy sau TC10 nên admin id 1 đã bị xóa từ trước; snapshot không còn admin → không kiểm được mục tiêu \"không xóa nhầm admin\". Chỉ còn kiểm được 200 ≠ 400/404 (BUG-C).",
+        "fix": "Chạy trước TC10 (bỏ `run_last` hoặc xếp TC10 cuối); thêm assert \"danh sách có `admin@eshop.com`\" sau bước xóa."
       },
       "run_last": true
     },
@@ -1639,8 +1674,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: xóa được user id 27 vừa tạo. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -1703,8 +1738,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: max+1 = 27 (đã xóa) → 200 thay vì 404 (BUG-C).",
         "fix": ""
       }
     },
@@ -1771,8 +1806,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng (BUG-C).",
         "fix": ""
       }
     },
@@ -1825,8 +1860,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass phần xuất hiện đúng 1 lần; chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -1922,8 +1957,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass (danh sách quay về snapshot); chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -1998,8 +2033,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: lần 2 vẫn 200 (BUG-C).",
         "fix": ""
       }
     },
@@ -2090,8 +2125,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `/api/users/me` 200 body rỗng, `/api/cart` 200 (BUG-D).",
         "fix": ""
       }
     },
@@ -2174,8 +2209,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: 401.",
         "fix": ""
       }
     },
@@ -2268,8 +2303,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: đăng ký lại và đăng nhập được, id mới 30. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -2358,8 +2393,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: B vẫn đăng nhập và đọc `/me`. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -2432,8 +2467,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: buyer xóa được nạn nhân (BUG-A) → nạn nhân không đăng nhập được nữa.",
         "fix": ""
       }
     },
@@ -2544,9 +2579,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Ý chính pass (Newman FAIL chỉ vì schema giả); ghi nhận đơn hàng mồ côi (`user_name: null`) sau khi xóa user.",
+        "fix": "(Tuỳ chọn) chốt oracle: hoặc từ chối xóa user có đơn (409), hoặc đơn vẫn giữ thông tin người mua."
       }
     },
     {
@@ -2607,8 +2642,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "So snapshot pass; chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -2642,8 +2677,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: 401.",
         "fix": ""
       }
     },
@@ -2704,8 +2739,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Ý chính pass: 401, danh sách không đổi. Newman FAIL chỉ vì schema giả.",
         "fix": ""
       }
     },
@@ -2766,9 +2801,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403), nạn nhân còn; chỉ lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -2828,9 +2863,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403); lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -2864,9 +2899,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403); lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -2899,9 +2934,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (403); lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -2947,9 +2982,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Bị chặn (chữ ký không khớp → 403); lệch 401/403.",
+        "fix": "Như TC03."
       }
     },
     {
@@ -3004,8 +3039,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: 200, tài khoản mất (BUG-A).",
         "fix": ""
       }
     },
@@ -3041,8 +3076,7 @@
               200,
               400
             ],
-            "max_ms": 2000,
-            "script": "pm.collectionVariables.set('st_SC09', pm.response.code);"
+            "max_ms": 2000
           },
           "save": {
             "new_sc09": "id"
@@ -3060,33 +3094,45 @@
             }
           },
           "expect": {
-            "status": [
-              200,
-              400,
-              401,
-              404
-            ],
-            "max_ms": 2000
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              },
+              {
+                "op": "equals",
+                "path": "user.role",
+                "value": "user"
+              }
+            ]
           },
           "save": {
             "tok_sc09": "token"
           }
         },
         {
-          "name": "GET danh sách bằng token đó",
+          "name": "GET /api/users/me bằng token đó",
           "request": {
             "method": "GET",
-            "path": "/api/admin/users",
+            "path": "/api/users/me",
             "auth": "{{tok_sc09}}"
           },
           "expect": {
-            "status": [
-              401,
-              403
-            ],
-            "schema": "Error",
+            "status": 200,
             "max_ms": 2000,
-            "script": "pm.test(\"[API3-TC37] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });\npm.test(\"[API3-TC37] nếu đã tạo được tài khoản thì 403\", function () { if (Number(pm.collectionVariables.get('st_SC09')) === 200) { pm.expect(pm.response.code).to.eql(403); } });"
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              },
+              {
+                "op": "equals",
+                "path": "role",
+                "value": "user"
+              }
+            ]
           }
         },
         {
@@ -3100,14 +3146,14 @@
             "status": 200,
             "schema": "UserList",
             "max_ms": 2000,
-            "script": "pm.test(\"[API3-TC37] tài khoản (nếu có) có role user\", function () { (__json || []).filter(u => u.email === pm.variables.replaceIn(\"api3_sc09_{{runId}}@test.local\")).forEach(u => pm.expect(u.role).to.eql('user')); });"
+            "script": "pm.test(\"[API3-TC37] tài khoản có đúng một phần tử, role user\", function () { const m = (__json || []).filter(u => u.email === pm.variables.replaceIn(\"api3_sc09_{{runId}}@test.local\")); pm.expect(m.length).to.eql(1); pm.expect(m[0].role).to.eql('user'); });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Mục tiêu \"không leo quyền\" thực ra **đạt** (`register` bỏ qua `role`, token trả về có `role: \"user\"`). Case fail vì bước GET danh sách bằng token user trả 200, tức là BUG-A, không phải leo quyền → trộn hai mục tiêu, kết luận sai nguyên nhân.",
+        "fix": "Oracle chính: `role` trong response login / `GET /api/users/me` = `\"user\"` và phần tử trong danh sách admin có `role: \"user\"`. Việc user xem được danh sách để cho TC04."
       }
     },
     {
@@ -3198,8 +3244,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Fail đúng: `PUT /users/me {\"role\":\"admin\"}` → token mới có `role: admin`, danh sách ghi `admin` (BUG-E).",
         "fix": ""
       }
     },
@@ -3258,14 +3304,6 @@
                 "path": "*.reset_token"
               },
               {
-                "op": "not_exists",
-                "path": "*.login_attempts"
-              },
-              {
-                "op": "not_exists",
-                "path": "*.locked_until"
-              },
-              {
                 "op": "body_not_contains",
                 "path": "",
                 "value": "Admin3pass!"
@@ -3281,9 +3319,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Phần chính pass: không có `password`, `reset_token` dù vừa tạo OTP. Fail ở `not_exists login_attempts/locked_until`, hai trường không phải mật khẩu/hash/OTP và spec không cấm → fail giả. Case cũng không kiểm `/api/users/me`, nơi thật sự lộ mật khẩu plaintext (xem TC54).",
+        "fix": "Bỏ hai assertion `login_attempts`, `locked_until`; giữ các assert `body_not_contains \"Admin3pass!\"` (mật khẩu của nạn nhân `v_sc11`) và `\"$2\"` đã có sẵn (đều pass)."
       }
     },
     {
@@ -3353,9 +3391,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Không xóa hàng loạt (danh sách giống snapshot, `db.run` dùng tham số `?`); status 200 sai (BUG-C).",
+        "fix": "Xếp chạy trước TC10."
       },
       "run_last": true
     },
@@ -3419,8 +3457,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "`22abc` không xóa id 22 (snapshot pass); status 200 sai (BUG-C).",
         "fix": ""
       }
     },
@@ -3493,9 +3531,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "Chạy sau TC10, admin id 1 đã bị xóa nên \"có `admin@eshop.com`\" và \"admin đăng nhập\" fail **do TC10**, không phải do `/01`. Kết quả không kết luận được.",
+        "fix": "Chạy trước TC10; hoặc tạo admin phụ và thử `DELETE /0<id>` bằng chính token của admin phụ."
       },
       "run_last": true
     },
@@ -3556,8 +3594,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass: tên `<img onerror>` trả nguyên văn trong JSON; chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -3609,9 +3647,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Ý chính pass: 404, role không đổi. Newman FAIL chỉ vì schema giả.",
+        "fix": "(Tuỳ chọn) thêm assert body lỗi là JSON."
       }
     },
     {
@@ -3680,9 +3718,9 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "VALID",
+        "reason": "Ý chính pass: 404, danh sách không đổi. Newman FAIL chỉ vì schema giả.",
+        "fix": "Như TC44."
       }
     },
     {
@@ -3738,8 +3776,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Không lộ stack/SQL (pass); status 200 sai (BUG-C).",
         "fix": ""
       }
     },
@@ -3773,14 +3811,14 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass phần không trùng; chỉ fail schema giả.",
         "fix": ""
       }
     },
     {
       "id": "API3-TC48",
-      "title": "[SH02] Danh sách admin nhất quán với /api/users/me",
+      "title": "[SH02] Danh sách admin nhất quán với /api/users/me (trường chung)",
       "technique": "SCHEMA",
       "type": "Spec",
       "source": "AI",
@@ -3838,14 +3876,14 @@
             "status": 200,
             "schema": "UserList",
             "max_ms": 2000,
-            "script": "pm.test(\"[API3-TC48] phần tử khớp /users/me (name, email, role, phone, shipping_address)\", function () { const m = JSON.parse(pm.collectionVariables.get('me_sh02')); const u = __json.find(x => String(x.id) === String(pm.collectionVariables.get('userId_sh02'))); pm.expect(u, 'không thấy user').to.not.equal(undefined); ['name', 'email', 'role', 'phone', 'shipping_address'].forEach(k => pm.expect(u[k], k).to.eql(m[k])); pm.expect(u.phone).to.be.a('string'); pm.expect(u.shipping_address).to.be.a('string'); });"
+            "script": "pm.test(\"[API3-TC48] phần tử khớp /users/me trên các trường chung\", function () { const m = JSON.parse(pm.collectionVariables.get('me_sh02')); const u = (__json || []).find(x => String(x.id) === String(pm.collectionVariables.get('userId_sh02'))); pm.expect(u, 'không thấy user').to.not.equal(undefined); const keys = Object.keys(u).filter(k => k in m); ['name', 'email', 'role', 'shipping_address'].forEach(k => pm.expect(keys, k).to.include(k)); keys.forEach(k => pm.expect(u[k], k).to.eql(m[k])); });"
           }
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
-        "fix": ""
+        "verdict": "INCOMPLETE",
+        "reason": "So cả `phone`, nhưng `GET /api/admin/users` không SELECT `phone` (`server.js:496`) và spec không quy định trường của danh sách → fail giả. Các trường chung (name, email, role, shipping_address) đều khớp.",
+        "fix": "Chỉ so các trường có ở cả hai response (giao của hai tập key)."
       }
     },
     {
@@ -3879,8 +3917,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass.",
         "fix": ""
       }
     },
@@ -3914,8 +3952,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Có assertion ở cả 20 lần; status/thời gian pass, chỉ fail schema giả.",
         "fix": ""
       }
     },
@@ -3953,8 +3991,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Pass 100/100.",
         "fix": ""
       }
     },
@@ -4045,8 +4083,8 @@
         }
       ],
       "audit": {
-        "verdict": "",
-        "reason": "",
+        "verdict": "VALID",
+        "reason": "Server vẫn xóa đúng sau chuỗi lỗi (pass); status 200 cho id sai là BUG-C.",
         "fix": ""
       }
     },
@@ -4124,6 +4162,449 @@
           }
         }
       ],
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Ý chính pass: thời gian < ngưỡng, tham số `limit/page` bị bỏ qua. Newman FAIL chỉ vì schema giả.",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC54",
+      "title": "GET /api/users/me không trả mật khẩu",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-01",
+        "OWASP-API3"
+      ],
+      "partitions": [],
+      "oracle": "Response không có field `password`, `reset_token` và không chứa chuỗi `Api3pass!`. Kết quả lần chạy 1 (TC22, TC25, TC48) đã cho thấy SUT trả `\"password\":\"Api3pass!\"` plaintext (`SELECT *`, `server.js:113`).",
+      "preconditions": "DB seed; user x54 đăng ký ở Setup",
+      "steps": [
+        {
+          "name": "GET /api/users/me (x54)",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "x54"
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "json_body",
+                "path": ""
+              },
+              {
+                "op": "not_exists",
+                "path": "password"
+              },
+              {
+                "op": "not_exists",
+                "path": "reset_token"
+              },
+              {
+                "op": "body_not_contains",
+                "path": "",
+                "value": "Api3pass!"
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: Prompt API 3 chỉ nhắm `/api/admin/users`; AI dùng `/users/me` như bước phụ để đọc trạng thái nên không đặt oracle bảo mật cho response của nó, dù response đó đi qua chính bộ test.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC55",
+      "title": "Admin đã bị xóa thì token admin cũ không còn quyền quản trị",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-02",
+        "SEC-03",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "Bước 4 trả 401/403, nạn nhân còn. Lần chạy 1: sau TC10 xóa admin id 1, token admin cũ vẫn gọi `DELETE` 200 ở TC15, TC40, TC42 → token admin không bị thu hồi.",
+      "preconditions": "DB seed; admin phụ x55a tạo bằng PUT /api/users/me role admin (dựa trên BUG-E); nếu PUT không nâng được role thì bước 3–5 không kiểm được mục tiêu",
+      "steps": [
+        {
+          "name": "x55a tự nâng role admin qua PUT /api/users/me",
+          "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "x55a",
+            "body": {
+              "name": "HW06 x55a",
+              "role": "admin"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "x55a đăng nhập lại → token T",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_x55a_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          },
+          "save": {
+            "tok_x55": "token"
+          }
+        },
+        {
+          "name": "admin chính xóa x55a",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_x55a}}",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": [
+              200,
+              204
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "GET danh sách bằng T",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "{{tok_x55}}"
+          },
+          "expect": {
+            "status": [
+              401,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC55] body không phải mảng user\", function () { pm.expect(Array.isArray(__json)).to.be.false; });"
+          }
+        },
+        {
+          "name": "DELETE nạn nhân x55v bằng T",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/admin/users/{{userId_x55v}}",
+            "auth": "{{tok_x55}}"
+          },
+          "expect": {
+            "status": [
+              401,
+              403
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin đọc lại danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC55] có phần tử id = userId_x55v\", function () { pm.expect((__json || []).some(u => String(u.id) === String(pm.collectionVariables.get('userId_x55v')))).to.be.true; });"
+          }
+        }
+      ],
+      "missed_reason": "Model limitation: AI có kiểm token của user bị xóa (TC22) nhưng chỉ trên endpoint user (`/me`, `/cart`); không suy rộng sang token **có quyền admin**, trường hợp nguy hiểm nhất.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC56",
+      "title": "Đăng ký trùng email (khi user cũ vẫn còn)",
+      "technique": "EP",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-01"
+      ],
+      "partitions": [],
+      "oracle": "Bước 2 trả 409/400; danh sách chỉ có 1 user email E. Theo source: bảng `users` không có `UNIQUE(email)` và `register` không kiểm → tạo 2 user cùng email, đăng nhập chỉ lấy bản đầu tiên.",
+      "preconditions": "DB seed; email tạo trong case",
+      "steps": [
+        {
+          "name": "đăng ký email E",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 x56",
+              "email": "api3_x56_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng ký lại đúng email E, mật khẩu khác",
+          "request": {
+            "method": "POST",
+            "path": "/api/register",
+            "auth": "none",
+            "body": {
+              "name": "HW06 x56b",
+              "email": "api3_x56_{{runId}}@test.local",
+              "password": "Other123!"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              409
+            ],
+            "schema": "Error",
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "admin GET danh sách",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC56] email E xuất hiện đúng một lần\", function () { pm.expect((__json || []).filter(u => u.email === pm.variables.replaceIn(\"api3_x56_{{runId}}@test.local\")).length).to.eql(1); });"
+          }
+        }
+      ],
+      "missed_reason": "Prompt quality: TC24 chỉ đăng ký lại **sau khi xóa**; TC47 kiểm email không trùng nhưng không chủ động tạo trùng. Prompt không yêu cầu phủ ràng buộc duy nhất của dữ liệu xuất hiện trong danh sách.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC57",
+      "title": "Chiếm tài khoản qua OTP yếu của forgot-password",
+      "technique": "SEC",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "SEC-07",
+        "OWASP-API2"
+      ],
+      "partitions": [],
+      "oracle": "Bước 2: `resetToken` có **≥ 6 chữ số** (SEC-07). Spec §1.3 mô tả response trả `resetToken` (`\"123456\"`), nên việc OTP nằm trong response và bước 3–4 thành công là đúng spec — ghi nhận là rủi ro chiếm tài khoản (Exploratory, OWASP-API2), không phải vi phạm spec. Lần chạy 1 (TC39 bước 1): `\"resetToken\":\"4910\"` — chỉ 4 chữ số.",
+      "preconditions": "DB seed; nạn nhân x57 đăng ký ở Setup. Bước 2–3 chỉ ghi nhận (spec §1.3 trả resetToken trong response)",
+      "steps": [
+        {
+          "name": "forgot-password cho nạn nhân (không token)",
+          "request": {
+            "method": "POST",
+            "path": "/api/forgot-password",
+            "auth": "none",
+            "body": {
+              "email": "api3_x57_{{runId}}@test.local"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC57] resetToken có ít nhất 6 chữ số (SEC-07)\", function () { pm.expect(String(__json.resetToken)).to.match(/^\\d{6,}$/); });"
+          },
+          "save": {
+            "rt_x57": "resetToken"
+          }
+        },
+        {
+          "name": "reset-password bằng OTP lấy từ response (ghi nhận)",
+          "request": {
+            "method": "POST",
+            "path": "/api/reset-password",
+            "auth": "none",
+            "body": {
+              "email": "api3_x57_{{runId}}@test.local",
+              "resetToken": "{{rt_x57}}",
+              "newPassword": "Hacked123!"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              400
+            ],
+            "max_ms": 2000
+          }
+        },
+        {
+          "name": "đăng nhập nạn nhân bằng mật khẩu mới (ghi nhận)",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_x57_{{runId}}@test.local",
+              "password": "Hacked123!"
+            }
+          },
+          "expect": {
+            "status": [
+              200,
+              401,
+              403
+            ],
+            "max_ms": 2000
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: AI chỉ dùng `forgot-password` để tạo dữ liệu OTP rồi kiểm danh sách admin không lộ OTP (TC39), không nhận ra chính response của endpoint phụ đã lộ OTP.",
+      "audit": {
+        "verdict": "",
+        "reason": "",
+        "fix": ""
+      }
+    },
+    {
+      "id": "API3-TC58",
+      "title": "Khóa tài khoản sai ngưỡng: login_attempts tăng 2 mỗi lần sai",
+      "technique": "STATE",
+      "type": "Spec",
+      "source": "Student",
+      "refs": [
+        "FR-02"
+      ],
+      "partitions": [],
+      "oracle": "Theo FR-02 (mỗi lần sai +1, khóa khi ≥ 3 lần): bước 3 `login_attempts = 2`, `locked_until = null`; bước 4 `200`. Theo source `newAttempts = user.login_attempts + 2` (`server.js:54`): sau 2 lần sai `login_attempts = 4`, `locked_until` ≈ +3 phút (180000 ms, trong khi FR-02 quy định 30 giây) → bước 4 trả `403`. Đọc danh sách **trước** lần đăng nhập đúng vì đăng nhập thành công reset bộ đếm về 0 (`server.js:48`).",
+      "preconditions": "DB seed; user x58 đăng ký + đăng nhập đúng ở Setup (bộ đếm = 0)",
+      "steps": [
+        {
+          "name": "đăng nhập sai lần 1",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_x58_{{runId}}@test.local",
+              "password": "Wrong123!"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              401
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        },
+        {
+          "name": "đăng nhập sai lần 2",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_x58_{{runId}}@test.local",
+              "password": "Wrong123!"
+            }
+          },
+          "expect": {
+            "status": [
+              400,
+              401
+            ],
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "not_exists",
+                "path": "token"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin xem login_attempts, locked_until của x58",
+          "request": {
+            "method": "GET",
+            "path": "/api/admin/users",
+            "auth": "admin"
+          },
+          "expect": {
+            "status": 200,
+            "schema": "UserList",
+            "max_ms": 2000,
+            "script": "pm.test(\"[API3-TC58] login_attempts = 2, chưa bị khóa (FR-02)\", function () { const u = (__json || []).find(x => String(x.id) === String(pm.collectionVariables.get('userId_x58'))); pm.expect(u, 'không thấy user').to.not.equal(undefined); pm.expect(u.login_attempts).to.eql(2); pm.expect(u.locked_until).to.equal(null); });"
+          }
+        },
+        {
+          "name": "đăng nhập đúng mật khẩu",
+          "request": {
+            "method": "POST",
+            "path": "/api/login",
+            "auth": "none",
+            "body": {
+              "email": "api3_x58_{{runId}}@test.local",
+              "password": "Api3pass!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "max_ms": 2000,
+            "assert": [
+              {
+                "op": "exists",
+                "path": "token"
+              }
+            ]
+          }
+        }
+      ],
+      "missed_reason": "API characteristics: Lỗi off-by-one nằm trong logic đăng nhập, chỉ quan sát được qua hai trường `login_attempts`/`locked_until` của danh sách admin. AI lại coi hai trường này là \"không được lộ\" thay vì dùng chúng làm oracle trạng thái.",
       "audit": {
         "verdict": "",
         "reason": "",
