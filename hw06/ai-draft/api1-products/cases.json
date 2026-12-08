@@ -896,7 +896,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `%` là wildcard LIKE, trả cả 5 SP (BUG-G).",
         "fix": ""
-      }
+      },
+      "known_bug": "B03 (#47)"
     },
     {
       "id": "API1-TC11",
@@ -943,7 +944,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `_` là wildcard, trả 5 SP (BUG-G).",
         "fix": ""
-      }
+      },
+      "known_bug": "B03 (#47)"
     },
     {
       "id": "API1-TC12",
@@ -1000,7 +1002,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 500 + HTML `SQLITE_ERROR: unrecognized token` (BUG-A, BUG-H).",
         "fix": ""
-      }
+      },
+      "known_bug": "B02 (#22)"
     },
     {
       "id": "API1-TC13",
@@ -1319,7 +1322,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `200 {}` (BUG-B, `server.js:162`).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC20",
@@ -1355,7 +1359,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `/999` → `200 {}` (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC21",
@@ -1394,7 +1399,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `/abc` → `200 {}`, không validate kiểu id.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC22",
@@ -1433,7 +1439,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `/1.5` → `200 {}`.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC23",
@@ -1619,7 +1626,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `price: \"28000000\"` là chuỗi (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC27",
@@ -1705,7 +1713,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `price: \"6000000\"` (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC29",
@@ -1798,7 +1807,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `200 {}` (BUG-B). Lưu ý id 6 chỉ là UB+1 khi DB đúng seed (ở lần chạy này id 6 đã bị dùng rồi xóa ở TC33).",
         "fix": "Lấy UB động = max(id) + 1 từ `GET /api/products` thay vì hard-code 6."
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC31",
@@ -1834,7 +1844,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `200 {}`.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC32",
@@ -1873,7 +1884,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `200 {}`, không chặn id vượt INTEGER.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC33",
@@ -2130,7 +2142,8 @@
         "verdict": "VALID",
         "reason": "Pass; kiểm đủ 6 trường. Pass nhờ id 7 lẻ (BUG-C không lộ).",
         "fix": "Gợi ý: lặp với 1 id chẵn (xem TC84)."
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC35",
@@ -2316,7 +2329,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: chi tiết id 8 trả `price: \"250000\"` (BUG-C); tìm theo tên cũ/mới đúng.",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56) — pass/fail phụ thuộc id chẵn/lẻ của sản phẩm vừa tạo"
     },
     {
       "id": "API1-TC36",
@@ -2592,7 +2606,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng ở bước đọc chi tiết (`200 {}`, BUG-B); danh sách/tìm kiếm đúng.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC38",
@@ -2704,7 +2719,8 @@
         "verdict": "VALID",
         "reason": "Pass; có dọn.",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC39",
@@ -2890,7 +2906,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Oracle đúng, phát hiện BUG-E (200, tạo id 12 giá 0). Nhưng **không có bước dọn** khi SUT chấp nhận → SP giá 0 nằm lại DB, làm `schema ProductList` (price > 0) fail dây chuyền ở ~12 case sau.",
         "fix": "Thêm bước cuối \"dọn có điều kiện\": tìm theo tên `HW06 ST08 {{runId}}`, nếu có thì admin `DELETE` id đó (chấp nhận 200/204/404)."
-      }
+      },
+      "known_bug": "B05 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC41",
@@ -3017,7 +3034,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: PUT giá -1 → 200, chi tiết `price: -1` (BUG-E). Có dọn.",
         "fix": ""
-      }
+      },
+      "known_bug": "B05 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC42",
@@ -3148,7 +3166,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Phát hiện BUG-D (user sửa/xóa/thêm đều 200). Nhưng gộp 3 hành vi ghi vào 1 case nên bước \"user xóa\" làm bước \"đọc chi tiết\" fail theo, không còn kiểm được PUT có đổi dữ liệu không; SP do user thêm (id 15) **không được dọn**.",
         "fix": "Tách 3 case (PUT/DELETE/POST bằng token user), mỗi case tự kiểm hậu điều kiện ngay sau bước ghi; thêm bước dọn có điều kiện cho SP `HW06 ST10u {{runId}}`."
-      }
+      },
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC42b",
@@ -3266,7 +3285,8 @@
             ]
           }
         }
-      ]
+      ],
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC42c",
@@ -3363,7 +3383,8 @@
             ]
           }
         }
-      ]
+      ],
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC43",
@@ -3484,7 +3505,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: PUT id đã xóa → 200 (BUG-F), GET → `200 {}` (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56), B08 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC44",
@@ -3617,7 +3639,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: DELETE lần 2 → 200 (BUG-F). `schema ProductList` fail là do rác từ TC40, không phải lỗi case.",
         "fix": ""
-      }
+      },
+      "known_bug": "B08 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC45",
@@ -3810,7 +3833,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: id 18 chẵn → price chuỗi (BUG-C); đọc sau xóa `200 {}` (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56), B07 (#56)"
     },
     {
       "id": "API1-TC46",
@@ -3929,7 +3953,8 @@
         "verdict": "VALID",
         "reason": "\"list item = detail\" pass vì id 19 lẻ; `schema ProductList` fail do rác TC40. Thiết kế đúng.",
         "fix": "Bổ sung id chẵn (TC84)."
-      }
+      },
+      "known_bug": "B07 (#56) — pass/fail phụ thuộc id chẵn/lẻ của sản phẩm vừa tạo"
     },
     {
       "id": "API1-TC47",
@@ -4051,7 +4076,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: id 20 chẵn → price chuỗi; id sau xóa → `200 {}`.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56), B07 (#56)"
     },
     {
       "id": "API1-TC48",
@@ -4218,7 +4244,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Phát hiện BUG-D nhưng **thao tác phá huỷ lên dữ liệu seed**: `DELETE /1` không token thành công, xóa thật sản phẩm 1, không khôi phục → TC50, 62, 66, 67, 69, 79 đọc `/1` ra `{}` (false positive).",
         "fix": "Tạo SP test riêng bằng admin → `DELETE /{{pid}}` không token → kiểm 401 + SP còn → dọn bằng admin. Không bao giờ nhắm id seed."
-      }
+      },
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC50",
@@ -4348,7 +4375,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Phát hiện BUG-D (PUT với `Token abc` → 200). Oracle hậu điều kiện yếu: `not_equals name \"HACKED\"` pass cả khi SP đã mất (`{}`); nhắm id 1 seed nên nếu SP còn sẽ bị ghi đè \"HACKED\".",
         "fix": "Dùng SP test riêng; chụp snapshot trước, sau PUT so `body giống hệt snapshot`; dọn cuối case."
-      }
+      },
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC51",
@@ -4448,7 +4476,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Phát hiện BUG-D (200, tạo id 21) nhưng không dọn SP được tạo.",
         "fix": "Thêm bước dọn có điều kiện theo tên `HW06 SC04 {{runId}}`."
-      }
+      },
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC52",
@@ -4547,7 +4576,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Như TC51 (tạo id 22, không dọn).",
         "fix": "Thêm bước dọn có điều kiện theo tên `HW06 SC05 {{runId}}`."
-      }
+      },
+      "known_bug": "B04 (#59)"
     },
     {
       "id": "API1-TC53",
@@ -4613,7 +4643,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `' OR '1'='1` trả toàn bộ bảng (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B01 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC54",
@@ -4679,7 +4710,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: trả toàn bộ bảng (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B01 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC55",
@@ -4821,7 +4853,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lộ `admin@eshop.com`, `test@eshop.com` (BUG-A). Lưu ý `body_not_contains \"password\"` vẫn pass dù mật khẩu plaintext `Admin123!` nằm ở field `price`.",
         "fix": "Thêm assert `every_type *.price \"number\"` và `body_not_contains \"Admin123!\"` (mật khẩu seed)."
-      }
+      },
+      "known_bug": "B01 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC57",
@@ -4940,7 +4973,8 @@
         "verdict": "VALID",
         "reason": "Fail ở status (`200 {}`, BUG-B); không lộ SQL vì `db.get` dùng tham số `?`.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC59",
@@ -4982,7 +5016,8 @@
         "verdict": "VALID",
         "reason": "`not_equals id 1` pass (không tính 2-1); status fail do BUG-B.",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC60",
@@ -5117,7 +5152,8 @@
         "verdict": "VALID",
         "reason": "Pass các bước chính; schema fail chỉ do rác TC40.",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56) — pass/fail phụ thuộc id chẵn/lẻ của sản phẩm vừa tạo"
     },
     {
       "id": "API1-TC61",
@@ -5408,7 +5444,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `search='` → 500 lộ `SQLITE_ERROR` (BUG-A/H); `/abc`, id cực lớn → 200 (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B02 (#22), B06 (#56)"
     },
     {
       "id": "API1-TC64",
@@ -5442,7 +5479,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `X-Powered-By: Express` (BUG-I).",
         "fix": ""
-      }
+      },
+      "known_bug": "B12 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC65",
@@ -5479,7 +5517,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Server/Node cắt kết nối (`read ECONNRESET`, không có response) – là quan sát có giá trị (BUG-J), nhưng case không có nhánh cho trường hợp không response: assert `response time` trên response `undefined` là vô nghĩa.",
         "fix": "Ghi rõ expected khi bị cắt kết nối (coi là fail có chủ đích: server phải trả 414/431 có body); bỏ assert thời gian khi không có response."
-      }
+      },
+      "known_bug": "B11 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC66",
@@ -5614,7 +5653,8 @@
         "verdict": "INCOMPLETE",
         "reason": "PATCH → 404 (pass), nhưng 404 là HTML Express. Hậu điều kiện `not_equals name \"X\"` pass cả khi SP 1 đã mất; không kiểm body lỗi JSON.",
         "fix": "So snapshot SP trước/sau; thêm `header_contains Content-Type \"application/json\"` cho response PATCH; dùng SP test riêng."
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC67",
@@ -5885,7 +5925,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng ở `/2`, `/4` (BUG-C); `/1` fail do TC49 đã xóa SP 1.",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC70",
@@ -6097,7 +6138,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC75",
@@ -6140,7 +6182,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-B).",
         "fix": ""
-      }
+      },
+      "known_bug": "B06 (#56)"
     },
     {
       "id": "API1-TC76",
@@ -6186,7 +6229,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 500 `text/html` (BUG-A/H).",
         "fix": ""
-      }
+      },
+      "known_bug": "B02 (#22)"
     },
     {
       "id": "API1-TC77",
@@ -6300,7 +6344,8 @@
         "verdict": "VALID",
         "reason": "Pass (id 25 lẻ nên không lộ BUG-C).",
         "fix": "Bổ sung id chẵn (TC84)."
-      }
+      },
+      "known_bug": "B07 (#56) — pass/fail phụ thuộc id chẵn/lẻ của sản phẩm vừa tạo"
     },
     {
       "id": "API1-TC78",
@@ -6449,7 +6494,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 404 HTML mặc định của Express (BUG-H).",
         "fix": ""
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC82",
@@ -6492,7 +6538,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `POST /api/products/1` → 404 HTML (BUG-H).",
         "fix": ""
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC83",
@@ -6733,7 +6780,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B07 (#56)"
     },
     {
       "id": "API1-TC85",
@@ -7008,7 +7056,8 @@
         "reason": "",
         "fix": ""
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B09 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC87",
@@ -7061,7 +7110,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B10 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC88",
@@ -7131,7 +7181,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B05 (HW06, Issue mới)"
     },
     {
       "id": "API1-TC89",
@@ -7233,7 +7284,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B04 (#59), B05 (HW06, Issue mới)"
     }
   ]
 }

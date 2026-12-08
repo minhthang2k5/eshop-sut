@@ -824,7 +824,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn nhưng 403 ≠ 401 (lệch RFC 6750).",
         "fix": "(Tuỳ chọn) `status in [401, 403]` + ghi deviation."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC04",
@@ -863,7 +864,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: token user nhận 200 + toàn bộ danh sách (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B20 (#13)"
     },
     {
       "id": "API3-TC05",
@@ -1126,7 +1128,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403), danh sách không đổi; chỉ lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC09",
@@ -1193,7 +1196,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: user thường xóa được nạn nhân id 7 (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B20 (#13)"
     },
     {
       "id": "API3-TC10",
@@ -1270,7 +1274,8 @@
         "reason": "Fail đúng: `DELETE /1` → 200, admin mất khỏi danh sách và không đăng nhập lại được (BUG-B).",
         "fix": "Giữ `run_last` nhưng phải là case **cuối cùng** (sau TC15, TC40, TC42); hoặc dùng một admin phụ tạo riêng."
       },
-      "run_last": 2
+      "run_last": 2,
+      "known_bug": "B22 (#12)"
     },
     {
       "id": "API3-TC11",
@@ -1335,7 +1340,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 999999 → 200 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC12",
@@ -1403,7 +1409,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC13",
@@ -1471,7 +1478,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC14",
@@ -1536,7 +1544,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `abc` → 200 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC15",
@@ -1605,7 +1614,8 @@
         "reason": "Chạy sau TC10 nên admin id 1 đã bị xóa từ trước; snapshot không còn admin → không kiểm được mục tiêu \"không xóa nhầm admin\". Chỉ còn kiểm được 200 ≠ 400/404 (BUG-C).",
         "fix": "Chạy trước TC10 (bỏ `run_last` hoặc xếp TC10 cuối); thêm assert \"danh sách có `admin@eshop.com`\" sau bước xóa."
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC16",
@@ -1741,7 +1751,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: max+1 = 27 (đã xóa) → 200 thay vì 404 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC18",
@@ -1809,7 +1820,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC19",
@@ -2036,7 +2048,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lần 2 vẫn 200 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC22",
@@ -2128,7 +2141,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `/api/users/me` 200 body rỗng, `/api/cart` 200 (BUG-D).",
         "fix": ""
-      }
+      },
+      "known_bug": "B28 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC23",
@@ -2470,7 +2484,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: buyer xóa được nạn nhân (BUG-A) → nạn nhân không đăng nhập được nữa.",
         "fix": ""
-      }
+      },
+      "known_bug": "B20 (#13)"
     },
     {
       "id": "API3-TC27",
@@ -2804,7 +2819,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403), nạn nhân còn; chỉ lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC32",
@@ -2866,7 +2882,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403); lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC33",
@@ -2902,7 +2919,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403); lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC34",
@@ -2937,7 +2955,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403); lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC35",
@@ -2985,7 +3004,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (chữ ký không khớp → 403); lệch 401/403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC36",
@@ -3042,7 +3062,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 200, tài khoản mất (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B20 (#13)"
     },
     {
       "id": "API3-TC37",
@@ -3247,7 +3268,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `PUT /users/me {\"role\":\"admin\"}` → token mới có `role: admin`, danh sách ghi `admin` (BUG-E).",
         "fix": ""
-      }
+      },
+      "known_bug": "B21 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC39",
@@ -3395,7 +3417,8 @@
         "reason": "Không xóa hàng loạt (danh sách giống snapshot, `db.run` dùng tham số `?`); status 200 sai (BUG-C).",
         "fix": "Xếp chạy trước TC10."
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC41",
@@ -3460,7 +3483,8 @@
         "verdict": "VALID",
         "reason": "`22abc` không xóa id 22 (snapshot pass); status 200 sai (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC42",
@@ -3535,7 +3559,8 @@
         "reason": "Chạy sau TC10, admin id 1 đã bị xóa nên \"có `admin@eshop.com`\" và \"admin đăng nhập\" fail **do TC10**, không phải do `/01`. Kết quả không kết luận được.",
         "fix": "Chạy trước TC10; hoặc tạo admin phụ và thử `DELETE /0<id>` bằng chính token của admin phụ."
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B22 (#12)"
     },
     {
       "id": "API3-TC43",
@@ -3779,7 +3804,8 @@
         "verdict": "VALID",
         "reason": "Không lộ stack/SQL (pass); status 200 sai (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC47",
@@ -4086,7 +4112,8 @@
         "verdict": "VALID",
         "reason": "Server vẫn xóa đúng sau chuỗi lỗi (pass); status 200 cho id sai là BUG-C.",
         "fix": ""
-      }
+      },
+      "known_bug": "B23 (#15)"
     },
     {
       "id": "API3-TC53",
@@ -4219,7 +4246,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B24 (#57)"
     },
     {
       "id": "API3-TC55",
@@ -4348,7 +4376,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B28 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC56",
@@ -4421,7 +4450,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B25 (#60)"
     },
     {
       "id": "API3-TC57",
@@ -4502,7 +4532,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B26 (HW06, Issue mới)"
     },
     {
       "id": "API3-TC58",
@@ -4609,7 +4640,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B27 (#55)"
     }
   ]
 }

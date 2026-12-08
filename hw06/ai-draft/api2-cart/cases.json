@@ -1566,7 +1566,8 @@
         "verdict": "VALID",
         "reason": "Fail ở status: SUT trả 403 thay vì 401 (`server.js` `jwt.verify` lỗi → 403). Request vẫn bị chặn; đây là lệch quy ước RFC 6750.",
         "fix": "(Tuỳ chọn) nếu nhóm chấp nhận 403 thì đổi thành `status in [401, 403]` và ghi chú deviation."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC04",
@@ -1656,7 +1657,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 400 nhưng body HTML lộ `SyntaxError … at JSON.parse` (BUG-F).",
         "fix": ""
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC05",
@@ -1721,7 +1723,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: `{}` được nhận 200 và lưu vào giỏ (BUG-A). Chính dòng `{}` này làm snapshot `schema Cart` của mọi case dùng chung giỏ fail.",
         "fix": "Chạy trên user riêng (xem ghi chú chung)."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC06",
@@ -1790,7 +1793,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 200, lưu dòng không có id (BUG-A).",
         "fix": "User riêng cho case."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC07",
@@ -1863,7 +1867,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 200, không tra DB (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC08",
@@ -1936,7 +1941,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC09",
@@ -2006,7 +2012,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC10",
@@ -2076,7 +2083,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC11",
@@ -2155,7 +2163,8 @@
         "verdict": "VALID",
         "reason": "Chấp nhận 400 hoặc 2xx; với 2xx kiểm `id` phải là số → fail đúng (lưu chuỗi \"4\").",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC12",
@@ -2226,7 +2235,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC13",
@@ -2297,7 +2307,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC14",
@@ -2368,7 +2379,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lưu 1.5 (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC15",
@@ -2439,7 +2451,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC16",
@@ -2510,7 +2523,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC17",
@@ -2588,7 +2602,8 @@
         "verdict": "VALID",
         "reason": "Chấp nhận 400 hoặc 2xx (mặc định 1); SUT lưu dòng không có quantity, không cộng dồn → fail đúng.",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC18",
@@ -2667,7 +2682,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lưu `price: 1` (BUG-B).",
         "fix": "User riêng (dòng `price:1` làm TC34 fail giả)."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC19",
@@ -2744,7 +2760,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: dòng không có price (BUG-B).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC20",
@@ -2824,7 +2841,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lưu `price: -100` (BUG-B).",
         "fix": "User riêng (dòng này làm TC37, TC67 fail giả)."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC21",
@@ -2903,7 +2921,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Assertion tên đọc **dòng đầu tiên có id 4** trong giỏ dùng chung (dòng thật từ case trước) nên pass, trong khi SUT thực ra lưu \"HACKED\" (BUG-B) → **false pass** cho đúng mục tiêu của case; chỉ fail ở phần cộng dồn.",
         "fix": "Dùng user mới (giỏ rỗng), sau POST kiểm `every *.name` của dòng id 4 = \"Tai nghe AirPods Pro 2\" hoặc kiểm dòng **cuối** vừa thêm."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC22",
@@ -2980,7 +2999,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Như TC21: kiểm tên trên dòng id 4 cũ nên không phát hiện dòng mới thiếu `name` → false pass.",
         "fix": "Như TC21."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC23",
@@ -3085,7 +3105,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 3 dòng id 1, quantity không cộng (BUG-C).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC24",
@@ -3201,7 +3222,8 @@
         "verdict": "VALID",
         "reason": "Fail ở status 403 ≠ 401 (như TC03); dữ liệu không lộ.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC27",
@@ -3761,7 +3783,8 @@
         "verdict": "VALID",
         "reason": "2xx; giá trị vượt `Number.MAX_SAFE_INTEGER` bị làm tròn khi parse, oracle \"số nguyên an toàn\" fail đúng.",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC34",
@@ -4160,7 +4183,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: id 6 không tồn tại vẫn 200 (BUG-A).",
         "fix": "User riêng; UB lấy động = max(id)+1."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC39",
@@ -4233,7 +4257,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-A).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC40",
@@ -4561,7 +4586,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 3 dòng quantity 1 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC43",
@@ -4666,7 +4692,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: thêm dòng `HACKED`, `price: 1` (BUG-B, BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC44",
@@ -4936,7 +4963,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: quantity 0 được lưu (BUG-A).",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC47",
@@ -5119,7 +5147,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: giỏ còn dòng sau checkout (BUG-D).",
         "fix": ""
-      }
+      },
+      "known_bug": "B17 (#54)"
     },
     {
       "id": "API2-TC49",
@@ -5244,7 +5273,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng (BUG-D).",
         "fix": ""
-      }
+      },
+      "known_bug": "B17 (#54)"
     },
     {
       "id": "API2-TC50",
@@ -5324,7 +5354,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: đơn lưu `total_amount: 2` (BUG-D).",
         "fix": ""
-      }
+      },
+      "known_bug": "B18 (#53)"
     },
     {
       "id": "API2-TC51",
@@ -5576,7 +5607,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Pass nhưng chỉ kiểm dòng còn tồn tại; không có oracle về giá → không ghi nhận giỏ giữ giá cũ 100 000 trong khi giá thật đã là 200 000.",
         "fix": "Thêm assert rõ ràng: đơn giá trong giỏ = giá hiện tại (200 000), **hoặc** checkout tính theo giá hiện tại; chọn một và ghi vào oracle."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC53",
@@ -5722,7 +5754,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: tạo đơn `total_amount: 0` (BUG-D). Quy tắc nghiệp vụ hiển nhiên dù spec không ghi.",
         "fix": ""
-      }
+      },
+      "known_bug": "B18 (#53)"
     },
     {
       "id": "API2-TC55",
@@ -5890,7 +5923,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn (403) và giỏ admin không đổi (pass); fail ở 401≠403 (deviation).",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC58",
@@ -5924,7 +5958,8 @@
         "verdict": "VALID",
         "reason": "Như TC57.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC59",
@@ -5964,7 +5999,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn 403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC60",
@@ -5998,7 +6034,8 @@
         "verdict": "VALID",
         "reason": "Bị chặn 403.",
         "fix": "Như TC03."
-      }
+      },
+      "known_bug": "B29 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC61",
@@ -6099,7 +6136,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: user bị xóa vẫn GET/POST giỏ được (BUG-E).",
         "fix": ""
-      }
+      },
+      "known_bug": "B28 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC62",
@@ -6398,7 +6436,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng ở validate (id \"1 OR 1=1\" được nhận, BUG-A). Không có SQLi thật vì giỏ ở RAM.",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC66",
@@ -6508,7 +6547,8 @@
         "reason": "Pass nhưng oracle chỉ kiểm \"GET giỏ vẫn chạy\"; giỏ không dùng SQL (bảng `cart` không tồn tại) nên payload vô hiệu. Không kiểm tên lưu là tên thật (SUT lưu nguyên `x'); DROP TABLE cart; --`).",
         "fix": "Thêm assert `name` = tên thật của id 4; chuyển payload sang luồng có SQL (`/api/checkout` `shipping_address`) và sau đó kiểm `GET /api/orders/my-orders` vẫn hoạt động."
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC67",
@@ -6591,7 +6631,8 @@
         "verdict": "INCOMPLETE",
         "reason": "Đọc dòng id 5 đầu tiên trong giỏ chung (dòng `price:-100` của TC20) nên phần giá fail giả; phần tên kiểm sai dòng nên không thấy payload `<img onerror>` được lưu nguyên.",
         "fix": "User riêng; kiểm dòng vừa thêm: `name` = \"Bàn phím cơ Keychron Q1\" và body JSON không chứa `<img`."
-      }
+      },
+      "known_bug": "B14 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC68",
@@ -6678,7 +6719,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: quantity -2 được nhận (BUG-G).",
         "fix": ""
-      }
+      },
+      "known_bug": "B16 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC69",
@@ -6751,7 +6793,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 413 trả HTML lộ stack trace + đường dẫn `D:\\HCMUS\\…` (BUG-F).",
         "fix": "Thêm `body_not_contains \"node_modules\"`/`\"at \"` để bắt rõ lỗi lộ thông tin."
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC70",
@@ -6843,7 +6886,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: lộ `SyntaxError … at JSON.parse` (BUG-F).",
         "fix": ""
-      }
+      },
+      "known_bug": "B30 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC71",
@@ -6911,7 +6955,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 200 và đẩy body rỗng vào giỏ (body-parser bỏ qua text/plain → `req.body = {}`).",
         "fix": "User riêng."
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC72",
@@ -7322,7 +7367,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: không cộng dồn (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC75",
@@ -7444,7 +7490,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: id 1 xuất hiện 2 lần (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC76",
@@ -7576,7 +7623,8 @@
         "verdict": "VALID",
         "reason": "Fail đúng: 20 dòng quantity 1 thay vì 1 dòng quantity 20 (BUG-C).",
         "fix": ""
-      }
+      },
+      "known_bug": "B15 (#48)"
     },
     {
       "id": "API2-TC78",
@@ -7725,7 +7773,8 @@
         "reason": "Server vẫn sống (pass); fail đúng: JSON hỏng trả HTML (BUG-F), `{}` được nhận và nằm lại trong giỏ (BUG-A).",
         "fix": ""
       },
-      "run_last": true
+      "run_last": true,
+      "known_bug": "B13 (#9), B30 (HW06, Issue mới)"
     },
     {
       "id": "API2-TC80",
@@ -7802,7 +7851,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B18 (#53)"
     },
     {
       "id": "API2-TC81",
@@ -7978,7 +8028,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC83",
@@ -8034,7 +8085,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B13 (#9)"
     },
     {
       "id": "API2-TC84",
@@ -8103,7 +8155,8 @@
         "verdict": "",
         "reason": "",
         "fix": ""
-      }
+      },
+      "known_bug": "B19 (#61)"
     }
   ]
 }
