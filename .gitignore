@@ -8,3 +8,6 @@ node-cpu-ram.csv
 /07_SourceCode/performance/k6/output/telemetry/
 node-cpu-ram.jsonl
 cpu-ram-*.csv
+
+# Office lock files
+~$*

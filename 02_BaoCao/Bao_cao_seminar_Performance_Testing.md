@@ -965,187 +965,163 @@ Trong ba khía cạnh thực hành, HAR đóng vai trò ghi nhận traffic đầ
 
 ## 7 Bài tập áp dụng
 
-### Bài tập 1 — Lê Nguyễn Quốc Thái
+### 7.1 Giới thiệu Performance Lab
 
-#### Tình huống
+Bài tập áp dụng của nhóm được xây dựng thành website **Performance Lab**: <https://group4-performance-lab.onrender.com/>. Người học đi qua bốn bài Smoke, Baseline, Stress và Spike, mô phỏng đúng các loại kiểm thử nhóm đã thực hiện với k6 trên EShop. Ở mỗi bài, người học quan sát hình dạng tải, đọc số liệu kết quả rồi trả lời câu hỏi trắc nghiệm.
 
-Bạn nhận hai bảng kết quả kiểm thử website eShop. Hãy đọc số liệu và đánh giá khả năng chịu tải của hệ thống.
-
-**Tiêu chí của bài tập:** Một giai đoạn đạt khi đồng thời có **p95 < 500 ms** và **tỷ lệ HTTP lỗi < 1%**.
-
-#### Bảng A — Stress test: tăng tải theo từng bậc
-
-Mỗi bậc dưới đây được giữ 60 giây. Bảng trích một số bậc, theo đúng thứ tự chạy; các bậc khác được lược bỏ.
-
-| VUs | RPS | p95 (ms) | HTTP lỗi (%) |
-|---:|---:|---:|---:|
-| 500 | 182,22 | 8,35 | 0,009 |
-| 1.000 | 365,37 | 8,62 | 0,000 |
-| 1.250 | 453,27 | 11,08 | 0,004 |
-| 1.500 | 365,37 | 5.380,45 | 2,659 |
-| 1.750 | 633,53 | 7.312,27 | 4,029 |
-
-#### Bảng B — Spike test: tăng tải đột ngột rồi giảm về tải nền
-
-| Giai đoạn | Thời lượng | VUs | RPS | p95 (ms) | HTTP lỗi (%) |
-|---|---:|---:|---:|---:|---:|
-| Trước spike | 30 giây | 50 | 21,13 | 16,96 | 0,000 |
-| Trong spike | 60 giây | 1.500 | 388,17 | 5.344,45 | 1,486 |
-| Sau spike | 60 giây | 50 | 18,08 | 13,04 | 0,000 |
-
-## Câu hỏi
-
-**Câu 1 — Đọc chỉ số (khoảng 1 phút).** Trong spike, p95 = 5.344,45 ms có ý nghĩa gì? Đối chiếu cả p95 và tỷ lệ lỗi để kết luận giai đoạn này đạt hay không đạt.
-
-**Câu 2 — Đọc stress test (khoảng 2 phút).** Trong bảng A, bậc tải đầu tiên không đạt là bậc nào? Dẫn số liệu chứng minh.
-
-**Câu 3 — Đọc spike test (khoảng 2 phút).** Một bạn nói: “RPS trong spike cao hơn trước spike nên hệ thống chịu spike tốt.” Hãy nhận xét ý kiến này và cho biết giai đoạn sau spike có đạt hai tiêu chí của bài tập không, kèm số liệu.
-
-### Bài tập 2 — Võ Hữu Thắng
-
-#### Mục tiêu, thời lượng và điều kiện
-
-Trong **20 phút**, người học dùng đúng test plan JMeter của EShop để xác minh flow Login → token → Checkout, đọc kết quả của một smoke nhỏ và đánh giá đúng baseline đã có. Bài này không yêu cầu sửa source SUT, không chạy tải 50 users/300 giây và không so sánh/xếp hạng với k6.
-
-Chuẩn bị: backend EShop đã reset/seed và chạy ở `http://localhost:3000`; Java **17**, JMeter 5.6.3 và Node.js; thư mục làm việc là `performance/jmeter`. Không dùng Java 25 với JMeter 5.6.3 của bài. Học viên không đưa password CSV hoặc JWT thực vào bài nộp.
-
-#### Tình huống
-
-Bạn là người kiểm thử nhận bàn giao [test plan](../07_SourceCode/performance/jmeter/eshop_workload.jmx). Trước khi cho phép chạy baseline, bạn cần trả lời: dữ liệu có được phân theo user không, checkout có thật sự dùng token vừa login không, smoke có lỗi không, và artifact baseline có đạt SLO không.
-
-**Tiêu chí SLO của bài:** chỉ xét ba action Search, Detail, Checkout; đạt khi đồng thời **p95 < 500 ms** và **error rate < 1%**. Login là request khởi tạo, báo riêng.
-
-#### Phần A — Đọc cấu trúc trước khi chạy (4 phút)
-
-Mở test plan bằng JMeter GUI để đọc; không bấm Start. Ghi vào phiếu trả lời:
-
-1. Thread Group baseline có bao nhiêu user, ramp-up bao lâu, duration bao lâu? Duration đó có bao gồm ramp-up không?
-2. Ghi đường đi của token theo đúng thứ tự node: node tạo request login, node trích token và node gửi token ở checkout. JMeter dùng cú pháp biến nào?
-3. Hai CSV cung cấp loại dữ liệu nào? Ba action có tỷ lệ mục tiêu và think-time nào?
-
-Lưu ý: node `login` không hiển thị `${token}` vì token chỉ được tạo **sau khi** response login về. Bấm mũi tên cạnh `login` để thấy `Extract token`; Header Manager cần xem là node thụt vào dưới `checkout`.
-
-#### Phần B — Chạy smoke CLI 5 users (7 phút)
-
-Tạo output mới, không ghi đè `performance/jmeter/results/`. Tại `performance/jmeter`, chạy:
-
-```powershell
-$exerciseDir = 'local-runs/exercise-jmeter-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
-New-Item -ItemType Directory -Path $exerciseDir | Out-Null
-
-jmeter.bat -n -t eshop_workload.jmx -q report.properties `
-  -Jusers=5 -Jrampup=1 -Jduration=60 `
-  -l "$exerciseDir/smoke.jtl" `
-  -j "$exerciseDir/jmeter.log" `
-  -e -o "$exerciseDir/jmeter-report"
-
-if ($LASTEXITCODE -ne 0) { throw "JMeter/report lỗi; xem $exerciseDir/jmeter.log" }
-$samples = @(Import-Csv "$exerciseDir/smoke.jtl")
-if ($samples.Count -eq 0) { throw "Không có sample; kiểm tra jmeter.log và Java 17" }
-node summarize.cjs "$exerciseDir/smoke.jtl" | Tee-Object "$exerciseDir/summary.json"
-```
-
-Đây là smoke để kiểm tra đường đi dữ liệu/correlation, **không** phải phép đo hiệu năng hay chứng minh tỷ lệ 55/25/20 chính thức. Nếu thiếu một action do ngẫu nhiên trong 60 giây, đổi `-Jduration=60` thành `-Jduration=90` rồi chạy lại; không sửa tỷ lệ controller.
-
-#### Phần C — Kiểm tra JTL và chẩn đoán (5 phút)
-
-Chạy ba lệnh sau, chụp hoặc chép kết quả không chứa credential:
-
-```powershell
-$rows = Import-Csv "$exerciseDir/smoke.jtl"
-$rows | Group-Object label | Select-Object Name,Count
-$rows | Where-Object success -ne 'true' | Select-Object label,responseCode,failureMessage
-Start-Process "$exerciseDir/jmeter-report/index.html"
-```
-
-Trả lời:
-
-1. Có bao nhiêu `login`? Các label `search`, `detail`, `checkout` có xuất hiện không? Bảng request lỗi có dòng nào không?
-2. Nếu `checkout` trả 401, hãy nêu **đúng thứ tự** năm điểm cần kiểm tra: dữ liệu account/seed, response login, Regex Extractor, biến `${token}`, Header `Authorization: Bearer ${token}`. Không được tắt assertion hoặc chép JWT tĩnh vào test plan để biến run thành pass.
-3. Vì sao chỉ một smoke pass chưa đủ để kết luận p95, RPS hoặc tỷ lệ workload chính thức?
-
-#### Phần D — Đọc baseline đã lưu và kết luận (4 phút)
-
-Mở [baseline summary](../07_SourceCode/performance/jmeter/results/baseline-summary.json) và [HTML report](../07_SourceCode/performance/jmeter/results/jmeter-report/index.html). Điền bảng sau:
-
-| Chỉ số | Giá trị từ baseline | Diễn giải ngắn |
-| --- | ---: | --- |
-| Login | [Điền] | Vì sao báo riêng? |
-| Search / Detail / Checkout | [Điền] | Số sample từng action |
-| Tỷ lệ action thực tế | [Điền] | So với mục tiêu 55% / 25% / 20% |
-| p95 actions | [Điền] ms | So với 500 ms |
-| Error rate actions | [Điền] % | So với 1% |
-| Kết luận | PASS / FAIL | Nêu đủ hai điều kiện |
-
-Trong HTML dashboard, đọc `# Samples`, `Error %`, `Median`, `95th pct`, `99th pct` tại **Statistics**. Không dùng `Average` thay cho p95.
-
-#### Đáp án/rubric tóm tắt
-
-| Nội dung | Điểm cần có |
+| Thành phần | Mô tả |
 | --- | --- |
-| Cấu trúc và dữ liệu | 50 users, ramp-up 10s, duration 300s gồm ramp-up; account giữ theo thread; CSV cung cấp account/catalog. |
-| Correlation | `login` → `Extract token` (biến `token`) → Header Manager dưới `checkout`: `Authorization: Bearer ${token}`. |
-| Workload | Search/Detail/Checkout: 55%/25%/20%; think-time: 1–3s/2–5s/3–6s. |
-| Smoke | Có 5 login; action xuất hiện và không có failure mới là smoke pass. Kết quả có thể khác số mẫu giữa các lần chạy. |
-| Chẩn đoán 401 | Kiểm tra seed/account → login response → extractor → `${token}` → Bearer header; không bỏ assertion/không hard-code token. |
-| Baseline/SLO | 50 Login; actions = 5.140; shares = 55,253% / 24,961% / 19,786%; p95 = 16 ms; error = 0%; **PASS** vì 16 < 500 và 0 < 1. |
+| Truy cập | Chỉ cần nhập tên hiển thị, không cần tài khoản. Tên xuất hiện trong bảng kết quả của lớp; tiến độ được lưu tự động. |
+| Lộ trình | 4 bài thực hành, 16 câu trắc nghiệm. Bài sau chỉ mở khi đã hoàn thành bài trước; thanh tiến độ hiển thị số bài đã xong. |
+| Mục tiêu bài học | Mỗi bài nêu một câu hỏi cần trả lời, ví dụ Smoke kiểm tra luồng API và điều kiện cơ bản trước khi tạo tải lớn. |
+| Quan sát hình dạng tải | Biểu đồ số VU theo thời gian của profile mục tiêu, phát lại rút gọn trong vài giây. |
+| Đọc những con số | Bốn chỉ số chính: độ trễ p95, thông lượng, tỷ lệ HTTP lỗi, tỷ lệ checks thành công, kèm ngưỡng. Có thể chọn từng cửa sổ đo, ví dụ từng bậc VU trong Stress. |
+| Biểu đồ và bảng số liệu | p95 theo cửa sổ đo so với ngưỡng 500 ms, p95 theo từng API, bảng requests, RPS, p50/p95/p99, HTTP lỗi, checks, lỗi nghiệp vụ, kết luận PASS/FAIL và số thresholds đạt của toàn bài. |
+| Câu hỏi kiến thức | 4 câu mỗi bài, 4 lựa chọn mỗi câu: 2 câu lý thuyết và 2 câu đọc số liệu. |
 
-#### Sản phẩm nộp
+![Hình 11 Trang chủ Performance Lab](../04_BaiTap/website_exercise/images/01-trang-chu.png)
 
-Nộp một file trả lời ngắn (Markdown hoặc PDF) gồm: câu trả lời Phần A, ảnh hoặc text ba lệnh ở Phần C, đường dẫn/tên thư mục output smoke, bảng Phần D đã điền và kết luận tối đa 100 từ. Không nộp JWT, password, `local-runs/` nguyên thư mục, hoặc thay đổi vào artifact baseline chính thức.
+*Hình 11. Trang chủ: nhập tên hiển thị để vào phòng thực hành gồm 4 bài và 16 câu trắc nghiệm.*
 
-### Bài tập 3 — Đánh giá hai script k6 bằng web automation
+### 7.2 Nguồn số liệu
 
+Số liệu trên website lấy từ bộ chạy k6 của Lê Nguyễn Quốc Thái ngày 06/11/2026, report chi tiết ở [`07_SourceCode/performance/k6/reports/`](../07_SourceCode/performance/k6/reports/):
 
-#### Mục tiêu và tình huống
-
-Nhóm nhận hai script k6 do hai LLM sinh từ cùng HAR EShop. Trước khi sử dụng chúng để tạo tải, người kiểm thử cần xác định script có tuân thủ contract và workload không, có chạy được trên SUT không, và đề xuất AI có căn cứ đến đâu. Hãy dùng web audit để thực hiện **một quy trình đánh giá hoàn chỉnh**, không chỉ so sánh tổng điểm.
-
-Sau bài tập, người học cần đọc được rubric/source evidence, phân biệt lỗi môi trường với lỗi script, giải thích giới hạn smoke và nhận xét một đề xuất threshold/correlation.
-
-#### Đầu vào và điều kiện chuẩn bị
-
-- Backend EShop chạy tại `http://localhost:3000`; audit API và frontend chạy theo [chương 6.4](#64-hướng-dẫn-cài-đặt-và-chạy-web).
-- Một HAR EShop đã che dữ liệu nhạy cảm; có thể tự capture theo flow Login → Search → Detail → Checkout. Không gửi HAR còn password/token lên LLM.
-- Hai file k6 được sinh bằng [cùng prompt](../06_MinhChung/ai_prompt_template.txt) và cùng HAR. Để thực hành ngay, có thể dùng [script Gemini](../06_MinhChung/scripts/gemini_script_real.js) cùng [script Claude](../06_MinhChung/scripts/claude_scipt_real.js) đã có trong evidence.
-- Môi trường test local và dữ liệu hợp lệ. Checkout có ghi đơn hàng; không chạy trên dữ liệu thật của người dùng.
-- Phần AI cần phiên đăng nhập có quyền gọi model. Chạy audit, xem điểm và xuất scorecard không yêu cầu đăng nhập AI; nếu lớp không có phiên phù hợp, dùng [output Luna đã lưu](../06_MinhChung/luna-d7-output.json) để phân tích và ghi rõ nguồn thay vì nhận là kết quả AI vừa chạy.
-
-#### Yêu cầu thực hiện
-
-1. **Kiểm tra contract trước khi chạy.** Mở hai source, xác định endpoint login, nơi trích token và nơi dùng Bearer cho checkout. Ghi lại đường đi của token ở mỗi script, kể cả khi code dùng helper. Đối chiếu source với [contract EShop](../07_SourceCode/api_specification.md), không suy luận theo tên model.
-2. **Chạy audit trên web.** Upload HAR và hai script, nhập người chấm rồi chọn **Chạy audit**. Giữ nguyên source gốc. Ghi audit ID, thời điểm và điều kiện smoke 1 VU × 1 iteration.
-3. **Đọc đồng thời rubric và runtime.** Với mỗi script, ghi tổng điểm, smoke pass/fail, số request, check đạt/tổng check, tỷ lệ HTTP lỗi, p95 và nhánh thực tế đã chạy. Chọn hai dòng rubric để giải thích evidence source. Nếu fail, đối chiếu log và contract để phân loại: lỗi môi trường, lỗi script/response, hoặc chưa đủ căn cứ; không mặc định “điểm thấp nghĩa là AI viết sai”.
-4. **Phân tích bằng AI.** Khi có quyền truy cập, dùng **Nhận xét** rồi **Tạo đề xuất**. Chọn một threshold và một dòng correlation để đánh giá: phần nào là số đo, phần nào là gợi ý; token lấy ở đâu, dùng ở đâu; log đã chạy đến checkout chưa? Nếu dùng output lưu sẵn, ghi audit ID của output riêng, không ghép số đo của nó với audit mới.
-5. **Duyệt và lưu kết quả.** Tải scorecard Markdown cùng ảnh tổng quan/log. Chỉ chỉnh điểm khi có source/runtime evidence rõ ràng và ghi lý do; nếu không cần chỉnh thì giữ nguyên. Viết kết luận ngắn về mức độ phù hợp của mỗi script và những gì lần smoke cho phép khẳng định.
-
-#### Mẫu bảng kết quả để người học điền
-
-| Nội dung | Script 1 | Script 2 |
+| Bài | Run ID | Report |
 | --- | --- | --- |
-| Tên file gốc | [Điền] | [Điền] |
-| Audit ID và thời điểm | [Điền] | [Điền] |
-| Tổng điểm / 10; smoke pass/fail | [Điền] | [Điền] |
-| Số request; check đạt / tổng check | [Điền] | [Điền] |
-| HTTP failure rate; p95 ms | [Điền] | [Điền] |
-| Nhánh thực tế đã chạy | [Điền] | [Điền] |
-| Hai tiêu chí source và evidence | [Điền] | [Điền] |
-| Một threshold AI đề xuất và nhận xét | [Điền] | [Điền] |
-| Token: nguồn → nơi sử dụng; bằng chứng runtime | [Điền] | [Điền] |
+| Smoke | `smoke-20261106-201703-cVgZoy` | [01-smoke-test-report.md](../07_SourceCode/performance/k6/reports/01-smoke-test-report.md) |
+| Baseline | `baseline-20261106-180216-cXQggA` | [02-baseline-test-report.md](../07_SourceCode/performance/k6/reports/02-baseline-test-report.md) |
+| Stress | `stress-20261106-185434-JpCHYG` | [03-stress-test-report.md](../07_SourceCode/performance/k6/reports/03-stress-test-report.md) |
+| Spike | `spike-20261106-182250-CyyDmN` | [04-spike-test-report.md](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) |
 
-#### Câu hỏi thảo luận và gợi ý
+Bộ chạy này dùng profile khác với các run 22–23/10 trình bày ở chương 4 (ví dụ spike đỉnh 800 VUs thay vì 1500 VUs), nên số liệu hai nơi không so sánh trực tiếp với nhau.
 
-- **Hai script 10/10 có chắc mọi nhánh đã đúng không?** Không. Cần tách nhận diện logic source khỏi nhánh thật sự chạy; một iteration chỉ chọn một action.
-- **Script p95 thấp hơn có chứng minh LLM tốt hơn không?** Chưa. Kiểm tra số mẫu, endpoint, lỗi và điều kiện chạy; hai action khác nhau không tạo phép so sánh tương đương.
-- **Source có Bearer token nhưng log chỉ có login/search thì kết luận gì?** Có evidence source cho logic correlation; chưa có evidence runtime end-to-end cho checkout trong lần đó.
-- **Nếu k6 không kết nối được SUT thì nên đổi script ngay không?** Trước hết kiểm tra SUT, địa chỉ và log. Nếu contract đúng nhưng SUT chưa chạy, cần khắc phục điều kiện môi trường trước khi quy lỗi logic.
-- **Threshold Luna khác threshold trong source thì dùng số nào?** Source quy định ngưỡng của lần chạy; đề xuất Luna là nội dung cần review. Muốn chấp nhận ngưỡng mới, cần thống nhất mục tiêu và kiểm chứng bằng profile tải phù hợp, không tự thay tiêu chuẩn chỉ để đạt.
+### 7.3 Bài 1 — Smoke test
 
-#### Sản phẩm nộp và tiêu chí hoàn thành
+Profile 1 VU × 1 iteration, đi hết luồng Login → Search → Detail → Add to Cart → Checkout. Kết quả: 5 requests, 10/10 checks đạt (mỗi API 2 checks), p50 4.015 ms, p95 20.644 ms, 0.99 req/s, HTTP lỗi 0%; toàn bài PASS 2/2 thresholds.
 
-Người học nộp **một thư mục kết quả** gồm hai source gốc, bảng kết quả đã điền, scorecard của audit, ảnh overview/log và đoạn kết luận khoảng 150–250 từ. Kèm output AI hoặc trích dẫn output lưu sẵn có audit ID nếu sử dụng; không nộp token, cookie hoặc thông tin đăng nhập.
+Câu hỏi: định nghĩa Smoke test; vì sao chạy Smoke trước bài tải lớn; vì sao số checks gấp đôi số requests; quyết định tiếp theo sau khi Smoke đạt.
 
-Bài tập hoàn thành khi có thể truy từ kết luận về đúng source/log, phân biệt điểm rubric với smoke, xác định đúng đường đi token và không dùng vài request để khẳng định sức chịu tải. **Không bắt buộc cả hai script phải đạt 10/10 hoặc smoke pass**; phát hiện và giải thích một lỗi bằng evidence vẫn là kết quả thực hành hợp lệ.
+![Hình 12 Smoke test hình dạng tải và chỉ số](../04_BaiTap/website_exercise/images/02-smoke-hinh-dang-tai.png)
+
+*Hình 12. Smoke test: mục tiêu bài học, hình dạng tải 1 VU và bốn chỉ số chính.*
+
+![Hình 13 Smoke test biểu đồ và bảng số liệu](../04_BaiTap/website_exercise/images/03-smoke-so-lieu.png)
+
+*Hình 13. Smoke test: p95 so với ngưỡng 500 ms, checks từng API, bảng số liệu và thresholds toàn bài.*
+
+![Hình 14 Smoke test câu hỏi 1–2](../04_BaiTap/website_exercise/images/04-smoke-cau-hoi-1-2.png)
+
+*Hình 14. Smoke test: câu hỏi lý thuyết 1–2.*
+
+![Hình 15 Smoke test câu hỏi 3–4](../04_BaiTap/website_exercise/images/05-smoke-cau-hoi-3-4.png)
+
+*Hình 15. Smoke test: câu hỏi số liệu 3–4 và nút nộp câu trả lời.*
+
+### 7.4 Bài 2 — Baseline test
+
+Profile 50 VUs trong 7 phút: tăng tải, giữ ổn định (steady), giảm tải. Kết quả đọc trong cửa sổ steady: 7141 requests, 23.8 req/s, p50/p95/p99 = 1.846/4.675/11.878 ms, HTTP lỗi 0%, checks 100%; p95 theo API: Search 3.054 ms, Detail 2.686 ms, Cart 1.59 ms, Checkout 13.249 ms. Toàn bài PASS 25/25 thresholds.
+
+Câu hỏi: định nghĩa Baseline test; vì sao quan sát cửa sổ steady; ý nghĩa của p95 4.675 ms; API nào có p95 cao nhất.
+
+![Hình 16 Baseline test hình dạng tải và chỉ số](../04_BaiTap/website_exercise/images/06-baseline-hinh-dang-tai.png)
+
+*Hình 16. Baseline test: profile 50 VUs trong 420 giây và bốn chỉ số của cửa sổ tải ổn định.*
+
+![Hình 17 Baseline test biểu đồ và bảng số liệu](../04_BaiTap/website_exercise/images/07-baseline-so-lieu.png)
+
+*Hình 17. Baseline test: p95 cửa sổ steady, p95 theo API, bảng số liệu và 25/25 thresholds đạt.*
+
+![Hình 18 Baseline test câu hỏi 1–3](../04_BaiTap/website_exercise/images/08-baseline-cau-hoi-1-3.png)
+
+*Hình 18. Baseline test: câu hỏi 1–3.*
+
+![Hình 19 Baseline test câu hỏi 3–4](../04_BaiTap/website_exercise/images/09-baseline-cau-hoi-3-4.png)
+
+*Hình 19. Baseline test: câu hỏi 3–4.*
+
+### 7.5 Bài 3 — Stress test
+
+Profile tăng từ 200 lên 2000 VUs theo bậc 200 VUs trong khoảng 26 phút, sau đó giảm về 50 VUs để quan sát phục hồi. Các mốc chính:
+
+| Cửa sổ | Requests | RPS | p95 (ms) | HTTP lỗi | Kết quả |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 200 VUs | 10999 | 91.66 | 381.965 | 0.164% | PASS |
+| 400 VUs | 24057 | 200.48 | 96.243 | 0.008% | PASS |
+| 600 VUs | 34690 | 289.08 | 718.715 | 0.098% | FAIL |
+| 800 VUs | 48949 | 407.91 | 8.411 | 0.002% | PASS |
+| 1000 VUs | 53976 | 449.80 | 945.520 | 0.741% | FAIL |
+| 1600 VUs | 64593 | 538.28 | 3940.081 | 1.584% | FAIL |
+| 2000 VUs | 64688 | 539.07 | 6640.532 | 10.932% | FAIL |
+| Phục hồi 50 VUs | 1611 | 26.85 | 320.834 | 0.062% | PASS |
+
+Toàn bài FAIL, 199/275 thresholds đạt. Bậc 600 VUs vượt ngưỡng p95 nhưng 800 VUs lại đạt, từ 1000 VUs trở đi vi phạm liên tục; ở 2000 VUs tỷ lệ HTTP lỗi lên 10.932%. Đây là chỗ bài tập yêu cầu người học không kết luận giới hạn chịu tải chỉ từ một bậc vi phạm.
+
+Câu hỏi: định nghĩa Stress test; vì sao cần quan sát giai đoạn phục hồi; bậc đầu tiên có p95 vượt 500 ms; vì sao chưa thể kết luận 600 VUs là giới hạn chính xác.
+
+![Hình 20 Stress test hình dạng tải và chỉ số](../04_BaiTap/website_exercise/images/10-stress-hinh-dang-tai.png)
+
+*Hình 20. Stress test: profile bậc thang 200–2000 VUs và chỉ số của cửa sổ 600 VUs.*
+
+![Hình 21 Stress test p95 theo bậc tải](../04_BaiTap/website_exercise/images/11-stress-p95-theo-bac.png)
+
+*Hình 21. Stress test: p95 theo từng bậc VU so với ngưỡng 500 ms (đỏ là vượt ngưỡng) và p95 theo API.*
+
+![Hình 22 Stress test bảng số liệu](../04_BaiTap/website_exercise/images/12-stress-bang-so-lieu.png)
+
+*Hình 22. Stress test: bảng số liệu đầy đủ 11 cửa sổ đo và thresholds toàn bài 199/275.*
+
+![Hình 23 Stress test câu hỏi 1–3](../04_BaiTap/website_exercise/images/13-stress-cau-hoi-1-3.png)
+
+*Hình 23. Stress test: câu hỏi 1–3.*
+
+![Hình 24 Stress test câu hỏi 2–4](../04_BaiTap/website_exercise/images/14-stress-cau-hoi-2-4.png)
+
+*Hình 24. Stress test: câu hỏi 2–4.*
+
+### 7.6 Bài 4 — Spike test
+
+Profile 50 → 800 → 50 VUs trong 2 phút 30 giây, tải tăng đột ngột lên đỉnh rồi giảm về tải nền.
+
+| Cửa sổ | Requests | RPS | p50 (ms) | p95 (ms) | p99 (ms) | HTTP lỗi | Kết quả |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Tải nền 50 VUs | 793 | 26.43 | 2.650 | 26.542 | 29.550 | 0% | PASS |
+| Đỉnh tải 800 VUs | 24796 | 413.27 | 2.118 | 10.476 | 244.433 | 0.004% | PASS |
+| Phục hồi 50 VUs | 1507 | 25.12 | 2.535 | 29.915 | 209.717 | 0% | PASS |
+
+Toàn bài PASS 75/75 thresholds.
+
+Câu hỏi: định nghĩa Spike test; hình dạng tải Spike khác Stress thế nào; đánh giá đỉnh 800 VUs theo yêu cầu p95 < 500 ms và lỗi < 1%; thông tin bị bỏ sót nếu chỉ báo cáo p50.
+
+![Hình 25 Spike test hình dạng tải](../04_BaiTap/website_exercise/images/15-spike-hinh-dang-tai.png)
+
+*Hình 25. Spike test: profile 50 → 800 → 50 VUs trong 150 giây.*
+
+![Hình 26 Spike test chỉ số và biểu đồ](../04_BaiTap/website_exercise/images/16-spike-so-lieu.png)
+
+*Hình 26. Spike test: chỉ số tại đỉnh tải 800 VUs, p95 ba cửa sổ đo và p95 theo API.*
+
+![Hình 27 Spike test bảng số liệu](../04_BaiTap/website_exercise/images/17-spike-bang-so-lieu.png)
+
+*Hình 27. Spike test: bảng số liệu, thresholds toàn bài 75/75 và câu hỏi đầu tiên.*
+
+![Hình 28 Spike test câu hỏi 1–3](../04_BaiTap/website_exercise/images/18-spike-cau-hoi-1-3.png)
+
+*Hình 28. Spike test: câu hỏi 1–3.*
+
+![Hình 29 Spike test câu hỏi 4](../04_BaiTap/website_exercise/images/19-spike-cau-hoi-4.png)
+
+*Hình 29. Spike test: câu hỏi 4 về p50, p95 và p99.*
+
+### 7.7 Hướng dẫn làm bài
+
+1. Mở <https://group4-performance-lab.onrender.com/>, nhập tên hiển thị và vào phòng thực hành.
+2. Làm lần lượt Smoke → Baseline → Stress → Spike; bài sau mở khi hoàn thành bài trước.
+3. Ở mỗi bài, đọc mục tiêu bài học, xem hình dạng tải, rồi đọc bốn chỉ số, biểu đồ p95 và bảng số liệu. Với Stress và Spike, chọn từng cửa sổ đo để so sánh.
+4. Trả lời 4 câu hỏi và nộp. Câu số liệu cần đọc đúng cửa sổ đo được hỏi, không lấy số của toàn bài.
+5. Gợi ý: p95 là mức thời gian mà 95% request không vượt quá, không phải trung bình; một bài đạt hay không phụ thuộc mọi threshold đã cấu hình; một cửa sổ đạt hoặc vi phạm riêng lẻ chưa đủ để kết luận giới hạn của hệ thống.
+
+Ảnh chụp và link website cũng được lưu trong [`04_BaiTap/website_exercise/`](../04_BaiTap/website_exercise/README.md).
 
 ## 8 Kết luận và phân công
 
@@ -1222,19 +1198,19 @@ Task SCRUM-43 thuộc Epic mang tên lịch sử “D7 - Grafana k6 AI”, nhưn
 
 Ba ảnh sau là ảnh Jira do người thực hiện cung cấp, được giữ nguyên trong `05_PhanCong/Split_task/`. Nội dung hiển thị mã task, người được giao, trạng thái và estimate; ảnh phản ánh thời điểm chụp, không thay thế lịch sử thay đổi trong Jira. Ảnh Sprint 1–2 có nút Complete sprint là trạng thái lúc chụp; hai sprint này đã được đóng ở lần đối chiếu sau đó.
 
-![Hình 11 Phân công tuần 1 trên Jira](../05_PhanCong/Split_task/sprint_1.png)
+![Hình 30 Phân công tuần 1 trên Jira](../05_PhanCong/Split_task/sprint_1.png)
 
-*Hình 11. Sprint 1, kế hoạch 05–11/10: 11 task, tổng 22 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-22–25, tương ứng HAR, prompt, rubric và proposal phần AI.*
+*Hình 30. Sprint 1, kế hoạch 05–11/10: 11 task, tổng 22 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-22–25, tương ứng HAR, prompt, rubric và proposal phần AI.*
 
-![Hình 12 Phân công tuần 2 trên Jira](../05_PhanCong/Split_task/sprint_2.png)
+![Hình 31 Phân công tuần 2 trên Jira](../05_PhanCong/Split_task/sprint_2.png)
 
-*Hình 12. Sprint 2 - Core Testing, kế hoạch 12–18/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-33–35: hai script thực tế và web audit React/Express kết hợp rubric/k6.*
+*Hình 31. Sprint 2 - Core Testing, kế hoạch 12–18/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-33–35: hai script thực tế và web audit React/Express kết hợp rubric/k6.*
 
-![Hình 13 Phân công tuần 3 trên Jira](../05_PhanCong/Split_task/sprint_3.png)
+![Hình 32 Phân công tuần 3 trên Jira](../05_PhanCong/Split_task/sprint_3.png)
 
-*Hình 13. Sprint 3 - Finalization, kế hoạch 19–25/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-42–45: evaluator/parser, Luna, test hồi quy và báo cáo/evidence. Nhãn Done là trạng thái Jira trong ảnh, không phải số đo hiệu năng.*
+*Hình 32. Sprint 3 - Finalization, kế hoạch 19–25/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-42–45: evaluator/parser, Luna, test hồi quy và báo cáo/evidence. Nhãn Done là trạng thái Jira trong ảnh, không phải số đo hiệu năng.*
 
-Các ảnh được kiểm tra tính toàn vẹn bằng [SHA256SUMS của bộ ảnh phân công](../05_PhanCong/Split_task/SHA256SUMS.txt). Phần k6/JMeter ở chương 4–5 và các bài tập 1–2 vẫn dành cho hai thành viên phụ trách bổ sung nội dung thực nghiệm của mình.
+Các ảnh được kiểm tra tính toàn vẹn bằng [SHA256SUMS của bộ ảnh phân công](../05_PhanCong/Split_task/SHA256SUMS.txt). Phần k6/JMeter ở chương 4–5 do hai thành viên phụ trách trình bày nội dung thực nghiệm của mình.
 
 #### 8.2.4 Commit và minh chứng triển khai phần C
 

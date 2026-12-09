@@ -1,11 +1,15 @@
 # Bài tập áp dụng
 
-Đề bài, gợi ý và đáp án đầy đủ nằm ở [chương 7 của báo cáo](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#7-bài-tập-áp-dụng).
+Bài tập được triển khai thành website **Performance Lab**: <https://group4-performance-lab.onrender.com/>
 
-| # | Bài tập | Người soạn | Công cụ | Dữ liệu và source cần dùng |
-| --- | --- | --- | --- | --- |
-| 1 | [Đọc số liệu stress và spike test k6](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#bài-tập-1--lê-nguyễn-quốc-thái) | Lê Nguyễn Quốc Thái | k6 | Bảng số liệu trong đề; [report k6](../07_SourceCode/performance/k6/reports/) |
-| 2 | [JMeter: smoke CLI, đọc JTL, SLO và cross-run](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#bài-tập-2--võ-hữu-thắng) | Võ Hữu Thắng | JMeter | [Test plan và kết quả](../07_SourceCode/performance/jmeter/) |
-| 3 | [Đánh giá hai script k6 bằng web automation](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#bài-tập-3--đánh-giá-hai-script-k6-bằng-web-automation) | Trịnh Hồ Minh Thắng | Web audit, k6, AI | [ai-script-audit](../07_SourceCode/ai-script-audit/), [HAR mẫu](../07_SourceCode/ai-script-audit/inputs/localhost.har) |
+Người học nhập tên hiển thị rồi làm lần lượt 4 bài, mỗi bài gồm quan sát hình dạng tải, đọc số liệu và trả lời 4 câu trắc nghiệm (16 câu tổng cộng):
 
-Trước khi làm bài 2 và 3, khởi động backend EShop ở `http://localhost:3000` (xem [setup_guide.md](../07_SourceCode/setup_guide.md)).
+| # | Bài | Nội dung chính |
+| --- | --- | --- |
+| 1 | Smoke test | Requests và checks; điều kiện trước khi tạo tải lớn |
+| 2 | Baseline test | Độ trễ p95 và SLO trong cửa sổ tải ổn định, p95 theo API |
+| 3 | Stress test | Giới hạn chịu tải theo từng bậc VU và giai đoạn phục hồi |
+| 4 | Spike test | Phản ứng ở đỉnh tải đột ngột, p50/p95/p99 và lỗi |
+
+- Mô tả chi tiết, nguồn số liệu và hướng dẫn: [chương 7 của báo cáo](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#7-bài-tập-áp-dụng).
+- Ảnh chụp từng bài và link website: [website_exercise/](website_exercise/README.md).

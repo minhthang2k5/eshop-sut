@@ -11,7 +11,7 @@ Quy ước: A là thành viên đo k6 ban đầu trên Linux; B là thành viên
 | D8b — xác minh tái lập | Hoàn tất chạy và phân tích; tái lập một phần kết quả A | [Verification report](verification_report.md), summary/log/metadata: baseline gốc/tuned mỗi bản một lần, spike mỗi bản hai lần, hai smoke entry |
 | Báo cáo hiệu năng một trang | Hoàn tất | [performance_report.md](../../../02_BaoCao/performance_report.md) |
 | Slides so sánh k6 và JMeter | Hoàn tất dạng Markdown | [slides_comparison.md](../../../02_BaoCao/slides_comparison.md) |
-| Phần B trong báo cáo chung | Đã điền chương 5, bài tập 2 và kết luận liên quan | [Báo cáo chung](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) |
+| Phần B trong báo cáo chung | Đã điền chương 5 và kết luận liên quan | [Báo cáo chung](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) |
 | Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Hướng dẫn và bảng Pending](../../../05_PhanCong/cross_run_signoff.md) |
 
 D8b hoàn tất công việc kiểm chứng dù spike SLO fail: hai baseline đạt, spike gốc/tuned đều fail sau hai lượt trên B. Không coi đây là bằng chứng PASS spike tuned của A đã tái lập. D6/D7 thuộc C theo phân công mới.
@@ -20,7 +20,7 @@ D8b hoàn tất công việc kiểm chứng dù spike SLO fail: hai baseline đ�
 
 ## File bàn giao và dữ liệu cục bộ
 
-Script và hướng dẫn nằm trong `performance/verification/`; bằng chứng tại `submission/evidence/assignee-b/`; báo cáo và slides tại `submission/performance_report.md`, `submission/slides_comparison.md`. Chương JMeter, bài tập phân tích kết quả và kết luận được tích hợp trong `submission/Bao_cao_seminar_Performance_Testing.md`.
+Script và hướng dẫn nằm trong `07_SourceCode/performance/verification/`; bằng chứng tại `06_MinhChung/assignee-b/`; báo cáo tại `02_BaoCao/performance_report.md`, `02_BaoCao/slides_comparison.md`. Chương JMeter và kết luận được tích hợp trong `02_BaoCao/Bao_cao_seminar_Performance_Testing.md`.
 
 Giữ summary/log/metadata gốc để truy số liệu và trạng thái WAL/index; giữ cả hai lượt spike, hai smoke entry và bộ tổng hợp/checksum. Raw metrics, DB/SUT bản sao và native dashboard nằm ở `local-runs/`, chỉ giữ local để điều tra/tính lại, không đưa vào commit. Các tài liệu kế hoạch/khảo sát đã hết vai trò và output không được dùng trong báo cáo đã chuyển ra kho lưu ngoài repo để có thể khôi phục.
 
