@@ -8,7 +8,7 @@
 - **MSSV:** 23120354
 - **Lớp / Nhóm:** 23CTT5 — Nhóm 4
 - **Repository (public):** [minhthang2k5/eshop-sut](https://github.com/minhthang2k5/eshop-sut) — nhánh `HW6_THMTHAN`
-- **Tên file ZIP khi nộp:** `23120354_HW06_AI_API_095.zip`
+- **Tên file ZIP khi nộp:** `23120354_HW06_AI_API_100.zip`
 - **Công cụ:** Claude Code (Claude Opus 5.5, Claude Sonnet 5.5) · Postman + Newman · GitHub Actions
 
 ## Ba API được chọn
@@ -28,15 +28,15 @@ Chi tiết phạm vi: [`scope.md`](scope.md). Kế hoạch thực hiện: [`PLAN
 | 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
 | 2 | API 2 — full pipeline | 30 | 30 |
 | 3 | API 3 — full pipeline | 30 | 30 |
-| 4 | Agent Skills (AI-driven test generator) | 10 | 5 |
-| | **Tổng** | **100** | **95** |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 10 |
+| | **Tổng** | **100** | **100** |
 
 Căn cứ tự đánh giá:
 
 | Tiêu chí | Đã làm |
 |---|---|
 | API 1–3 | Sinh case **từng bước** (Bước 0–7, mỗi bước một commit) · ≥ 35 case AI mỗi API (83 / 79 / 53) · audit **từng case** VALID / INVALID / INCOMPLETE có lý do và bản sửa · ≥ 5 case tự thêm mỗi API (6 / 5 / 5) kèm lý do AI bỏ sót · chạy Newman 2 lần (trước / sau audit), mọi request có `X-Student-Id`, báo cáo HTML · 30 bug trên GitHub Issues kèm ảnh · tính năng Postman (gồm data-driven run) · CI/CD 2 lần chạy mẫu |
-| Agent Skill | Sơ đồ tự vẽ (draw.io, 2 trang) · pseudocode · Agent Skill `api-testing` chạy được, dùng để sinh cả 3 bộ test · *không có video demo (khuyến khích, không bắt buộc)* |
+| Agent Skill | Sơ đồ tự vẽ (draw.io, 2 trang) · pseudocode · Agent Skill `api-testing` chạy được, dùng để sinh cả 3 bộ test · **video demo** skill sinh test cho API mới `POST /api/apply-coupon`: https://youtu.be/WskogWtBXOs |
 
 ## Test summary
 
@@ -72,7 +72,7 @@ Căn cứ tự đánh giá:
 | Báo cáo Newman (HTML) | `reports/newman/API1–3_run1.html`, `API1–3_run2.html`, `DataDriven_API1.html` (+ log CLI `*_cli.txt`) |
 | Test case Excel + test summary | `testcases/TestCases_API1.xlsx`, `TestCases_API2.xlsx`, `TestCases_API3.xlsx` |
 | Quá trình sinh và audit từng API | `ai-draft/api1-products/`, `ai-draft/api2-cart/`, `ai-draft/api3-admin-users/` — `01…07-*.md` (sinh từng bước), `cases.ai-original.json` (bản AI gốc), `08-audit.md` (audit + extend), `cases.json` (bộ cuối), `09-run1.md`, `09-run2.md` (dữ kiện các lần chạy) |
-| AI test generator | `generator/generator_page1.png`, `generator_page2.png` (sơ đồ tự vẽ), [`generator/pseudocode.md`](generator/pseudocode.md), skill [`.claude/skills/api-testing/`](../.claude/skills/api-testing/SKILL.md) |
+| AI test generator | Video demo: https://youtu.be/WskogWtBXOs · `generator/generator_page1.png`, `generator_page2.png` (sơ đồ tự vẽ), [`generator/pseudocode.md`](generator/pseudocode.md), skill [`.claude/skills/api-testing/`](../.claude/skills/api-testing/SKILL.md) |
 | Bằng chứng chạy thật (§11) | `evidence/postman_xstudentid_api1.png`, `evidence/newman_datadriven_api1_start.png`, `evidence/newman_datadriven_api1_summary.png` |
 | Git commit log | [`GIT_COMMIT_LOG.txt`](GIT_COMMIT_LOG.txt) |
 

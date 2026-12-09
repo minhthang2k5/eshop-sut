@@ -269,6 +269,7 @@ Chi tiết và ảnh chụp: [**ci/CI_CD_Report.md**](ci/CI_CD_Report.md).
 | Sơ đồ thiết kế **tự vẽ** (draw.io, 2 trang) | [`generator/generator_page1.png`](generator/generator_page1.png), [`generator/generator_page2.png`](generator/generator_page2.png) |
 | Pseudocode | [`generator/pseudocode.md`](generator/pseudocode.md) |
 | Cài đặt: Agent Skill `api-testing` | [`.claude/skills/api-testing/`](../.claude/skills/api-testing/SKILL.md) |
+| **Video demo** (skill sinh test cho API mới `POST /api/apply-coupon`, FR-09) | https://youtu.be/WskogWtBXOs |
 
 **Ý tưởng thiết kế:** đặc tả → model endpoint → LLM soạn nháp **từng kỹ thuật** (Input/Output → EP+BVA → State → Security → Schema → NFR), mỗi bước có điểm dừng cho người duyệt → script ghép case và kiểm độ phủ (lặp tới khi hết ERROR) → **người** audit và bổ sung case → script build Postman collection (có `X-Student-Id`), chạy Newman, xuất Excel → người kết luận bug, gắn `known_bug`, chạy CI.
 
@@ -281,7 +282,7 @@ Phân công: phần sáng tạo (soạn case) do LLM; phần tất định (trí
 | `build_collection.py` | `cases.json` → Postman collection + environment; lọc `--exclude-invalid`, `--exclude-known-bugs`, `--allow-known-bug`; thứ tự `run_last` |
 | `cases_to_xlsx.py` | `cases.json` (+ Newman JSON) → Excel test case + test summary |
 
-Skill đã dùng để sinh cả 3 bộ test của bài này.
+Skill đã dùng để sinh cả 3 bộ test của bài này. Video demo: https://youtu.be/WskogWtBXOs
 
 ## 9. Bằng chứng chạy thật (§11)
 
