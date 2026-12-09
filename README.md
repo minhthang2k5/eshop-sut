@@ -16,7 +16,7 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 
 | # | Yêu cầu | Thư mục | Nội dung chính |
 | --- | --- | --- | --- |
-| 1 | Slide trình bày | [01_Slides](01_Slides/) | [Slide chính](01_Slides/Performance_Testing_EShop_v4.pptx), slide so sánh k6 và JMeter |
+| 1 | Slide trình bày | [01_Slides](01_Slides/) | [Slide.pptx](01_Slides/Slide.pptx), 69 slide |
 | 2 | Báo cáo chi tiết | [02_BaoCao](02_BaoCao/) | [Báo cáo seminar](02_BaoCao/Bao_cao_seminar_Performance_Testing.md), [báo cáo hiệu năng một trang](02_BaoCao/performance_report.md), [so sánh k6–JMeter](02_BaoCao/slides_comparison.md) |
 | 3 | Demo (video YouTube) | [03_Demo](03_Demo/) | [Danh sách video](03_Demo/README.md) kèm link YouTube |
 | 4 | Bài tập áp dụng | [04_BaiTap](04_BaiTap/) | 3 bài tập có gợi ý và đáp án |
