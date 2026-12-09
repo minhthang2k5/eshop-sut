@@ -13,7 +13,7 @@
 | Telemetry backend | `server-tuned-backend-112748-1793970905073.jsonl` |
 | Phiên bản/build/máy chạy | Không được xác nhận trong bộ kết quả; chưa có checksum build và snapshot DB |
 
-Nguồn: [summary.json](../output/stress-20261106-201722-ryYFCZ/summary.json), [timeline](../output/stress-20261106-201722-ryYFCZ/measurement-timeline.json), [biểu đồ K6](../output/stress-20261106-201722-ryYFCZ/stress_report.html), [CPU/RAM JSONL](../output/telemetry/server-tuned-backend-112748-1793970905073.jsonl), [biểu đồ CPU/RAM](../output/telemetry/server-tuned-backend-112748-1793970905073.html). `telemetry/` chứa bộ thu; dữ liệu đo nằm ở `output/telemetry/`.
+Nguồn: [summary.json](../output/stress-20261106-201722-ryYFCZ/summary.json), [timeline](../output/stress-20261106-201722-ryYFCZ/measurement-timeline.json), [biểu đồ K6](../output/stress-20261106-201722-ryYFCZ/stress_report.html), CPU/RAM JSONL `server-tuned-backend-112748-1793970905073.jsonl` (file telemetry chạy local, không lưu trong bài nộp), biểu đồ CPU/RAM `server-tuned-backend-112748-1793970905073.html` (file telemetry chạy local, không lưu trong bài nộp). `telemetry/` chứa bộ thu; dữ liệu đo nằm ở `output/telemetry/`.
 
 ## 2. Mục tiêu, workload và cách đánh giá
 

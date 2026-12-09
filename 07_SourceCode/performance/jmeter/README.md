@@ -328,6 +328,6 @@ Kết quả hợp lệ phải có 50 login và mỗi thread chỉ có một logi
 | D3 — Chạy CLI và sinh report | `local-runs/<baseline>/baseline.jtl`, `jmeter.log`, `jmeter-report/`; artifact mẫu đã đo nằm ở `results/` |
 | Bảng đối chiếu D2 vs D3 | [comparison_d2_vs_d3.md](comparison_d2_vs_d3.md) — đã điền số liệu k6 và JMeter, kèm giới hạn so sánh |
 
-D3 CLI đã có artifact kết quả; bảng đối chiếu D2/D3 đã được bổ sung từ baseline k6 ngày 22/10. Xem [tổng kết Tuần 2](../../docs/Week2_Summary.md).
+D3 CLI đã có artifact kết quả; bảng đối chiếu D2/D3 đã được bổ sung từ baseline k6 ngày 22/10. Xem [mục 5.3 của báo cáo](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#53-kết-quả-và-đối-chiếu-với-k6).
 
 Tham khảo: [Task Assignment Detail](../../../05_PhanCong/Task_Assignment_Detail.md), [Tool Survey Proposal](../../../05_PhanCong/Tool_Survey_Proposal.md), [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html), [JMeter HTML dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).

@@ -3,8 +3,8 @@
 **FIT – Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM**  
 **Học phần:** Software Testing  
 **Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử  
-**Ngày cập nhật:** 23/10/2026  
-**Nhóm, lớp, giảng viên:** [Nhóm bổ sung thông tin]  
+**Ngày cập nhật:** 09/12/2026  
+**Nhóm:** Nhóm 4  
 **Mã nguồn:** [minhthang2k5/eshop-sut](https://github.com/minhthang2k5/eshop-sut)
 
 > Đường dẫn mã nguồn và lệnh trong báo cáo (ví dụ `backend/`, `performance/k6/run-smoke.sh`) tính từ thư mục [`07_SourceCode/`](../07_SourceCode/) của bộ nộp, trừ khi ghi rõ thư mục khác.
@@ -17,11 +17,13 @@
 
 ## Tóm tắt
 
-Nhóm khảo sát kiểm thử hiệu năng trên EShop, một hệ thống thương mại điện tử phục vụ học tập. Nội dung kết hợp công cụ tạo tải với quy trình kiểm chứng script được sinh bằng AI. Lê Nguyễn Quốc Thái trình bày thực nghiệm k6 trước–sau tuning SQLite: baseline 50 VUs đạt SLO ở cả hai cấu hình; spike 1500 VUs chuyển từ FAIL sang PASS; stress sau tune vẫn fail latency ở plateau 2800 VUs. Phần JMeter được tổ chức thành chương riêng để Võ Hữu Thắng bổ sung số liệu và nhận xét.
+Nhóm khảo sát kiểm thử hiệu năng trên EShop, một hệ thống thương mại điện tử phục vụ học tập. Nội dung kết hợp công cụ tạo tải với quy trình kiểm chứng script được sinh bằng AI. Chương 3 so sánh k6 và JMeter theo 12 khía cạnh, gồm record/playback, data driven và checkpoints. Lê Nguyễn Quốc Thái trình bày thực nghiệm k6 trước–sau tuning SQLite: baseline 50 VUs đạt SLO ở cả hai cấu hình; spike 1500 VUs chuyển từ FAIL sang PASS; stress sau tune vẫn fail latency ở plateau 2800 VUs. Võ Hữu Thắng dựng lại workload baseline bằng JMeter: 50 threads, p95 các thao tác nghiệp vụ 16 ms, không lỗi, đạt SLO. Khi chạy lại script k6 trên máy Windows, baseline tái lập được nhưng kết quả PASS của spike sau tune chưa tái lập.
 
 Trịnh Hồ Minh Thắng xây dựng web automation bằng React và Node.js/Express. Người dùng cung cấp một HAR đã che dữ liệu nhạy cảm cùng hai script k6; server phân tích source bằng Acorn, chạy k6 smoke, hiển thị rubric 10 tiêu chí và cho phép người chấm duyệt kết quả. Sau khi kết nối ChatGPT, người dùng có thể yêu cầu Luna nhận xét source hoặc đề xuất threshold và correlation. Các đề xuất được trả dưới dạng JSON và chuyển thành bảng trên giao diện.
 
 Lần chạy dùng để lập báo cáo có mã `AUD-20261023-E85CDC`. Hai file thực tế Gemini và Claude cùng được chấm 10/10; mỗi file hoàn tất một iteration với hai HTTP request, không có request/check thất bại. Đây là kết quả kiểm tra khả năng chạy của các nhánh được thực thi, không phải kết luận về sức chịu tải hay chất lượng của mô hình AI nói chung. Evidence gồm ảnh web, source, summary JSON, log k6 và log kiểm thử bộ đánh giá.
+
+Phần bài tập áp dụng (chương 7) là website [Performance Lab](https://group4-performance-lab.onrender.com/) do nhóm xây dựng: người học làm lần lượt 4 bài Smoke, Baseline, Stress, Spike dựa trên số liệu k6 thật của nhóm và trả lời 16 câu trắc nghiệm.
 
 ## Mục lục
 

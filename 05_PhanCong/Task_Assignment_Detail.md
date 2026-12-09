@@ -170,7 +170,7 @@ flowchart LR
 
 ### Tuần 2 — Core Testing (12–18 tháng 10)
 
-> **Tổng kết D2–D4:** xem [Week2_Summary.md](Week2_Summary.md) để mở artifacts, bảng đối chiếu và kết quả thực đo ngày 21–22/10. Dùng profile stress/spike hiện có theo lựa chọn của người dùng; khác biệt với kế hoạch và phần native dashboard chưa lưu được ghi rõ trong tổng kết.
+> **Tổng kết D2–D4:** xem chương 4–5 của [báo cáo chính](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) để mở artifacts, bảng đối chiếu và kết quả thực đo ngày 21–22/10. Dùng profile stress/spike hiện có theo lựa chọn của người dùng; khác biệt với kế hoạch và phần native dashboard chưa lưu được ghi rõ trong tổng kết.
 
 | Task | Thành viên | Deliverable | Ghi chú kỹ thuật |
 |------|-----------|-------------|-----------------|

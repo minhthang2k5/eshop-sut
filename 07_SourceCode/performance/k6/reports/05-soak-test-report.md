@@ -13,7 +13,7 @@
 | Telemetry backend | `server-backend-98997-1793969508604.jsonl` |
 | Phiên bản/build/máy chạy | Không được xác nhận trong bộ kết quả; chưa có checksum build và snapshot DB |
 
-Nguồn: [summary.json](../output/soak-20261106-195208-BINgxV/summary.json), [timeline](../output/soak-20261106-195208-BINgxV/measurement-timeline.json), [biểu đồ K6](../output/soak-20261106-195208-BINgxV/soak_report.html), [CPU/RAM JSONL](../output/telemetry/server-backend-98997-1793969508604.jsonl), [biểu đồ CPU/RAM](../output/telemetry/server-backend-98997-1793969508604.html). `telemetry/` chứa bộ thu; dữ liệu đo nằm ở `output/telemetry/`.
+Nguồn: [summary.json](../output/soak-20261106-195208-BINgxV/summary.json), [timeline](../output/soak-20261106-195208-BINgxV/measurement-timeline.json), [biểu đồ K6](../output/soak-20261106-195208-BINgxV/soak_report.html), CPU/RAM JSONL `server-backend-98997-1793969508604.jsonl` (file telemetry chạy local, không lưu trong bài nộp), biểu đồ CPU/RAM `server-backend-98997-1793969508604.html` (file telemetry chạy local, không lưu trong bài nộp). `telemetry/` chứa bộ thu; dữ liệu đo nằm ở `output/telemetry/`.
 
 ## 2. Mục tiêu, workload và cách đánh giá
 
