@@ -1,0 +1,66 @@
+# Seminar Performance Testing trên hệ thống EShop
+
+**Học phần:** Software Testing – FIT@HCMUS
+**Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử
+**Công cụ:** k6, Apache JMeter, web audit script k6 dùng AI (Luna)
+
+| Thành viên | Họ tên | MSSV | Phụ trách |
+| --- | --- | --- | --- |
+| A | Lê Nguyễn Quốc Thái | 23120352 | k6: baseline, stress, spike, soak và tuning SQLite |
+| B | Võ Hữu Thắng | 23120355 | JMeter, dữ liệu kiểm thử, đối chiếu công cụ, kiểm chứng kết quả |
+| C | Trịnh Hồ Minh Thắng | 23120354 | HAR, script AI, web audit, bộ chấm, Luna |
+
+## Mục lục bài nộp
+
+Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trình bày" của đề.
+
+| # | Yêu cầu | Thư mục | Nội dung chính |
+| --- | --- | --- | --- |
+| 1 | Slide trình bày | [01_Slides](01_Slides/) | [Slide chính](01_Slides/Performance_Testing_EShop_v4.pptx), slide so sánh k6 và JMeter |
+| 2 | Báo cáo chi tiết | [02_BaoCao](02_BaoCao/) | [Báo cáo seminar](02_BaoCao/Bao_cao_seminar_Performance_Testing.md), [báo cáo hiệu năng một trang](02_BaoCao/performance_report.md), [so sánh k6–JMeter](02_BaoCao/slides_comparison.md) |
+| 3 | Demo (video YouTube) | [03_Demo](03_Demo/) | [Danh sách video](03_Demo/README.md), kịch bản quay demo JMeter |
+| 4 | Bài tập áp dụng | [04_BaiTap](04_BaiTap/) | 3 bài tập có gợi ý và đáp án |
+| 5 | Phân công và minh chứng | [05_PhanCong](05_PhanCong/) | Ảnh Jira 3 sprint, phân công chi tiết, bảng cross-run |
+| 6 | Minh chứng thực nghiệm | [06_MinhChung](06_MinhChung/) | Ảnh, log, summary JSON, script đã chạy, kết quả kiểm chứng |
+| 7 | Source code | [07_SourceCode](07_SourceCode/) | Hệ thống EShop (SUT), script k6/JMeter, web audit script AI |
+| 8 | Tài liệu tham khảo | [08_TaiLieuThamKhao](08_TaiLieuThamKhao/) | Đề bài, khảo sát công cụ, rubric, prompt AI, HAR đầu vào |
+
+## Cấu trúc thư mục
+
+```text
+.
+├── 01_Slides/
+├── 02_BaoCao/
+├── 03_Demo/
+├── 04_BaiTap/
+├── 05_PhanCong/
+│   ├── Split_task/              # ảnh Jira sprint 1–3 (+ SHA256SUMS)
+│   ├── Task_Assignment_Detail.md
+│   └── cross_run_signoff.md
+├── 06_MinhChung/
+│   ├── *.png, *.json, *.log     # web audit và AI (thành viên C)
+│   ├── scripts/                 # script AI và k6 đúng phiên bản đã chạy
+│   ├── k6/                      # hình, HTML report, summary k6 (thành viên A)
+│   └── assignee-b/              # kết quả chạy lại trên Windows (thành viên B)
+├── 07_SourceCode/
+│   ├── README.md                # đặc tả yêu cầu hệ thống EShop
+│   ├── setup_guide.md           # hướng dẫn cài đặt
+│   ├── backend/  tuned-backend/ # SUT gốc và bản đã tối ưu SQLite
+│   ├── frontend-web/  frontend-admin/  frontend-mobile/
+│   ├── performance/
+│   │   ├── k6/                  # script, dữ liệu, report 01–06
+│   │   ├── jmeter/              # test plan .jmx, kết quả, HTML report
+│   │   └── verification/        # script kiểm chứng tái lập
+│   └── ai-script-audit/         # web audit script k6 bằng rule + AI
+└── 08_TaiLieuThamKhao/
+```
+
+## Chạy nhanh
+
+Mọi lệnh trong báo cáo đều chạy từ thư mục `07_SourceCode/`. Xem chi tiết trong [setup_guide.md](07_SourceCode/setup_guide.md).
+
+```powershell
+cd 07_SourceCode
+powershell -ExecutionPolicy Bypass -File run_servers.ps1   # backend :3000, web :5173, admin :5174
+bash performance/k6/run-smoke.sh                           # cần cài k6
+```

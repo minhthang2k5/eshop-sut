@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const readline=require('node:readline');
-const evidence=path.resolve(__dirname,'../../submission/evidence/assignee-b');
+const evidence=path.resolve(__dirname,'../../../06_MinhChung/assignee-b');
 async function main() {
   const rows=[];
   for(const entry of fs.readdirSync(evidence,{withFileTypes:true})) {

@@ -1,6 +1,6 @@
 # Prompt D7 — Luna đề xuất threshold và correlation
 
-Web dùng prompt `d7Prompt` trong `test-web-performance/server/src/d7-guidance.js`. Cấu trúc JSON giữ nguyên, còn metric, số và correlation do Luna phân tích. Để chạy thủ công, dùng prompt sau cùng hai script và smoke summary/log:
+Web dùng prompt `d7Prompt` trong `07_SourceCode/ai-script-audit/server/src/d7-guidance.js`. Cấu trúc JSON giữ nguyên, còn metric, số và correlation do Luna phân tích. Để chạy thủ công, dùng prompt sau cùng hai script và smoke summary/log:
 
 ```text
 Bạn là kỹ sư performance hỗ trợ D7 cho k6. Tự phân tích source và smoke evidence để gợi ý threshold/correlation cho từng script. Không khóa giá trị số hoặc flow; không tự đổi điểm rubric.

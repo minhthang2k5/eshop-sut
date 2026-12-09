@@ -131,7 +131,7 @@ Exit 99 = threshold fail. Ctrl-C dừng bài test, backend vẫn chạy. Đổi 
 
 RPS hold stress = count/120s; recovery = count/60s. Login là request bổ sung. Các báo cáo v1 trong [reports/](reports/) dùng profile cũ; xem đúng run khi đối chiếu.
 
-Tài liệu: [seed](data/README.md) · [kế hoạch hiện tại](k6-performance-test-plan-v2.md) · [báo cáo seminar](../../submission/Bao_cao_seminar_Performance_Testing.md).
+Tài liệu: [seed](data/README.md) · [kế hoạch hiện tại](k6-performance-test-plan-v2.md) · [báo cáo seminar](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md).
 
 ## Kiểm tra cú pháp
 

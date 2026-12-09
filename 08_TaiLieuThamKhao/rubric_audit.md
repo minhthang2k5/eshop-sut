@@ -4,7 +4,7 @@
 
 **Quy ước:** mỗi tiêu chí đạt = **1 điểm**, không đạt = **0 điểm**. Tổng tối đa: **10 điểm/script**.
 
-**Cách triển khai:** web `test-web-performance/` chấm source bằng Acorn, chạy k6 smoke, lưu evidence và cho phép người chấm duyệt điểm. Cách viết tương đương qua hàm hỗ trợ/hằng số được phân tích; trường hợp chưa nhận diện cần đối chiếu source. Kết quả 1 iteration chỉ chứng minh nhánh đã chạy. AI nhận xét và đề xuất threshold/correlation không tự đổi điểm.
+**Cách triển khai:** web `07_SourceCode/ai-script-audit/` chấm source bằng Acorn, chạy k6 smoke, lưu evidence và cho phép người chấm duyệt điểm. Cách viết tương đương qua hàm hỗ trợ/hằng số được phân tích; trường hợp chưa nhận diện cần đối chiếu source. Kết quả 1 iteration chỉ chứng minh nhánh đã chạy. AI nhận xét và đề xuất threshold/correlation không tự đổi điểm.
 
 ## Thông tin lần chấm
 

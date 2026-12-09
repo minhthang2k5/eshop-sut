@@ -51,8 +51,8 @@ Nhiệm vụ **D8b (Verify tái lập kết quả)** chạy lại toàn bộ k�
 ## 4. Danh Mục Tài Liệu & Bằng Chứng
 
 Toàn bộ artifacts của hai máy được lưu giữ phục vụ việc đối chiếu minh bạch:
-* **Báo cáo gốc của Máy A (Lê Nguyễn Quốc Thái):** Nằm trong thư mục [`performance/k6/reports/`](../performance/k6/reports/) (từ report 01 đến 06).
+* **Báo cáo gốc của Máy A (Lê Nguyễn Quốc Thái):** Nằm trong thư mục [`performance/k6/reports/`](../07_SourceCode/performance/k6/reports/) (từ report 01 đến 06).
 * **Bằng chứng thực nghiệm Máy B (Võ Hữu Thắng):** 
-  * Baseline Dashboard: [`my-baseline-report.html`](../performance/k6/output/my-baseline-report.html) · [`my-baseline-summary.json`](../performance/k6/output/my-baseline-summary.json)
-  * Spike Dashboard: [`my-spike-report.html`](../performance/k6/output/my-spike-report.html) · [`my-spike-summary.json`](../performance/k6/output/my-spike-summary.json)
-  * Stress Dashboard: [`my-stress-untuned-report.html`](../performance/k6/output/my-stress-untuned-report.html) · [`my-stress-tuned-report.html`](../performance/k6/output/my-stress-tuned-report.html)
+  * Baseline Dashboard: [`my-baseline-report.html`](../07_SourceCode/performance/k6/output/my-baseline-report.html) · [`my-baseline-summary.json`](../07_SourceCode/performance/k6/output/my-baseline-summary.json)
+  * Spike Dashboard: [`my-spike-report.html`](../07_SourceCode/performance/k6/output/my-spike-report.html) · [`my-spike-summary.json`](../07_SourceCode/performance/k6/output/my-spike-summary.json)
+  * Stress Dashboard: [`my-stress-untuned-report.html`](../07_SourceCode/performance/k6/output/my-stress-untuned-report.html) · [`my-stress-tuned-report.html`](../07_SourceCode/performance/k6/output/my-stress-tuned-report.html)

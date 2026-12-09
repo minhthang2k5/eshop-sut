@@ -1,6 +1,6 @@
 # Chạy lại kiểm thử k6 để kiểm chứng kết quả trên Windows/PowerShell
 
-Mục đích: chạy lại script k6 trên backend gốc và backend đã tối ưu SQLite (tuned: WAL và index tên sản phẩm), kiểm tra kết quả ban đầu có tái lập trên máy khác hay không. Đây là nhiệm vụ “Verify tái lập kết quả”, mã D8b trong [phân công tuần 3](../../docs/Task_Assignment_Detail.md).
+Mục đích: chạy lại script k6 trên backend gốc và backend đã tối ưu SQLite (tuned: WAL và index tên sản phẩm), kiểm tra kết quả ban đầu có tái lập trên máy khác hay không. Đây là nhiệm vụ “Verify tái lập kết quả”, mã D8b trong [phân công tuần 3](../../../05_PhanCong/Task_Assignment_Detail.md).
 
 Quy ước: A là thành viên đo k6 ban đầu trên Linux; B là thành viên kiểm chứng trên Windows và phụ trách JMeter; C phụ trách đánh giá script AI. Baseline là tải bình thường; spike là tải tăng đột biến; smoke là bài kiểm tra nhanh để xác nhận API và script chạy được trước khi tạo tải.
 
@@ -9,10 +9,10 @@ Quy ước: A là thành viên đo k6 ban đầu trên Linux; B là thành viên
 | Task | Trạng thái | Output |
 | --- | --- | --- |
 | D8b — xác minh tái lập | Hoàn tất chạy và phân tích; tái lập một phần kết quả A | [Verification report](verification_report.md), summary/log/metadata: baseline gốc/tuned mỗi bản một lần, spike mỗi bản hai lần, hai smoke entry |
-| Báo cáo hiệu năng một trang | Hoàn tất | [performance_report.md](../../submission/performance_report.md) |
-| Slides so sánh k6 và JMeter | Hoàn tất dạng Markdown | [slides_comparison.md](../../submission/slides_comparison.md) |
-| Phần B trong báo cáo chung | Đã điền chương 5, bài tập 2 và kết luận liên quan | [Báo cáo chung](../../submission/Bao_cao_seminar_Performance_Testing.md) |
-| Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Hướng dẫn và bảng Pending](cross_run_signoff.md) |
+| Báo cáo hiệu năng một trang | Hoàn tất | [performance_report.md](../../../02_BaoCao/performance_report.md) |
+| Slides so sánh k6 và JMeter | Hoàn tất dạng Markdown | [slides_comparison.md](../../../02_BaoCao/slides_comparison.md) |
+| Phần B trong báo cáo chung | Đã điền chương 5, bài tập 2 và kết luận liên quan | [Báo cáo chung](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) |
+| Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Hướng dẫn và bảng Pending](../../../05_PhanCong/cross_run_signoff.md) |
 
 D8b hoàn tất công việc kiểm chứng dù spike SLO fail: hai baseline đạt, spike gốc/tuned đều fail sau hai lượt trên B. Không coi đây là bằng chứng PASS spike tuned của A đã tái lập. D6/D7 thuộc C theo phân công mới.
 
@@ -26,7 +26,7 @@ Giữ summary/log/metadata gốc để truy số liệu và trạng thái WAL/in
 
 ## Chuẩn bị
 
-Từ repo root `eshop-sut-main`, kiểm tra:
+Từ thư mục `07_SourceCode`, kiểm tra:
 
 ```powershell
 node --version
@@ -76,7 +76,7 @@ Màn hình in START/END. Log k6 được lưu trong evidence thay vì stream m�
 - `../../submission/evidence/assignee-b/<run-id>/`: metadata, k6 summary/log và server startup log.
 - `../../submission/evidence/assignee-b/verification-summary.json`: tổng hợp số liệu B và reference A, tổng/per-API/Login, SLO theo phase, skipped và threshold results.
 - [verification_report.md](verification_report.md): kết luận tái lập.
-- [performance_report.md](../../submission/performance_report.md): báo cáo một trang.
+- [performance_report.md](../../../02_BaoCao/performance_report.md): báo cáo một trang.
 
 Latency đơn vị ms; errorPct/checksPct đơn vị %. p50 là med; p95/p99 lấy trực tiếp từ k6. Tổng phase gồm Login nếu phát sinh. RPS=counts/300s baseline steady hoặc /30s,/60s theo phase spike. Không lấy rate toàn run làm RPS riêng phase. Không tính percentile tổng bằng trung bình percentile từng API.
 

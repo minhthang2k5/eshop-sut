@@ -2,7 +2,7 @@
 
 Ngày chạy: 23/10/2026. Người thực thi: trợ lý Codex trên môi trường Windows của Võ Hữu Thắng. Trong báo cáo, máy A là môi trường Linux đo k6 ban đầu; máy B là môi trường Windows chạy lại để kiểm chứng. “Tuned” là backend bật SQLite WAL và thêm index tên sản phẩm. Nhiệm vụ này có mã D8b trong bảng phân công.
 
-Các lần chạy cung cấp bằng chứng kỹ thuật về khả năng tái lập. Việc từng thành viên tự chạy công cụ của người khác và xác nhận hiểu kết quả (cross-run) được theo dõi riêng tại [bảng xác nhận](cross_run_signoff.md).
+Các lần chạy cung cấp bằng chứng kỹ thuật về khả năng tái lập. Việc từng thành viên tự chạy công cụ của người khác và xác nhận hiểu kết quả (cross-run) được theo dõi riêng tại [bảng xác nhận](../../../05_PhanCong/cross_run_signoff.md).
 
 ## Phương pháp và môi trường
 
@@ -22,7 +22,7 @@ Mỗi run có bản sao SUT/DB mới dưới `local-runs/`. Sau start/seed, seed
 
 Số thập phân dùng dấu chấm. Tổng phase có cả Login khi phát sinh. Latency lấy trực tiếp từ metric k6, p50=med; RPS=count/300s baseline steady, count/30s hoặc /60s cho phase spike. Không dùng rate toàn run hoặc trung bình percentile endpoint làm percentile tổng.
 
-Kết quả và đối chiếu được bổ sung từ các summary hoàn tất, bằng [summarizer](summarize-verification.cjs). Evidence: [thư mục Assignee B](../../submission/evidence/assignee-b/README.md).
+Kết quả và đối chiếu được bổ sung từ các summary hoàn tất, bằng [summarizer](summarize-verification.cjs). Evidence: [thư mục Assignee B](../../../06_MinhChung/assignee-b/README.md).
 
 ## Baseline — kết quả trên máy B
 
@@ -66,7 +66,7 @@ Login toàn spike gốc/tuned có 1980/1944 attempts, p95=1295.407/366.516ms, HT
 
 ### Phân loại lỗi từ raw metrics
 
-Đã stream metric `http_reqs` và đối chiếu counts toàn run với summary; không đếm lặp cùng request từ nhiều metric. Chi tiết: [transport-summary.json](../../submission/evidence/assignee-b/transport-summary.json).
+Đã stream metric `http_reqs` và đối chiếu counts toàn run với summary; không đếm lặp cùng request từ nhiều metric. Chi tiết: [transport-summary.json](../../../06_MinhChung/assignee-b/transport-summary.json).
 
 | Spike | HTTP requests toàn run | Status 0 / lỗi transport | Loại lỗi k6 ghi nhận |
 | --- | ---: | ---: | --- |
@@ -84,7 +84,7 @@ Các lỗi trên đều ở hold_1500; response còn lại status 200, không c�
 | Spike gốc, hold_1500 | 5344.455 | 1948.729 | 1.486% | 4.674% | FAIL / FAIL |
 | Spike tuned, hold_1500 | 6.849 | 93.402 | 0% | 3.360% | PASS / FAIL |
 
-Reference A: baseline gốc `baseline-20261022-110446-eGLTX1`, tuned `baseline-20261023-084311-TSxg2P`; spike gốc `spike-20261022-190641-UgVeF4`, tuned `spike-20261023-085706-BOOKoc`. Nguồn trong [verification-summary.json](../../submission/evidence/assignee-b/verification-summary.json); không ghép raw run khác vào reference.
+Reference A: baseline gốc `baseline-20261022-110446-eGLTX1`, tuned `baseline-20261023-084311-TSxg2P`; spike gốc `spike-20261022-190641-UgVeF4`, tuned `spike-20261023-085706-BOOKoc`. Nguồn trong [verification-summary.json](../../../06_MinhChung/assignee-b/verification-summary.json); không ghép raw run khác vào reference.
 
 **Kết luận D8b: đã chạy lại được; xu hướng latency tốt hơn sau tuning được quan sát trên B, nhưng khả năng spike tuned đạt toàn bộ SLO của A chưa tái lập.** Baseline đạt trên cả hai môi trường. Không thể kết luận hiệu năng độc lập máy: A chạy Linux, B chạy Windows; reference thiếu checksum môi trường/DB/công cụ đầy đủ và chưa có chạy lặp. Hai phép so sánh gốc/tuned không tách riêng tác động WAL khỏi index hoặc biến động hệ thống.
 
@@ -101,7 +101,7 @@ Timestamps trong run ID là UTC; cộng 7 giờ để đọc theo Asia/Bangkok. 
 | `spike-original-2026-10-23T09-44-14-975Z` | 99 | 51/63 thresholds đạt |
 | `spike-tuned-2026-10-23T09-46-52-990Z` | 99 | 56/63 thresholds đạt |
 
-Từng thư mục nằm trong [evidence](../../submission/evidence/assignee-b/README.md), gồm metadata/summary/log. Raw metrics và hai dashboard baseline có trong `local-runs/<run-id>/`, không commit. Runner Windows và cách tái chạy: [README](README.md). Báo cáo một trang: [performance_report.md](../../submission/performance_report.md).
+Từng thư mục nằm trong [evidence](../../../06_MinhChung/assignee-b/README.md), gồm metadata/summary/log. Raw metrics và hai dashboard baseline có trong `local-runs/<run-id>/`, không commit. Runner Windows và cách tái chạy: [README](README.md). Báo cáo một trang: [performance_report.md](../../../02_BaoCao/performance_report.md).
 
 Bước 1–5 đã hoàn tất theo phạm vi Windows: môi trường và DB kiểm chứng được, smoke đủ luồng, bốn run đủ profile và raw output, phân tích có nguồn và báo cáo một trang. Parser đã kiểm tra threshold legacy/object, trường hợp thiếu metric, biên p95=500/error=1% và đối chiếu reference PASS/FAIL. Không thêm stress hoặc thay workload khi kết quả xấu. Slides, báo cáo chung và sign-off nhóm chưa thực hiện theo giới hạn lần triển khai này.
 

@@ -19,8 +19,8 @@ Mỗi thư mục timestamp chứa:
 node performance/verification/summarize-verification.cjs
 ```
 
-Chạy từ repo root. Raw metrics, DB bản sao và native dashboard baseline nằm trong `performance/verification/local-runs/<run-id>/`, được Git ignore. Đây là dữ liệu local, không tự có khi clone repository; vị trí cụ thể được lưu trong metadata.
+Chạy từ thư mục `07_SourceCode/`. Raw metrics, DB bản sao và native dashboard baseline nằm trong `performance/verification/local-runs/<run-id>/`, được Git ignore. Đây là dữ liệu local, không tự có khi clone repository; vị trí cụ thể được lưu trong metadata.
 
 Giới hạn: SUT và k6 cùng máy; baseline một lần và spike hai lần mỗi cấu hình trên B, chưa có chuỗi telemetry CPU/RAM/DB đồng bộ. Metadata ghi RAM đầu run, không phải peak/average trong toàn run. Reference A thiếu snapshot môi trường/DB đầy đủ nên chỉ đối chiếu số liệu và xu hướng, không khẳng định điều kiện hai máy tương đương.
 
-Hướng dẫn chạy lại: [README verification](../../../performance/verification/README.md). Kết luận: [verification report](../../../performance/verification/verification_report.md).
+Hướng dẫn chạy lại: [README verification](../../07_SourceCode/performance/verification/README.md). Kết luận: [verification report](../../07_SourceCode/performance/verification/verification_report.md).

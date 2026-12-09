@@ -28,7 +28,7 @@ npm.cmd start
 
 Chờ backend hiện URL `http://localhost:3000`; giữ cửa sổ này mở.
 
-Mở **PowerShell 2** tại repo root. JMeter 5.6.3 của test plan này cần chạy với **Java 17**, không chạy với Java 25. Nếu `java -version` hiện Java 25 hoặc smoke từng báo `Unsupported class file major version 69`, cài JDK 17 trước (một lần):
+Mở **PowerShell 2** tại thư mục `07_SourceCode`. JMeter 5.6.3 của test plan này cần chạy với **Java 17**, không chạy với Java 25. Nếu `java -version` hiện Java 25 hoặc smoke từng báo `Unsupported class file major version 69`, cài JDK 17 trước (một lần):
 
 ```powershell
 winget install --id EclipseAdoptium.Temurin.17.JDK -e
@@ -292,4 +292,4 @@ Nếu cần giải thích p95: “Đây là mốc phân vị 95 của thời gia
 - [ ] Đã chỉ p95/error từng action; không nhầm Total với nhóm 5.140 actions.
 - [ ] Đã nói giới hạn của kết luận PASS.
 
-Tài liệu liên quan: [hướng dẫn CLI chi tiết](../../performance/jmeter/README.md), [test plan](../../performance/jmeter/eshop_workload.jmx), [baseline summary](../../performance/jmeter/results/baseline-summary.json) và [slide deck](Performance_Testing_EShop_v4.pptx).
+Tài liệu liên quan: [hướng dẫn CLI chi tiết](../07_SourceCode/performance/jmeter/README.md), [test plan](../07_SourceCode/performance/jmeter/eshop_workload.jmx), [baseline summary](../07_SourceCode/performance/jmeter/results/baseline-summary.json) và [slide deck](../01_Slides/Performance_Testing_EShop_v4.pptx).

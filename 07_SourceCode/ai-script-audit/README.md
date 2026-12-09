@@ -4,7 +4,7 @@
 
 ## Chạy ứng dụng
 
-Từ thư mục `test-web-performance`:
+Từ thư mục `07_SourceCode/ai-script-audit`:
 
 ```powershell
 npm run install:all
@@ -32,7 +32,7 @@ Source được parse bằng Acorn, không thực thi bằng Node. Bộ chấm n
 
 Smoke đọc cả summary-export dạng phẳng và handleSummary dạng nested. Chỉ pass khi có request/check thực thi, đủ metric, không có check/request lỗi, timeout hoặc lỗi runtime được ghi nhận. Smoke 1 iteration chỉ xác nhận nhánh đã chạy.
 
-Chạy `npm --prefix server test` từ thư mục test-web-performance. Audit cũ giữ nguyên evidence/điểm đã lưu; tạo audit mới để áp dụng bộ chấm mới, không tự sửa điểm lịch sử hoặc điểm người chấm đã duyệt.
+Chạy `npm --prefix server test` từ thư mục `07_SourceCode/ai-script-audit`. Audit cũ giữ nguyên evidence/điểm đã lưu; tạo audit mới để áp dụng bộ chấm mới, không tự sửa điểm lịch sử hoặc điểm người chấm đã duyệt.
 
 ## An toàn khi chạy script
 
@@ -62,7 +62,7 @@ AI chỉ nhận source script, rubric và evidence k6 để giải thích/rà so
 
 Dashboard có mục **Gợi ý hiệu năng**. Luna 5.6 reasoning medium tự phân tích source và smoke evidence để đề xuất threshold và correlation cho từng script. Prompt cố định cấu trúc JSON, không cố định con số hoặc flow. Backend kiểm tra dữ liệu rồi lưu kết quả; frontend dựng hai bảng từ JSON. Threshold có lý do, evidence và cách kiểm chứng; correlation có nguồn lấy dữ liệu, nơi truyền vào, hiện trạng và cách sửa. Trường confidence được lưu trong JSON nhưng không hiện nhãn độ tin cậy trên giao diện. Điểm rubric không thay đổi.
 
-Chưa kết nối ChatGPT thì D7 hiển thị trạng thái chưa có đề xuất. Smoke 1 iteration không đủ làm baseline; Luna được phép để expression null khi thiếu dữ liệu. Kết quả cũ dùng template cố định cần tạo lại; không được gắn nhãn là đề xuất Luna. Output mới được xuất thành bảng trong scorecard. Prompt để tự tạo bản ghi D7 bằng ChatGPT nằm ở [`../docs/d7_luna_prompt.md`](../docs/d7_luna_prompt.md).
+Chưa kết nối ChatGPT thì D7 hiển thị trạng thái chưa có đề xuất. Smoke 1 iteration không đủ làm baseline; Luna được phép để expression null khi thiếu dữ liệu. Kết quả cũ dùng template cố định cần tạo lại; không được gắn nhãn là đề xuất Luna. Output mới được xuất thành bảng trong scorecard. Prompt để tự tạo bản ghi D7 bằng ChatGPT nằm ở [`../docs/d7_luna_prompt.md`](../../08_TaiLieuThamKhao/d7_luna_prompt.md).
 
 `server/.env` chỉ cần cấu hình local:
 

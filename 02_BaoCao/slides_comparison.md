@@ -11,7 +11,7 @@ Quy ước: **máy A** là môi trường Linux thực hiện phép đo k6 ban �
 - **Kiểm chứng trên máy khác:** chạy lại script k6 trên máy B với backend gốc và backend đã tối ưu SQLite.
 - **Mục tiêu chất lượng (SLO):** p95 <500ms và tỷ lệ lỗi <1%. p95 là mức thời gian mà 95% request có thời gian phản hồi không vượt quá. k6 còn kiểm tra tỷ lệ checks thành công, số request và số thao tác bị bỏ qua.
 
-Nguồn: [Kết quả k6](evidence/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json), [Kết quả JMeter](../performance/jmeter/results/baseline-summary.json), [Báo cáo kiểm chứng trên máy B](../performance/verification/verification_report.md).
+Nguồn: [Kết quả k6](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json), [Kết quả JMeter](../07_SourceCode/performance/jmeter/results/baseline-summary.json), [Báo cáo kiểm chứng trên máy B](../07_SourceCode/performance/verification/verification_report.md).
 
 Lời trình bày: phần đầu so sánh hai bài kiểm thử k6/JMeter; phần sau kiểm tra cùng script k6 có cho kết luận tương tự trên máy khác hay không.
 
@@ -89,4 +89,4 @@ Lời trình bày: kết quả spike tuned PASS của A chưa tái lập sau hai
 
 Kết luận: bài JMeter đạt mục tiêu chất lượng của cấu hình đã đo. Chạy lại k6 trên máy B xác nhận được kết quả PASS ở tải bình thường và xu hướng thời gian phản hồi thấp hơn sau tối ưu; kết quả PASS ở tải đột biến của bản tối ưu trên máy A chưa tái lập được trên máy B. Cần đo thêm kết nối mạng, hàng đợi xử lý, hoạt động đọc/ghi DB và tài nguyên từng tiến trình để tìm nguyên nhân, đồng thời đối soát đơn hàng sau lỗi kết nối.
 
-Hướng dẫn/sign-off: [cross_run_signoff.md](../performance/verification/cross_run_signoff.md). Báo cáo ngắn: [performance_report.md](performance_report.md).
+Hướng dẫn/sign-off: [cross_run_signoff.md](../05_PhanCong/cross_run_signoff.md). Báo cáo ngắn: [performance_report.md](performance_report.md).

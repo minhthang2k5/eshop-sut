@@ -5,6 +5,6 @@ k6.log
 node-cpu-ram.csv
 
 # Generated CPU/RAM telemetry and analysis data
-/performance/k6/output/telemetry/
+/07_SourceCode/performance/k6/output/telemetry/
 node-cpu-ram.jsonl
 cpu-ram-*.csv

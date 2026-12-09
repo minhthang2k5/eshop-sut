@@ -7,6 +7,8 @@
 **Nhóm, lớp, giảng viên:** [Nhóm bổ sung thông tin]  
 **Mã nguồn:** [minhthang2k5/eshop-sut](https://github.com/minhthang2k5/eshop-sut)
 
+> Đường dẫn mã nguồn và lệnh trong báo cáo (ví dụ `backend/`, `performance/k6/run-smoke.sh`) tính từ thư mục [`07_SourceCode/`](../07_SourceCode/) của bộ nộp, trừ khi ghi rõ thư mục khác.
+
 | Thành viên | Họ tên | MSSV | Nội dung phụ trách trong báo cáo |
 | --- | --- | --- | --- |
 | A | Lê Nguyễn Quốc Thái | 23120352 | k6, baseline, stress, spike và đánh giá tuning |
@@ -37,7 +39,7 @@ Lần chạy dùng để lập báo cáo có mã `AUD-20261023-E85CDC`. Hai file
 
 ### 1.1 Mục tiêu
 
-Seminar giúp người học hiểu cách thiết kế workload, thu metric, đặt điều kiện chấp nhận và kiểm tra tính đúng đắn của script trước khi dùng nó để tạo tải. Báo cáo trình bày cả thao tác thực hiện và evidence của kết quả, phù hợp định hướng trong [yêu cầu seminar](../docs/requirement.txt).
+Seminar giúp người học hiểu cách thiết kế workload, thu metric, đặt điều kiện chấp nhận và kiểm tra tính đúng đắn của script trước khi dùng nó để tạo tải. Báo cáo trình bày cả thao tác thực hiện và evidence của kết quả, phù hợp định hướng trong [yêu cầu seminar](../08_TaiLieuThamKhao/requirement.txt).
 
 Trong phần ứng dụng AI, câu hỏi thực nghiệm là: một script do LLM sinh ra có đáp ứng contract API, mô hình workload và điều kiện chạy cơ bản hay không? Việc đánh giá dùng cùng rubric cho hai file, không dựa vào tên nhà cung cấp hoặc lời tự nhận của LLM.
 
@@ -49,10 +51,10 @@ EShop có backend Express và SQLite, frontend khách hàng, frontend quản tr�
 | --- | --- | --- |
 | Backend SUT | Xử lý API nghiệp vụ, đọc/ghi SQLite | `backend/` |
 | Frontend EShop | Giao diện thực hiện phiên thao tác để capture HAR | `frontend-web/` |
-| Frontend audit | Upload, so sánh điểm, xem log, duyệt điểm và dùng AI | `test-web-performance/frontend/` |
-| Server audit | Nhận file, phân tích source, gọi k6 và lưu audit | `test-web-performance/server/` |
+| Frontend audit | Upload, so sánh điểm, xem log, duyệt điểm và dùng AI | `ai-script-audit/frontend/` |
+| Server audit | Nhận file, phân tích source, gọi k6 và lưu audit | `ai-script-audit/server/` |
 
-Contract thực hành được đối chiếu với [API specification](../api_specification.md) và backend. Truy vấn checkout tạo bản ghi đơn hàng nên chạy trên dữ liệu test local. Frontend audit không tự khởi động hoặc thay thế SUT.
+Contract thực hành được đối chiếu với [API specification](../07_SourceCode/api_specification.md) và backend. Truy vấn checkout tạo bản ghi đơn hàng nên chạy trên dữ liệu test local. Frontend audit không tự khởi động hoặc thay thế SUT.
 
 | Luồng | Request | Dữ liệu và checkpoint |
 | --- | --- | --- |
@@ -303,7 +305,7 @@ node database.js
 node server.js
 ```
 
-Chờ backend khởi tạo xong. Mở terminal B tại `eshop-sut`, seed fixture rồi chạy smoke:
+Chờ backend khởi tạo xong. Mở terminal B tại `eshop-sut/07_SourceCode`, seed fixture rồi chạy smoke:
 
 ```bash
 node performance/k6/data/seed.js
@@ -322,13 +324,13 @@ bash performance/k6/run-spike.sh
 
 #### 4.2.2 Demo cơ bản: smoke tuần tự
 
-[Source smoke](evidence/scripts/smoke.js) đặt `vus: 1`, `iterations: 1`. Một iteration đi lần lượt qua Login → Search → Detail → Cart → Checkout, nghỉ một giây sau mỗi API. Login trả token; token được truyền vào Cart và Checkout. Mỗi request có check status và check nội dung nên năm request tương ứng mười checks. Đây là demo kiểm tra contract API và correlation trước khi sử dụng script tạo tải lớn.
+[Source smoke](../06_MinhChung/scripts/smoke.js) đặt `vus: 1`, `iterations: 1`. Một iteration đi lần lượt qua Login → Search → Detail → Cart → Checkout, nghỉ một giây sau mỗi API. Login trả token; token được truyền vào Cart và Checkout. Mỗi request có check status và check nội dung nên năm request tương ứng mười checks. Đây là demo kiểm tra contract API và correlation trước khi sử dụng script tạo tải lớn.
 
-Run dùng để minh họa là `smoke-20261022-195537-4es3Xy`: **5 HTTP requests, 10/10 checks đạt, HTTP lỗi 0%, p50 11.850 ms, p95 47.895 ms**, hai thresholds đạt. Nguồn: [summary smoke](evidence/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json).
+Run dùng để minh họa là `smoke-20261022-195537-4es3Xy`: **5 HTTP requests, 10/10 checks đạt, HTTP lỗi 0%, p50 11.850 ms, p95 47.895 ms**, hai thresholds đạt. Nguồn: [summary smoke](../06_MinhChung/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json).
 
 #### 4.2.3 Data driven, correlation và checkpoints
 
-[Baseline](evidence/scripts/baseline.js), [stress](evidence/scripts/stress.js) và [spike](evidence/scripts/spike.js) đọc fixture `data/test_accounts.csv` bằng `SharedArray`. Script kiểm tra đúng header `email,password,name,role`, đủ 50 email duy nhất và bốn trường không rỗng, không dùng quoting. Dữ liệu sai làm dừng ở init trước khi phát tải. Đây là parameterization tài khoản; keyword và sản phẩm vẫn cố định, chưa phải dữ liệu ngẫu nhiên trên toàn catalog.
+[Baseline](../06_MinhChung/scripts/baseline.js), [stress](../06_MinhChung/scripts/stress.js) và [spike](../06_MinhChung/scripts/spike.js) đọc fixture `data/test_accounts.csv` bằng `SharedArray`. Script kiểm tra đúng header `email,password,name,role`, đủ 50 email duy nhất và bốn trường không rỗng, không dùng quoting. Dữ liệu sai làm dừng ở init trước khi phát tải. Đây là parameterization tài khoản; keyword và sản phẩm vẫn cố định, chưa phải dữ liệu ngẫu nhiên trên toàn catalog.
 
 Baseline phân một tài khoản cho mỗi VU. Stress/spike phân vòng tròn theo ID:
 
@@ -375,7 +377,7 @@ Tỷ lệ là xác suất chọn nhánh mỗi iteration, không phải tỷ lệ
 | Stress | 11 bậc 500/750/1000/1250/1500/1750/2000/2200/2400/2600/2800; ramp 30s + hold 60s mỗi bậc; giảm về 50 và recovery 60s | `hold_<VUs>` và `recovery_1`, 60s/cửa sổ |
 | Spike | 50 VUs 30s → 1500 VUs 60s → 50 VUs 60s; chuyển mục tiêu bằng stage 0s | `hold_50`, `hold_1500`, `recovery_1` |
 
-Profile stress dài **17m30s**; spike **2m30s**; baseline **7 phút**, chưa tính thời gian khởi tạo và chờ iteration cuối. Stress/spike cho graceful ramp-down/stop 30s, vì vậy VUs đang làm việc có thể chưa giảm ngay khi target giảm. Profile stress hiện hành (cập nhật ngày 06/11/2026) có 10 bậc **200–2000 VUs**, bước 200; mỗi bậc ramp 30s + hold 120s, sau đó recovery 50 VUs trong 60s, tổng **26 phút**, chưa tính grace cuối tối đa 60s. Profile soak hiện hành (cập nhật ngày 06/11/2026) ramp-up 0→400 VUs trong 60 giây, giữ **400 VUs trong 15 phút**, rồi ramp-down về 0 trong 60 giây; tổng **17 phút**, chưa gồm preflight/graceful stop và thời gian thu telemetry trước/sau tải. Xem [hướng dẫn chạy hiện hành](../performance/k6/README.md). Các bảng kết quả trong chương này vẫn mô tả profile thực đo của từng run lịch sử; chưa có kết quả đo cho profile mới. Không thực hiện soak.
+Profile stress dài **17m30s**; spike **2m30s**; baseline **7 phút**, chưa tính thời gian khởi tạo và chờ iteration cuối. Stress/spike cho graceful ramp-down/stop 30s, vì vậy VUs đang làm việc có thể chưa giảm ngay khi target giảm. Profile stress hiện hành (cập nhật ngày 06/11/2026) có 10 bậc **200–2000 VUs**, bước 200; mỗi bậc ramp 30s + hold 120s, sau đó recovery 50 VUs trong 60s, tổng **26 phút**, chưa tính grace cuối tối đa 60s. Profile soak hiện hành (cập nhật ngày 06/11/2026) ramp-up 0→400 VUs trong 60 giây, giữ **400 VUs trong 15 phút**, rồi ramp-down về 0 trong 60 giây; tổng **17 phút**, chưa gồm preflight/graceful stop và thời gian thu telemetry trước/sau tải. Xem [hướng dẫn chạy hiện hành](../07_SourceCode/performance/k6/README.md). Các bảng kết quả trong chương này vẫn mô tả profile thực đo của từng run lịch sử; chưa có kết quả đo cho profile mới. Không thực hiện soak.
 
 ### 4.3 Kết quả baseline stress và spike
 
@@ -385,12 +387,12 @@ Ba run ngày 22/10 là mốc trước tune; ba run ngày 23/10 là bản tuned. 
 
 | Mã | Run ID / summary |
 | --- | --- |
-| B0 | [`baseline-20261022-110446-eGLTX1`](evidence/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json) |
-| T0 | [`stress-20261022-181718-lx8F4c`](evidence/k6/summaries/stress-20261022-181718-lx8F4c/summary.json) |
-| P0 | [`spike-20261022-190641-UgVeF4`](evidence/k6/summaries/spike-20261022-190641-UgVeF4/summary.json) |
-| B1 | [`baseline-20261023-084311-TSxg2P`](evidence/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) |
-| T1 | [`stress-20261023-090531-KgTWyh`](evidence/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) |
-| P1 | [`spike-20261023-085706-BOOKoc`](evidence/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) |
+| B0 | [`baseline-20261022-110446-eGLTX1`](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json) |
+| T0 | [`stress-20261022-181718-lx8F4c`](../06_MinhChung/k6/summaries/stress-20261022-181718-lx8F4c/summary.json) |
+| P0 | [`spike-20261022-190641-UgVeF4`](../06_MinhChung/k6/summaries/spike-20261022-190641-UgVeF4/summary.json) |
+| B1 | [`baseline-20261023-084311-TSxg2P`](../06_MinhChung/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) |
+| T1 | [`stress-20261023-090531-KgTWyh`](../06_MinhChung/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) |
+| P1 | [`spike-20261023-085706-BOOKoc`](../06_MinhChung/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) |
 
 | Mã | Cửa sổ | VU / thời lượng | p50 ms | p95 ms | p99 ms | HTTP lỗi | Thresholds toàn bài |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -443,9 +445,9 @@ Run T0 có 524400 requests toàn run, 10010 HTTP lỗi (1.909%), checks đạt 9
 | hold_2800 | 57791 | 963.183 | 815.113 | 2156.682 | 0.121% | 99.879% | 0 | FAIL |
 | recovery_1 | 1079 | 17.983 | 15.031 | 93.499 | 0.000% | 100.000% | 0 | PASS |
 
-![Hình K6-1. Stress trước tune: p95 từng plateau và recovery](evidence/k6/figures/03-stress-before.png)
+![Hình K6-1. Stress trước tune: p95 từng plateau và recovery](../06_MinhChung/k6/figures/03-stress-before.png)
 
-*Hình K6-1. Run T0, p95 tổng phase và đường SLO 500 ms. Trục ngang là các bậc mục tiêu theo thứ tự thử; R50 là recovery 50 VUs. Nguồn hình: SVG trong HTML tổng hợp từ summary, không phải đường latency liên tục. [Mở HTML stress](evidence/k6/html/stress_report.html).*
+*Hình K6-1. Run T0, p95 tổng phase và đường SLO 500 ms. Trục ngang là các bậc mục tiêu theo thứ tự thử; R50 là recovery 50 VUs. Nguồn hình: SVG trong HTML tổng hợp từ summary, không phải đường latency liên tục. [Mở HTML stress](../06_MinhChung/k6/html/stress_report.html).*
 
 Bậc đầu tiên vi phạm là **1500 VUs**: p95 5380.450 ms, HTTP lỗi 2.659%, checks 97.341%. Tại 1250 VUs, p95 11.083 ms vẫn đạt; như vậy khoảng chuyển tiếp quan sát đầu tiên nằm trên 1250 đến 1500 VUs. Không xác định được một ngưỡng chính xác bên trong ramp từ summary này.
 
@@ -463,9 +465,9 @@ Run P0 tăng mục tiêu từ 50 lên 1500 VUs tức thời, gấp 30 lần. To�
 | hold_1500 | 23290 | 388.167 | 849.899 | 5344.455 | 8653.534 | 1.486% | 98.514% | 1 |
 | recovery_1 | 1085 | 18.083 | 2.073 | 13.044 | 15.451 | 0.000% | 100.000% | 0 |
 
-![Hình K6-2. Spike trước tune: p95 trước, trong và sau đỉnh](evidence/k6/figures/04-spike-before.png)
+![Hình K6-2. Spike trước tune: p95 trước, trong và sau đỉnh](../06_MinhChung/k6/figures/04-spike-before.png)
 
-*Hình K6-2. Run P0, phase nền 30s, đỉnh 60s và recovery 60s; p95 đỉnh vượt xa SLO. Đường nối chỉ biểu diễn ba mẫu tổng hợp. [Mở HTML spike](evidence/k6/html/spike_report.html).*
+*Hình K6-2. Run P0, phase nền 30s, đỉnh 60s và recovery 60s; p95 đỉnh vượt xa SLO. Đường nối chỉ biểu diễn ba mẫu tổng hợp. [Mở HTML spike](../06_MinhChung/k6/html/spike_report.html).*
 
 | API đỉnh P0 | Requests | RPS / 60s | p50 ms | p95 ms | p99 ms | HTTP lỗi | Checks đạt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -525,11 +527,11 @@ Các lệnh minh họa thao tác với source hiện có; số liệu B1/P1/T1 l
 | HTTP lỗi / checks đạt | 0% / 100% | 0% / 100% | Không đổi |
 | Thresholds đạt | 25/25 | 25/25 | PASS → PASS |
 
-![Hình K6-3. Các percentile baseline trước và sau tune](evidence/k6/figures/01-baseline-percentiles.png)
+![Hình K6-3. Các percentile baseline trước và sau tune](../06_MinhChung/k6/figures/01-baseline-percentiles.png)
 
 *Hình K6-3. B0 và B1, tổng steady 50 VUs trong 300s; cùng trục ms. p50 gần như không đổi, p95/p99 thấp hơn sau tune. Đây là đối chiếu hai lần đo, chưa có khoảng tin cậy.*
 
-![Hình K6-4. p95 từng API baseline trước và sau tune](evidence/k6/figures/02-baseline-api.png)
+![Hình K6-4. p95 từng API baseline trước và sau tune](../06_MinhChung/k6/figures/02-baseline-api.png)
 
 *Hình K6-4. p95 bốn API nghiệp vụ trong steady. Mọi API đều dưới ngưỡng 500 ms; hình phóng thang để thấy khác biệt nhỏ.*
 
@@ -554,7 +556,7 @@ Bốn API nghiệp vụ sau tune có 5933 requests; mix 54.913/24.945/13.973/6.1
 | hold_2800 | 815.113 | 5288.187 | 963.183 | 817.033 | 0.121% | 0.596% |
 | recovery_1 | 15.031 | 9.986 | 17.983 | 18.233 | 0.000% | 0.000% |
 
-![Hình K6-5. Stress: latency, lỗi và thông lượng trước–sau tune](evidence/k6/figures/05-stress-comparison.png)
+![Hình K6-5. Stress: latency, lỗi và thông lượng trước–sau tune](../06_MinhChung/k6/figures/05-stress-comparison.png)
 
 *Hình K6-5. T0 và T1, cùng 11 plateau hold 60s. Panel latency dùng thang log10; hai panel dưới là HTTP lỗi (%) và RPS. Mỗi điểm là tổng phase có gồm Login; không nối thành chuỗi telemetry hoặc ghép recovery vào plateau.*
 
@@ -579,9 +581,9 @@ p95 toàn T1 chỉ 104.219 ms, thấp hơn 500 ms, nhưng không thay thế SLO 
 | hold_1500 | 5344.455 | 6.849 | 388.167 | 576.317 | 1.486% | 0.000% |
 | recovery_1 | 13.044 | 9.599 | 18.083 | 18.183 | 0.000% | 0.000% |
 
-![Hình K6-6. Spike: latency, lỗi và thông lượng trước–sau tune](evidence/k6/figures/06-spike-comparison.png)
+![Hình K6-6. Spike: latency, lỗi và thông lượng trước–sau tune](../06_MinhChung/k6/figures/06-spike-comparison.png)
 
-*Hình K6-6. P0 và P1, cùng profile 50→1500→50 VUs. Latency dùng log10; RPS dùng mẫu số 30/60/60s theo phase và gồm Login. Hình được trích từ [HTML đối chiếu ba loại test](evidence/k6/html/tuned_baseline_report.html).*
+*Hình K6-6. P0 và P1, cùng profile 50→1500→50 VUs. Latency dùng log10; RPS dùng mẫu số 30/60/60s theo phase và gồm Login. Hình được trích từ [HTML đối chiếu ba loại test](../06_MinhChung/k6/html/tuned_baseline_report.html).*
 
 P1 đạt **63/63 thresholds**, không HTTP lỗi hoặc nghiệp vụ skipped. p95 tại đỉnh giảm từ 5344.455 xuống 6.849 ms, khoảng **99.87%**; p99 giảm từ 8653.534 xuống 229.232 ms. RPS tổng tại đỉnh tăng từ 388.167 lên 576.317, khoảng **48.47%**; cần đọc cùng lượng Login 1449 trước và 1450 sau, không coi đây là arrival rate được cố định từ đầu.
 
@@ -634,15 +636,15 @@ Bộ minh chứng của chương được liệt kê tại mục 9.4, gồm summ
 
 Trong chương này, bài kiểm thử tải bình thường bằng k6 có mã D2; bài JMeter có mã D3; nhiệm vụ chạy lại k6 để kiểm chứng có mã D8b trong bảng phân công. Máy A là môi trường Linux đo k6 ban đầu; máy B là môi trường Windows đo JMeter và kiểm chứng k6. “Tuned” là bản backend bật SQLite WAL và thêm index tên sản phẩm.
 
-Bài JMeter được đo ngày 21/10/2026 trên Windows 10.0.26200 x64, AMD Ryzen 7 5700U, 16 logical CPUs, RAM khoảng 7.35 GiB. Công cụ: Apache JMeter 5.6.3, Temurin Java 17.0.20.1+1, Node.js v24.20.0. SUT và load generator cùng máy; VS Code và JMeter GUI nhàn rỗi cũng mở lúc đo. Phát tải và sinh report bằng CLI. Nguồn môi trường: [run-environment.json](../performance/jmeter/results/run-environment.json).
+Bài JMeter được đo ngày 21/10/2026 trên Windows 10.0.26200 x64, AMD Ryzen 7 5700U, 16 logical CPUs, RAM khoảng 7.35 GiB. Công cụ: Apache JMeter 5.6.3, Temurin Java 17.0.20.1+1, Node.js v24.20.0. SUT và load generator cùng máy; VS Code và JMeter GUI nhàn rỗi cũng mở lúc đo. Phát tải và sinh report bằng CLI. Nguồn môi trường: [run-environment.json](../07_SourceCode/performance/jmeter/results/run-environment.json).
 
 Backend gốc dùng SQLite; reset/restart và chờ seed hoàn tất trước baseline. Dữ liệu gồm 50 account riêng cho 50 threads từ `backend/test-data/test_accounts.csv`, năm sản phẩm ID 1–5 từ `test_products.csv`; các keyword iPhone/Samsung/MacBook/AirPods/Keychron được chọn theo catalog. Account giữ trong cả phiên, mỗi thread login một lần. Bản baseline không áp dụng tuning WAL/index của D8.
 
-Metadata D3 ghi source base commit `db5530bfca1dc7f4e2057fe4ed1a1c3717fbde2d`, thời gian và hash test plan tại lúc đo; không dùng commit hiện tại để thay thế thông tin lịch sử. Raw [baseline.jtl](../performance/jmeter/results/baseline.jtl) và [summary](../performance/jmeter/results/baseline-summary.json) là bằng chứng số liệu.
+Metadata D3 ghi source base commit `db5530bfca1dc7f4e2057fe4ed1a1c3717fbde2d`, thời gian và hash test plan tại lúc đo; không dùng commit hiện tại để thay thế thông tin lịch sử. Raw [baseline.jtl](../07_SourceCode/performance/jmeter/results/baseline.jtl) và [summary](../07_SourceCode/performance/jmeter/results/baseline-summary.json) là bằng chứng số liệu.
 
 ### 5.2 Hướng dẫn sử dụng và các kịch bản
 
-Test plan [eshop_workload.jmx](../performance/jmeter/eshop_workload.jmx) được dựng bằng các sampler/controller và logic đọc CSV; không có bằng chứng đã tạo bằng HTTP recorder nên không nhận là bản record/playback từ trình duyệt. JMeter có thể hỗ trợ quy trình ghi và phát lại HTTP, nhưng thực nghiệm D3 này chạy lại plan được dựng sẵn. Hướng dẫn đầy đủ cho Windows/Linux: [README CLI](../performance/jmeter/README.md).
+Test plan [eshop_workload.jmx](../07_SourceCode/performance/jmeter/eshop_workload.jmx) được dựng bằng các sampler/controller và logic đọc CSV; không có bằng chứng đã tạo bằng HTTP recorder nên không nhận là bản record/playback từ trình duyệt. JMeter có thể hỗ trợ quy trình ghi và phát lại HTTP, nhưng thực nghiệm D3 này chạy lại plan được dựng sẵn. Hướng dẫn đầy đủ cho Windows/Linux: [README CLI](../07_SourceCode/performance/jmeter/README.md).
 
 | Thành phần | Cách triển khai trong D3 |
 | --- | --- |
@@ -681,8 +683,8 @@ Workload có login, correlation, nhiều nhánh và dữ liệu ngẫu nhiên l�
 
 | Run ID | Công cụ | Điều kiện workload | Số request | p95 ms | Error rate | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| D2 `baseline-20261022-110446-eGLTX1`, steady | k6 A | 50 VUs; 300s steady sau ramp 60s | 5925, gồm 6 Login | 8.122 | 0% HTTP | [Summary A](evidence/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json) |
-| D3 baseline 21/10, actions | JMeter B | 50 threads; tổng 300s gồm ramp 10s | 5140, loại Login | 16 | 0% sample failure | [Summary D3](../performance/jmeter/results/baseline-summary.json) |
+| D2 `baseline-20261022-110446-eGLTX1`, steady | k6 A | 50 VUs; 300s steady sau ramp 60s | 5925, gồm 6 Login | 8.122 | 0% HTTP | [Summary A](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json) |
+| D3 baseline 21/10, actions | JMeter B | 50 threads; tổng 300s gồm ramp 10s | 5140, loại Login | 16 | 0% sample failure | [Summary D3](../07_SourceCode/performance/jmeter/results/baseline-summary.json) |
 
 | API | D2 steady p95 ms | D3 p95 ms | Lỗi D2 / D3 |
 | --- | ---: | ---: | --- |
@@ -692,7 +694,7 @@ Workload có login, correlation, nhiều nhánh và dữ liệu ngẫu nhiên l�
 | Checkout | 16.006 | 21 | 0% / 0% |
 | Login toàn run, báo riêng | 4.820 (50 mẫu) | 157 (50 mẫu) | 0% / 0% |
 
-D3 actions có p50/p95/p99=2/16/21ms, đạt SLO; toàn test có 5190 samples gồm 50 Login. Search/Detail/Checkout có counts 2840/1283/1017, tỷ lệ 55.253/24.961/19.786%, gần mục tiêu 55/25/20. Throughput actions 17.321 requests/s lấy 5140/296.748s observed span; D2 là 19.750 từ 5925/300s cố định. [HTML D3](../performance/jmeter/results/jmeter-report/index.html) có tổng gồm Login; khi đọc SLO phải giữ đúng phạm vi mẫu.
+D3 actions có p50/p95/p99=2/16/21ms, đạt SLO; toàn test có 5190 samples gồm 50 Login. Search/Detail/Checkout có counts 2840/1283/1017, tỷ lệ 55.253/24.961/19.786%, gần mục tiêu 55/25/20. Throughput actions 17.321 requests/s lấy 5140/296.748s observed span; D2 là 19.750 từ 5925/300s cố định. [HTML D3](../07_SourceCode/performance/jmeter/results/jmeter-report/index.html) có tổng gồm Login; khi đọc SLO phải giữ đúng phạm vi mẫu.
 
 **Giới hạn so sánh:** D2 có Cart và mix 55/25/14/6, dữ liệu cố định iPhone/ID 1, lazy login, đo steady và chạy Linux. D3 không Cart, checkout 20%, dữ liệu ID 1–5 ngẫu nhiên, login ngay đầu thread, đo cả ramp và chạy Windows. Think-time của API chung cùng khoảng nhưng vị trí timer và cơ chế chọn action khác. JMeter failure bao gồm assertions; k6 tách HTTP error và checks. Percentile JMeter dùng nearest rank trên elapsed ms; k6 dùng `http_req_duration`. Chưa có thí nghiệm kiểm soát connection pooling hoặc đủ metadata reference để quy nguyên nhân. Hai công cụ đều đạt SLO riêng; không dùng tổng khác phạm vi để xếp hạng công cụ.
 
@@ -713,13 +715,13 @@ Recovery cả bốn spike đạt SLO trong 60s, HTTP lỗi 0%. Raw metrics ghi l
 
 Khác môi trường là giả thuyết cần điều tra, chưa đủ telemetry để kết luận chỉ do máy/Windows hoặc SQLite. SUT và k6 cùng host, reference thiếu snapshot build/DB và phiên bản đầy đủ; chưa tách tác động WAL/index hoặc đối soát từng order sau lỗi transport. Cần đo socket/backlog, event-loop, tài nguyên từng process và DB I/O, rồi chạy kiểm chứng bổ sung. Recovery ngắn không chứng minh ổn định dài hạn.
 
-Run IDs, metadata, logs, source hashes và cách tính: [confirmation report](../performance/verification/verification_report.md), [evidence B](evidence/assignee-b/README.md). Tóm tắt một trang: [performance_report.md](performance_report.md); nội dung trình bày Markdown: [slides_comparison.md](slides_comparison.md).
+Run IDs, metadata, logs, source hashes và cách tính: [confirmation report](../07_SourceCode/performance/verification/verification_report.md), [evidence B](../06_MinhChung/assignee-b/README.md). Tóm tắt một trang: [performance_report.md](performance_report.md); nội dung trình bày Markdown: [slides_comparison.md](slides_comparison.md).
 
 ### 5.5 Cross-run — phạm vi và trạng thái
 
 Cross-run chứng minh thành viên có thể tự chạy script của người khác và đọc kết quả, theo yêu cầu cả nhóm sử dụng được k6 lẫn JMeter. D8b đánh giá khả năng tái lập số liệu; cross-run đánh giá chuyển giao thao tác. Có thể dùng chung evidence nếu ghi đúng người thực hiện. SLO fail không tự làm cross-run fail nếu workload chạy đúng và người chạy giải thích được lỗi.
 
-Các confirmation run hiện có do trợ lý thực thi trên workspace B, chưa được ghi là B/A/C trực tiếp thao tác hoặc xác nhận. Còn cần B xác nhận lượt k6 thực tế và A/C chạy JMeter, kèm người chạy, môi trường, lệnh, run ID, log/summary và nhận xét. Không đánh dấu cross-run toàn nhóm hoàn thành. [Bảng sign-off và hướng dẫn](../performance/verification/cross_run_signoff.md) ghi rõ các mục Pending.
+Các confirmation run hiện có do trợ lý thực thi trên workspace B, chưa được ghi là B/A/C trực tiếp thao tác hoặc xác nhận. Còn cần B xác nhận lượt k6 thực tế và A/C chạy JMeter, kèm người chạy, môi trường, lệnh, run ID, log/summary và nhận xét. Không đánh dấu cross-run toàn nhóm hoàn thành. [Bảng sign-off và hướng dẫn](../05_PhanCong/cross_run_signoff.md) ghi rõ các mục Pending.
 
 ## 6 Web automation và ứng dụng AI của Trịnh Hồ Minh Thắng
 
@@ -773,15 +775,15 @@ Quy trình thực hành bắt đầu bằng phiên thao tác EShop: login, tìm 
 | `GET /api/products/1` | 200 |
 | `POST /api/checkout` | 200 |
 
-Nguồn: [manifest API trích từ HAR](evidence/har-api-manifest.json). Bản HAR phải được che dữ liệu nhạy cảm trước khi chia sẻ với LLM. Khi chỉ cần minh chứng các endpoint, manifest này phù hợp hơn việc đưa toàn bộ traffic có khả năng chứa thông tin phiên vào báo cáo.
+Nguồn: [manifest API trích từ HAR](../06_MinhChung/har-api-manifest.json). Bản HAR phải được che dữ liệu nhạy cảm trước khi chia sẻ với LLM. Khi chỉ cần minh chứng các endpoint, manifest này phù hợp hơn việc đưa toàn bộ traffic có khả năng chứa thông tin phiên vào báo cáo.
 
 Prompt yêu cầu script theo API contract, tỷ lệ action, random data, think-time, checks và thresholds. Có thể đính kèm HAR thay vì dán toàn bộ JSON. Prompt là hướng dẫn sinh code; kết quả vẫn phải được kiểm chứng độc lập. Hai script được lưu nguyên source để đánh giá; quy trình không sửa source chỉ để khớp một regex của bộ chấm.
 
-Tài liệu tái sử dụng: [prompt sinh script](evidence/ai_prompt_template.txt), [script Gemini](evidence/scripts/gemini_script_real.js) và [script Claude](evidence/scripts/claude_scipt_real.js). Tên file thể hiện nguồn artifact do người thực hiện cung cấp; báo cáo không suy đoán phiên bản model đã sinh source.
+Tài liệu tái sử dụng: [prompt sinh script](../06_MinhChung/ai_prompt_template.txt), [script Gemini](../06_MinhChung/scripts/gemini_script_real.js) và [script Claude](../06_MinhChung/scripts/claude_scipt_real.js). Tên file thể hiện nguồn artifact do người thực hiện cung cấp; báo cáo không suy đoán phiên bản model đã sinh source.
 
 ### 6.4 Hướng dẫn cài đặt và chạy web
 
-Cần Node.js/npm và k6 CLI. Cổng SUT và server audit phải khác nhau. Từ thư mục gốc repository:
+Cần Node.js/npm và k6 CLI. Cổng SUT và server audit phải khác nhau. Từ thư mục `07_SourceCode/`:
 
 ```powershell
 # Cửa sổ 1: SUT; npm install khi chưa có dependency
@@ -790,16 +792,16 @@ npm install
 npm start
 
 # Cửa sổ 2: audit API
-cd test-web-performance
+cd ai-script-audit
 npm run install:all
 npm run dev:server
 
 # Cửa sổ 3: audit frontend
-cd test-web-performance
+cd ai-script-audit
 npm run dev:frontend
 ```
 
-Mỗi cửa sổ bắt đầu từ thư mục gốc project trước khi thực hiện `cd`. Việc reset database chỉ làm khi cần chuẩn bị lại dữ liệu test, vì reset làm thay đổi dữ liệu hiện có. Truy cập `http://localhost:5175/`; frontend proxy API tới cổng 4000. `SUT_BASE_URL` mặc định là `http://localhost:3000`; đường dẫn k6 có thể cấu hình qua `K6_BINARY`.
+Mỗi cửa sổ bắt đầu từ thư mục `07_SourceCode/` trước khi thực hiện `cd`. Việc reset database chỉ làm khi cần chuẩn bị lại dữ liệu test, vì reset làm thay đổi dữ liệu hiện có. Truy cập `http://localhost:5175/`; frontend proxy API tới cổng 4000. `SUT_BASE_URL` mặc định là `http://localhost:3000`; đường dẫn k6 có thể cấu hình qua `K6_BINARY`.
 
 ### 6.5 Kịch bản cơ bản đánh giá hai script
 
@@ -810,11 +812,11 @@ Mỗi cửa sổ bắt đầu từ thư mục gốc project trước khi thực 
 5. Nếu duyệt lại một điểm, ghi lý do và chọn **Lưu điểm đã duyệt**.
 6. Chọn tải scorecard để lưu báo cáo của đúng audit.
 
-![Hình 1 Giao diện chọn HAR và hai script](evidence/01-upload.png)
+![Hình 1 Giao diện chọn HAR và hai script](../06_MinhChung/01-upload.png)
 
 *Hình 1. Ảnh giao diện thật tại localhost:5175, chụp ngày 23/10/2026. Trạng thái chọn file và thao tác upload được thực hiện bằng trình duyệt; ảnh không phải mockup.*
 
-![Hình 2 Tổng quan kết quả của hai script thật](evidence/02-overview.png)
+![Hình 2 Tổng quan kết quả của hai script thật](../06_MinhChung/02-overview.png)
 
 *Hình 2. Kết quả của audit AUD-20261023-E85CDC: Gemini và Claude cùng đạt 10/10, smoke pass.*
 
@@ -836,9 +838,9 @@ Rubric có chín tiêu chí phân tích source và một tiêu chí runtime. M�
 | 10 | Runtime smoke | Request/check được thực thi, đủ metric và không lỗi | 1 | 1 |
 | | **Tổng** | | **10/10** | **10/10** |
 
-Nguồn chi tiết theo dòng source: [scorecard](evidence/rubric_scorecard.md) và [JSON kết quả audit](evidence/audit-results.json). Kết quả source chỉ nhận diện logic của code; runtime mới cung cấp bằng chứng hành vi của nhánh đã chạy. Khi bộ phân tích chưa hỗ trợ một cấu trúc, hệ thống yêu cầu đối chiếu source trước khi kết luận sai.
+Nguồn chi tiết theo dòng source: [scorecard](../06_MinhChung/rubric_scorecard.md) và [JSON kết quả audit](../06_MinhChung/audit-results.json). Kết quả source chỉ nhận diện logic của code; runtime mới cung cấp bằng chứng hành vi của nhánh đã chạy. Khi bộ phân tích chưa hỗ trợ một cấu trúc, hệ thống yêu cầu đối chiếu source trước khi kết luận sai.
 
-![Hình 3 Bảng chấm 10 tiêu chí](evidence/03-rubric.png)
+![Hình 3 Bảng chấm 10 tiêu chí](../06_MinhChung/03-rubric.png)
 
 *Hình 3. Bảng rubric hiển thị hai script song song, kèm dòng source và thông báo. Mở ảnh ở kích thước gốc để đọc các dòng evidence.*
 
@@ -860,11 +862,11 @@ Lần chụp bằng chứng được tạo lúc **09:50:07 ngày 23/10/2026, UTC
 
 Số p95 được làm tròn từ JSON; phần console của k6 có thể hiển thị rút gọn khác một đơn vị ở chữ số cuối. Do mỗi file chỉ có hai request và thực hiện action khác nhau, không thể kết luận Claude nhanh hơn Gemini từ hai con số này. Các request cùng chạy trên một SUT; source LLM tổ chức kiểm thử chứ không quyết định tốc độ xử lý của backend.
 
-![Hình 4 Log smoke trên web](evidence/04-smoke-logs.png)
+![Hình 4 Log smoke trên web](../06_MinhChung/04-smoke-logs.png)
 
 *Hình 4. Log thực tế của hai script trong audit dùng cho báo cáo. File đầy đủ được lưu riêng để đối chiếu, vì vùng log trên web có cuộn.*
 
-Nguồn: [summary Script 1](evidence/script-1-summary.json), [summary Script 2](evidence/script-2-summary.json), [log Script 1](evidence/script-1-k6.log), [log Script 2](evidence/script-2-k6.log). Lần smoke này không thực thi checkout; kết quả correlation runtime end-to-end phải được phân biệt với logic correlation thấy trong source.
+Nguồn: [summary Script 1](../06_MinhChung/script-1-summary.json), [summary Script 2](../06_MinhChung/script-2-summary.json), [log Script 1](../06_MinhChung/script-1-k6.log), [log Script 2](../06_MinhChung/script-2-k6.log). Lần smoke này không thực thi checkout; kết quả correlation runtime end-to-end phải được phân biệt với logic correlation thấy trong source.
 
 ### 6.8 Cải thiện bộ đánh giá và kiểm thử hồi quy
 
@@ -882,9 +884,9 @@ Acorn tạo AST; bộ phân tích của Trịnh Hồ Minh Thắng xử lý các 
 
 Bộ parser runtime yêu cầu summary có dữ liệu và có request/check thực thi. Nó kiểm tra exit code, timeout, lỗi runtime nhận diện được trong log, checks rate, HTTP failure rate và p95. Exit 0 đơn lẻ không đủ để kết luận pass. Khi replay summary của script cố ý sai, kết quả được đọc đúng là checks 0%, HTTP lỗi 100% và smoke không đạt.
 
-**Kết quả hồi quy:** 15 test đạt, 0 test thất bại. Các nhóm test bao gồm mẫu source thật, mẫu cố ý sai, sửa sai token/header/body/workload/random/checks/threshold, summary phẳng/nested, dữ liệu thiếu, không có request/check, timeout, exception và đăng xuất khi đang refresh phiên. Nguồn: [log test đầy đủ](evidence/evaluation-tests.txt).
+**Kết quả hồi quy:** 15 test đạt, 0 test thất bại. Các nhóm test bao gồm mẫu source thật, mẫu cố ý sai, sửa sai token/header/body/workload/random/checks/threshold, summary phẳng/nested, dữ liệu thiếu, không có request/check, timeout, exception và đăng xuất khi đang refresh phiên. Nguồn: [log test đầy đủ](../06_MinhChung/evaluation-tests.txt).
 
-![Hình 5 Log kiểm thử hồi quy của bộ đánh giá](evidence/08-regression-tests.png)
+![Hình 5 Log kiểm thử hồi quy của bộ đánh giá](../06_MinhChung/08-regression-tests.png)
 
 *Hình 5. Ảnh file log của lần chạy test thật; 15 test thành công. Đây là log kiểm thử mã nguồn evaluator, khác với log k6 chạy SUT.*
 
@@ -900,19 +902,19 @@ Giao diện đặt **Phân tích AI** trước **Gợi ý hiệu năng**. Ngư�
 
 Bốn ảnh dưới đây do Trịnh Hồ Minh Thắng cung cấp từ giao diện sau khi chạy AI, gồm nhận xét script và hai bảng đề xuất. Khác với ảnh trạng thái chức năng, các ảnh này hiển thị nội dung kết quả đã được render trên web. Nhãn Script 1/Script 2 được giữ đúng như trong ảnh, không suy đoán tên file hoặc nhà cung cấp từ nhãn giao diện.
 
-![Hình 6 Kết quả nhận xét script của Luna sau khi chạy AI](evidence/09-ai-review-result.png)
+![Hình 6 Kết quả nhận xét script của Luna sau khi chạy AI](../06_MinhChung/09-ai-review-result.png)
 
 *Hình 6. Kết quả nhận xét bằng gpt-5.6-luna, reasoning medium: tóm tắt chất lượng source, rủi ro/cải thiện và phạm vi evidence. Nội dung đang hiển thị ghi nhận smoke pass với một iteration, hai request, nhánh detail, checks 100% và HTTP failure 0%; đồng thời phân biệt các nhánh có trong source với các nhánh thực tế đã chạy.*
 
-![Hình 7 Bảng threshold Luna đề xuất cho hai script phần đầu](evidence/10-ai-threshold-results-part-1.png)
+![Hình 7 Bảng threshold Luna đề xuất cho hai script phần đầu](../06_MinhChung/10-ai-threshold-results-part-1.png)
 
 *Hình 7. Bảng threshold sau khi tạo đề xuất: mỗi dòng có script/metric, ngưỡng, lý do và evidence, cùng cách kiểm chứng. Trong bộ ảnh này, Luna đề xuất p(95)<200 ms cho Script 1 và p(95)<100 ms cho Script 2; đây là ngưỡng khởi điểm do AI đề xuất, không phải số đo hoặc ngưỡng đã được kiểm chứng dưới tải.*
 
-![Hình 8 Phần tiếp theo của bảng threshold và đầu bảng correlation](evidence/11-ai-threshold-correlation-results.png)
+![Hình 8 Phần tiếp theo của bảng threshold và đầu bảng correlation](../06_MinhChung/11-ai-threshold-correlation-results.png)
 
 *Hình 8. Phần tiếp theo của bảng threshold, gồm các dòng còn lại của Script 2, và phần đầu bảng correlation. Các giá trị checks rate>=0.99 và http_req_failed rate<0.01 được giải thích bằng evidence và bước kiểm chứng; token được mô tả theo nguồn lấy và nơi truyền vào checkout.*
 
-![Hình 9 Kết quả correlation của hai script và giới hạn evidence](evidence/12-ai-correlation-results.png)
+![Hình 9 Kết quả correlation của hai script và giới hạn evidence](../06_MinhChung/12-ai-correlation-results.png)
 
 *Hình 9. Bảng correlation của hai script: token đi từ response login vào Bearer header của checkout; orderId hiện là checkpoint ở bước cuối, không bị tạo thành correlation giả. Khu vực cuối bảng nêu giới hạn của smoke 1 VU × 1 iteration và việc checkout chưa được runtime xác nhận trong bộ kết quả này.*
 
@@ -939,13 +941,13 @@ Ngoài bộ ảnh trên, báo cáo giữ một output Luna có thể truy vết 
 | Token Claude | Hàm login trả về body.token | Tham số checkout(token), rồi Bearer header | Có cấu trúc hàm hỗ trợ; cần phân biệt logic source và runtime |
 | orderId của hai script | JSON response checkout | Check dữ liệu trả về | Checkout là bước cuối; không cần giả định request tiếp theo |
 
-Nguồn nguyên văn: [output D7 của Luna](evidence/luna-d7-output.json); prompt: [d7_luna_prompt.md](evidence/d7_luna_prompt.md). Các ngưỡng đề xuất có thể khác giữa script/lần chạy. Khi dùng để so sánh chính thức, người kiểm thử phải thống nhất mục tiêu và điều kiện tải phù hợp; không lấy giá trị AI sinh ra làm tiêu chuẩn chấp nhận tự động.
+Nguồn nguyên văn: [output D7 của Luna](../06_MinhChung/luna-d7-output.json); prompt: [d7_luna_prompt.md](../06_MinhChung/d7_luna_prompt.md). Các ngưỡng đề xuất có thể khác giữa script/lần chạy. Khi dùng để so sánh chính thức, người kiểm thử phải thống nhất mục tiêu và điều kiện tải phù hợp; không lấy giá trị AI sinh ra làm tiêu chuẩn chấp nhận tự động.
 
 ### 6.10 Tài khoản và trải nghiệm sử dụng
 
 Menu tài khoản ở đầu trang cung cấp đăng nhập và đăng xuất ChatGPT. Khi chưa kết nối, bấm Nhận xét/Tạo đề xuất hiện thông báo yêu cầu tài khoản ChatGPT Plus trở lên cùng nút đăng nhập và Để sau. Quyền gọi AI thực tế được server kiểm tra theo phiên và scope tài khoản đã cấp, không suy ra từ dòng chữ giao diện.
 
-![Hình 10 Vị trí menu tài khoản trên web](evidence/07-account-menu.png)
+![Hình 10 Vị trí menu tài khoản trên web](../06_MinhChung/07-account-menu.png)
 
 *Hình 10. Icon và trạng thái kết nối ở đầu trang; ảnh không mở nội dung profile hoặc thông tin phiên.*
 
@@ -1009,7 +1011,7 @@ Chuẩn bị: backend EShop đã reset/seed và chạy ở `http://localhost:300
 
 #### Tình huống
 
-Bạn là người kiểm thử nhận bàn giao [test plan](../performance/jmeter/eshop_workload.jmx). Trước khi cho phép chạy baseline, bạn cần trả lời: dữ liệu có được phân theo user không, checkout có thật sự dùng token vừa login không, smoke có lỗi không, và artifact baseline có đạt SLO không.
+Bạn là người kiểm thử nhận bàn giao [test plan](../07_SourceCode/performance/jmeter/eshop_workload.jmx). Trước khi cho phép chạy baseline, bạn cần trả lời: dữ liệu có được phân theo user không, checkout có thật sự dùng token vừa login không, smoke có lỗi không, và artifact baseline có đạt SLO không.
 
 **Tiêu chí SLO của bài:** chỉ xét ba action Search, Detail, Checkout; đạt khi đồng thời **p95 < 500 ms** và **error rate < 1%**. Login là request khởi tạo, báo riêng.
 
@@ -1064,7 +1066,7 @@ Trả lời:
 
 #### Phần D — Đọc baseline đã lưu và kết luận (4 phút)
 
-Mở [baseline summary](../performance/jmeter/results/baseline-summary.json) và [HTML report](../performance/jmeter/results/jmeter-report/index.html). Điền bảng sau:
+Mở [baseline summary](../07_SourceCode/performance/jmeter/results/baseline-summary.json) và [HTML report](../07_SourceCode/performance/jmeter/results/jmeter-report/index.html). Điền bảng sau:
 
 | Chỉ số | Giá trị từ baseline | Diễn giải ngắn |
 | --- | ---: | --- |
@@ -1105,13 +1107,13 @@ Sau bài tập, người học cần đọc được rubric/source evidence, ph�
 
 - Backend EShop chạy tại `http://localhost:3000`; audit API và frontend chạy theo [chương 6.4](#64-hướng-dẫn-cài-đặt-và-chạy-web).
 - Một HAR EShop đã che dữ liệu nhạy cảm; có thể tự capture theo flow Login → Search → Detail → Checkout. Không gửi HAR còn password/token lên LLM.
-- Hai file k6 được sinh bằng [cùng prompt](evidence/ai_prompt_template.txt) và cùng HAR. Để thực hành ngay, có thể dùng [script Gemini](evidence/scripts/gemini_script_real.js) cùng [script Claude](evidence/scripts/claude_scipt_real.js) đã có trong evidence.
+- Hai file k6 được sinh bằng [cùng prompt](../06_MinhChung/ai_prompt_template.txt) và cùng HAR. Để thực hành ngay, có thể dùng [script Gemini](../06_MinhChung/scripts/gemini_script_real.js) cùng [script Claude](../06_MinhChung/scripts/claude_scipt_real.js) đã có trong evidence.
 - Môi trường test local và dữ liệu hợp lệ. Checkout có ghi đơn hàng; không chạy trên dữ liệu thật của người dùng.
-- Phần AI cần phiên đăng nhập có quyền gọi model. Chạy audit, xem điểm và xuất scorecard không yêu cầu đăng nhập AI; nếu lớp không có phiên phù hợp, dùng [output Luna đã lưu](evidence/luna-d7-output.json) để phân tích và ghi rõ nguồn thay vì nhận là kết quả AI vừa chạy.
+- Phần AI cần phiên đăng nhập có quyền gọi model. Chạy audit, xem điểm và xuất scorecard không yêu cầu đăng nhập AI; nếu lớp không có phiên phù hợp, dùng [output Luna đã lưu](../06_MinhChung/luna-d7-output.json) để phân tích và ghi rõ nguồn thay vì nhận là kết quả AI vừa chạy.
 
 #### Yêu cầu thực hiện
 
-1. **Kiểm tra contract trước khi chạy.** Mở hai source, xác định endpoint login, nơi trích token và nơi dùng Bearer cho checkout. Ghi lại đường đi của token ở mỗi script, kể cả khi code dùng helper. Đối chiếu source với [contract EShop](../api_specification.md), không suy luận theo tên model.
+1. **Kiểm tra contract trước khi chạy.** Mở hai source, xác định endpoint login, nơi trích token và nơi dùng Bearer cho checkout. Ghi lại đường đi của token ở mỗi script, kể cả khi code dùng helper. Đối chiếu source với [contract EShop](../07_SourceCode/api_specification.md), không suy luận theo tên model.
 2. **Chạy audit trên web.** Upload HAR và hai script, nhập người chấm rồi chọn **Chạy audit**. Giữ nguyên source gốc. Ghi audit ID, thời điểm và điều kiện smoke 1 VU × 1 iteration.
 3. **Đọc đồng thời rubric và runtime.** Với mỗi script, ghi tổng điểm, smoke pass/fail, số request, check đạt/tổng check, tỷ lệ HTTP lỗi, p95 và nhánh thực tế đã chạy. Chọn hai dòng rubric để giải thích evidence source. Nếu fail, đối chiếu log và contract để phân loại: lỗi môi trường, lỗi script/response, hoặc chưa đủ căn cứ; không mặc định “điểm thấp nghĩa là AI viết sai”.
 4. **Phân tích bằng AI.** Khi có quyền truy cập, dùng **Nhận xét** rồi **Tạo đề xuất**. Chọn một threshold và một dòng correlation để đánh giá: phần nào là số đo, phần nào là gợi ý; token lấy ở đâu, dùng ở đâu; log đã chạy đến checkout chưa? Nếu dùng output lưu sẵn, ghi audit ID của output riêng, không ghép số đo của nó với audit mới.
@@ -1208,9 +1210,9 @@ Phần của Trịnh Hồ Minh Thắng được tổ chức thành chuỗi công
 
 | Tuần | Phần việc cụ thể của Trịnh Hồ Minh Thắng | Minh chứng trong repository và báo cáo |
 | --- | --- | --- |
-| **Tuần 1: chuẩn bị đầu vào và chuẩn đánh giá** | Capture phiên EShop; rà contract Login/Search/Detail/Checkout; chuẩn bị HAR trước khi chia sẻ; soạn prompt thống nhất để sinh hai script; định nghĩa 10 tiêu chí rubric và phạm vi ứng dụng AI. | [Manifest HAR](evidence/har-api-manifest.json), [prompt sinh script](evidence/ai_prompt_template.txt), [rubric](../docs/rubric_audit.md); mục 6.3 và 6.6. |
-| **Tuần 2: xây quy trình audit chạy được** | Thu và giữ nguyên hai source Gemini/Claude; triển khai React nhận HAR/hai script và Express điều phối; chạy smoke từng script ở 1 VU × 1 iteration; hiển thị điểm/evidence/log; cho phép duyệt điểm và tải scorecard Markdown. | [Hai source gốc](evidence/scripts/), [README web](../test-web-performance/README.md), [audit JSON](evidence/audit-results.json), [scorecard](evidence/rubric_scorecard.md) và ảnh 1–4; mục 6.4–6.7. |
-| **Tuần 3: hoàn thiện phân tích và đóng gói kết quả** | Cải thiện bộ chấm AST và parser summary; xử lý helper/hằng số, lỗi runtime và metric thiếu; hoàn thiện đăng nhập/đăng xuất ChatGPT và phản hồi UI; Luna nhận xét Markdown, đề xuất JSON threshold/correlation; kiểm thử hồi quy; bổ sung lý thuyết, bài tập 3, ảnh AI và evidence vào báo cáo. | [Log 15 test](evidence/evaluation-tests.txt), [output Luna](evidence/luna-d7-output.json), [prompt D7](evidence/d7_luna_prompt.md), ảnh 5–10 và [bộ ảnh phân công](Split_task/); mục 6.8–6.11 và chương 7. |
+| **Tuần 1: chuẩn bị đầu vào và chuẩn đánh giá** | Capture phiên EShop; rà contract Login/Search/Detail/Checkout; chuẩn bị HAR trước khi chia sẻ; soạn prompt thống nhất để sinh hai script; định nghĩa 10 tiêu chí rubric và phạm vi ứng dụng AI. | [Manifest HAR](../06_MinhChung/har-api-manifest.json), [prompt sinh script](../06_MinhChung/ai_prompt_template.txt), [rubric](../08_TaiLieuThamKhao/rubric_audit.md); mục 6.3 và 6.6. |
+| **Tuần 2: xây quy trình audit chạy được** | Thu và giữ nguyên hai source Gemini/Claude; triển khai React nhận HAR/hai script và Express điều phối; chạy smoke từng script ở 1 VU × 1 iteration; hiển thị điểm/evidence/log; cho phép duyệt điểm và tải scorecard Markdown. | [Hai source gốc](../06_MinhChung/scripts/), [README web](../07_SourceCode/ai-script-audit/README.md), [audit JSON](../06_MinhChung/audit-results.json), [scorecard](../06_MinhChung/rubric_scorecard.md) và ảnh 1–4; mục 6.4–6.7. |
+| **Tuần 3: hoàn thiện phân tích và đóng gói kết quả** | Cải thiện bộ chấm AST và parser summary; xử lý helper/hằng số, lỗi runtime và metric thiếu; hoàn thiện đăng nhập/đăng xuất ChatGPT và phản hồi UI; Luna nhận xét Markdown, đề xuất JSON threshold/correlation; kiểm thử hồi quy; bổ sung lý thuyết, bài tập 3, ảnh AI và evidence vào báo cáo. | [Log 15 test](../06_MinhChung/evaluation-tests.txt), [output Luna](../06_MinhChung/luna-d7-output.json), [prompt D7](../06_MinhChung/d7_luna_prompt.md), ảnh 5–10 và [bộ ảnh phân công](../05_PhanCong/Split_task/); mục 6.8–6.11 và chương 7. |
 
 Các cải tiến giao diện như tên Script 1/Script 2 tổng quát, menu tài khoản, bố trí Phân tích AI trước Gợi ý hiệu năng và render Markdown được tổng hợp trong giai đoạn hoàn thiện, vì phục vụ việc đọc evidence và thao tác duyệt. Luồng audit bằng rule/k6 vẫn độc lập với việc người dùng có yêu cầu AI hay không.
 
@@ -1218,21 +1220,21 @@ Task SCRUM-43 thuộc Epic mang tên lịch sử “D7 - Grafana k6 AI”, nhưn
 
 #### 8.2.3 Ảnh minh chứng phân công trên Jira
 
-Ba ảnh sau là ảnh Jira do người thực hiện cung cấp, được giữ nguyên trong `submission/Split_task/`. Nội dung hiển thị mã task, người được giao, trạng thái và estimate; ảnh phản ánh thời điểm chụp, không thay thế lịch sử thay đổi trong Jira. Ảnh Sprint 1–2 có nút Complete sprint là trạng thái lúc chụp; hai sprint này đã được đóng ở lần đối chiếu sau đó.
+Ba ảnh sau là ảnh Jira do người thực hiện cung cấp, được giữ nguyên trong `05_PhanCong/Split_task/`. Nội dung hiển thị mã task, người được giao, trạng thái và estimate; ảnh phản ánh thời điểm chụp, không thay thế lịch sử thay đổi trong Jira. Ảnh Sprint 1–2 có nút Complete sprint là trạng thái lúc chụp; hai sprint này đã được đóng ở lần đối chiếu sau đó.
 
-![Hình 11 Phân công tuần 1 trên Jira](Split_task/sprint_1.png)
+![Hình 11 Phân công tuần 1 trên Jira](../05_PhanCong/Split_task/sprint_1.png)
 
 *Hình 11. Sprint 1, kế hoạch 05–11/10: 11 task, tổng 22 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-22–25, tương ứng HAR, prompt, rubric và proposal phần AI.*
 
-![Hình 12 Phân công tuần 2 trên Jira](Split_task/sprint_2.png)
+![Hình 12 Phân công tuần 2 trên Jira](../05_PhanCong/Split_task/sprint_2.png)
 
 *Hình 12. Sprint 2 - Core Testing, kế hoạch 12–18/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-33–35: hai script thực tế và web audit React/Express kết hợp rubric/k6.*
 
-![Hình 13 Phân công tuần 3 trên Jira](Split_task/sprint_3.png)
+![Hình 13 Phân công tuần 3 trên Jira](../05_PhanCong/Split_task/sprint_3.png)
 
 *Hình 13. Sprint 3 - Finalization, kế hoạch 19–25/10: 10 task, tổng 20 điểm. Phần Trịnh Hồ Minh Thắng gồm SCRUM-42–45: evaluator/parser, Luna, test hồi quy và báo cáo/evidence. Nhãn Done là trạng thái Jira trong ảnh, không phải số đo hiệu năng.*
 
-Các ảnh được kiểm tra tính toàn vẹn bằng [SHA256SUMS của bộ ảnh phân công](Split_task/SHA256SUMS.txt). Phần k6/JMeter ở chương 4–5 và các bài tập 1–2 vẫn dành cho hai thành viên phụ trách bổ sung nội dung thực nghiệm của mình.
+Các ảnh được kiểm tra tính toàn vẹn bằng [SHA256SUMS của bộ ảnh phân công](../05_PhanCong/Split_task/SHA256SUMS.txt). Phần k6/JMeter ở chương 4–5 và các bài tập 1–2 vẫn dành cho hai thành viên phụ trách bổ sung nội dung thực nghiệm của mình.
 
 #### 8.2.4 Commit và minh chứng triển khai phần C
 
@@ -1254,12 +1256,12 @@ Kết quả k6 ở chương 4 xác nhận baseline đạt SLO và spike cải th
 
 ### 9.1 Tài liệu yêu cầu và thiết kế
 
-- [Yêu cầu seminar](../docs/requirement.txt): nội dung lý thuyết, khảo sát, hướng dẫn, demo, bài tập, phân công và minh chứng.
-- [Phân công cập nhật](../docs/Task_Assignment_Detail.md): phạm vi web automation của Trịnh Hồ Minh Thắng; nội dung k6/JMeter do Lê Nguyễn Quốc Thái và Võ Hữu Thắng bổ sung.
-- [Proposal](../docs/Tool_Survey_Proposal.md): bối cảnh SUT và kế hoạch công cụ.
-- [API specification](../api_specification.md) và mã nguồn `backend/server.js`: contract của case study.
-- [Rubric](../docs/rubric_audit.md), `test-web-performance/server/src/rubric.js`: chuẩn tài liệu và cấu hình máy đọc. Server dùng cấu hình JavaScript; không parse Markdown để tự sinh rule.
-- [README ứng dụng](../test-web-performance/README.md): cách chạy và phạm vi của công cụ.
+- [Yêu cầu seminar](../08_TaiLieuThamKhao/requirement.txt): nội dung lý thuyết, khảo sát, hướng dẫn, demo, bài tập, phân công và minh chứng.
+- [Phân công cập nhật](../05_PhanCong/Task_Assignment_Detail.md): phạm vi web automation của Trịnh Hồ Minh Thắng; nội dung k6/JMeter do Lê Nguyễn Quốc Thái và Võ Hữu Thắng bổ sung.
+- [Proposal](../08_TaiLieuThamKhao/Tool_Survey_Proposal.md): bối cảnh SUT và kế hoạch công cụ.
+- [API specification](../07_SourceCode/api_specification.md) và mã nguồn `backend/server.js`: contract của case study.
+- [Rubric](../08_TaiLieuThamKhao/rubric_audit.md), `ai-script-audit/server/src/rubric.js`: chuẩn tài liệu và cấu hình máy đọc. Server dùng cấu hình JavaScript; không parse Markdown để tự sinh rule.
+- [README ứng dụng](../07_SourceCode/ai-script-audit/README.md): cách chạy và phạm vi của công cụ.
 
 ### 9.2 Nguồn kỹ thuật chính thức
 
@@ -1281,23 +1283,23 @@ Ngày đối chiếu nguồn: 23/10/2026. Nội dung triển khai, số liệu v
 
 | Artifact | Nguồn và mục đích |
 | --- | --- |
-| [audit-results.json](evidence/audit-results.json) | Audit E85CDC, metric, điểm, tên check và hash source |
-| [rubric_scorecard.md](evidence/rubric_scorecard.md) | Báo cáo điểm xuất từ chính audit E85CDC |
-| [script-1-summary.json](evidence/script-1-summary.json) | Metric thô k6 của Gemini |
-| [script-2-summary.json](evidence/script-2-summary.json) | Metric thô k6 của Claude |
-| [script-1-k6.log](evidence/script-1-k6.log), [script-2-k6.log](evidence/script-2-k6.log) | Log chạy; đường dẫn máy cá nhân được thay bằng PROJECT_ROOT |
-| [luna-d7-output.json](evidence/luna-d7-output.json) | Output Luna nguyên nội dung của audit CD3D6B, có audit ID và mapping filename |
-| [evaluation-tests.txt](evidence/evaluation-tests.txt) | Kết quả chạy 15 test hồi quy |
-| [har-api-manifest.json](evidence/har-api-manifest.json) | Method/path/status API trích HAR; không chứa credential |
-| [scripts/](evidence/scripts/) | Hai source thực tế được giữ nguyên |
-| [SHA256SUMS.txt](evidence/SHA256SUMS.txt) | Hash kiểm tra tính toàn vẹn file evidence |
+| [audit-results.json](../06_MinhChung/audit-results.json) | Audit E85CDC, metric, điểm, tên check và hash source |
+| [rubric_scorecard.md](../06_MinhChung/rubric_scorecard.md) | Báo cáo điểm xuất từ chính audit E85CDC |
+| [script-1-summary.json](../06_MinhChung/script-1-summary.json) | Metric thô k6 của Gemini |
+| [script-2-summary.json](../06_MinhChung/script-2-summary.json) | Metric thô k6 của Claude |
+| [script-1-k6.log](../06_MinhChung/script-1-k6.log), [script-2-k6.log](../06_MinhChung/script-2-k6.log) | Log chạy; đường dẫn máy cá nhân được thay bằng PROJECT_ROOT |
+| [luna-d7-output.json](../06_MinhChung/luna-d7-output.json) | Output Luna nguyên nội dung của audit CD3D6B, có audit ID và mapping filename |
+| [evaluation-tests.txt](../06_MinhChung/evaluation-tests.txt) | Kết quả chạy 15 test hồi quy |
+| [har-api-manifest.json](../06_MinhChung/har-api-manifest.json) | Method/path/status API trích HAR; không chứa credential |
+| [scripts/](../06_MinhChung/scripts/) | Hai source thực tế được giữ nguyên |
+| [SHA256SUMS.txt](../06_MinhChung/SHA256SUMS.txt) | Hash kiểm tra tính toàn vẹn file evidence |
 | `01-upload.png` đến `07-account-menu.png` | Ảnh chụp các vùng giao diện thật; phân biệt ảnh chức năng với output model đã lưu |
 | `08-regression-tests.png` | Ảnh file log hồi quy thực tế |
-| [09-ai-review-result.png](evidence/09-ai-review-result.png) | Ảnh người thực hiện cung cấp: kết quả nhận xét script sau khi chạy AI, đặt tại mục 6.9.1 |
-| [10-ai-threshold-results-part-1.png](evidence/10-ai-threshold-results-part-1.png) | Ảnh bảng threshold do Luna đề xuất cho hai script, phần đầu |
-| [11-ai-threshold-correlation-results.png](evidence/11-ai-threshold-correlation-results.png) | Ảnh phần tiếp bảng threshold và đầu bảng correlation; có nội dung chồng lặp để đọc tiếp |
-| [12-ai-correlation-results.png](evidence/12-ai-correlation-results.png) | Ảnh correlation của hai script và giới hạn evidence; không hiển thị audit ID/thời điểm chạy |
-| [Split_task/](Split_task/) | Ba ảnh Jira phân công tuần 1–3, dùng tại mục 8.2.3; có README nguồn ảnh và SHA256SUMS riêng |
+| [09-ai-review-result.png](../06_MinhChung/09-ai-review-result.png) | Ảnh người thực hiện cung cấp: kết quả nhận xét script sau khi chạy AI, đặt tại mục 6.9.1 |
+| [10-ai-threshold-results-part-1.png](../06_MinhChung/10-ai-threshold-results-part-1.png) | Ảnh bảng threshold do Luna đề xuất cho hai script, phần đầu |
+| [11-ai-threshold-correlation-results.png](../06_MinhChung/11-ai-threshold-correlation-results.png) | Ảnh phần tiếp bảng threshold và đầu bảng correlation; có nội dung chồng lặp để đọc tiếp |
+| [12-ai-correlation-results.png](../06_MinhChung/12-ai-correlation-results.png) | Ảnh correlation của hai script và giới hạn evidence; không hiển thị audit ID/thời điểm chạy |
+| [Split_task/](../05_PhanCong/Split_task/) | Ba ảnh Jira phân công tuần 1–3, dùng tại mục 8.2.3; có README nguồn ảnh và SHA256SUMS riêng |
 
 Evidence không bao gồm file `.env` hoặc profile OAuth của ChatGPT. Các artifact và ảnh được dùng để người đọc truy lại từng bước thực hiện, thay vì chỉ dựa vào tổng điểm cuối.
 
@@ -1308,17 +1310,17 @@ Bộ evidence k6 gồm bảy summary giữ nguyên bytes nguồn, bốn HTML t�
 
 | Evidence | Nội dung và vị trí sử dụng |
 | --- | --- |
-| [Script k6](evidence/scripts/) | Bốn script smoke/baseline/stress/spike và bốn runner shell; giữ nguyên nội dung source hiện có |
-| [Manifest k6](evidence/k6/README.md) | Mapping đầy đủ run → summary → HTML → hình, nguồn tài nguyên và quy tắc xử lý |
-| [Summary smoke](evidence/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json) | Một VU, năm requests, mười checks; mục 4.2.2 |
-| [B0](evidence/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json), [B1](evidence/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) | Baseline trước/sau, steady 300s; mục 4.3.2 và 4.4.1 |
-| [T0](evidence/k6/summaries/stress-20261022-181718-lx8F4c/summary.json), [T1](evidence/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) | Stress trước/sau, plateau/recovery 60s; mục 4.3.3 và 4.4.2 |
-| [P0](evidence/k6/summaries/spike-20261022-190641-UgVeF4/summary.json), [P1](evidence/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) | Spike trước/sau, phase 30/60/60s; mục 4.3.4 và 4.4.3 |
-| [HTML baseline](evidence/k6/html/baseline_report.html) | Tổng hợp baseline B0 |
-| [HTML stress](evidence/k6/html/stress_report.html), [HTML spike](evidence/k6/html/spike_report.html) | Các phase trước tune, bảng số liệu và SLO |
-| [HTML trước–sau tuning](evidence/k6/html/tuned_baseline_report.html) | Đối chiếu cả baseline, stress và spike |
-| [Hình baseline percentile](evidence/k6/figures/01-baseline-percentiles.png), [per-API](evidence/k6/figures/02-baseline-api.png) | Hình K6-3, K6-4 |
-| [Hình stress trước](evidence/k6/figures/03-stress-before.png), [spike trước](evidence/k6/figures/04-spike-before.png) | Hình K6-1, K6-2 |
-| [Hình stress đối chiếu](evidence/k6/figures/05-stress-comparison.png), [spike đối chiếu](evidence/k6/figures/06-spike-comparison.png) | Hình K6-5, K6-6 |
-| [Script trích hình](evidence/k6/render_figures.cjs) | Chuyển SVG trong HTML thành PNG có nhãn, chú giải và nguồn; không phát tải |
-| [Hash evidence k6](evidence/k6/SHA256SUMS.txt) | Kiểm tra toàn vẹn riêng bộ evidence k6 |
+| [Script k6](../06_MinhChung/scripts/) | Bốn script smoke/baseline/stress/spike và bốn runner shell; giữ nguyên nội dung source hiện có |
+| [Manifest k6](../06_MinhChung/k6/README.md) | Mapping đầy đủ run → summary → HTML → hình, nguồn tài nguyên và quy tắc xử lý |
+| [Summary smoke](../06_MinhChung/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json) | Một VU, năm requests, mười checks; mục 4.2.2 |
+| [B0](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json), [B1](../06_MinhChung/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) | Baseline trước/sau, steady 300s; mục 4.3.2 và 4.4.1 |
+| [T0](../06_MinhChung/k6/summaries/stress-20261022-181718-lx8F4c/summary.json), [T1](../06_MinhChung/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) | Stress trước/sau, plateau/recovery 60s; mục 4.3.3 và 4.4.2 |
+| [P0](../06_MinhChung/k6/summaries/spike-20261022-190641-UgVeF4/summary.json), [P1](../06_MinhChung/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) | Spike trước/sau, phase 30/60/60s; mục 4.3.4 và 4.4.3 |
+| [HTML baseline](../06_MinhChung/k6/html/baseline_report.html) | Tổng hợp baseline B0 |
+| [HTML stress](../06_MinhChung/k6/html/stress_report.html), [HTML spike](../06_MinhChung/k6/html/spike_report.html) | Các phase trước tune, bảng số liệu và SLO |
+| [HTML trước–sau tuning](../06_MinhChung/k6/html/tuned_baseline_report.html) | Đối chiếu cả baseline, stress và spike |
+| [Hình baseline percentile](../06_MinhChung/k6/figures/01-baseline-percentiles.png), [per-API](../06_MinhChung/k6/figures/02-baseline-api.png) | Hình K6-3, K6-4 |
+| [Hình stress trước](../06_MinhChung/k6/figures/03-stress-before.png), [spike trước](../06_MinhChung/k6/figures/04-spike-before.png) | Hình K6-1, K6-2 |
+| [Hình stress đối chiếu](../06_MinhChung/k6/figures/05-stress-comparison.png), [spike đối chiếu](../06_MinhChung/k6/figures/06-spike-comparison.png) | Hình K6-5, K6-6 |
+| [Script trích hình](../06_MinhChung/k6/render_figures.cjs) | Chuyển SVG trong HTML thành PNG có nhãn, chú giải và nguồn; không phát tải |
+| [Hash evidence k6](../06_MinhChung/k6/SHA256SUMS.txt) | Kiểm tra toàn vẹn riêng bộ evidence k6 |

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const evidence = path.resolve(__dirname, '../../submission/evidence/assignee-b');
+const evidence = path.resolve(__dirname, '../../../06_MinhChung/assignee-b');
 function metric(summary, name) {
   const m = summary.metrics[name];
   return m && (m.values || m);

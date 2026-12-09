@@ -17,7 +17,7 @@ if (!['original','tuned'].includes(variant) || !['smoke','baseline','spike'].inc
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const id = `${test}-${variant}-${stamp}`;
 const out = path.join(__dirname, 'local-runs', id);
-const evidence = path.join(root, 'submission/evidence/assignee-b', id);
+const evidence = path.join(root, '../06_MinhChung/assignee-b', id);
 const sut = path.join(out, 'sut');
 const source = path.join(root, variant === 'original' ? 'backend' : 'tuned-backend');
 const dbFile = path.join(sut, variant === 'original' ? 'database.sqlite' : 'database_tuned.sqlite');

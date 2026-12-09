@@ -48,7 +48,7 @@ jmeter.bat --version
 node --version
 ```
 
-Trên workspace này, JDK và JMeter portable nằm ở `../.tools/` so với repo `eshop-sut-main`. Từ repo root chạy:
+Trên workspace này, JDK và JMeter portable nằm ở `../.tools/` so với repo `eshop-sut-main`. Từ thư mục `07_SourceCode` chạy:
 
 ```powershell
 $env:JAVA_HOME = (Resolve-Path '../.tools/java/jdk-17.0.20.1+1').Path
@@ -61,7 +61,7 @@ Nếu máy khác dùng thư mục khác, sửa hai đường dẫn trên. Không
 
 ### Linux/macOS (Bash)
 
-Cài Java 17, Apache JMeter 5.6.3 và Node.js bằng package manager của hệ điều hành hoặc giải nén bản portable. Từ repo root `eshop-sut-main`, đặt biến môi trường:
+Cài Java 17, Apache JMeter 5.6.3 và Node.js bằng package manager của hệ điều hành hoặc giải nén bản portable. Từ thư mục `07_SourceCode`, đặt biến môi trường:
 
 ```bash
 export JAVA_HOME="/path/to/jdk-17"
@@ -78,7 +78,7 @@ Thay `/path/to/...` bằng đường dẫn thật trên máy Linux/macOS. Script
 
 ## 2. Chuẩn bị backend
 
-Mở một PowerShell riêng tại repo root `eshop-sut-main`:
+Mở một PowerShell riêng tại thư mục `07_SourceCode`:
 
 ```powershell
 cd backend
@@ -89,7 +89,7 @@ npm.cmd start
 
 Trên Windows, `npm.cmd` là wrapper chính thức của npm dành cho Command Prompt/PowerShell. Gọi rõ `npm.cmd` giúp tránh trường hợp PowerShell ưu tiên `npm.ps1` rồi bị chặn bởi Execution Policy. Nếu máy bạn chạy `npm` bình thường thì `npm ci`, `npm run reset-db` và `npm start` cũng tương đương; chỉ cần dùng nhất quán một cách.
 
-Trên Linux/macOS, mở terminal backend tại repo root `eshop-sut-main` và dùng lệnh npm thông thường:
+Trên Linux/macOS, mở terminal backend tại thư mục `07_SourceCode` và dùng lệnh npm thông thường:
 
 ```bash
 cd backend
@@ -330,4 +330,4 @@ Kết quả hợp lệ phải có 50 login và mỗi thread chỉ có một logi
 
 D3 CLI đã có artifact kết quả; bảng đối chiếu D2/D3 đã được bổ sung từ baseline k6 ngày 22/10. Xem [tổng kết Tuần 2](../../docs/Week2_Summary.md).
 
-Tham khảo: [Task Assignment Detail](../../docs/Task_Assignment_Detail.md), [Tool Survey Proposal](../../docs/Tool_Survey_Proposal.md), [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html), [JMeter HTML dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
+Tham khảo: [Task Assignment Detail](../../../05_PhanCong/Task_Assignment_Detail.md), [Tool Survey Proposal](../../../08_TaiLieuThamKhao/Tool_Survey_Proposal.md), [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html), [JMeter HTML dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
