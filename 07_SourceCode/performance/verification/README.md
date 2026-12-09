@@ -9,8 +9,6 @@ Quy ước: A là thành viên đo k6 ban đầu trên Linux; B là thành viên
 | Task | Trạng thái | Output |
 | --- | --- | --- |
 | D8b — xác minh tái lập | Hoàn tất chạy và phân tích; tái lập một phần kết quả A | [Verification report](verification_report.md), summary/log/metadata: baseline gốc/tuned mỗi bản một lần, spike mỗi bản hai lần, hai smoke entry |
-| Báo cáo hiệu năng một trang | Hoàn tất | [performance_report.md](../../../02_BaoCao/performance_report.md) |
-| Slides so sánh k6 và JMeter | Hoàn tất dạng Markdown | [slides_comparison.md](../../../02_BaoCao/slides_comparison.md) |
 | Phần B trong báo cáo chung | Đã điền chương 5 và kết luận liên quan | [Báo cáo chung](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) |
 | Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Hướng dẫn và bảng Pending](../../../05_PhanCong/cross_run_signoff.md) |
 
@@ -20,7 +18,7 @@ D8b hoàn tất công việc kiểm chứng dù spike SLO fail: hai baseline đ�
 
 ## File bàn giao và dữ liệu cục bộ
 
-Script và hướng dẫn nằm trong `07_SourceCode/performance/verification/`; bằng chứng tại `06_MinhChung/assignee-b/`; báo cáo tại `02_BaoCao/performance_report.md`, `02_BaoCao/slides_comparison.md`. Chương JMeter và kết luận được tích hợp trong `02_BaoCao/Bao_cao_seminar_Performance_Testing.md`.
+Script và hướng dẫn nằm trong `07_SourceCode/performance/verification/`; bằng chứng tại `06_MinhChung/assignee-b/`. Chương JMeter và kết luận được tích hợp trong `02_BaoCao/Bao_cao_seminar_Performance_Testing.md`.
 
 Giữ summary/log/metadata gốc để truy số liệu và trạng thái WAL/index; giữ cả hai lượt spike, hai smoke entry và bộ tổng hợp/checksum. Raw metrics, DB/SUT bản sao và native dashboard nằm ở `local-runs/`, chỉ giữ local để điều tra/tính lại, không đưa vào commit. Các tài liệu kế hoạch/khảo sát đã hết vai trò và output không được dùng trong báo cáo đã chuyển ra kho lưu ngoài repo để có thể khôi phục.
 
@@ -73,10 +71,9 @@ Màn hình in START/END. Log k6 được lưu trong evidence thay vì stream m�
 ## Đầu ra và cách đọc
 
 - `local-runs/<run-id>/`: DB/SUT bản sao, raw metrics JSON và baseline dashboard. Git ignored. Không dùng DB này cho dữ liệu cá nhân.
-- `../../submission/evidence/assignee-b/<run-id>/`: metadata, k6 summary/log và server startup log.
-- `../../submission/evidence/assignee-b/verification-summary.json`: tổng hợp số liệu B và reference A, tổng/per-API/Login, SLO theo phase, skipped và threshold results.
+- `06_MinhChung/assignee-b/<run-id>/`: metadata, k6 summary/log và server startup log.
+- `06_MinhChung/assignee-b/verification-summary.json`: tổng hợp số liệu B và reference A, tổng/per-API/Login, SLO theo phase, skipped và threshold results.
 - [verification_report.md](verification_report.md): kết luận tái lập.
-- [performance_report.md](../../../02_BaoCao/performance_report.md): báo cáo một trang.
 
 Latency đơn vị ms; errorPct/checksPct đơn vị %. p50 là med; p95/p99 lấy trực tiếp từ k6. Tổng phase gồm Login nếu phát sinh. RPS=counts/300s baseline steady hoặc /30s,/60s theo phase spike. Không lấy rate toàn run làm RPS riêng phase. Không tính percentile tổng bằng trung bình percentile từng API.
 

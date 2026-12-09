@@ -243,7 +243,33 @@ Một flow bền vững cần kiểm tra status/body, parse JSON an toàn và ch
 
 JMeter có tài liệu chính thức về test plan, recording và dashboard tại [User Manual](https://jmeter.apache.org/usermanual/index.html). Acorn được dùng như JavaScript parser theo [mã nguồn dự án](https://github.com/acornjs/acorn). Các nhận xét về tích hợp web trong bảng được rút ra từ mã nguồn và thực nghiệm của nhóm, không phải benchmark giữa các công cụ.
 
-**Phần so sánh thực nghiệm do Lê Nguyễn Quốc Thái và Võ Hữu Thắng bổ sung:** cấu hình tương đương, cùng dữ liệu, thời gian chạy, số mẫu, p50/p95/p99, error rate và giải thích khác biệt. Không kết luận công cụ nhanh hơn chỉ từ hai lần chạy khác workload.
+### 3.1 So sánh k6 và JMeter theo từng khía cạnh
+
+Nhóm chạy thực tế cả hai công cụ trên cùng SUT: k6 ở chương 4 (smoke, baseline, stress, spike) và JMeter ở chương 5 (smoke, baseline). Cột "Thực nghiệm của nhóm" chỉ ghi điều đã làm hoặc gặp trong hai chương đó; các ý không thử nghiệm được ghi rõ.
+
+| Khía cạnh | k6 | Apache JMeter | Thực nghiệm của nhóm |
+| --- | --- | --- | --- |
+| Cách viết kịch bản | Code JavaScript (`smoke.js`, `baseline.js`, thư viện trong `lib/`) | Test plan `.jmx` (XML), dựng bằng GUI từ Thread Group, Sampler, Controller | Script k6 đọc và review dễ trong git, web audit ở chương 6 phân tích được bằng Acorn. `eshop_workload.jmx` dài khoảng 26 KB XML, khó đọc khi so sánh thay đổi |
+| Record and Playback | CLI không có recorder; ghi bằng HAR rồi chuyển thành script (công cụ của Grafana như k6 Studio, hoặc tự viết) | Có sẵn HTTP(S) Test Script Recorder, ghi qua proxy | Nhóm ghi HAR bằng Chrome DevTools rồi cho LLM sinh script k6 (mục 2.9, chương 6). Test plan JMeter dựng thủ công, không dùng recorder (mục 5.2) |
+| Data driven | `SharedArray` đọc CSV/JSON một lần, dùng chung cho mọi VU | CSV Data Set Config hoặc script JSR223 | Cả hai đọc `test_accounts.csv`. k6 kiểm tra header và dữ liệu trước khi phát tải (mục 4.2.3); JMeter dùng JSR223 chọn keyword và product ID ngẫu nhiên |
+| Correlation | Đọc `res.json()`, lưu token vào biến của VU, đưa vào header | Regular Expression Extractor hoặc JSON Extractor, gọi lại bằng `${token}` trong HTTP Header Manager | Cả hai lấy token từ Login và gửi `Authorization: Bearer` cho Checkout |
+| Checkpoints | `check()` kiểm tra status/body (không dừng test); `thresholds` quyết định PASS/FAIL cả bài và exit code | Assertion (Response, JSON, Duration...) đánh dấu từng sample lỗi; không có cơ chế đánh dấu cả bài PASS/FAIL theo SLO | k6: thresholds theo từng API và từng phase (25/25 ở baseline). JMeter: nhóm phải viết `summarize.cjs` để tự tính SLO từ JTL |
+| Mô hình tải | `scenarios`, `stages`: dễ mô tả bậc thang, tăng đột ngột, cửa sổ đo theo phase | Thread Group với ramp-up và duration; profile bậc thang phức tạp cần thêm plugin hoặc nhiều Thread Group | Stress 11 bậc và spike chỉ chạy bằng k6; JMeter chỉ chạy baseline |
+| Tỷ lệ nghiệp vụ | Tự viết logic chọn nhánh ngẫu nhiên trong code | Throughput Controller (Percent Executions) | JMeter đạt tỷ lệ thực tế 55.253/24.961/19.786% so với mục tiêu 55/25/20 (mục 5.3) |
+| Báo cáo | Tóm tắt cuối bài, `--summary-export` JSON, web dashboard xuất HTML | File JTL, HTML dashboard (`-e -o`), Listener trong GUI | Dùng cả hai loại HTML report; Listener GUI của JMeter bị tắt khi chạy tải |
+| Chạy CLI / CI | Một file thực thi; exit code khác 0 khi threshold fail nên dễ gắn vào CI | Chạy `-n` không GUI; cần Java | Bài đo dùng JMeter 5.6.3 với Java 17 (mục 5.1); máy chạy phải cài đúng phiên bản Java tương thích |
+| Mức độ dễ học | Cần biết JavaScript | GUI trực quan cho người mới nhưng nhiều loại element | Không đo định lượng |
+| Kết hợp AI | Script là code nên LLM sinh trực tiếp từ HAR và dễ kiểm tra tự động | AI sinh `.jmx` XML khó kiểm tra hơn | Nhóm dùng Gemini/Claude sinh script k6 và chấm bằng rubric (chương 6); không thử sinh `.jmx` bằng AI |
+| Chi phí | Mã nguồn mở, miễn phí | Mã nguồn mở, miễn phí | Cả hai chạy local, không tốn phí |
+
+Locust (viết kịch bản bằng Python) chỉ được khảo sát ở giai đoạn proposal và không chạy thử, vì thêm công cụ thứ ba sẽ dàn mỏng thời gian của nhóm ([proposal](../05_PhanCong/Tool_Survey_Proposal.md)).
+
+### 3.2 Đánh giá và lựa chọn
+
+- **k6** phù hợp khi kịch bản cần quản lý như code, review trong git, chạy trong CI với tiêu chí PASS/FAIL rõ ràng, hoặc khi cần profile tải phức tạp như stress nhiều bậc và spike. Điểm yếu nhóm gặp: không có GUI và recorder trong CLI, nên người mới phải đọc code; `check()` thất bại không làm bài fail nếu không khai báo threshold tương ứng.
+- **JMeter** phù hợp khi người kiểm thử quen giao diện đồ họa, cần ghi kịch bản bằng recorder, hoặc tổ chức đã có sẵn test plan `.jmx`. Điểm yếu nhóm gặp: file `.jmx` khó review, phụ thuộc phiên bản Java, không tự kết luận PASS/FAIL theo SLO nên phải viết thêm script tính toán.
+- **Lựa chọn của nhóm:** k6 là công cụ chính cho mọi loại test tải; JMeter dùng để dựng lại cùng workload baseline và đối chiếu kết quả.
+- Không kết luận công cụ nào nhanh hơn từ bảng số liệu ở mục 5.3: hai bài khác cấu hình workload, dữ liệu, hệ điều hành và cửa sổ đo.
 
 ## 4 Thực nghiệm k6 của Lê Nguyễn Quốc Thái
 
@@ -715,7 +741,7 @@ Recovery cả bốn spike đạt SLO trong 60s, HTTP lỗi 0%. Raw metrics ghi l
 
 Khác môi trường là giả thuyết cần điều tra, chưa đủ telemetry để kết luận chỉ do máy/Windows hoặc SQLite. SUT và k6 cùng host, reference thiếu snapshot build/DB và phiên bản đầy đủ; chưa tách tác động WAL/index hoặc đối soát từng order sau lỗi transport. Cần đo socket/backlog, event-loop, tài nguyên từng process và DB I/O, rồi chạy kiểm chứng bổ sung. Recovery ngắn không chứng minh ổn định dài hạn.
 
-Run IDs, metadata, logs, source hashes và cách tính: [confirmation report](../07_SourceCode/performance/verification/verification_report.md), [evidence B](../06_MinhChung/assignee-b/README.md). Tóm tắt một trang: [performance_report.md](performance_report.md); nội dung trình bày Markdown: [slides_comparison.md](slides_comparison.md).
+Run IDs, metadata, logs, source hashes và cách tính: [confirmation report](../07_SourceCode/performance/verification/verification_report.md), [evidence B](../06_MinhChung/assignee-b/README.md).
 
 ### 5.5 Cross-run — phạm vi và trạng thái
 

@@ -101,7 +101,7 @@ Timestamps trong run ID là UTC; cộng 7 giờ để đọc theo Asia/Bangkok. 
 | `spike-original-2026-10-23T09-44-14-975Z` | 99 | 51/63 thresholds đạt |
 | `spike-tuned-2026-10-23T09-46-52-990Z` | 99 | 56/63 thresholds đạt |
 
-Từng thư mục nằm trong [evidence](../../../06_MinhChung/assignee-b/README.md), gồm metadata/summary/log. Raw metrics và hai dashboard baseline có trong `local-runs/<run-id>/`, không commit. Runner Windows và cách tái chạy: [README](README.md). Báo cáo một trang: [performance_report.md](../../../02_BaoCao/performance_report.md).
+Từng thư mục nằm trong [evidence](../../../06_MinhChung/assignee-b/README.md), gồm metadata/summary/log. Raw metrics và hai dashboard baseline có trong `local-runs/<run-id>/`, không commit. Runner Windows và cách tái chạy: [README](README.md).
 
 Bước 1–5 đã hoàn tất theo phạm vi Windows: môi trường và DB kiểm chứng được, smoke đủ luồng, bốn run đủ profile và raw output, phân tích có nguồn và báo cáo một trang. Parser đã kiểm tra threshold legacy/object, trường hợp thiếu metric, biên p95=500/error=1% và đối chiếu reference PASS/FAIL. Không thêm stress hoặc thay workload khi kết quả xấu. Slides, báo cáo chung và sign-off nhóm chưa thực hiện theo giới hạn lần triển khai này.
 
