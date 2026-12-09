@@ -92,7 +92,7 @@ bash performance/k6/run-spike.sh
 
 ## Soak
 
-Soak rút gọn theo `docs/Tool_Survey_Proposal.md`: ramp-up 60 giây từ 0 lên 400 VUs → giữ 400 VUs trong 15 phút → ramp-down 60 giây (tổng 17 phút, chưa gồm preflight/graceful stop).
+Soak rút gọn theo `05_PhanCong/Tool_Survey_Proposal.md`: ramp-up 60 giây từ 0 lên 400 VUs → giữ 400 VUs trong 15 phút → ramp-down 60 giây (tổng 17 phút, chưa gồm preflight/graceful stop).
 
 Dùng chung workload ngày thường với baseline (55/25/14/6), dữ liệu, login mỗi lượt Cart/Checkout và business metrics. Thresholds đánh giá pha `steady`; `SOAK_TIMELINE` ghi mốc scenario và profile. Profile nằm trong `lib/soak-test-profiles.js`.
 

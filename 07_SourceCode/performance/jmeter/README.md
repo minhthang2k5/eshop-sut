@@ -330,4 +330,4 @@ Kết quả hợp lệ phải có 50 login và mỗi thread chỉ có một logi
 
 D3 CLI đã có artifact kết quả; bảng đối chiếu D2/D3 đã được bổ sung từ baseline k6 ngày 22/10. Xem [tổng kết Tuần 2](../../docs/Week2_Summary.md).
 
-Tham khảo: [Task Assignment Detail](../../../05_PhanCong/Task_Assignment_Detail.md), [Tool Survey Proposal](../../../08_TaiLieuThamKhao/Tool_Survey_Proposal.md), [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html), [JMeter HTML dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).
+Tham khảo: [Task Assignment Detail](../../../05_PhanCong/Task_Assignment_Detail.md), [Tool Survey Proposal](../../../05_PhanCong/Tool_Survey_Proposal.md), [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html), [JMeter HTML dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html).

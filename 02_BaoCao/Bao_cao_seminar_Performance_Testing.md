@@ -39,7 +39,7 @@ Lần chạy dùng để lập báo cáo có mã `AUD-20261023-E85CDC`. Hai file
 
 ### 1.1 Mục tiêu
 
-Seminar giúp người học hiểu cách thiết kế workload, thu metric, đặt điều kiện chấp nhận và kiểm tra tính đúng đắn của script trước khi dùng nó để tạo tải. Báo cáo trình bày cả thao tác thực hiện và evidence của kết quả, phù hợp định hướng trong [yêu cầu seminar](../08_TaiLieuThamKhao/requirement.txt).
+Seminar giúp người học hiểu cách thiết kế workload, thu metric, đặt điều kiện chấp nhận và kiểm tra tính đúng đắn của script trước khi dùng nó để tạo tải. Báo cáo trình bày cả thao tác thực hiện và evidence của kết quả, phù hợp định hướng trong yêu cầu seminar của học phần.
 
 Trong phần ứng dụng AI, câu hỏi thực nghiệm là: một script do LLM sinh ra có đáp ứng contract API, mô hình workload và điều kiện chạy cơ bản hay không? Việc đánh giá dùng cùng rubric cho hai file, không dựa vào tên nhà cung cấp hoặc lời tự nhận của LLM.
 
@@ -1210,7 +1210,7 @@ Phần của Trịnh Hồ Minh Thắng được tổ chức thành chuỗi công
 
 | Tuần | Phần việc cụ thể của Trịnh Hồ Minh Thắng | Minh chứng trong repository và báo cáo |
 | --- | --- | --- |
-| **Tuần 1: chuẩn bị đầu vào và chuẩn đánh giá** | Capture phiên EShop; rà contract Login/Search/Detail/Checkout; chuẩn bị HAR trước khi chia sẻ; soạn prompt thống nhất để sinh hai script; định nghĩa 10 tiêu chí rubric và phạm vi ứng dụng AI. | [Manifest HAR](../06_MinhChung/har-api-manifest.json), [prompt sinh script](../06_MinhChung/ai_prompt_template.txt), [rubric](../08_TaiLieuThamKhao/rubric_audit.md); mục 6.3 và 6.6. |
+| **Tuần 1: chuẩn bị đầu vào và chuẩn đánh giá** | Capture phiên EShop; rà contract Login/Search/Detail/Checkout; chuẩn bị HAR trước khi chia sẻ; soạn prompt thống nhất để sinh hai script; định nghĩa 10 tiêu chí rubric và phạm vi ứng dụng AI. | [Manifest HAR](../06_MinhChung/har-api-manifest.json), [prompt sinh script](../06_MinhChung/ai_prompt_template.txt), [rubric](../07_SourceCode/ai-script-audit/inputs/rubric_audit.md); mục 6.3 và 6.6. |
 | **Tuần 2: xây quy trình audit chạy được** | Thu và giữ nguyên hai source Gemini/Claude; triển khai React nhận HAR/hai script và Express điều phối; chạy smoke từng script ở 1 VU × 1 iteration; hiển thị điểm/evidence/log; cho phép duyệt điểm và tải scorecard Markdown. | [Hai source gốc](../06_MinhChung/scripts/), [README web](../07_SourceCode/ai-script-audit/README.md), [audit JSON](../06_MinhChung/audit-results.json), [scorecard](../06_MinhChung/rubric_scorecard.md) và ảnh 1–4; mục 6.4–6.7. |
 | **Tuần 3: hoàn thiện phân tích và đóng gói kết quả** | Cải thiện bộ chấm AST và parser summary; xử lý helper/hằng số, lỗi runtime và metric thiếu; hoàn thiện đăng nhập/đăng xuất ChatGPT và phản hồi UI; Luna nhận xét Markdown, đề xuất JSON threshold/correlation; kiểm thử hồi quy; bổ sung lý thuyết, bài tập 3, ảnh AI và evidence vào báo cáo. | [Log 15 test](../06_MinhChung/evaluation-tests.txt), [output Luna](../06_MinhChung/luna-d7-output.json), [prompt D7](../06_MinhChung/d7_luna_prompt.md), ảnh 5–10 và [bộ ảnh phân công](../05_PhanCong/Split_task/); mục 6.8–6.11 và chương 7. |
 
@@ -1256,11 +1256,11 @@ Kết quả k6 ở chương 4 xác nhận baseline đạt SLO và spike cải th
 
 ### 9.1 Tài liệu yêu cầu và thiết kế
 
-- [Yêu cầu seminar](../08_TaiLieuThamKhao/requirement.txt): nội dung lý thuyết, khảo sát, hướng dẫn, demo, bài tập, phân công và minh chứng.
+- Yêu cầu seminar của học phần (do giảng viên cung cấp): nội dung lý thuyết, khảo sát, hướng dẫn, demo, bài tập, phân công và minh chứng.
 - [Phân công cập nhật](../05_PhanCong/Task_Assignment_Detail.md): phạm vi web automation của Trịnh Hồ Minh Thắng; nội dung k6/JMeter do Lê Nguyễn Quốc Thái và Võ Hữu Thắng bổ sung.
-- [Proposal](../08_TaiLieuThamKhao/Tool_Survey_Proposal.md): bối cảnh SUT và kế hoạch công cụ.
+- [Proposal](../05_PhanCong/Tool_Survey_Proposal.md): bối cảnh SUT và kế hoạch công cụ.
 - [API specification](../07_SourceCode/api_specification.md) và mã nguồn `backend/server.js`: contract của case study.
-- [Rubric](../08_TaiLieuThamKhao/rubric_audit.md), `ai-script-audit/server/src/rubric.js`: chuẩn tài liệu và cấu hình máy đọc. Server dùng cấu hình JavaScript; không parse Markdown để tự sinh rule.
+- [Rubric](../07_SourceCode/ai-script-audit/inputs/rubric_audit.md), `ai-script-audit/server/src/rubric.js`: chuẩn tài liệu và cấu hình máy đọc. Server dùng cấu hình JavaScript; không parse Markdown để tự sinh rule.
 - [README ứng dụng](../07_SourceCode/ai-script-audit/README.md): cách chạy và phạm vi của công cụ.
 
 ### 9.2 Nguồn kỹ thuật chính thức

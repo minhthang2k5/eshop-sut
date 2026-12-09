@@ -30,4 +30,4 @@ Bộ nộp bài đã được tổ chức lại theo từng mục yêu cầu; xe
 - Thư mục không chứa profile OAuth, `.env`, token phiên hoặc HAR nguyên bản. Manifest HAR chỉ giữ method/path/status.
 - `SHA256SUMS.txt` hỗ trợ kiểm tra tính toàn vẹn của file evidence; không bao gồm chính file hash.
 
-Các link trong báo cáo trỏ tới tài liệu trong `07_SourceCode/` và `08_TaiLieuThamKhao/` của cùng bộ nộp. Đường dẫn mã nguồn và lệnh ghi trong báo cáo (ví dụ `backend/`, `performance/k6/...`) tính từ thư mục `07_SourceCode/`.
+Các link trong báo cáo trỏ tới tài liệu trong `05_PhanCong/` và `07_SourceCode/` của cùng bộ nộp. Đường dẫn mã nguồn và lệnh ghi trong báo cáo (ví dụ `backend/`, `performance/k6/...`) tính từ thư mục `07_SourceCode/`.

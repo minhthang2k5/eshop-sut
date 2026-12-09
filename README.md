@@ -20,10 +20,11 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 | 2 | Báo cáo chi tiết | [02_BaoCao](02_BaoCao/) | [Báo cáo seminar](02_BaoCao/Bao_cao_seminar_Performance_Testing.md), [báo cáo hiệu năng một trang](02_BaoCao/performance_report.md), [so sánh k6–JMeter](02_BaoCao/slides_comparison.md) |
 | 3 | Demo (video YouTube) | [03_Demo](03_Demo/) | [Danh sách video](03_Demo/README.md), kịch bản quay demo JMeter |
 | 4 | Bài tập áp dụng | [04_BaiTap](04_BaiTap/) | 3 bài tập có gợi ý và đáp án |
-| 5 | Phân công và minh chứng | [05_PhanCong](05_PhanCong/) | Ảnh Jira 3 sprint, phân công chi tiết, bảng cross-run |
+| 5 | Phân công và minh chứng | [05_PhanCong](05_PhanCong/) | Ảnh Jira 3 sprint, phân công chi tiết, proposal khảo sát công cụ, bảng cross-run |
 | 6 | Minh chứng thực nghiệm | [06_MinhChung](06_MinhChung/) | Ảnh, log, summary JSON, script đã chạy, kết quả kiểm chứng |
-| 7 | Source code | [07_SourceCode](07_SourceCode/) | Hệ thống EShop (SUT), script k6/JMeter, web audit script AI |
-| 8 | Tài liệu tham khảo | [08_TaiLieuThamKhao](08_TaiLieuThamKhao/) | Đề bài, khảo sát công cụ, rubric, prompt AI, HAR đầu vào |
+| 7 | Source code | [07_SourceCode](07_SourceCode/) | Hệ thống EShop (SUT), script k6/JMeter, web audit script AI kèm rubric, prompt và HAR đầu vào |
+
+Tài liệu tham khảo bên ngoài được liệt kê ở [chương 9 của báo cáo](02_BaoCao/Bao_cao_seminar_Performance_Testing.md#9-tài-liệu-tham-khảo-và-chỉ-mục-evidence).
 
 ## Cấu trúc thư mục
 
@@ -36,6 +37,7 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 ├── 05_PhanCong/
 │   ├── Split_task/              # ảnh Jira sprint 1–3 (+ SHA256SUMS)
 │   ├── Task_Assignment_Detail.md
+│   ├── Tool_Survey_Proposal.md  # proposal khảo sát công cụ (tuần 2–3)
 │   └── cross_run_signoff.md
 ├── 06_MinhChung/
 │   ├── *.png, *.json, *.log     # web audit và AI (thành viên C)
@@ -52,7 +54,7 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 │   │   ├── jmeter/              # test plan .jmx, kết quả, HTML report
 │   │   └── verification/        # script kiểm chứng tái lập
 │   └── ai-script-audit/         # web audit script k6 bằng rule + AI
-└── 08_TaiLieuThamKhao/
+│       └── inputs/              # rubric, prompt AI, HAR đầu vào
 ```
 
 ## Chạy nhanh
