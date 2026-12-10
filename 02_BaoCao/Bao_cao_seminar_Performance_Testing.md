@@ -3,7 +3,7 @@
 **FIT – Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM**  
 **Học phần:** Software Testing  
 **Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử  
-**Ngày cập nhật:** 09/12/2026  
+**Ngày cập nhật:** 10/12/2026  
 **Nhóm:** Nhóm 4  
 **Mã nguồn:** [minhthang2k5/eshop-sut](https://github.com/minhthang2k5/eshop-sut)
 
@@ -11,13 +11,13 @@
 
 | Thành viên | Họ tên | MSSV | Nội dung phụ trách trong báo cáo |
 | --- | --- | --- | --- |
-| A | Lê Nguyễn Quốc Thái | 23120352 | k6, baseline, stress, spike và đánh giá tuning |
+| A | Lê Nguyễn Quốc Thái | 23120352 | k6, smoke, baseline, spike, soak, stress, telemetry và đánh giá tuning |
 | B | Võ Hữu Thắng | 23120355 | JMeter, dữ liệu kiểm thử, đối chiếu công cụ và xác minh kết quả |
 | C | Trịnh Hồ Minh Thắng | 23120354 | HAR, script AI, web audit, bộ chấm, Luna và evidence |
 
 ## Tóm tắt
 
-Nhóm khảo sát kiểm thử hiệu năng trên EShop, một hệ thống thương mại điện tử phục vụ học tập. Nội dung kết hợp công cụ tạo tải với quy trình kiểm chứng script được sinh bằng AI. Chương 3 so sánh k6 và JMeter theo 12 khía cạnh, gồm record/playback, data driven và checkpoints. Lê Nguyễn Quốc Thái trình bày thực nghiệm k6 trước–sau tuning SQLite: baseline 50 VUs đạt SLO ở cả hai cấu hình; spike 1500 VUs chuyển từ FAIL sang PASS; stress sau tune vẫn fail latency ở plateau 2800 VUs. Võ Hữu Thắng dựng lại workload baseline bằng JMeter: 50 threads, p95 các thao tác nghiệp vụ 16 ms, không lỗi, đạt SLO. Khi chạy lại script k6 trên máy Windows, baseline tái lập được nhưng kết quả PASS của spike sau tune chưa tái lập.
+Nhóm khảo sát kiểm thử hiệu năng trên EShop, một hệ thống thương mại điện tử phục vụ học tập. Nội dung kết hợp công cụ tạo tải với quy trình kiểm chứng script được sinh bằng AI. Chương 3 so sánh k6 và JMeter theo 12 khía cạnh, gồm record/playback, data driven và checkpoints. Lê Nguyễn Quốc Thái trình bày thực nghiệm k6 (đợt đo chính thức 06/11/2026) kèm telemetry tiến trình backend: trên SUT gốc, baseline 50 VUs, spike 800 VUs và soak 400 VUs/15 phút đều đạt 100% SLO; với stress 200–2000 VUs, tuning SQLite (`WAL` + index) chuyển toàn bộ dải 1000–1600 VUs từ FAIL sang PASS và giảm vi phạm từ 76 xuống 15/275 thresholds, nhưng vẫn fail độ trễ `p95` tại 600, 1800 và 2000 VUs. Võ Hữu Thắng dựng lại workload baseline bằng JMeter: 50 threads, p95 các thao tác nghiệp vụ 16 ms, không lỗi, đạt SLO. Khi chạy lại script k6 trên máy Windows, baseline tái lập được nhưng kết quả PASS của spike sau tune chưa tái lập.
 
 Trịnh Hồ Minh Thắng xây dựng web automation bằng React và Node.js/Express. Người dùng cung cấp một HAR đã che dữ liệu nhạy cảm cùng hai script k6; server phân tích source bằng Acorn, chạy k6 smoke, hiển thị rubric 10 tiêu chí và cho phép người chấm duyệt kết quả. Sau khi kết nối ChatGPT, người dùng có thể yêu cầu Luna nhận xét source hoặc đề xuất threshold và correlation. Các đề xuất được trả dưới dạng JSON và chuyển thành bảng trên giao diện.
 
@@ -247,16 +247,16 @@ JMeter có tài liệu chính thức về test plan, recording và dashboard t�
 
 ### 3.1 So sánh k6 và JMeter theo từng khía cạnh
 
-Nhóm chạy thực tế cả hai công cụ trên cùng SUT: k6 ở chương 4 (smoke, baseline, stress, spike) và JMeter ở chương 5 (smoke, baseline). Cột "Thực nghiệm của nhóm" chỉ ghi điều đã làm hoặc gặp trong hai chương đó; các ý không thử nghiệm được ghi rõ.
+Nhóm chạy thực tế cả hai công cụ trên cùng SUT: k6 ở chương 4 (smoke, baseline, spike, soak, stress) và JMeter ở chương 5 (smoke, baseline). Cột "Thực nghiệm của nhóm" chỉ ghi điều đã làm hoặc gặp trong hai chương đó; các ý không thử nghiệm được ghi rõ.
 
 | Khía cạnh | k6 | Apache JMeter | Thực nghiệm của nhóm |
 | --- | --- | --- | --- |
 | Cách viết kịch bản | Code JavaScript (`smoke.js`, `baseline.js`, thư viện trong `lib/`) | Test plan `.jmx` (XML), dựng bằng GUI từ Thread Group, Sampler, Controller | Script k6 đọc và review dễ trong git, web audit ở chương 6 phân tích được bằng Acorn. `eshop_workload.jmx` dài khoảng 26 KB XML, khó đọc khi so sánh thay đổi |
 | Record and Playback | CLI không có recorder; ghi bằng HAR rồi chuyển thành script (công cụ của Grafana như k6 Studio, hoặc tự viết) | Có sẵn HTTP(S) Test Script Recorder, ghi qua proxy | Nhóm ghi HAR bằng Chrome DevTools rồi cho LLM sinh script k6 (mục 2.9, chương 6). Test plan JMeter dựng thủ công, không dùng recorder (mục 5.2) |
-| Data driven | `SharedArray` đọc CSV/JSON một lần, dùng chung cho mọi VU | CSV Data Set Config hoặc script JSR223 | Cả hai đọc `test_accounts.csv`. k6 kiểm tra header và dữ liệu trước khi phát tải (mục 4.2.3); JMeter dùng JSR223 chọn keyword và product ID ngẫu nhiên |
+| Data driven | `SharedArray` đọc CSV/JSON một lần, dùng chung cho mọi VU | CSV Data Set Config hoặc script JSR223 | Cả hai đọc `test_accounts.csv`. k6 dùng 10.000 tài khoản, 200 sản phẩm, 12 từ khóa có trọng số, kiểm tra SHA-256 manifest và `preflight()` trước tải (mục 4.1.2); JMeter dùng JSR223 chọn keyword và product ID ngẫu nhiên |
 | Correlation | Đọc `res.json()`, lưu token vào biến của VU, đưa vào header | Regular Expression Extractor hoặc JSON Extractor, gọi lại bằng `${token}` trong HTTP Header Manager | Cả hai lấy token từ Login và gửi `Authorization: Bearer` cho Checkout |
-| Checkpoints | `check()` kiểm tra status/body (không dừng test); `thresholds` quyết định PASS/FAIL cả bài và exit code | Assertion (Response, JSON, Duration...) đánh dấu từng sample lỗi; không có cơ chế đánh dấu cả bài PASS/FAIL theo SLO | k6: thresholds theo từng API và từng phase (25/25 ở baseline). JMeter: nhóm phải viết `summarize.cjs` để tự tính SLO từ JTL |
-| Mô hình tải | `scenarios`, `stages`: dễ mô tả bậc thang, tăng đột ngột, cửa sổ đo theo phase | Thread Group với ramp-up và duration; profile bậc thang phức tạp cần thêm plugin hoặc nhiều Thread Group | Stress 11 bậc và spike chỉ chạy bằng k6; JMeter chỉ chạy baseline |
+| Checkpoints | `check()` kiểm tra status/body (không dừng test); `thresholds` quyết định PASS/FAIL cả bài và exit code | Assertion (Response, JSON, Duration...) đánh dấu từng sample lỗi; không có cơ chế đánh dấu cả bài PASS/FAIL theo SLO | k6: thresholds theo từng API và từng phase (25/25 ở baseline và soak). JMeter: nhóm phải viết `summarize.cjs` để tự tính SLO từ JTL |
+| Mô hình tải | `scenarios`, `stages`: dễ mô tả bậc thang, tăng đột ngột, cửa sổ đo theo phase | Thread Group với ramp-up và duration; profile bậc thang phức tạp cần thêm plugin hoặc nhiều Thread Group | Stress 10 bậc, spike và soak chỉ chạy bằng k6; JMeter chỉ chạy baseline |
 | Tỷ lệ nghiệp vụ | Tự viết logic chọn nhánh ngẫu nhiên trong code | Throughput Controller (Percent Executions) | JMeter đạt tỷ lệ thực tế 55.253/24.961/19.786% so với mục tiêu 55/25/20 (mục 5.3) |
 | Báo cáo | Tóm tắt cuối bài, `--summary-export` JSON, web dashboard xuất HTML | File JTL, HTML dashboard (`-e -o`), Listener trong GUI | Dùng cả hai loại HTML report; Listener GUI của JMeter bị tắt khi chạy tải |
 | Chạy CLI / CI | Một file thực thi; exit code khác 0 khi threshold fail nên dễ gắn vào CI | Chạy `-n` không GUI; cần Java | Bài đo dùng JMeter 5.6.3 với Java 17 (mục 5.1); máy chạy phải cài đúng phiên bản Java tương thích |
@@ -275,388 +275,206 @@ Locust (viết kịch bản bằng Python) chỉ được khảo sát ở giai �
 
 ## 4 Thực nghiệm k6 của Lê Nguyễn Quốc Thái
 
-Phần thực nghiệm do **Lê Nguyễn Quốc Thái — MSSV 23120352** phụ trách, tập trung vào API EShop: thiết kế script, tạo tải baseline/stress/spike và đối chiếu kết quả trước–sau tuning SQLite. Câu hỏi thực nghiệm là: hệ thống có đạt SLO ở tải bình thường, khi tải tăng từng bậc và khi tăng đột ngột hay không; sau giảm tải, cửa sổ quan sát có trở lại SLO không?
-### 4.1 Môi trường và phương pháp
+Phần thực nghiệm do **Lê Nguyễn Quốc Thái — MSSV 23120352** phụ trách trên hệ thống EShop, gồm 6 lượt đo chính thức ngày **06/11/2026**: `Smoke`, `Baseline`, `Spike`, `Soak` (rút gọn 15 phút), `Stress` trên SUT gốc và `Stress` sau tuning SQLite (`WAL` + index). Câu hỏi thực nghiệm là: EShop có đạt SLO ở tải ngày thường, tải duy trì kéo dài, sốc tải đột ngột và tải bậc thang hay không; hệ thống có tự phục hồi sau quá tải và tuning SQLite cải thiện được những vùng tải nào?
 
-#### 4.1.1 Phạm vi và môi trường thực nghiệm
+### 4.1 Môi trường, dữ liệu và phương pháp đánh giá
 
-EShop sử dụng backend Node.js/Express và SQLite embedded. k6 gửi HTTP trực tiếp tới API, không mở trình duyệt hoặc đo tốc độ render frontend. Load generator và backend chạy chung một máy Linux.
+#### 4.1.1 Môi trường thực nghiệm và bộ thu Telemetry
 
-| Thành phần | Cấu hình và tình trạng bằng chứng |
+EShop dùng backend Node.js/Express và cơ sở dữ liệu SQLite embedded; k6 gọi trực tiếp API HTTP (không mở trình duyệt) và chạy cùng một máy Linux với SUT. Toàn bộ các lượt đo tải (`02`–`06`) gắn bộ thu telemetry tự động cho đúng tiến trình backend thay vì ghi chép thủ công.
+
+| Thành phần | Cấu hình thực nghiệm |
 | --- | --- |
-| Backend gốc | `backend/server.js`, dùng `backend/database.sqlite` qua module `database.js` |
-| Backend sau tune | `tuned-backend/server.js`, dùng `tuned-backend/database_tuned.sqlite`; chạy lần lượt với bản gốc trên cùng cổng |
-| Địa chỉ mặc định | `http://localhost:3000`; các script cho phép truyền `BASE_URL`; không có bản lưu đầy đủ biến môi trường của từng run |
-| Load generator | k6 local, một host dùng chung với server |
-| Dữ liệu | 50 tài khoản từ CSV cho bài tải; keyword `iPhone`, sản phẩm ID 1, số lượng 1, giá trị đơn 30000000 |
-| Monitoring | Quan sát thủ công Linux Resources, ghi chép vào report; không có ảnh hoặc chuỗi thời gian tài nguyên đi kèm |
-| RAM/Swap được ghi nhận | Baseline trước tune: tổng RAM 7.39 GB; các run sau tune: 7.12 GB; tổng Swap 8.59 GB |
-| Thông tin chưa lưu theo run | Model CPU/số core, phiên bản k6/Node.js/SQLite, checksum build, snapshot DB, số orders và trạng thái cart ban đầu |
+| Backend gốc | `backend/server.js`, SQLite chế độ journal mặc định (`DELETE`), cổng `3000` (`BASE_URL=http://localhost:3000`) |
+| Backend tối ưu | `tuned-backend/server.js`, bật `PRAGMA journal_mode=WAL` và tạo index `idx_products_name ON products(name)` |
+| Load generator | k6 chạy local qua các runner `performance/k6/run-*.sh`, xuất `summary.json`, `measurement-timeline.json` và HTML report |
+| Telemetry tiến trình | [`telemetry/node.cjs`](../07_SourceCode/performance/k6/telemetry/node.cjs) lấy mẫu CPU (`100% = 1 core`) và RAM (`RSS MiB`) của tiến trình backend mỗi giây trong **30s trước k6**, suốt bài đo và **60s sau k6**; phân tích tự động theo pha qua [`lib/server_analyze.py`](../07_SourceCode/performance/k6/lib/server_analyze.py) |
 
+#### 4.1.2 Dữ liệu kiểm thử, correlation và checkpoints
 
-#### 4.1.2 API và tính đúng đắn của workload
+Để tránh hiện tượng tái sử dụng quá ít tài khoản hay sản phẩm ở tải cao, bộ dữ liệu kiểm thử được nâng quy mô và kiểm tra toàn vẹn bằng SHA-256 trong [`data/test-data-manifest.json`](../07_SourceCode/performance/k6/data/test-data-manifest.json) ngay ở pha init ([`lib/data.js`](../07_SourceCode/performance/k6/lib/data.js)), đồng thời xác nhận khớp DB bằng `preflight()` trước khi phát tải:
 
-| API | Vai trò | Check nội dung trong script tải |
+- **Tài khoản (`test_accounts.csv`):** **10.000 tài khoản** (`user1@eshop.com`..`user10000@eshop.com`), cấp phát vòng tròn theo `exec.scenario.iterationInTest % accounts.length`.
+- **Sản phẩm (`test_products.csv`):** **200 sản phẩm** (ID 1–200) dùng cho luồng Detail, Cart và Checkout.
+- **Từ khóa tìm kiếm có trọng số:** **12 từ khóa** (`iPhone` 25%, `Samsung` 20%, `MacBook` 15%, `AirPods` 10%, `Keychron` 8%, `Sony` 6%, `Logitech` 5%, `iPad` 4%, `Dell` 3%, `LG` 2%, `Anker` 1%, `ASUS` 1%), mỗi truy vấn đối chiếu tập kết quả trả về khớp đúng `expectedIds`.
+- **Correlation & đếm lỗi nghiệp vụ:** Mỗi thao tác cần xác thực (`Cart` hoặc `Checkout`) đều gọi **Login riêng** trong chính lượt đó để trích `body.token` và gắn vào header `Authorization: Bearer <token>`. Nếu Login thất bại, kịch bản tăng `business_requests_skipped`, **không** gửi request thiếu token và ghi nhận 1 lượt `business_operations_failed`.
+
+| API | Endpoint | Điều kiện `check()` bắt buộc (status + body) |
 | --- | --- | --- |
-| `POST /api/login` | Lấy token khi cần thao tác có xác thực | HTTP 200 và token chuỗi không rỗng |
-| `GET /api/products?search=iPhone` | Tìm sản phẩm | HTTP 200 và mảng kết quả không rỗng |
-| `GET /api/products/1` | Xem chi tiết | HTTP 200 và `id === 1` |
-| `POST /api/cart` | Thêm sản phẩm vào giỏ | HTTP 200 và message `Added to cart` |
-| `POST /api/checkout` | Tạo đơn hàng | HTTP 200 và `orderId` nguyên dương |
+| Login | `POST /api/login` | Status `200`, `body.token` tồn tại khác rỗng |
+| Search | `GET /api/products?search=...` | Status `200`, mảng kết quả khớp chính xác tập `expectedIds` của từ khóa |
+| Detail | `GET /api/products/:id` | Status `200`, `body.id` khớp ID sản phẩm được yêu cầu |
+| Cart | `POST /api/cart` (Bearer) | Status `200`, `body.message` xác nhận thêm giỏ hàng thành công |
+| Checkout | `POST /api/checkout` (Bearer) | Status `200`, `body.orderId` hợp lệ |
 
-#### 4.1.3 Mô hình đo và tiêu chí chấp nhận
+#### 4.1.3 Mô hình tải khép kín và tiêu chí chấp nhận (SLO)
 
-Các bài tải sử dụng mô hình khép kín theo VUs: VU chọn nghiệp vụ, gửi request, kiểm tra response rồi nghỉ. Khi response chậm, số iteration hoàn tất trong cùng thời gian có thể giảm. Thông lượng được đo như kết quả của workload, không được áp đặt bằng arrival rate cố định. Login là request bổ sung khi VU chưa có token, không nằm trong tỷ lệ chọn bốn API nghiệp vụ.
+Các bài đo tải dùng mô hình khép kín (`ramping-vus`), timeout HTTP `10s`, gắn tag `phase` tại thời điểm bắt đầu request để tách riêng các cửa sổ đo (`steady`, `hold_*`, `recovery_1`). Tiêu chí chấp nhận khai báo tập trung tại [`lib/metrics.js`](../07_SourceCode/performance/k6/lib/metrics.js):
 
-| Tiêu chí | Ngưỡng | Phạm vi áp dụng |
-| --- | --- | --- |
-| HTTP latency p95 | `<500 ms` | Tổng steady và từng API của baseline; tổng và từng API mỗi plateau/recovery của stress/spike |
-| HTTP error rate | `<1%` | Cùng phạm vi với latency |
-| Checks thành công | `≥99%` | Status và body, cùng phạm vi trên |
-| Số request | `>0` | Tổng và từng API cần đánh giá, chống cửa sổ thiếu mẫu |
-| Nghiệp vụ skipped do Login lỗi | `=0` | Toàn baseline; từng plateau/recovery của stress/spike |
-| Login riêng | Cùng bốn ngưỡng latency/error/checks/count | Baseline toàn run; stress/spike chỉ thống kê Login riêng |
-| Smoke | Checks `=100%`, p95 `<500 ms` | Một VU, một iteration tuần tự năm API |
+| Phạm vi áp dụng | Metric | Ngưỡng SLO | Số thresholds |
+| --- | --- | --- | --- |
+| Smoke (`smoke.js`) | `http_req_duration`, `checks` | `p(95) < 500 ms`, `rate == 1.0` | **2** |
+| Mỗi cửa sổ đo (`steady`, `hold_*`, `recovery_1`) — Tổng phase & từng API (`login`, `search`, `detail`, `cart`, `checkout`) | `http_req_duration`, `http_req_failed`, `checks`, `http_reqs` | `p(95) < 500 ms`, `rate < 0.01`, `rate >= 0.99`, `count > 0` | **24 / phase** |
+| Mỗi cửa sổ đo — Toàn phase | `business_operations_failed` | `rate < 0.01` | **1 / phase** |
 
-### 4.2 Hướng dẫn sử dụng và các kịch bản
+Tổng số thresholds đánh giá PASS/FAIL của từng bài: **Smoke = 2**, **Baseline = 25**, **Soak = 25**, **Spike = 75** (3 pha), **Stress = 275** (11 pha). Một bài chỉ **PASS** khi đạt 100% thresholds đã cấu hình.
 
-#### 4.2.1 Chuẩn bị và khởi động
+### 4.2 Hướng dẫn chạy và thiết kế kịch bản tải
 
-Máy thực hành cần Node.js/npm và binary k6 trong `PATH`. Các lệnh dưới đây mô tả cách sử dụng source hiện có, không phải xác nhận phiên bản lịch sử của các run. Có thể kiểm tra công cụ trước khi chạy bằng `node --version`, `npm --version` và `k6 version`; khi tái lập cần lưu các kết quả này cùng build và cấu hình máy.
-
-Từ thư mục `eshop-sut`, mở terminal A để cài dependencies và khởi động SUT gốc:
+Quy trình tái lập đầy đủ được ghi trong [`performance/k6/README.md`](../07_SourceCode/performance/k6/README.md). Tóm tắt các lệnh chạy chính từ thư mục gốc `07_SourceCode/`:
 
 ```bash
-cd backend
-npm install
-node database.js
-node server.js
-```
-
-Chờ backend khởi tạo xong. Mở terminal B tại `eshop-sut/07_SourceCode`, seed fixture rồi chạy smoke:
-
-```bash
+# 1. Nạp dữ liệu 10.000 tài khoản & 200 sản phẩm vào DB mục tiêu và khởi động backend
 node performance/k6/data/seed.js
-bash performance/k6/run-smoke.sh
+node backend/server.js               # Hoặc: node tuned-backend/server.js
+
+# 2. Chạy lần lượt 5 kịch bản (tự động thu telemetry CPU/RAM; thêm TELEMETRY=0 nếu muốn tắt)
+./performance/k6/run-smoke.sh
+./performance/k6/run-baseline.sh
+./performance/k6/run-spike.sh
+./performance/k6/run-soak.sh
+./performance/k6/run-stress.sh
 ```
 
-`seed.js` đọc CSV, kiểm tra header/dữ liệu, mở SQLite đã tồn tại và thêm hoặc cập nhật tài khoản trong transaction. Nếu có lỗi thì rollback, không âm thầm tạo database mới ở đường dẫn sai. Khởi động lại backend sẽ reset bảng, vì vậy seed trước khi khởi động hoặc quên seed lại có thể khiến Login thất bại. Smoke dùng tài khoản mặc định của SUT, do đó smoke đạt không thay thế việc kiểm tra 50 tài khoản CSV của bài tải.
+Nhóm thiết kế **2 mô hình workload** phản ánh hai bối cảnh sử dụng khác nhau (cùng khoảng think-time: Search `1–3s`, Detail `2–5s`, Cart `1–3s`, Checkout `3–6s`):
 
-Sau khi xác nhận dữ liệu và smoke, chạy từng bài riêng, chờ kết thúc trước bài tiếp theo:
+| Mô hình workload | Tệp nguồn | Search | Detail | Cart (có Login) | Checkout (có Login) | Bài áp dụng |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Ngày thường (*Normal-day*) | [`lib/normal-day-workload.js`](../07_SourceCode/performance/k6/lib/normal-day-workload.js) | 55% | 25% | 14% | 6% | Baseline, Soak |
+| Cao điểm (*Black Friday*) | [`lib/black-friday-workload.js`](../07_SourceCode/performance/k6/lib/black-friday-workload.js) | 40% | 20% | 22% | 18% | Spike, Stress |
 
-```bash
-bash performance/k6/run-baseline.sh
-bash performance/k6/run-stress.sh
-bash performance/k6/run-spike.sh
-```
+Lịch phát tải của 5 kịch bản:
 
-#### 4.2.2 Demo cơ bản: smoke tuần tự
-
-[Source smoke](../06_MinhChung/scripts/smoke.js) đặt `vus: 1`, `iterations: 1`. Một iteration đi lần lượt qua Login → Search → Detail → Cart → Checkout, nghỉ một giây sau mỗi API. Login trả token; token được truyền vào Cart và Checkout. Mỗi request có check status và check nội dung nên năm request tương ứng mười checks. Đây là demo kiểm tra contract API và correlation trước khi sử dụng script tạo tải lớn.
-
-Run dùng để minh họa là `smoke-20261022-195537-4es3Xy`: **5 HTTP requests, 10/10 checks đạt, HTTP lỗi 0%, p50 11.850 ms, p95 47.895 ms**, hai thresholds đạt. Nguồn: [summary smoke](../06_MinhChung/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json).
-
-#### 4.2.3 Data driven, correlation và checkpoints
-
-[Baseline](../06_MinhChung/scripts/baseline.js), [stress](../06_MinhChung/scripts/stress.js) và [spike](../06_MinhChung/scripts/spike.js) đọc fixture `data/test_accounts.csv` bằng `SharedArray`. Script kiểm tra đúng header `email,password,name,role`, đủ 50 email duy nhất và bốn trường không rỗng, không dùng quoting. Dữ liệu sai làm dừng ở init trước khi phát tải. Đây là parameterization tài khoản; keyword và sản phẩm vẫn cố định, chưa phải dữ liệu ngẫu nhiên trên toàn catalog.
-
-Baseline phân một tài khoản cho mỗi VU. Stress/spike phân vòng tròn theo ID:
-
-```javascript
-const account = accounts[(exec.vu.idInTest - 1) % accounts.length];
-```
-
-Tại 1500 VUs, mỗi tài khoản có tối đa 30 VUs; tại 2800 VUs là 56. Token nằm trong module state riêng từng VU, không chia sẻ qua `setup()`.
-
-Correlation trong bài tải là đọc `body.token` sau Login hợp lệ, cache vào `authToken`, rồi thêm `Authorization: Bearer ...` cho nghiệp vụ được bảo vệ. Ví dụ rút gọn từ source:
-
-```javascript
-if (valid) authToken = body.token;
-if (needsAuth) params.headers.Authorization = `Bearer ${authToken}`;
-```
-
-Login được thực hiện lazy khi lần đầu chọn Cart/Checkout. Nếu Login lỗi, script tăng `business_requests_skipped`, không gửi nghiệp vụ thiếu token và vẫn nghỉ theo think time của nhánh. Stress/spike xóa token khi nghiệp vụ trả 401 để lần chọn nghiệp vụ bảo vệ tiếp theo thử xác thực lại. Không tự retry thao tác ghi: timeout Checkout có thể xảy ra sau khi đơn đã được tạo, nên retry ngay có nguy cơ tạo trùng.
-
-Checkpoints có hai lớp. `http.expectedStatuses(200)` xác định HTTP thành công theo contract; `check()` xác minh body như token, ID sản phẩm, message và order ID. HTTP 200 với body sai vẫn có thể làm checks thất bại. Thresholds theo từng API ngăn API Search chiếm tỷ trọng lớn che khuất Checkout chậm. Ví dụ threshold lấy từ baseline:
-
-```javascript
-'http_req_duration{phase:steady}': ['p(95)<500'],
-'http_req_failed{phase:steady}': ['rate<0.01'],
-'checks{phase:steady}': ['rate>=0.99'],
-'http_reqs{phase:steady}': ['count>0'],
-```
-
-Script xây thêm bộ ngưỡng tương tự cho từng endpoint. Việc chạy HTTP được tự động hóa; chuẩn bị SUT, chọn thứ tự chạy, quan sát tài nguyên và nhận xét kết quả còn do người thực hiện phụ trách. Phần này dùng script HTTP viết sẵn; quy trình HAR/AI ở mục 6 là nội dung riêng, không nhận đây là replay HAR nguyên xi.
-
-#### 4.2.4 Demo workload phức tạp và lịch tải thực đo
-
-| API nghiệp vụ | Baseline | Stress/spike | Think time sau request |
-| --- | ---:| ---:| --- |
-| Search | 55% | 40% | 1–3s |
-| Detail | 25% | 20% | 2–5s |
-| Cart | 14% | 22% | 1–3s |
-| Checkout | 6% | 18% | 3–6s |
-
-Tỷ lệ là xác suất chọn nhánh mỗi iteration, không phải tỷ lệ VUs hay tỷ lệ chắc chắn của request thực gửi. Script vẫn nghỉ sau request thất bại để giữ pacing. Khi Login lỗi, mix request thực gửi có thể lệch vì nghiệp vụ bị bỏ qua. Baseline và stress/spike có mix khác nhau nên không dùng khác biệt RPS giữa chúng làm kết luận tuning.
-
-| Bài | Lịch tải dùng trong các run đối chiếu | Cửa sổ đánh giá |
-| --- | --- | --- |
-| Baseline | 0→50 VUs trong 1 phút; giữ 50 trong 5 phút; hạ về 0 trong 1 phút | `steady`: [60,360)s, 300s |
-| Stress | 11 bậc 500/750/1000/1250/1500/1750/2000/2200/2400/2600/2800; ramp 30s + hold 60s mỗi bậc; giảm về 50 và recovery 60s | `hold_<VUs>` và `recovery_1`, 60s/cửa sổ |
-| Spike | 50 VUs 30s → 1500 VUs 60s → 50 VUs 60s; chuyển mục tiêu bằng stage 0s | `hold_50`, `hold_1500`, `recovery_1` |
-
-Profile stress dài **17m30s**; spike **2m30s**; baseline **7 phút**, chưa tính thời gian khởi tạo và chờ iteration cuối. Stress/spike cho graceful ramp-down/stop 30s, vì vậy VUs đang làm việc có thể chưa giảm ngay khi target giảm. Profile stress hiện hành (cập nhật ngày 06/11/2026) có 10 bậc **200–2000 VUs**, bước 200; mỗi bậc ramp 30s + hold 120s, sau đó recovery 50 VUs trong 60s, tổng **26 phút**, chưa tính grace cuối tối đa 60s. Profile soak hiện hành (cập nhật ngày 06/11/2026) ramp-up 0→400 VUs trong 60 giây, giữ **400 VUs trong 15 phút**, rồi ramp-down về 0 trong 60 giây; tổng **17 phút**, chưa gồm preflight/graceful stop và thời gian thu telemetry trước/sau tải. Xem [hướng dẫn chạy hiện hành](../07_SourceCode/performance/k6/README.md). Các bảng kết quả trong chương này vẫn mô tả profile thực đo của từng run lịch sử; chưa có kết quả đo cho profile mới. Không thực hiện soak.
-
-### 4.3 Kết quả baseline stress và spike
-
-#### 4.3.1 Bộ run tham chiếu và cách đọc bảng
-
-Ba run ngày 22/10 là mốc trước tune; ba run ngày 23/10 là bản tuned. Bảng sau ghi cửa sổ đại diện: baseline dùng steady, stress dùng bậc đầu tiên vi phạm, spike dùng đỉnh. Kết quả toàn bài vẫn phụ thuộc tất cả thresholds đã cấu hình, không chỉ cửa sổ đại diện này.
-
-| Mã | Run ID / summary |
-| --- | --- |
-| B0 | [`baseline-20261022-110446-eGLTX1`](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json) |
-| T0 | [`stress-20261022-181718-lx8F4c`](../06_MinhChung/k6/summaries/stress-20261022-181718-lx8F4c/summary.json) |
-| P0 | [`spike-20261022-190641-UgVeF4`](../06_MinhChung/k6/summaries/spike-20261022-190641-UgVeF4/summary.json) |
-| B1 | [`baseline-20261023-084311-TSxg2P`](../06_MinhChung/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) |
-| T1 | [`stress-20261023-090531-KgTWyh`](../06_MinhChung/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) |
-| P1 | [`spike-20261023-085706-BOOKoc`](../06_MinhChung/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) |
-
-| Mã | Cửa sổ | VU / thời lượng | p50 ms | p95 ms | p99 ms | HTTP lỗi | Thresholds toàn bài |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| B0 | steady | 50 VUs / 300s | 2.034 | 8.122 | 14.546 | 0.000% | 25/25; PASS |
-| T0 | hold_1500 | 1500 VUs / 60s | 1034.508 | 5380.450 | 9999.615 | 2.659% | 201/252; FAIL |
-| P0 | hold_1500 | 1500 VUs / 60s | 849.899 | 5344.455 | 8653.534 | 1.486% | 47/63; FAIL |
-| B1 | steady | 50 VUs / 300s | 2.062 | 6.328 | 10.586 | 0.000% | 25/25; PASS |
-| T1 | hold_2800 | 2800 VUs / 60s | 87.410 | 5288.187 | 8115.167 | 0.596% | 247/252; FAIL |
-| P1 | hold_1500 | 1500 VUs / 60s | 1.306 | 6.849 | 229.232 | 0.000% | 63/63; PASS |
-
-Quy ước: số thập phân dùng dấu chấm, số đếm không phân cách hàng nghìn; tỷ lệ lỗi/checks hiển thị phần trăm. Mỗi mã trong bảng liên kết tới summary nguyên nội dung đã sao chép. Các run không được cộng dồn để tính percentile chung; p95 của một tập request cũng không bằng trung bình p95 của từng API.
-
-#### 4.3.2 Baseline trước tune: mốc tải bình thường
-
-Run B0 có **5925 requests trong steady 300s**, tương ứng **19.750 requests/s**; p50/p95/p99 là **2.034/8.122/14.546 ms**, HTTP lỗi 0%, checks 100%. Tất cả **25/25 thresholds** đạt, không có nghiệp vụ skipped. Toàn run có 7187 requests và 7137 iterations; 50 request chênh lệch là Login bổ sung. Đây là mốc cho workload 50 VUs, chưa xác định giới hạn hệ thống.
-
-| API steady B0 | Requests | RPS / 300s | p50 ms | p95 ms | p99 ms | HTTP lỗi | Checks đạt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Search | 3247 | 10.823 | 2.003 | 3.071 | 4.808 | 0.000% | 100.000% |
-| Detail | 1480 | 4.933 | 1.972 | 3.031 | 4.440 | 0.000% | 100.000% |
-| Cart | 843 | 2.810 | 1.867 | 2.770 | 5.721 | 0.000% | 100.000% |
-| Checkout | 349 | 1.163 | 11.516 | 16.006 | 16.681 | 0.000% | 100.000% |
-| Login | 6 | 0.020 | 2.461 | 3.600 | 3.750 | 0.000% | 100.000% |
-
-Bốn API có 5919 request nghiệp vụ; mix thực tế 54.857/25.004/14.242/5.896%, gần mục tiêu 55/25/14/6. Sáu Login trong steady không thuộc mẫu số mix nghiệp vụ. Login toàn run có 50 mẫu và p95 4.820 ms; percentile của sáu mẫu steady không đại diện cho toàn bộ xác thực.
-
-Checkout có p95 16.006 ms, cao hơn Search 3.071 ms, nhưng vẫn thấp hơn 500 ms. Theo source, Checkout ghi đơn SQLite còn Cart chỉ cập nhật RAM; đây là giải thích khả dĩ về khác biệt công việc, chưa phải bằng chứng DB là bottleneck. p95 tổng 8.122 ms thấp hơn Checkout vì tỷ trọng API khác nhau, cho thấy cần giữ kết quả per-API khi theo dõi regression.
-
-Ghi chép tài nguyên của baseline B0: 
-- CPU 4–7%
-- RAM 3.20/7.39 GB (dao động 43–45%)
-- Swap 2.03/8.59 GB (24%).
-
-#### 4.3.3 Stress trước tune: suy giảm theo từng bậc
-
-Run T0 có 524400 requests toàn run, 10010 HTTP lỗi (1.909%), checks đạt 98.091%, 126 nghiệp vụ skipped. Tổng cộng **201/252 thresholds đạt**. Dưới đây là từng plateau và recovery; RPS đều dùng mẫu số 60s.
-
-| Phase T0 | Requests | RPS | p95 ms | p99 ms | HTTP lỗi | Checks đạt | Skipped | Kết quả |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hold_500 | 10933 | 182.217 | 8.353 | 12.697 | 0.009% | 99.991% | 0 | PASS |
-| hold_750 | 16285 | 271.417 | 8.609 | 14.379 | 0.006% | 99.994% | 0 | PASS |
-| hold_1000 | 21922 | 365.367 | 8.622 | 14.344 | 0.000% | 100.000% | 0 | PASS |
-| hold_1250 | 27196 | 453.267 | 11.083 | 25.835 | 0.004% | 99.996% | 0 | PASS |
-| hold_1500 | 21922 | 365.367 | 5380.450 | 9999.615 | 2.659% | 97.341% | 0 | FAIL |
-| hold_1750 | 38012 | 633.533 | 43.271 | 116.079 | 0.000% | 100.000% | 0 | PASS |
-| hold_2000 | 42870 | 714.500 | 272.740 | 935.951 | 0.023% | 99.977% | 0 | PASS |
-| hold_2200 | 33232 | 553.867 | 4955.390 | 6794.841 | 3.482% | 96.518% | 101 | FAIL |
-| hold_2400 | 51601 | 860.017 | 268.208 | 486.284 | 0.029% | 99.971% | 0 | PASS |
-| hold_2600 | 19463 | 324.383 | 10000.070 | 10000.898 | 37.774% | 62.226% | 14 | FAIL |
-| hold_2800 | 57791 | 963.183 | 815.113 | 2156.682 | 0.121% | 99.879% | 0 | FAIL |
-| recovery_1 | 1079 | 17.983 | 15.031 | 93.499 | 0.000% | 100.000% | 0 | PASS |
-
-![Hình K6-1. Stress trước tune: p95 từng plateau và recovery](../06_MinhChung/k6/figures/03-stress-before.png)
-
-*Hình K6-1. Run T0, p95 tổng phase và đường SLO 500 ms. Trục ngang là các bậc mục tiêu theo thứ tự thử; R50 là recovery 50 VUs. Nguồn hình: SVG trong HTML tổng hợp từ summary, không phải đường latency liên tục. [Mở HTML stress](../06_MinhChung/k6/html/stress_report.html).*
-
-Bậc đầu tiên vi phạm là **1500 VUs**: p95 5380.450 ms, HTTP lỗi 2.659%, checks 97.341%. Tại 1250 VUs, p95 11.083 ms vẫn đạt; như vậy khoảng chuyển tiếp quan sát đầu tiên nằm trên 1250 đến 1500 VUs. Không xác định được một ngưỡng chính xác bên trong ramp từ summary này.
-
-Các bậc 1750, 2000 và 2400 sau đó vẫn đạt thresholds, trong khi 2200 và 2600 fail mạnh; 2800 fail latency dù tỷ lệ lỗi thấp hơn 1%. Diễn biến xen kẽ cho thấy bất ổn theo lịch sử tải, không phải một hàm tăng đều theo VUs. Tại 2600, p95 gần 10 giây, HTTP lỗi 37.774% và throughput giảm còn 324.383 requests/s. Không coi RPS 963.183 tại 2800 là năng lực bảo đảm vì p95 vẫn vi phạm.
-
-Recovery có 1079 requests, HTTP lỗi 0%, checks 100%, không skipped, p95 15.029 ms; tổng và từng API đạt ngưỡng trong cửa sổ 60s. Summary không phân loại HTTP status/error code nên không gọi toàn bộ 10010 lỗi là timeout/reset. Run này cũng không có ghi chép tài nguyên tương ứng để quy nguyên nhân cho CPU, DB hay hệ điều hành.
-
-#### 4.3.4 Spike trước tune: đỉnh 1500 VUs
-
-Run P0 tăng mục tiêu từ 50 lên 1500 VUs tức thời, gấp 30 lần. Toàn run có 25009 requests, 346 HTTP lỗi và 1 nghiệp vụ skipped; **47/63 thresholds đạt**. Phân tích theo phase cho thấy lỗi tập trung tại đỉnh, trong khi nền và recovery đạt.
-
-| Phase P0 | Requests | RPS | p50 ms | p95 ms | p99 ms | HTTP lỗi | Checks đạt | Skipped |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hold_50 | 634 | 21.133 | 2.648 | 16.962 | 36.817 | 0.000% | 100.000% | 0 |
-| hold_1500 | 23290 | 388.167 | 849.899 | 5344.455 | 8653.534 | 1.486% | 98.514% | 1 |
-| recovery_1 | 1085 | 18.083 | 2.073 | 13.044 | 15.451 | 0.000% | 100.000% | 0 |
-
-![Hình K6-2. Spike trước tune: p95 trước, trong và sau đỉnh](../06_MinhChung/k6/figures/04-spike-before.png)
-
-*Hình K6-2. Run P0, phase nền 30s, đỉnh 60s và recovery 60s; p95 đỉnh vượt xa SLO. Đường nối chỉ biểu diễn ba mẫu tổng hợp. [Mở HTML spike](../06_MinhChung/k6/html/spike_report.html).*
-
-| API đỉnh P0 | Requests | RPS / 60s | p50 ms | p95 ms | p99 ms | HTTP lỗi | Checks đạt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Search | 8728 | 145.467 | 1237.287 | 6035.738 | 8866.778 | 1.341% | 98.659% |
-| Detail | 4455 | 74.250 | 1271.960 | 6124.977 | 8985.220 | 1.347% | 98.653% |
-| Cart | 4785 | 79.750 | 413.881 | 2491.635 | 4419.575 | 1.693% | 98.307% |
-| Checkout | 3873 | 64.550 | 1231.010 | 5566.188 | 8413.294 | 2.246% | 97.754% |
-
-Cả bốn API tại đỉnh đều vi phạm latency, error rate và checks. Detail có p95 cao nhất; Checkout có tỷ lệ lỗi cao nhất. Tổng 346 HTTP lỗi tương ứng 692 checks thất bại trong run này; không phải 692 request lỗi. Thông lượng tăng khi có nhiều VUs không bù được việc SLO không đạt.
-
-RPS tổng trước/trong/sau là 21.133/388.167/18.083, gồm tương ứng 50/1449/0 Login. Sau khi loại Login, RPS nghiệp vụ là 19.467/364.017/18.083. Làn sóng xác thực bổ sung là một phần của đỉnh tải. Recovery không có Login mới nên chưa kiểm chứng một làn sóng xác thực tiếp theo.
-
-p95 recovery giảm còn 13.044 ms với 1085 requests, HTTP lỗi 0%, checks 100%; tổng và từng API đều đạt trong 60s quan sát. Chỉ kết luận về cửa sổ này, chưa đo thời gian phục hồi chính xác hoặc chứng minh backlog đã hết. Summary không đủ để xác nhận crash hay nguyên nhân gốc của lỗi kết nối.
-
-### 4.4 Tuning và phân tích
-
-Thử nghiệm tuning được thực hiện trên bản sao SUT tại `tuned-backend/`. Bản tuned mở file riêng `database_tuned.sqlite`, giữ cách reset/seed rồi thêm hai cấu hình:
-
-```sql
-PRAGMA journal_mode=WAL;
-CREATE INDEX IF NOT EXISTS idx_products_name ON products(name);
-```
-
-WAL cho phép cơ chế đọc/ghi có mức đồng thời tốt hơn trong những điều kiện phù hợp nhưng SQLite vẫn chỉ có một writer. Backend dùng chung một connection; không thể suy mức cải thiện chỉ từ việc thêm PRAGMA. Search hiện dùng `LIKE '%keyword%'`, nên index B-tree tên sản phẩm này không giải quyết full-scan của truy vấn có wildcard đầu. Tuning ở đây là gói thay đổi cần đo kiểm, chưa tách riêng tác dụng của WAL và index.
-
-Để sử dụng bản tune, dừng backend gốc ở terminal A rồi khởi động bản sao, lần lượt trên cùng cổng 3000. Từ `eshop-sut`:
-
-```bash
-cd tuned-backend
-npm ci
-node server.js
-```
-
-Tại terminal B, cũng bắt đầu từ `eshop-sut`, seed vào đúng file SQLite rồi chạy cùng các runner:
-
-```bash
-node performance/k6/data/seed.js tuned-backend/database_tuned.sqlite
-bash performance/k6/run-baseline.sh
-bash performance/k6/run-spike.sh
-bash performance/k6/run-stress.sh
-```
-
-Các lệnh minh họa thao tác với source hiện có; số liệu B1/P1/T1 lấy từ các run đã lưu.
-
-#### 4.4.1 Baseline trước và sau tune
-
-| Chỉ số steady | B0 trước | B1 sau | Thay đổi |
+| Kịch bản | Profile tải (VUs & thời lượng) | Tổng thời lượng | Cửa sổ chấm SLO |
 | --- | --- | --- | --- |
-| p50 tổng (ms) | 2.034 | 2.062 | +1.37% |
-| p95 tổng (ms) | 8.122 | 6.328 | -22.08% |
-| p99 tổng (ms) | 14.546 | 10.586 | -27.22% |
-| p95 Search (ms) | 3.071 | 2.996 | -2.44% |
-| p95 Detail (ms) | 3.031 | 2.904 | -4.17% |
-| p95 Cart (ms) | 2.770 | 2.768 | -0.09% |
-| p95 Checkout (ms) | 16.006 | 11.239 | -29.78% |
-| RPS tổng steady | 19.750 | 19.807 | +0.29% |
-| HTTP lỗi / checks đạt | 0% / 100% | 0% / 100% | Không đổi |
-| Thresholds đạt | 25/25 | 25/25 | PASS → PASS |
+| Smoke | 1 VU × 1 iteration tuần tự 5 API | ~5s | Toàn bài |
+| Baseline | `0→50` (60s) → `steady 50` (300s) → `50→0` (60s) | 7 phút | `steady` (1 pha) |
+| Spike | `0→50` (10s) → `hold_50` (30s) → `50→800` (10s) → `hold_800` (60s) → `800→50` (10s) → `recovery_1` (60s) | 2 phút 30s | `hold_50`, `hold_800`, `recovery_1` (3 pha) |
+| Soak (rút gọn) | `0→400` (60s) → `steady 400` (900s) → `400→0` (60s) | 17 phút | `steady` (1 pha) |
+| Stress | 10 bậc `200→2000` VUs (mỗi bậc: ramp 30s + `hold` 120s) → `recovery_1` 50 VUs (60s) | 26 phút | `hold_200`..`hold_2000`, `recovery_1` (11 pha) |
 
-![Hình K6-3. Các percentile baseline trước và sau tune](../06_MinhChung/k6/figures/01-baseline-percentiles.png)
+### 4.3 Kết quả thực nghiệm trên SUT gốc
 
-*Hình K6-3. B0 và B1, tổng steady 50 VUs trong 300s; cùng trục ms. p50 gần như không đổi, p95/p99 thấp hơn sau tune. Đây là đối chiếu hai lần đo, chưa có khoảng tin cậy.*
+#### 4.3.1 Tổng quan 6 lượt đo ngày 06/11/2026
 
-![Hình K6-4. p95 từng API baseline trước và sau tune](../06_MinhChung/k6/figures/02-baseline-api.png)
+Bảng dưới đây tổng hợp toàn bộ 6 lượt đo chính thức (bao gồm cả lượt Stress sau tuning để đối chiếu nhanh); bấm vào từng mã Run hoặc Báo cáo gốc để tra cứu bảng đầy đủ theo từng API và từng pha.
 
-*Hình K6-4. p95 bốn API nghiệp vụ trong steady. Mọi API đều dưới ngưỡng 500 ms; hình phóng thang để thấy khác biệt nhỏ.*
+| Bài (Cấu hình) | Run ID & Dữ liệu gốc | Cửa sổ hiển thị | VUs / Thời lượng | Requests | RPS | p50 (ms) | p95 (ms) | p99 (ms) | HTTP lỗi | Thresholds / Kết luận |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Smoke (Gốc) | [`cVgZoy`](../07_SourceCode/performance/k6/output/smoke-20261106-201703-cVgZoy/summary.json) · [BC 01](../07_SourceCode/performance/k6/reports/01-smoke-test-report.md) | Toàn bài | 1 VU × 1 iter (~5.05s) | 5 | 0.990 | 4.015 | 20.644 | — | 0.000% | 2/2 — **PASS** |
+| Baseline (Gốc) | [`cXQggA`](../07_SourceCode/performance/k6/output/baseline-20261106-180216-cXQggA/summary.json) · [BC 02](../07_SourceCode/performance/k6/reports/02-baseline-test-report.md) | `steady` | 50 VUs / 300s | 7141 | 23.803 | 1.846 | 4.675 | 11.878 | 0.000% | 25/25 — **PASS** |
+| Spike (Gốc) | [`CyyDmN`](../07_SourceCode/performance/k6/output/spike-20261106-182250-CyyDmN/summary.json) · [BC 04](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) | `hold_800` | 800 VUs / 60s | 24796 | 413.267 | 2.118 | 10.476 | 244.433 | 0.004% | 75/75 — **PASS** |
+| Soak (Gốc) | [`BINgxV`](../07_SourceCode/performance/k6/output/soak-20261106-195208-BINgxV/summary.json) · [BC 05](../07_SourceCode/performance/k6/reports/05-soak-test-report.md) | `steady` | 400 VUs / 900s | 170375 | 189.306 | 1.592 | 10.089 | 99.743 | 0.001% | 25/25 — **PASS** |
+| Stress (Gốc) | [`JpCHYG`](../07_SourceCode/performance/k6/output/stress-20261106-185434-JpCHYG/summary.json) · [BC 03](../07_SourceCode/performance/k6/reports/03-stress-test-report.md) | Toàn bài 26m* | 200–2000 VUs + rec | 663083 | 423.794 | 3.239 | 2428.076 | 7193.319 | 1.615% | 199/275 — **FAIL** |
+| Stress (Tuned) | [`ryYFCZ`](../07_SourceCode/performance/k6/output/stress-20261106-201722-ryYFCZ/summary.json) · [BC 06](../07_SourceCode/performance/k6/reports/06-tuned-stress-test-report.md) | Toàn bài 26m* | 200–2000 VUs + rec | 805693 | 514.971 | 1.799 | 264.619 | 1035.038 | 0.027% | 260/275 — **FAIL** |
 
-Baseline sau tune B1 có 5942 requests steady, HTTP lỗi 0%, checks 100%; **25/25 thresholds đạt**. p95 tổng giảm khoảng **22.09%**, p99 giảm **27.22%**; p95 Checkout giảm **29.78%**. Throughput tăng khoảng **0.29%**, gần như không đổi ở workload có think time. p50 tăng nhẹ khoảng 1.37%, vì vậy không nói mọi percentile đều giảm.
+*\*Ghi chú:* Hai dòng Stress hiển thị thống kê toàn bài để thấy quy mô 26 phút đo; kết luận PASS/FAIL thực tế được đánh giá riêng trên từng cửa sổ trong mục 4.3.4 và 4.4.2. Số liệu Smoke lấy trực tiếp từ `summary.json` của run `cVgZoy` (`p95 = 20.644 ms`), khớp tuyệt đối với Bài 1 Chương 7.
 
-Bốn API nghiệp vụ sau tune có 5933 requests; mix 54.913/24.945/13.973/6.169%. So sánh p95 từng API giúp tránh quy toàn bộ thay đổi p95 tổng cho cải thiện từng endpoint khi mix có biến động ngẫu nhiên. Giảm p95 Search rất nhỏ và không được quy cho index tên sản phẩm với truy vấn hiện tại.
+#### 4.3.2 Smoke, Baseline và Soak (Workload ngày thường)
 
-#### 4.4.2 Stress trước và sau tune
+- **Smoke (`smoke-20261106-201703-cVgZoy`):** 1 VU đi trọn luồng `Login → Search → Detail → Cart → Checkout` trong ~5.05s, đạt 5 requests, 10/10 checks (`100%`), `p50 = 4.015 ms`, `p95 = 20.644 ms`, 0% lỗi (**2/2 PASS**), xác nhận contract và correlation hoạt động đúng trước khi chạy tải lớn ([báo cáo gốc 01](../07_SourceCode/performance/k6/reports/01-smoke-test-report.md)).
+- **Đối chiếu Baseline (50 VUs × 5 phút) và Soak rút gọn (400 VUs × 15 phút):** Cả hai dùng cùng workload ngày thường và đều đạt **25/25 thresholds PASS**. Bảng dưới đặt cạnh nhau số liệu từng API trong cửa sổ `steady`:
 
-| Phase | p95 T0 ms | p95 T1 ms | RPS T0 | RPS T1 | HTTP lỗi T0 | HTTP lỗi T1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| hold_500 | 8.353 | 4.783 | 182.217 | 183.467 | 0.009% | 0.000% |
-| hold_750 | 8.609 | 3.996 | 271.417 | 272.717 | 0.006% | 0.000% |
-| hold_1000 | 8.622 | 3.974 | 365.367 | 363.967 | 0.000% | 0.000% |
-| hold_1250 | 11.083 | 42.374 | 453.267 | 445.417 | 0.004% | 0.041% |
-| hold_1500 | 5380.450 | 4.556 | 365.367 | 540.983 | 2.659% | 0.000% |
-| hold_1750 | 43.271 | 3.997 | 633.533 | 635.267 | 0.000% | 0.003% |
-| hold_2000 | 272.740 | 4.886 | 714.500 | 727.183 | 0.023% | 0.002% |
-| hold_2200 | 4955.390 | 10.766 | 553.867 | 796.450 | 3.482% | 0.017% |
-| hold_2400 | 268.208 | 4.191 | 860.017 | 874.200 | 0.029% | 0.000% |
-| hold_2600 | 10000.070 | 7.590 | 324.383 | 935.017 | 37.774% | 0.020% |
-| hold_2800 | 815.113 | 5288.187 | 963.183 | 817.033 | 0.121% | 0.596% |
-| recovery_1 | 15.031 | 9.986 | 17.983 | 18.233 | 0.000% | 0.000% |
+| API | Baseline `steady` (50 VUs) — Reqs | Baseline `p95` (ms) | Baseline Lỗi HTTP | Soak `steady` (400 VUs) — Reqs | Soak `p95` (ms) | Soak Lỗi HTTP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Login | 1228 | 4.157 | 0.000% | 28293 | 8.240 | 0.007% |
+| Search | 3250 | 3.054 | 0.000% | 78045 | 7.186 | 0.000% |
+| Detail | 1435 | 2.686 | 0.000% | 35745 | 7.019 | 0.000% |
+| Cart | 845 | 1.590 | 0.000% | 19901 | 1.684 | 0.000% |
+| Checkout | 383 | 13.249 | 0.000% | 8391 | 27.399 | 0.000% |
+| **Tổng `steady`** | **7141** | **4.675** | **0.000%** | **170375** | **10.089** | **0.001%** |
 
-![Hình K6-5. Stress: latency, lỗi và thông lượng trước–sau tune](../06_MinhChung/k6/figures/05-stress-comparison.png)
+Khi tải tăng gấp 8 lần từ 50 lên 400 VUs và kéo dài 15 phút, thông lượng tăng tương xứng từ `23.803` lên `189.306 req/s`; `Checkout` luôn có `p95` cao nhất do thao tác ghi đơn vào SQLite (`13.249 ms` → `27.399 ms`) nhưng vẫn thấp hơn rất nhiều so với ngưỡng `500 ms`. Toàn bài Soak ghi nhận chỉ 2 request `Login` lỗi (kèm 2 lượt skipped, tỷ lệ lỗi nghiệp vụ `0.001%`). Bảng phân vị đầy đủ (`p50/p95/p99`) và thống kê toàn bài xem tại [báo cáo 02 (Baseline)](../07_SourceCode/performance/k6/reports/02-baseline-test-report.md) và [báo cáo 05 (Soak)](../07_SourceCode/performance/k6/reports/05-soak-test-report.md).
 
-*Hình K6-5. T0 và T1, cùng 11 plateau hold 60s. Panel latency dùng thang log10; hai panel dưới là HTTP lỗi (%) và RPS. Mỗi điểm là tổng phase có gồm Login; không nối thành chuỗi telemetry hoặc ghép recovery vào plateau.*
+#### 4.3.3 Spike trên SUT gốc (50 → 800 → 50 VUs)
 
-Sau tune, **500–2600 VUs đạt mọi threshold** ở từng plateau. Tại 2600, p95 7.590 ms, HTTP lỗi 0.020%, RPS 935.017; PASS vẫn có thể chứa một số lỗi dưới ngưỡng 1%. Bậc đầu fail chuyển từ 1500 ở T0 sang **2800 VUs** ở T1. Toàn T1 có 588550 requests, 400 HTTP lỗi (0.068%), một nghiệp vụ skipped; **247/252 thresholds đạt**, năm điều kiện fail đều là latency tổng và bốn API tại 2800.
+Bài Spike (`spike-20261106-182250-CyyDmN`, workload Black Friday) tăng đột ngột tải gấp 16 lần trong 10 giây rồi giữ 800 VUs trong 60 giây trước khi hạ về 50 VUs. Toàn bài phát `27109` requests (`175.068 req/s`) và đạt **75/75 thresholds PASS**:
 
-| API tại 2800 — T1 | Requests | p95 ms | HTTP lỗi | Checks đạt |
-| --- | --- | --- | --- | --- |
-| Search | 19603 | 6796.876 | 0.587% | 99.413% |
-| Detail | 9761 | 6813.620 | 0.410% | 99.590% |
-| Cart | 10875 | 2540.743 | 0.726% | 99.274% |
-| Checkout | 8751 | 6712.716 | 0.663% | 99.337% |
+| Cửa sổ đo | VUs / Thời lượng | Requests | RPS | p50 (ms) | p95 (ms) | p99 (ms) | HTTP lỗi | Checks | Lỗi nghiệp vụ | Kết quả |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `hold_50` | 50 / 30s | 793 | 26.433 | 2.650 | 26.542 | 29.550 | 0.000% | 100.000% | 0.000% | **PASS** |
+| `hold_800` | 800 / 60s | 24796 | 413.267 | 2.118 | 10.476 | 244.433 | 0.004% | 99.996% | 0.006% | **PASS** |
+| `recovery_1` | 50 / 60s | 1507 | 25.117 | 2.535 | 29.915 | 209.717 | 0.000% | 100.000% | 0.000% | **PASS** |
 
-Tại 2800, p95 tổng tăng lên 5288.187 ms; Search/Detail/Cart/Checkout đều vượt 500 ms. Error/checks/count/skipped tại plateau này vẫn đạt. So với T0, p95 tại 2800 **tăng từ 815.113 lên 5288.187 ms**, RPS giảm từ 963.183 xuống 817.033. Bậc 1250 cũng có p95 tăng từ 11.083 lên 42.374 ms, dù vẫn đạt SLO. Vì vậy kết luận đúng là bậc fail đầu và tổng lỗi tốt hơn, nhưng có regression tại một số điểm tải.
+![Hình K6-1 Biểu đồ pha Spike trên SUT gốc](../07_SourceCode/performance/k6/reports/figures/01-spike-phase-chart.svg)
 
-p95 toàn T1 chỉ 104.219 ms, thấp hơn 500 ms, nhưng không thay thế SLO theo phase: plateau 2800 vẫn fail. Cửa sổ recovery T1 có 1094 requests, p95 9.986 ms, lỗi 0%, checks 100%, không skipped và từng API đạt. Ngoài plateau/recovery, các ramp còn có 76 HTTP lỗi và một skipped; không bỏ các lỗi này khi đánh giá toàn run. Khoảng chuyển tiếp quan sát sau tune là trên 2600 đến 2800 VUs, chưa xác nhận mức tải bền vững hoặc điểm fail chính xác.
+*Hình K6-1. Diễn biến `p95` (trục trái) và tỷ lệ HTTP lỗi (trục phải) qua 3 pha Spike trên SUT gốc (`spike-20261106-182250-CyyDmN`).*
 
-#### 4.4.3 Spike trước và sau tune
+Tại đỉnh 800 VUs, toàn bài chỉ phát sinh duy nhất 1 lỗi HTTP ở `Login` (`0.004%`, kèm 1 lượt skipped). Tuy nhiên `p99` tăng vọt lên `244.433 ms` (so với `p50 = 2.118 ms`), cho thấy tồn tại đuôi độ trễ khi hàng trăm kết nối dồn tới cùng lúc; sau khi hạ tải về `recovery_1`, tỷ lệ lỗi về `0.000%`. Chi tiết 5 API theo từng pha xem tại [báo cáo 04 (Spike)](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) và [biểu đồ HTML tương tác](../07_SourceCode/performance/k6/reports/04-spike-phase-charts.html).
 
-| Phase | p95 P0 ms | p95 P1 ms | RPS P0 | RPS P1 | HTTP lỗi P0 | HTTP lỗi P1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| hold_50 | 16.962 | 24.773 | 21.133 | 20.733 | 0.000% | 0.000% |
-| hold_1500 | 5344.455 | 6.849 | 388.167 | 576.317 | 1.486% | 0.000% |
-| recovery_1 | 13.044 | 9.599 | 18.083 | 18.183 | 0.000% | 0.000% |
+#### 4.3.4 Stress trên SUT gốc (200–2000 VUs + phục hồi)
 
-![Hình K6-6. Spike: latency, lỗi và thông lượng trước–sau tune](../06_MinhChung/k6/figures/06-spike-comparison.png)
+Bài Stress (`stress-20261106-185434-JpCHYG`, workload Black Friday) tăng tải 10 bậc từ 200 đến 2000 VUs trong 26 phút. Toàn bài ghi nhận `663083` requests, `10711` lỗi HTTP (`1.615%`), `4472` lượt skipped do Login lỗi, **199/275 thresholds đạt (76 vi phạm) — FAIL**.
 
-*Hình K6-6. P0 và P1, cùng profile 50→1500→50 VUs. Latency dùng log10; RPS dùng mẫu số 30/60/60s theo phase và gồm Login. Hình được trích từ [HTML đối chiếu ba loại test](../06_MinhChung/k6/html/tuned_baseline_report.html).*
+![Hình K6-2 Biểu đồ pha Stress trước tuning](../07_SourceCode/performance/k6/reports/figures/02-stress-untuned-phase-chart.svg)
 
-P1 đạt **63/63 thresholds**, không HTTP lỗi hoặc nghiệp vụ skipped. p95 tại đỉnh giảm từ 5344.455 xuống 6.849 ms, khoảng **99.87%**; p99 giảm từ 8653.534 xuống 229.232 ms. RPS tổng tại đỉnh tăng từ 388.167 lên 576.317, khoảng **48.47%**; cần đọc cùng lượng Login 1449 trước và 1450 sau, không coi đây là arrival rate được cố định từ đầu.
+*Hình K6-2. Diễn biến `p95` và tỷ lệ HTTP lỗi qua 10 bậc tải 200–2000 VUs và pha phục hồi trên SUT gốc (`stress-20261106-185434-JpCHYG`).*
 
-Sau tune, p95 Search/Detail/Cart/Checkout tại đỉnh lần lượt 6.393/7.961/2.129/5.340 ms; HTTP lỗi 0% và checks 100% cho từng API. Recovery có 1091 requests, p95 9.599 ms và mọi API đạt. Tuy vậy p99 đỉnh 229.232 ms vẫn cao hơn nhiều p95; các request ở đuôi không đồng nhất với phần lớn request rất nhanh.
+- **Hành vi không đơn điệu ở vùng trung gian:** Vi phạm đầu tiên xuất hiện ở `hold_600` (`p95 = 718.715 ms`, FAIL), nhưng sang `hold_800` lại hạ về `8.411 ms` (PASS). Điều này cho thấy không thể kết luận ngưỡng chịu tải chỉ dựa vào một bậc vi phạm đơn lẻ.
+- **Vùng suy thoái liên tục (1000–2000 VUs):** Từ `hold_1000` trở đi, hệ thống vi phạm liên tiếp cả độ trễ (`p95` leo từ `945.520 ms` lên `6640.532 ms` tại `hold_2000`) lẫn tỷ lệ lỗi (tại `hold_2000`: HTTP lỗi `10.932%`, lỗi nghiệp vụ `14.587%`, thông lượng tụt từ đỉnh `769.250 req/s` ở 1800 VUs xuống còn `539.067 req/s`).
+- **Khả năng phục hồi:** Khi giảm tải về 50 VUs ở `recovery_1`, hệ thống tự phục hồi về **PASS** (`p95 = 320.834 ms`, HTTP lỗi `0.062%`). Số liệu từng pha của bản gốc được đặt đối chiếu trực tiếp với bản tối ưu tại bảng mục 4.4.2; bảng 55 dòng theo từng API và danh sách 76 vi phạm xem tại [báo cáo 03 (Stress gốc)](../07_SourceCode/performance/k6/reports/03-stress-test-report.md).
 
-Metric `http_req_duration` không bao gồm thời gian thiết lập kết nối. Trong P1, p99 `http_req_connecting` toàn run khoảng 1024.146 ms, nên PASS p95 HTTP không bảo đảm toàn bộ chi phí client thấp hơn 500 ms. Kết quả một spike không xác nhận độ ổn định lâu dài, công suất tối đa hoặc đã hết backlog server.
+### 4.4 Tuning SQLite, đối chiếu Stress và phân tích Telemetry
 
-#### 4.4.4 Tài nguyên hệ thống được ghi chép
+#### 4.4.1 Cấu hình Tuning SQLite (`WAL` + Index)
 
-Các số sau lấy từ phần tài nguyên trong report gốc, do người thực hiện quan sát thủ công. Không có ảnh tài nguyên; không chuyển các số này thành avg/max hay đường thời gian liên tục. Bảng baseline/spike và stress thuộc các run khác nhau.
+Trên bản sao `tuned-backend/server.js`, nhóm áp dụng hai thay đổi dữ liệu và giữ nguyên toàn bộ logic API cũng như kịch bản k6:
+1. Bật chế độ **Write-Ahead Logging (`PRAGMA journal_mode=WAL;`)** để các thao tác ghi (`POST /api/checkout`) ghi nối tiếp vào tệp `-wal` thay vì khóa độc quyền toàn bộ tệp database như chế độ `DELETE`, nhờ đó các truy vấn đọc (`Login`, `Search`, `Detail`) không bị chặn khi có writer hoạt động đồng thời (xem giải thích cơ chế tại [`tune-db/WAL.md`](../07_SourceCode/performance/k6/tune-db/WAL.md)).
+2. Tạo chỉ mục **`CREATE INDEX IF NOT EXISTS idx_products_name ON products(name);`** cho cột tên sản phẩm. *(Lưu ý giới hạn kỹ thuật: SQLite WAL vẫn chỉ cho phép một writer tại một thời điểm, và truy vấn tìm kiếm dạng `LIKE '%keyword%'` không tận dụng được B-tree index để loại bỏ quét bảng).*
 
-| Run / thời điểm | CPU toàn máy | Memory | Swap |
-| --- | --- | --- | --- |
-| Baseline trước tune B0 | 4–7% | 3.20/7.39 GB, khoảng 43–45% | 2.03/8.59 GB, 24% |
-| Baseline sau tune B1 | 2–5% | 3.51/7.12 GB, 49% | 475.67 MB/8.59 GB, 6% |
-| Spike sau tune P1, lúc 1500 VUs | 9–14% | 3.62/7.12 GB, 51% | 1.57/8.59 GB, 18% |
-| Stress/spike trước tune | Chưa ghi nhận tương ứng | Chưa ghi nhận tương ứng | Chưa ghi nhận tương ứng |
+![Hình K6-3 Cơ chế SQLite DELETE journal so với WAL](../07_SourceCode/performance/k6/tune-db/WAL.svg)
 
-| Bậc stress sau tune T1 | CPU | RAM GB / 7.12 GB | RAM % | Swap GB / 8.59 GB |
-| --- | --- | ---:| ---:| ---:|
-| 500 | 6–9% | 4.02 | 56 | 1.52 |
-| 750 | 5–7% | 4.22 | 59 | 1.52 |
-| 1000 | 8–12% | 4.21 | 59 | 1.52 |
-| 1250 | 9–11% | 4.22 | 59 | 1.52 |
-| 1500 | 9–13% | 4.30 | 60 | 1.52 |
-| 1750 | 10–11%, đôi khi 18% | 4.19 | 59 | 1.52 |
-| 2000 | 12–13%, đôi khi 23% | 4.25 | 60 | 1.54 |
-| 2200 | 11–13% | 4.24 | 60 | 1.54 |
-| 2400 | 12–13% | 4.31 | 61 | 1.57 |
-| 2600 | 12–13% | 4.31 | 61 | 1.57 |
-| 2800 | 8–9% | 4.73 | 66 | 1.52 |
+*Hình K6-3. So sánh cơ chế khóa đọc/ghi giữa SQLite journal mặc định (`DELETE`) và Write-Ahead Logging (`WAL`).*
 
-RAM quan sát tăng từ 56% tại 500 lên 66% tại 2800; Swap khoảng 1.52–1.57 GB, report ghi khoảng 18%. CPU thấp ở bậc fail 2800 không chứng minh server còn dư năng lực: CPU toàn máy có thể che khuất nghẽn một core hoặc thời gian chờ I/O. Chưa có RSS từng process, event-loop lag, DB locks/latency, disk I/O hoặc swap-in/out để xác định bottleneck.
+Do `Baseline` (50 VUs), `Spike` (800 VUs) và `Soak` (400 VUs) đã đạt **100% SLO** ngay trên SUT gốc, đợt đánh giá sau tuning tập trung chạy lại đúng bài **Stress 200–2000 VUs** — nơi điểm nghẽn đọc/ghi SQLite bộc lộ rõ nhất.
 
-Tổng RAM ghi nhận khác nhau giữa B0 và B1 (7.39 so với 7.12 GB), monitoring không đồng bộ; không kết luận tuning làm CPU/Swap giảm hay RAM tăng. Dữ liệu tài nguyên hỗ trợ mô tả bối cảnh quan sát, chưa đủ quy thuộc tài nguyên riêng cho SQLite, Node.js hay k6.
+#### 4.4.2 Đối chiếu Stress trước và sau tuning (11 pha)
 
-#### 4.4.5 Kết luận thực nghiệm và giới hạn
+Bảng dưới đối chiếu trực tiếp 11 cửa sổ giữa Stress gốc (`stress-20261106-185434-JpCHYG`) và Stress sau tuning (`stress-20261106-201722-ryYFCZ`):
 
-Baseline đạt SLO ở 50 VUs trước và sau tune. Stress trước tune bắt đầu vi phạm ở 1500 VUs và có các bậc đạt/fail xen kẽ; sau tune, các plateau 500–2600 đạt nhưng 2800 vẫn fail latency. Spike 1500 VUs chuyển từ FAIL sang PASS trong hai run đối chiếu. Các cửa sổ recovery 60s đều đạt tiêu chí đã cấu hình; chưa đo thời gian phục hồi chính xác hoặc chứng minh ổn định lâu dài.
+| Cửa sổ | p95 (ms) Trước → Sau | RPS Trước → Sau | HTTP lỗi (%) Trước → Sau | Lỗi NV (%) Trước → Sau | Kết quả (Trước → Sau) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `hold_200` | `381.965 → 5.056` | `91.658 → 101.400` | `0.164 → 0.000` | `0.226 → 0.000` | PASS → **PASS** |
+| `hold_400` | `96.243 → 15.020` | `200.475 → 202.675` | `0.008 → 0.004` | `0.012 → 0.006` | PASS → **PASS** |
+| `hold_600` | `718.715 → 768.405` | `289.083 → 285.167` | `0.098 → 0.158` | `0.137 → 0.221` | FAIL → **FAIL** |
+| `hold_800` | `8.411 → 59.030` | `407.908 → 404.042` | `0.002 → 0.006` | `0.003 → 0.009` | PASS → **PASS** |
+| `hold_1000` | `945.520 → 4.292` | `449.800 → 510.117` | `0.741 → 0.000` | `1.032 → 0.000` | FAIL → **PASS** |
+| `hold_1200` | `1139.754 → 117.396` | `540.975 → 601.225` | `0.747 → 0.012` | `1.042 → 0.017` | FAIL → **PASS** |
+| `hold_1400` | `2540.663 → 6.228` | `558.025 → 709.100` | `0.811 → 0.001` | `1.131 → 0.002` | FAIL → **PASS** |
+| `hold_1600` | `3940.081 → 6.636` | `538.275 → 814.783` | `1.584 → 0.000` | `2.207 → 0.000` | FAIL → **PASS** |
+| `hold_1800` | `2433.126 → 758.822` | `769.250 → 862.000` | `0.564 → 0.063` | `0.783 → 0.088` | FAIL → **FAIL** |
+| `hold_2000` | `6640.532 → 1021.388` | `539.067 → 936.625` | `10.932 → 0.068` | `14.587 → 0.095` | FAIL → **FAIL** |
+| `recovery_1` | `320.834 → 13.328` | `26.850 → 26.433` | `0.062 → 0.000` | `0.105 → 0.000` | PASS → **PASS** |
 
-Bằng chứng hiện có cho thấy khác biệt hiệu năng rõ tại một số điểm tải, đặc biệt spike và stress 1500/2600. Tuy nhiên, chưa có chạy lặp, snapshot build/DB, monitoring đồng bộ hoặc thử nghiệm tách riêng WAL/index; do đó chưa chứng minh toàn bộ chênh lệch là tác động của tuning. Dữ liệu sản phẩm cố định, 50 tài khoản dùng chung ở tải lớn và server/k6 cùng host cũng hạn chế khả năng khái quát.
+![Hình K6-4 Đối chiếu Stress trước và sau tuning SQLite](../07_SourceCode/performance/k6/reports/figures/04-stress-comparison.svg)
 
-Nếu tiếp tục nghiên cứu, ưu tiên thử lặp quanh khoảng 2600–2800, giữ cùng build/dataset/profile và lưu cấu hình database thực tế; bổ sung telemetry từng process/core, DB và event-loop để kiểm tra giả thuyết bottleneck. Đây là khuyến nghị, không phải công việc đã thực hiện trong seminar này. **Không thực hiện soak**, nên không kết luận endurance hoặc memory leak.
+*Hình K6-4. Đối chiếu trực tiếp 11 pha Stress giữa SUT gốc (`JpCHYG`) và SUT tuned (`ryYFCZ`) theo độ trễ `p95` (thang log10), tỷ lệ HTTP lỗi và thông lượng RPS. Xem thêm [biểu đồ riêng Stress tuned](../07_SourceCode/performance/k6/reports/figures/03-stress-tuned-phase-chart.svg) và [báo cáo gốc 06](../07_SourceCode/performance/k6/reports/06-tuned-stress-test-report.md).*
 
-Bộ minh chứng của chương được liệt kê tại mục 9.4, gồm summary có run ID, bốn HTML tổng hợp và sáu hình trích biểu đồ. Hình không phải ảnh chụp terminal hoặc ảnh tài nguyên; source script được liên kết để người đọc kiểm tra phương pháp.
+- **Cải thiện vượt bậc trên dải tải 1000–1600 VUs:** Toàn bộ 4 bậc `hold_1000`, `hold_1200`, `hold_1400`, `hold_1600` chuyển từ **FAIL sang PASS** (tại `1600 VUs`, `p95` giảm từ `3940.081 ms` xuống `6.636 ms`, `RPS` tăng từ `538.275` lên `814.783`, lỗi HTTP giảm từ `1.584%` về `0.000%`). Tổng số request hoàn tất toàn bài tăng **+21.5%** (`663083 → 805693`); tổng lỗi HTTP giảm từ **10711 (`1.615%`) xuống 220 (`0.027%`)**; số thresholds vi phạm giảm mạnh từ **76 xuống 15** (`260/275` đạt).
+- **Giới hạn còn lại sau tuning:** Toàn bài vẫn **FAIL** do 15 vi phạm độ trễ `p95 >= 500 ms` tập trung tại 3 cửa sổ `hold_600` (`768.405 ms`), `hold_1800` (`758.822 ms`) và `hold_2000` (`1021.388 ms`). Đáng chú ý, ngay tại đỉnh `2000 VUs`, toàn bộ tiêu chí lỗi và checks đều đạt (`HTTP lỗi 0.068%`, `lỗi NV 0.095%`) và riêng API `Cart` xử lý trên RAM vẫn giữ `p95 = 409.102 ms < 500 ms`.
+
+#### 4.4.3 Telemetry CPU và RAM tiến trình backend
+
+Bảng dưới tổng hợp số liệu tài nguyên đo tự động bằng `telemetry/node.cjs` cho cả 5 bài tải (`02`–`06`), giúp đánh giá hành vi CPU, bộ nhớ RSS và độ trễ lấy mẫu (`Gap max` — dấu hiệu nghẽn vòng lặp sự kiện hoặc áp lực CPU):
+
+| Bài đo (Thời lượng) | CPU TB / Max trong tải (%) | CPU pha chính (%) | RSS trước tải (MiB) | RSS TB / Max trong tải (MiB) | RSS sau 60s nghỉ (MiB) | Gap max (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline (`424s`) | `3.760 / 11.893` | `4.253` (`steady`) | `67.730` | `74.900 / 80.270` | `65.934` | `1.007` |
+| Spike (`156s`) | `21.893 / 60.621` | `47.808` (`hold_800`) | `67.730` | `170.230 / 208.945` | `94.230` | `1.003` |
+| Soak (`1026s`) | `22.205 / 42.757` | `23.402` (`steady`) | `66.270` | `111.365 / 169.965` | `115.246` | `1.164` |
+| Stress gốc (`1568s`) | `35.074 / 73.573` | — | `65.535 → 81.090` | `138.256 / 227.910` | `100.938` | `10.043` |
+| Stress tuned (`1568s`) | `40.975 / 77.898` | — | `82.227` | `141.410 / 218.906` | `105.242` | `2.875` |
+
+- **CPU (`100% = 1 core`):** Tiến trình backend chưa bao giờ bão hòa trọn 1 core; ở Stress tuned CPU trung bình tăng nhẹ (`35.07% → 40.98%`, đỉnh `77.90%`) tương ứng với việc server xử lý thông lượng cao hơn **+21.5%** thay vì chờ khóa SQLite.
+- **Bộ nhớ RSS & Soak:** RSS tăng theo mức tải (tối đa `227.91 MiB` ở Stress gốc và `218.91 MiB` ở Stress tuned) rồi hạ nhanh về `~66–115 MiB` sau 60s nghỉ. Trong bài Soak 400 VUs/15 phút, RSS dao động trong biên độ `115–170 MiB` (đầu pha `steady` `144.062 MiB`, cuối pha `115.332 MiB`), không cho thấy dấu hiệu rò rỉ bộ nhớ tăng đơn điệu trong cửa sổ 15 phút.
+- **Độ trễ lấy mẫu (`Gap max`):** Tại Stress gốc `hold_2000`, `Gap max` vọt lên `10.043 s` cho thấy áp lực nghẽn cục bộ rất nặng; sau tuning, `Gap max` toàn bài giảm xuống `2.875 s` (và tại `hold_2000` chỉ còn `1.604 s`). Bảng telemetry chi tiết theo từng pha được lưu ở mục 5 của các báo cáo gốc [02](../07_SourceCode/performance/k6/reports/02-baseline-test-report.md)–[06](../07_SourceCode/performance/k6/reports/06-tuned-stress-test-report.md).
+
+#### 4.4.4 Kết luận thực nghiệm và giới hạn
+
+1. **Tải ngày thường và tải duy trì:** Trên SUT gốc, cả `Baseline` (50 VUs × 5 phút) lẫn `Soak` rút gọn (400 VUs × 15 phút) đều đạt **25/25 thresholds PASS** với độ trễ `p95` rất thấp (`4.675 ms` và `10.089 ms`), RSS ổn định.
+2. **Sốc tải đột ngột:** SUT gốc chịu được cú sốc tải `Spike` gấp 16 lần (`50 → 800 VUs`) với **75/75 thresholds PASS**, tỷ lệ lỗi `0.004%`, song `p99 = 244.433 ms` cảnh báo độ trễ đuôi tăng mạnh khi đột biến kết nối.
+3. **Tải bậc thang và hiệu quả tuning:** Trên SUT gốc, `Stress` suy thoái liên tục từ `1000` đến `2000 VUs` (`76` vi phạm, lỗi `10.932%` tại `2000 VUs`). Bật `SQLite WAL + index` cải thiện mạnh dải `1000–1600 VUs` (chuyển toàn bộ sang PASS), giảm 98% số lỗi HTTP (`10711 → 220`) và giảm vi phạm còn `15/275`, nhưng chưa loại bỏ hết vi phạm `p95` ở `600`, `1800` và `2000 VUs`.
+4. **Giới hạn khách quan:** Mỗi cấu hình mới chạy 1 lượt đo chính thức ngày 06/11 (chưa chạy lặp thống kê cho riêng dị thường bậc `600 VUs`); k6 và SUT chạy chung host Linux; chưa tách riêng thí nghiệm chỉ bật WAL so với chỉ thêm index; chưa thu log DB lock/disk I/O nội bộ; bài Soak 15 phút là bản rút gọn nên chưa đủ cơ sở khẳng định tuyệt đối không có memory leak khi vận hành nhiều giờ. Toàn bộ chỉ mục minh chứng và báo cáo gốc được liệt kê tại mục 9.4.
 
 ## 5 Thực nghiệm JMeter của Võ Hữu Thắng
 
@@ -1022,7 +840,7 @@ Số liệu trên website lấy từ bộ chạy k6 của Lê Nguyễn Quốc Th
 | Stress | `stress-20261106-185434-JpCHYG` | [03-stress-test-report.md](../07_SourceCode/performance/k6/reports/03-stress-test-report.md) |
 | Spike | `spike-20261106-182250-CyyDmN` | [04-spike-test-report.md](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) |
 
-Bộ chạy này dùng profile khác với các run 22–23/10 trình bày ở chương 4 (ví dụ spike đỉnh 800 VUs thay vì 1500 VUs), nên số liệu hai nơi không so sánh trực tiếp với nhau.
+Bốn bài thực hành trên website sử dụng trực tiếp bộ số liệu thực nghiệm trên SUT gốc ngày 06/11/2026 trình bày tại Chương 4 (riêng bài Soak và bài Stress sau tuning chỉ phân tích trong Chương 4, không đưa vào 4 bài trắc nghiệm cơ bản).
 
 ### 7.3 Bài 1 — Smoke test
 
@@ -1163,7 +981,7 @@ AI được dùng ở hai vai trò: tạo script đầu vào và phân tích sou
 
 | Thành viên | Công việc và minh chứng |
 | --- | --- |
-| Lê Nguyễn Quốc Thái — 23120352 | Chuẩn bị k6 và SUT; smoke/correlation; baseline, spike và stress; tuning SQLite trên bản sao; so sánh trước/sau và tổng hợp số liệu. Phân công Jira: SCRUM-15–17, SCRUM-26–28, SCRUM-36–38. Chi tiết thực nghiệm và nhận xét do Quốc Thái bổ sung ở chương 4. |
+| Lê Nguyễn Quốc Thái — 23120352 | Chuẩn bị k6 và SUT; bộ dữ liệu 10.000 tài khoản/200 sản phẩm kèm manifest SHA-256; smoke/correlation; baseline, spike, soak và stress; telemetry CPU/RAM tiến trình backend; tuning SQLite trên bản sao; so sánh trước/sau và tổng hợp số liệu. Phân công Jira: SCRUM-15–17, SCRUM-26–28, SCRUM-36–38. Chi tiết thực nghiệm và nhận xét ở chương 4. |
 | Võ Hữu Thắng — 23120355 | Chuẩn bị SUT/dữ liệu/reset; JMeter workload, token, CLI/report và đối chiếu k6; xác minh tái lập, performance report và slide. Phân công Jira: SCRUM-18–21, SCRUM-29–32, SCRUM-39–41. Chi tiết thực nghiệm và nhận xét do Hữu Thắng bổ sung ở chương 5. |
 | Trịnh Hồ Minh Thắng — 23120354 | HAR, prompt và rubric; hai script thật; React/Express audit; Acorn source analysis và parser k6; duyệt điểm; phiên ChatGPT; Luna nhận xét/JSON output; kiểm thử hồi quy; báo cáo và ảnh/evidence. Phân công Jira: SCRUM-22–25, SCRUM-33–35, SCRUM-42–45. Nội dung thực hiện ở chương 6. |
 
@@ -1254,7 +1072,7 @@ Các commit là bằng chứng thay đổi source, không tự thay thế bằng
 
 ### 8.3 Tổng hợp của nhóm
 
-Kết quả k6 ở chương 4 xác nhận baseline đạt SLO và spike cải thiện trong các run A đối chiếu, đồng thời chỉ ra stress 2800 VUs sau tune vẫn vi phạm latency. Chương 5 bổ sung D3 JMeter đạt SLO cho workload đã đo, với dữ liệu/mix/cửa sổ khác D2 nên chưa dùng để xếp hạng công cụ. D8b trên Windows B tái lập baseline và xu hướng latency, nhưng hai lượt spike tuned vẫn fail lỗi/checks/skipped, khác kết quả PASS của A. Kết luận giới hạn theo môi trường và số lượt thực đo; cross-run toàn nhóm còn chờ sign-off trực tiếp như mục 5.5.
+Kết quả k6 ở chương 4 (đợt đo chính thức 06/11/2026) xác nhận SUT gốc đạt 100% SLO ở baseline 50 VUs, spike 800 VUs và soak 400 VUs/15 phút; khi tải bậc thang 200–2000 VUs, tuning SQLite (`WAL` + index) giúp chuyển toàn bộ dải 1000–1600 VUs từ FAIL sang PASS và giảm vi phạm từ 76 xuống 15/275 thresholds, nhưng vẫn vi phạm độ trễ `p95` tại 600, 1800 và 2000 VUs. Chương 5 bổ sung D3 JMeter đạt SLO cho workload đã đo, với dữ liệu/mix/cửa sổ khác D2 nên chưa dùng để xếp hạng công cụ. D8b trên Windows B tái lập baseline và xu hướng latency, nhưng hai lượt spike tuned vẫn fail lỗi/checks/skipped, khác kết quả PASS của A. Kết luận giới hạn theo môi trường và số lượt thực đo; cross-run toàn nhóm còn chờ sign-off trực tiếp như mục 5.5.
 
 ## 9 Tài liệu tham khảo và chỉ mục evidence
 
@@ -1310,21 +1128,19 @@ Evidence không bao gồm file `.env` hoặc profile OAuth của ChatGPT. Các a
 
 ### 9.4 Minh chứng thực nghiệm k6 — Lê Nguyễn Quốc Thái
 
-Bộ evidence k6 gồm bảy summary giữ nguyên bytes nguồn, bốn HTML tổng hợp và sáu hình trích biểu đồ. Các HTML là tài liệu tổng hợp từ kết quả đã lưu; không phải dashboard gốc của lần chạy. Chỉ đường dẫn nguồn trong bản HTML evidence được điều chỉnh để mở summary và mục tương ứng của báo cáo. Không kèm ảnh tài nguyên; số liệu tài nguyên ở mục 4.4.4 là ghi chép thủ công trong các report thực nghiệm.
+Toàn bộ mã nguồn, dữ liệu, telemetry, báo cáo chi tiết và kết quả gốc của 6 lượt đo chính thức ngày **06/11/2026** được lưu tại [`07_SourceCode/performance/k6/`](../07_SourceCode/performance/k6/). Các biểu đồ SVG tĩnh dùng trong Chương 4 được trích xuất và dựng tự động bằng script Python từ chính HTML báo cáo và `summary.json` đã lưu (không phát tải lại).
 
 | Evidence | Nội dung và vị trí sử dụng |
 | --- | --- |
-| [Script k6](../06_MinhChung/scripts/) | Bốn script smoke/baseline/stress/spike và bốn runner shell; giữ nguyên nội dung source hiện có |
-| [Manifest k6](../06_MinhChung/k6/README.md) | Mapping đầy đủ run → summary → HTML → hình, nguồn tài nguyên và quy tắc xử lý |
-| [Summary smoke](../06_MinhChung/k6/summaries/smoke-20261022-195537-4es3Xy/summary.json) | Một VU, năm requests, mười checks; mục 4.2.2 |
-| [B0](../06_MinhChung/k6/summaries/baseline-20261022-110446-eGLTX1/summary.json), [B1](../06_MinhChung/k6/summaries/baseline-20261023-084311-TSxg2P/summary.json) | Baseline trước/sau, steady 300s; mục 4.3.2 và 4.4.1 |
-| [T0](../06_MinhChung/k6/summaries/stress-20261022-181718-lx8F4c/summary.json), [T1](../06_MinhChung/k6/summaries/stress-20261023-090531-KgTWyh/summary.json) | Stress trước/sau, plateau/recovery 60s; mục 4.3.3 và 4.4.2 |
-| [P0](../06_MinhChung/k6/summaries/spike-20261022-190641-UgVeF4/summary.json), [P1](../06_MinhChung/k6/summaries/spike-20261023-085706-BOOKoc/summary.json) | Spike trước/sau, phase 30/60/60s; mục 4.3.4 và 4.4.3 |
-| [HTML baseline](../06_MinhChung/k6/html/baseline_report.html) | Tổng hợp baseline B0 |
-| [HTML stress](../06_MinhChung/k6/html/stress_report.html), [HTML spike](../06_MinhChung/k6/html/spike_report.html) | Các phase trước tune, bảng số liệu và SLO |
-| [HTML trước–sau tuning](../06_MinhChung/k6/html/tuned_baseline_report.html) | Đối chiếu cả baseline, stress và spike |
-| [Hình baseline percentile](../06_MinhChung/k6/figures/01-baseline-percentiles.png), [per-API](../06_MinhChung/k6/figures/02-baseline-api.png) | Hình K6-3, K6-4 |
-| [Hình stress trước](../06_MinhChung/k6/figures/03-stress-before.png), [spike trước](../06_MinhChung/k6/figures/04-spike-before.png) | Hình K6-1, K6-2 |
-| [Hình stress đối chiếu](../06_MinhChung/k6/figures/05-stress-comparison.png), [spike đối chiếu](../06_MinhChung/k6/figures/06-spike-comparison.png) | Hình K6-5, K6-6 |
-| [Script trích hình](../06_MinhChung/k6/render_figures.cjs) | Chuyển SVG trong HTML thành PNG có nhãn, chú giải và nguồn; không phát tải |
-| [Hash evidence k6](../06_MinhChung/k6/SHA256SUMS.txt) | Kiểm tra toàn vẹn riêng bộ evidence k6 |
+| [Hướng dẫn & Script k6](../07_SourceCode/performance/k6/README.md) | 5 kịch bản (`smoke.js`, `baseline.js`, `spike.js`, `soak.js`, `stress.js`), 5 runner (`run-*.sh`) và thư viện `lib/` (`data.js`, `metrics.js`, `normal-day-workload.js`, `black-friday-workload.js`, `server_analyze.py`) |
+| [Dữ liệu & Manifest](../07_SourceCode/performance/k6/data/test-data-manifest.json) | `test_accounts.csv` (10.000 tài khoản), `test_products.csv` (200 sản phẩm), `seed.js` và bảng SHA-256 kiểm tra toàn vẹn (mục 4.1.2) |
+| [Telemetry & Tuning](../07_SourceCode/performance/k6/telemetry/README.md) | Bộ thu CPU/RAM tiến trình backend (`telemetry/node.cjs`), tài liệu [WAL.md](../07_SourceCode/performance/k6/tune-db/WAL.md) và sơ đồ [WAL.svg](../07_SourceCode/performance/k6/tune-db/WAL.svg) (mục 4.1.1, 4.4.1) |
+| [Báo cáo 01 — Smoke](../07_SourceCode/performance/k6/reports/01-smoke-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/smoke-20261106-201703-cVgZoy/summary.json) | `smoke-20261106-201703-cVgZoy` (1 VU × 1 iter, 2/2 PASS; mục 4.3.2) |
+| [Báo cáo 02 — Baseline](../07_SourceCode/performance/k6/reports/02-baseline-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/baseline-20261106-180216-cXQggA/summary.json) · [HTML](../07_SourceCode/performance/k6/output/baseline-20261106-180216-cXQggA/baseline_report.html) | `baseline-20261106-180216-cXQggA` (50 VUs, steady 300s, 25/25 PASS; mục 4.3.2, 4.4.3) |
+| [Báo cáo 03 — Stress gốc](../07_SourceCode/performance/k6/reports/03-stress-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/stress-20261106-185434-JpCHYG/summary.json) · [HTML](../07_SourceCode/performance/k6/output/stress-20261106-185434-JpCHYG/stress_report.html) | `stress-20261106-185434-JpCHYG` (10 bậc 200–2000 VUs + recovery, 199/275 FAIL; mục 4.3.4, 4.4.2) |
+| [Báo cáo 04 — Spike gốc](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/spike-20261106-182250-CyyDmN/summary.json) · [HTML](../07_SourceCode/performance/k6/output/spike-20261106-182250-CyyDmN/spike_report.html) | `spike-20261106-182250-CyyDmN` (50 → 800 → 50 VUs, 75/75 PASS; mục 4.3.3, 4.4.3) |
+| [Báo cáo 05 — Soak gốc](../07_SourceCode/performance/k6/reports/05-soak-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/soak-20261106-195208-BINgxV/summary.json) · [HTML](../07_SourceCode/performance/k6/output/soak-20261106-195208-BINgxV/soak_report.html) | `soak-20261106-195208-BINgxV` (400 VUs, steady 900s, 25/25 PASS; mục 4.3.2, 4.4.3) |
+| [Báo cáo 06 — Stress tuned](../07_SourceCode/performance/k6/reports/06-tuned-stress-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/stress-20261106-201722-ryYFCZ/summary.json) · [HTML](../07_SourceCode/performance/k6/output/stress-20261106-201722-ryYFCZ/stress_report.html) | `stress-20261106-201722-ryYFCZ` (SQLite WAL + index, 260/275 FAIL; mục 4.4.2, 4.4.3) |
+| [Biểu đồ pha HTML & SVG](../07_SourceCode/performance/k6/reports/figures/) · [render_figures.py](../07_SourceCode/performance/k6/reports/render_figures.py) | Hình K6-1 (`01-spike-phase-chart.svg`), K6-2 (`02-stress-untuned-phase-chart.svg`), `03-stress-tuned-phase-chart.svg`, K6-4 (`04-stress-comparison.svg`) và 5 file `*-phase-charts.html` |
+
+*Lưu trữ lịch sử:* Bộ kết quả k6 đợt đo đầu tiên (ngày 22–23/10/2026) được giữ nguyên tại [`06_MinhChung/k6/`](../06_MinhChung/k6/README.md) kèm [`SHA256SUMS.txt`](../06_MinhChung/k6/SHA256SUMS.txt) để bảo toàn liên kết đối chiếu lịch sử từ Chương 5.

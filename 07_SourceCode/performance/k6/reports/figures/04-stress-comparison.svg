@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="930" viewBox="0 0 1200 930" role="img" aria-label="Đối chiếu Stress trước và sau tuning SQLite">
+  <title>Đối chiếu Stress trước và sau tuning SQLite (11 pha)</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #475569; }
+    .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 13px; fill: #64748b; }
+    .panel-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .legend { font-size: 13px; font-weight: 600; }
+    .slo-label { font-size: 12px; font-weight: 600; fill: #334155; }
+    .val-red { font-size: 11px; font-weight: 600; fill: #b91c1c; }
+    .val-blue { font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+    .axis-x { font-size: 12px; font-weight: 600; fill: #334155; }
+    .note { font-size: 11.5px; fill: #64748b; }
+  </style>
+  <rect x="1" y="1" width="1198" height="928" rx="12" fill="#ffffff" stroke="#dbe3ed" stroke-width="1.5"/>
+  <text x="36" y="34" class="title">Đối chiếu Stress trước và sau tuning SQLite (200–2000 VUs + phục hồi)</text>
+  <text x="36" y="56" class="subtitle">Trước tuning: stress-20261106-185434-JpCHYG (SQLite DELETE)  ·  Sau tuning: stress-20261106-201722-ryYFCZ (SQLite WAL + Index products.name)</text>
+  <line x1="36" y1="80" x2="64" y2="80" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="50" cy="80" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="72" y="84" class="legend" fill="#dc2626">Trước tuning (199/275 thresholds — FAIL)</text>
+  <line x1="410" y1="80" x2="438" y2="80" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="424" cy="80" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="446" y="84" class="legend" fill="#2563eb">Sau tuning WAL + Index (260/275 thresholds — FAIL)</text>
+  <line x1="875" y1="80" x2="903" y2="80" stroke="#475569" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="911" y="84" class="legend" fill="#334155">Ngưỡng SLO</text>
+  <text x="36" y="116" class="panel-title">1. Độ trễ p95 (ms — thang log10, thấp hơn là tốt hơn)</text>
+  <line x1="96" y1="342.0" x2="1152" y2="342.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="346.0" text-anchor="end">1</text>
+  <line x1="96" y1="289.5" x2="1152" y2="289.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="293.5" text-anchor="end">10</text>
+  <line x1="96" y1="237.0" x2="1152" y2="237.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="241.0" text-anchor="end">100</text>
+  <line x1="96" y1="184.5" x2="1152" y2="184.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="188.5" text-anchor="end">1,000</text>
+  <line x1="96" y1="132.0" x2="1152" y2="132.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="136.0" text-anchor="end">10,000</text>
+  <line x1="96" y1="200.3" x2="1152" y2="200.3" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="1152" y="194.3" text-anchor="end" class="slo-label">SLO p95 &lt; 500 ms</text>
+  <polyline points="96.0,206.4 201.6,237.9 307.2,192.0 412.8,293.4 518.4,185.8 624.0,181.5 729.6,163.2 835.2,153.2 940.8,164.2 1046.4,141.3 1152.0,210.4" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="96.0,305.0 201.6,280.2 307.2,190.5 412.8,249.0 518.4,308.8 624.0,233.3 729.6,300.3 835.2,298.9 940.8,190.8 1046.4,184.0 1152.0,282.9" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="96.0" cy="206.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="237.9" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="192.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="293.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="185.8" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="181.5" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="163.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="153.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="164.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="141.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="210.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="96.0" cy="305.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="280.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="190.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="249.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="308.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="233.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="300.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="298.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="190.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="184.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="282.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="307.2" y="181.5" text-anchor="middle" class="val-blue">768</text>
+  <text x="307.2" y="208.0" text-anchor="middle" class="val-red">719</text>
+  <text x="518.4" y="176.8" text-anchor="middle" class="val-red">946</text>
+  <text x="518.4" y="324.8" text-anchor="middle" class="val-blue">4.3</text>
+  <text x="835.2" y="144.2" text-anchor="middle" class="val-red">3940</text>
+  <text x="835.2" y="314.9" text-anchor="middle" class="val-blue">6.6</text>
+  <text x="1046.4" y="132.3" text-anchor="middle" class="val-red">6641</text>
+  <text x="1046.4" y="200.0" text-anchor="middle" class="val-blue">1021</text>
+  <text x="36" y="384" class="panel-title">2. Tỷ lệ HTTP lỗi (% — thấp hơn là tốt hơn)</text>
+  <line x1="96" y1="588.0" x2="1152" y2="588.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="592.0" text-anchor="end">0%</text>
+  <line x1="96" y1="541.0" x2="1152" y2="541.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="545.0" text-anchor="end">3%</text>
+  <line x1="96" y1="494.0" x2="1152" y2="494.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="498.0" text-anchor="end">6%</text>
+  <line x1="96" y1="447.0" x2="1152" y2="447.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="451.0" text-anchor="end">9%</text>
+  <line x1="96" y1="400.0" x2="1152" y2="400.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="404.0" text-anchor="end">12%</text>
+  <line x1="96" y1="572.3" x2="1152" y2="572.3" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="1152" y="566.3" text-anchor="end" class="slo-label">SLO HTTP lỗi &lt; 1%</text>
+  <polyline points="96.0,585.4 201.6,587.9 307.2,586.5 412.8,588.0 518.4,576.4 624.0,576.3 729.6,575.3 835.2,563.2 940.8,579.2 1046.4,416.7 1152.0,587.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="96.0,588.0 201.6,587.9 307.2,585.5 412.8,587.9 518.4,588.0 624.0,587.8 729.6,588.0 835.2,588.0 940.8,587.0 1046.4,586.9 1152.0,588.0" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="96.0" cy="585.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="587.9" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="586.5" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="588.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="576.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="576.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="575.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="563.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="579.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="416.7" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="587.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="96.0" cy="588.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="587.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="585.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="587.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="588.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="587.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="588.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="588.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="587.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="586.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="588.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="835.2" y="554.2" text-anchor="middle" class="val-red">1.58%</text>
+  <text x="1046.4" y="407.7" text-anchor="middle" class="val-red">10.93%</text>
+  <text x="1022.4" y="577.9" text-anchor="middle" class="val-blue">0.068%</text>
+  <text x="36" y="630" class="panel-title">3. Thông lượng — RPS (req/s — cao hơn là tốt hơn)</text>
+  <line x1="96" y1="842.0" x2="1152" y2="842.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="846.0" text-anchor="end">0</text>
+  <line x1="96" y1="793.0" x2="1152" y2="793.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="797.0" text-anchor="end">250</text>
+  <line x1="96" y1="744.0" x2="1152" y2="744.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="748.0" text-anchor="end">500</text>
+  <line x1="96" y1="695.0" x2="1152" y2="695.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="699.0" text-anchor="end">750</text>
+  <line x1="96" y1="646.0" x2="1152" y2="646.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86" y="650.0" text-anchor="end">1000</text>
+  <polyline points="96.0,824.0 201.6,802.7 307.2,785.3 412.8,762.0 518.4,753.8 624.0,736.0 729.6,732.6 835.2,736.5 940.8,691.2 1046.4,736.3 1152.0,836.7" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="96.0,822.1 201.6,802.3 307.2,786.1 412.8,762.8 518.4,742.0 624.0,724.2 729.6,703.0 835.2,682.3 940.8,673.0 1046.4,658.4 1152.0,836.8" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="96.0" cy="824.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="802.7" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="785.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="762.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="753.8" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="736.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="732.6" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="736.5" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="691.2" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="736.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="836.7" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="96.0" cy="822.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="201.6" cy="802.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="307.2" cy="786.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="412.8" cy="762.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="518.4" cy="742.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="624.0" cy="724.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="729.6" cy="703.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="835.2" cy="682.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="940.8" cy="673.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1046.4" cy="658.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1152.0" cy="836.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="835.2" y="673.3" text-anchor="middle" class="val-blue">815</text>
+  <text x="835.2" y="752.5" text-anchor="middle" class="val-red">538</text>
+  <text x="1046.4" y="649.4" text-anchor="middle" class="val-blue">937</text>
+  <text x="1046.4" y="752.3" text-anchor="middle" class="val-red">539</text>
+  <text x="96.0" y="866" text-anchor="middle" class="axis-x">hold_200</text>
+  <text x="96.0" y="882" text-anchor="middle" class="note">200 VUs</text>
+  <text x="201.6" y="866" text-anchor="middle" class="axis-x">hold_400</text>
+  <text x="201.6" y="882" text-anchor="middle" class="note">400 VUs</text>
+  <text x="307.2" y="866" text-anchor="middle" class="axis-x">hold_600</text>
+  <text x="307.2" y="882" text-anchor="middle" class="note">600 VUs</text>
+  <text x="412.8" y="866" text-anchor="middle" class="axis-x">hold_800</text>
+  <text x="412.8" y="882" text-anchor="middle" class="note">800 VUs</text>
+  <text x="518.4" y="866" text-anchor="middle" class="axis-x">hold_1000</text>
+  <text x="518.4" y="882" text-anchor="middle" class="note">1000 VUs</text>
+  <text x="624.0" y="866" text-anchor="middle" class="axis-x">hold_1200</text>
+  <text x="624.0" y="882" text-anchor="middle" class="note">1200 VUs</text>
+  <text x="729.6" y="866" text-anchor="middle" class="axis-x">hold_1400</text>
+  <text x="729.6" y="882" text-anchor="middle" class="note">1400 VUs</text>
+  <text x="835.2" y="866" text-anchor="middle" class="axis-x">hold_1600</text>
+  <text x="835.2" y="882" text-anchor="middle" class="note">1600 VUs</text>
+  <text x="940.8" y="866" text-anchor="middle" class="axis-x">hold_1800</text>
+  <text x="940.8" y="882" text-anchor="middle" class="note">1800 VUs</text>
+  <text x="1046.4" y="866" text-anchor="middle" class="axis-x">hold_2000</text>
+  <text x="1046.4" y="882" text-anchor="middle" class="note">2000 VUs</text>
+  <text x="1152.0" y="866" text-anchor="middle" class="axis-x">recovery_1</text>
+  <text x="1152.0" y="882" text-anchor="middle" class="note">rec_50 VUs</text>
+  <text x="36" y="914" class="note">Nguồn: summary.json của stress-20261106-185434-JpCHYG và stress-20261106-201722-ryYFCZ. Các pha cách đều theo thứ tự thực thi; số liệu gộp mọi API (kể cả login).</text>
+</svg>
