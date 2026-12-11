@@ -983,7 +983,7 @@ Chương 1–3 (mục tiêu, lý thuyết, khảo sát và so sánh công cụ) 
 
 ### 8.2 Quản lý công việc trên Jira
 
-Nhóm quản lý công việc trên [Jira — QA Testing team](https://testing-best-team.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog), chia thành ba sprint tương ứng ba giai đoạn: chuẩn bị, kiểm thử chính và hoàn thiện. Mỗi task có người phụ trách, mô tả, tiêu chí hoàn thành, estimate 2 điểm và thuộc một Epic theo nhóm chức năng.
+Nhóm quản lý công việc trên [Jira — QA Testing team](https://testing-best-team.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog), chia thành ba sprint tương ứng ba giai đoạn: chuẩn bị, kiểm thử chính và hoàn thiện. Mỗi task có người phụ trách, mô tả, tiêu chí hoàn thành, estimate 2 điểm và thuộc một Epic theo nhóm chức năng. Dự án Jira để chế độ riêng tư nên các link SCRUM-xx chỉ mở được khi đăng nhập bằng tài khoản thành viên; người ngoài nhóm xem phân công qua ảnh chụp ở mục 8.4.
 
 Trịnh Hồ Minh Thắng là người chia việc cho các thành viên: lập kế hoạch phân công chi tiết gồm WBS, tiến độ 3 tuần, phụ thuộc giữa các demo, ma trận rủi ro và checklist đầu ra của từng người ([Task_Assignment_Detail.md](../05_PhanCong/Task_Assignment_Detail.md), commit [419a983](https://github.com/minhthang2k5/eshop-sut/commit/419a983)). Các task trên Jira bám theo kế hoạch này.
 
