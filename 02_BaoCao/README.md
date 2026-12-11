@@ -11,7 +11,7 @@ Mở [báo cáo chính](Bao_cao_seminar_Performance_Testing.md) bằng VS Code M
 
 Chương 2 giải thích các khái niệm bằng ví dụ EShop: loại test, SUT/contract, script k6, VU/iteration, workload/think-time, metric/phân vị, check/threshold, HAR, data driven/correlation, phân tích source/runtime, tuning/hồi quy và evidence/AI. Chương 7 giới thiệu website bài tập [Performance Lab](https://group4-performance-lab.onrender.com/) với 4 bài Smoke, Baseline, Stress, Spike và 16 câu trắc nghiệm; ảnh chụp lưu ở `04_BaiTap/website_exercise/`.
 
-Mục 8.2 có phân công cả ba thành viên theo tuần 1–3 và mã Jira; phần Trịnh Hồ Minh Thắng được chia theo đầu vào/rubric → web audit → evaluator/AI/test/báo cáo. Ba ảnh phân công dùng nguyên bản trong `05_PhanCong/Split_task/`, kèm nguồn và checksum riêng. Trạng thái Jira được đối chiếu ngày 23/10/2026; các tuần là mốc kế hoạch, không phải lịch sử ngày tạo/hoàn thành task.
+Chương 8 trình bày vai trò từng thành viên, phân công theo 3 sprint với mã task Jira, công việc sau sprint và commit minh chứng của cả ba người. Ba ảnh phân công dùng nguyên bản trong `05_PhanCong/Split_task/`, kèm nguồn và checksum riêng. Trạng thái Jira được đối chiếu ngày 23/10/2026; các tuần là mốc kế hoạch, không phải lịch sử ngày tạo/hoàn thành task.
 
 ## Nội dung thư mục
 
