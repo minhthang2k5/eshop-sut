@@ -2,7 +2,9 @@
 
 > **3 thành viên · 3 tuần · 8 demo items (D1–D8)**
 
-> **Cập nhật phạm vi thành viên C ngày 23/10/2026:** phần C được triển khai thành web automation `test-web-performance/`: HAR và prompt, hai script thực tế Gemini/Claude, audit rubric bằng Acorn + k6 smoke, duyệt điểm, nhận xét AI, Luna đề xuất threshold/correlation và xuất scorecard. Báo cáo chính và evidence nằm trong `submission/`. Các nhiệm vụ A/B giữ theo phân công của nhóm.
+> **Kế hoạch phân công ban đầu** do Trịnh Hồ Minh Thắng lập để chia việc cho nhóm. Một số profile tải và tên file dự kiến ở đây khác với bản thực hiện cuối (ví dụ spike 800 VUs, stress 200–2000 VUs). Phân công thực tế theo Jira, công việc sau sprint và minh chứng của từng người xem chương 8 của [báo cáo chính](../02_BaoCao/Bao_cao_seminar_Performance_Testing.md).
+
+> **Cập nhật phạm vi thành viên C ngày 23/10/2026:** phần C được triển khai thành web automation `07_SourceCode/ai-script-audit/`: HAR và prompt, hai script thực tế Gemini/Claude, audit rubric bằng Acorn + k6 smoke, duyệt điểm, nhận xét AI, Luna đề xuất threshold/correlation và xuất scorecard. Báo cáo chính nằm trong `02_BaoCao/`, evidence nằm trong `06_MinhChung/`. Các nhiệm vụ A/B giữ theo phân công của nhóm.
 
 ---
 
@@ -162,7 +164,7 @@ flowchart LR
 | Tạo test data CSV | **B** | `test_accounts.csv` (50 tài khoản) + danh sách keywords | Keywords: `["iPhone","Samsung","MacBook","AirPods","Keychron"]`; ID sản phẩm: 1–5 |
 | Reset script | **B** | `reset_db.sh` hoặc npm script | `node backend/database.js` seed lại; `node backend/server.js` restart |
 | Hoàn thiện proposal | **B** | Proposal finalized | Xác nhận mật khẩu admin bằng curl |
-| Capture HAR (D1) | **C** | `docs/localhost.har` | F12 → Network → thực hiện login/search/detail/checkout trên :5173 |
+| Capture HAR (D1) | **C** | `07_SourceCode/ai-script-audit/inputs/localhost.har` | F12 → Network → thực hiện login/search/detail/checkout trên :5173 |
 | Soạn prompt chuẩn AI | **C** | `ai_prompt_template.txt` | Ẩn password thật, thay token bằng `<REDACTED>` |
 | Xây dựng rubric 10 tiêu chí | **C** | `rubric_audit.md` | 10 tiêu chí 0/1 điểm theo mục 6 proposal |
 
@@ -181,8 +183,8 @@ flowchart LR
 | **D3** — Regular Expression Extractor | **B** | Token extraction hoạt động | Lấy field `token` từ response body `POST /api/login`; HTTP Header Manager set `Authorization: Bearer ${token}` |
 | **D3** — Chạy CLI + HTML report | **B** | `./jmeter-report/` | `jmeter -n -t eshop_workload.jmx -e -o ./jmeter-report` |
 | Bảng đối chiếu D2 vs D3 | **B** | Bảng p95/error k6 vs JMeter | Giải thích chênh lệch (VD: think-time khác nhau, connection pooling khác) |
-| **D5** — Script thực tế Gemini | **C** | `test-web-performance/samples/gemini_script_real.js` | Script đầu vào cho web, được giữ nguyên source |
-| **D5** — Script thực tế Claude | **C** | `test-web-performance/samples/claude_scipt_real.js` | Tên file được giữ theo artifact đã cung cấp |
+| **D5** — Script thực tế Gemini | **C** | `07_SourceCode/ai-script-audit/samples/gemini_script_real.js` | Script đầu vào cho web, được giữ nguyên source |
+| **D5** — Script thực tế Claude | **C** | `07_SourceCode/ai-script-audit/samples/claude_scipt_real.js` | Tên file được giữ theo artifact đã cung cấp |
 | **D6** — Web audit rubric | **C** | React + Express, điểm và evidence 10 tiêu chí | Phân tích source bằng Acorn và chạy k6 smoke 1 VU × 1 iteration |
 
 ---
@@ -200,7 +202,7 @@ flowchart LR
 | **D6** — Hoàn thiện bộ chấm web | **C** | Rule phân tích cấu trúc và parser summary k6 | Xử lý hàm hỗ trợ, hằng số và hai dạng summary; giữ quyền duyệt điểm |
 | **D7** — Luna phân tích trên web | **C** | JSON threshold/correlation chuyển thành bảng | Prompt giữ cấu trúc; giá trị do Luna đề xuất từ source và evidence |
 | Kiểm thử bộ đánh giá | **C** | `server/src/evaluation.test.js` và log test | Kiểm tra mẫu đúng, mẫu lỗi, metric thiếu và request/check thất bại |
-| Báo cáo và minh chứng | **C** | `submission/Bao_cao_seminar_Performance_Testing.md` và `submission/evidence/` | Điền phần C; A/B tự bổ sung các phần tương ứng |
+| Báo cáo và minh chứng | **C** | `02_BaoCao/Bao_cao_seminar_Performance_Testing.md` và `06_MinhChung/` | Điền phần C; A/B tự bổ sung các phần tương ứng |
 | **Cross-run**: chạy script của nhau | **A+B+C** | Sign-off logs | Brief yêu cầu cả 3 đều làm được k6 lẫn JMeter |
 
 ---
@@ -260,32 +262,33 @@ sequenceDiagram
 ## 📦 Deliverables Checklist
 
 ### Thành viên A
-- [ ] `smoke.js` — smoke script 4 luồng (1VU, không lỗi)
-- [ ] `k6_baseline.js` — baseline script với `SharedArray`, thresholds, checks
-- [ ] `k6_spike.js` — spike profile 50→500VU
-- [ ] `k6_stress.js` — stress profile 50→400VU bậc thang
-- [ ] `baseline_report.html` — web-dashboard export
-- [ ] `spike_report.html` + ảnh Task Manager
-- [ ] `k6_tuned.js` + `tuned_baseline_report.html` — sau D8
+- [x] `smoke.js` — smoke script (1 VU, không lỗi) → `07_SourceCode/performance/k6/smoke.js`
+- [x] Baseline script với `SharedArray`, thresholds, checks → `07_SourceCode/performance/k6/baseline.js`
+- [x] Spike script → `07_SourceCode/performance/k6/spike.js` (bản cuối: 50 → 800 → 50 VUs)
+- [x] Stress script bậc thang → `07_SourceCode/performance/k6/stress.js` (bản cuối: 200–2000 VUs)
+- [x] HTML report web-dashboard → `07_SourceCode/performance/k6/output/*/` (baseline, spike, soak, stress)
+- [x] Theo dõi tài nguyên khi spike → telemetry CPU/RAM tiến trình backend thay cho ảnh Task Manager (`07_SourceCode/performance/k6/telemetry/`)
+- [x] Bản tuned (WAL + index) và report sau D8 → `07_SourceCode/tuned-backend/`, `reports/06-tuned-stress-test-report.md`
 
 ### Thành viên B
-- [ ] `test_accounts.csv` — 50 tài khoản test
-- [ ] `reset_db.sh` — reset + reseed script
-- [ ] `eshop_workload.jmx` — JMeter test plan
-- [ ] `jmeter-report/` — HTML report từ JMeter CLI
-- [ ] `comparison_d2_vs_d3.md` — bảng đối chiếu
-- [ ] `performance_report.pdf` — 1-page report
-- [ ] D8 verification logs
+- [x] `test_accounts.csv` — 50 tài khoản test → `07_SourceCode/backend/test-data/test_accounts.csv`
+- [x] Reset + reseed → `npm run reset-db` trong `07_SourceCode/backend/package.json`
+- [x] `eshop_workload.jmx` — JMeter test plan → `07_SourceCode/performance/jmeter/eshop_workload.jmx`
+- [x] `jmeter-report/` — HTML report từ JMeter CLI → `07_SourceCode/performance/jmeter/results/jmeter-report/`
+- [x] `comparison_d2_vs_d3.md` — bảng đối chiếu → `07_SourceCode/performance/jmeter/comparison_d2_vs_d3.md`
+- [x] Báo cáo một trang và slide đối chiếu → nội dung đã gộp vào chương 3, mục 5.3–5.4 của báo cáo và phần JMeter của slide
+- [x] D8 verification logs → `06_MinhChung/assignee-b/`, `07_SourceCode/performance/verification/verification_report.md`
 
 ### Thành viên C
-- [x] `docs/localhost.har` — HAR đầu vào; chỉ chia sẻ bản đã che dữ liệu nhạy cảm
-- [x] `docs/ai_prompt_template.txt` và `docs/d7_luna_prompt.md`
-- [x] `docs/rubric_audit.md` — chuẩn 10 tiêu chí cho hai script
-- [x] Hai script thực tế Gemini và Claude trong `test-web-performance/samples/`
+- [x] `07_SourceCode/ai-script-audit/inputs/localhost.har` — HAR đầu vào; chỉ chia sẻ bản đã che dữ liệu nhạy cảm
+- [x] `inputs/ai_prompt_template.txt` và `inputs/d7_luna_prompt.md` (trong `07_SourceCode/ai-script-audit/`)
+- [x] `inputs/rubric_audit.md` — chuẩn 10 tiêu chí cho hai script
+- [x] Hai script thực tế Gemini và Claude trong `07_SourceCode/ai-script-audit/samples/`
 - [x] Web React + Express chạy rule, k6 smoke, duyệt điểm và xuất scorecard
 - [x] Đăng nhập/đăng xuất ChatGPT để dùng nhận xét AI và gợi ý Luna
 - [x] Bộ kiểm thử hồi quy 15 test
-- [x] Báo cáo Markdown và evidence trong `submission/`
+- [x] Báo cáo Markdown trong `02_BaoCao/` và evidence trong `06_MinhChung/`
+- [x] Website bài tập Performance Lab (<https://group4-performance-lab.onrender.com/>), ảnh chụp trong `04_BaiTap/website_exercise/`
 
 ---
 

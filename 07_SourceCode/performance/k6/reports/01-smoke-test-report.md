@@ -8,6 +8,8 @@
 | Công cụ | k6 (chạy script `smoke.js`) |
 | Test run ID | SMOKE_TEST |
 
+> **Lưu ý:** báo cáo này ghi lần smoke đầu tiên (22/10/2026, p95 17.81 ms). Lần smoke trong đợt đo chính thức 06/11/2026 là run `smoke-20261106-201703-cVgZoy` với cùng luồng 5 requests, 10/10 checks, p95 20.644 ms, 0% lỗi, 2/2 thresholds PASS ([summary.json](../output/smoke-20261106-201703-cVgZoy/summary.json)); chương 4 và website bài tập dùng số liệu của run này.
+
 ## 2. Mục tiêu và phạm vi
 
 - **Mục tiêu level này:** Xác nhận script và hệ thống chạy đúng trước khi chạy test nặng
@@ -19,8 +21,8 @@
 
 | Chỉ số | Ngưỡng | Nguồn (SLA, NFR-xx) |
 |---|---|---|
-| Response time p95 | < 500 ms | |
-| Error rate | 0 |  |
+| Response time p95 | < 500 ms | Proposal nhóm, mục 4 (SLO p95 < 500 ms) |
+| Error rate | 0 | Yêu cầu smoke: mọi request và check phải đạt |
 
 **Entry criteria:** Backend và Database khởi động thành công
 **Exit criteria:** Luồng nghiệp vụ PASS 100% sẵn sàn chạy các level performance test tiếp theo

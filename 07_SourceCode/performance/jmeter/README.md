@@ -48,7 +48,7 @@ jmeter.bat --version
 node --version
 ```
 
-Trên workspace này, JDK và JMeter portable nằm ở `../.tools/` so với repo `eshop-sut-main`. Từ thư mục `07_SourceCode` chạy:
+Trên workspace này, JDK và JMeter portable nằm ở `../.tools/` so với thư mục repo. Từ thư mục `07_SourceCode` chạy:
 
 ```powershell
 $env:JAVA_HOME = (Resolve-Path '../.tools/java/jdk-17.0.20.1+1').Path

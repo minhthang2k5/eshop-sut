@@ -1,14 +1,17 @@
 # Seminar Performance Testing trên hệ thống EShop
 
-**Học phần:** Software Testing – FIT@HCMUS
-**Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử
-**Công cụ:** k6, Apache JMeter, web audit script k6 dùng AI (Luna)
+**Học phần:** Software Testing – FIT@HCMUS  
+**Nhóm:** Nhóm 4  
+**Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử  
+**Công cụ:** k6, Apache JMeter, web audit script k6 dùng AI (Luna)  
+**Mã nguồn:** [minhthang2k5/eshop-sut, nhánh `refactor/submission-layout`](https://github.com/minhthang2k5/eshop-sut/tree/refactor/submission-layout) (nhánh nộp bài)  
+**Website bài tập:** <https://group4-performance-lab.onrender.com/>
 
 | Thành viên | Họ tên | MSSV | Phụ trách |
 | --- | --- | --- | --- |
-| A | Lê Nguyễn Quốc Thái | 23120352 | k6: baseline, stress, spike, soak và tuning SQLite |
+| A | Lê Nguyễn Quốc Thái | 23120352 | k6: smoke, baseline, spike, soak, stress, telemetry và tuning SQLite |
 | B | Võ Hữu Thắng | 23120355 | JMeter, dữ liệu kiểm thử, đối chiếu công cụ, kiểm chứng kết quả |
-| C | Trịnh Hồ Minh Thắng | 23120354 | HAR, script AI, web audit, bộ chấm, Luna |
+| C | Trịnh Hồ Minh Thắng | 23120354 | Chia việc cho nhóm; HAR, script AI, web audit, bộ chấm, Luna; website bài tập |
 
 ## Mục lục bài nộp
 
@@ -43,7 +46,7 @@ Tài liệu tham khảo bên ngoài được liệt kê ở [chương 9 của b�
 ├── 06_MinhChung/
 │   ├── *.png, *.json, *.log     # web audit và AI (thành viên C)
 │   ├── scripts/                 # script AI và k6 đúng phiên bản đã chạy
-│   ├── k6/                      # hình, HTML report, summary k6 (thành viên A)
+│   ├── k6/                      # số liệu k6 đợt đầu 22–23/10 (lưu trữ)
 │   └── assignee-b/              # kết quả chạy lại trên Windows (thành viên B)
 ├── 07_SourceCode/
 │   ├── README.md                # đặc tả yêu cầu hệ thống EShop
@@ -51,7 +54,7 @@ Tài liệu tham khảo bên ngoài được liệt kê ở [chương 9 của b�
 │   ├── backend/  tuned-backend/ # SUT gốc và bản đã tối ưu SQLite
 │   ├── frontend-web/  frontend-admin/  frontend-mobile/
 │   ├── performance/
-│   │   ├── k6/                  # script, dữ liệu, report 01–06
+│   │   ├── k6/                  # script, dữ liệu, output, report 01–06 (đợt đo chính thức 06/11)
 │   │   ├── jmeter/              # test plan .jmx, kết quả, HTML report
 │   │   └── verification/        # script kiểm chứng tái lập
 │   └── ai-script-audit/         # web audit script k6 bằng rule + AI

@@ -3,9 +3,9 @@
 **FIT – Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM**  
 **Học phần:** Software Testing  
 **Chủ đề:** Performance Testing và ứng dụng AI trong đánh giá script kiểm thử  
-**Ngày cập nhật:** 10/12/2026  
+**Ngày cập nhật:** 11/12/2026  
 **Nhóm:** Nhóm 4  
-**Mã nguồn:** [minhthang2k5/eshop-sut](https://github.com/minhthang2k5/eshop-sut)
+**Mã nguồn:** [minhthang2k5/eshop-sut, nhánh `refactor/submission-layout`](https://github.com/minhthang2k5/eshop-sut/tree/refactor/submission-layout)
 
 > Đường dẫn mã nguồn và lệnh trong báo cáo (ví dụ `backend/`, `performance/k6/run-smoke.sh`) tính từ thư mục [`07_SourceCode/`](../07_SourceCode/) của bộ nộp, trừ khi ghi rõ thư mục khác.
 
