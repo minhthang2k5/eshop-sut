@@ -30,9 +30,9 @@ Phần bài tập áp dụng (chương 7) là website [Performance Lab](https://
 1. [Mục tiêu và case study](#1-mục-tiêu-và-case-study)
 2. [Cơ sở lý thuyết](#2-cơ-sở-lý-thuyết)
 3. [Khảo sát và lựa chọn công cụ](#3-khảo-sát-và-lựa-chọn-công-cụ)
-4. [Thực nghiệm k6 của Lê Nguyễn Quốc Thái](#4-thực-nghiệm-k6-của-lê-nguyễn-quốc-thái)
-5. [Thực nghiệm JMeter của Võ Hữu Thắng](#5-thực-nghiệm-jmeter-của-võ-hữu-thắng)
-6. [Web automation và ứng dụng AI của Trịnh Hồ Minh Thắng](#6-web-automation-và-ứng-dụng-ai-của-trịnh-hồ-minh-thắng)
+4. [Thực nghiệm k6](#4-thực-nghiệm-k6)
+5. [Thực nghiệm JMeter](#5-thực-nghiệm-jmeter)
+6. [Web automation và ứng dụng AI](#6-web-automation-và-ứng-dụng-ai)
 7. [Bài tập áp dụng](#7-bài-tập-áp-dụng)
 8. [Kết luận và phân công](#8-kết-luận-và-phân-công)
 9. [Tài liệu tham khảo và chỉ mục evidence](#9-tài-liệu-tham-khảo-và-chỉ-mục-evidence)
@@ -273,7 +273,7 @@ Locust (viết kịch bản bằng Python) chỉ được khảo sát ở giai �
 - **Lựa chọn của nhóm:** k6 là công cụ chính cho mọi loại test tải; JMeter dùng để dựng lại cùng workload baseline và đối chiếu kết quả.
 - Không kết luận công cụ nào nhanh hơn từ bảng số liệu ở mục 5.3: hai bài khác cấu hình workload, dữ liệu, hệ điều hành và cửa sổ đo.
 
-## 4 Thực nghiệm k6 của Lê Nguyễn Quốc Thái
+## 4 Thực nghiệm k6
 
 Phần thực nghiệm do **Lê Nguyễn Quốc Thái — MSSV 23120352** phụ trách trên hệ thống EShop, gồm 6 lượt đo chính thức ngày **06/11/2026**: `Smoke`, `Baseline`, `Spike`, `Soak` (rút gọn 15 phút), `Stress` trên SUT gốc và `Stress` sau tuning SQLite (`WAL` + index). Câu hỏi thực nghiệm là: EShop có đạt SLO ở tải ngày thường, tải duy trì kéo dài, sốc tải đột ngột và tải bậc thang hay không; hệ thống có tự phục hồi sau quá tải và tuning SQLite cải thiện được những vùng tải nào?
 
@@ -476,7 +476,7 @@ Bảng dưới tổng hợp số liệu tài nguyên đo tự động bằng `te
 3. **Tải bậc thang và hiệu quả tuning:** Trên SUT gốc, `Stress` suy thoái liên tục từ `1000` đến `2000 VUs` (`76` vi phạm, lỗi `10.932%` tại `2000 VUs`). Bật `SQLite WAL + index` cải thiện mạnh dải `1000–1600 VUs` (chuyển toàn bộ sang PASS), giảm 98% số lỗi HTTP (`10711 → 220`) và giảm vi phạm còn `15/275`, nhưng chưa loại bỏ hết vi phạm `p95` ở `600`, `1800` và `2000 VUs`.
 4. **Giới hạn khách quan:** Mỗi cấu hình mới chạy 1 lượt đo chính thức ngày 06/11 (chưa chạy lặp thống kê cho riêng dị thường bậc `600 VUs`); k6 và SUT chạy chung host Linux; chưa tách riêng thí nghiệm chỉ bật WAL so với chỉ thêm index; chưa thu log DB lock/disk I/O nội bộ; bài Soak 15 phút là bản rút gọn nên chưa đủ cơ sở khẳng định tuyệt đối không có memory leak khi vận hành nhiều giờ. Toàn bộ chỉ mục minh chứng và báo cáo gốc được liệt kê tại mục 9.4.
 
-## 5 Thực nghiệm JMeter của Võ Hữu Thắng
+## 5 Thực nghiệm JMeter
 
 ### 5.1 Môi trường và dữ liệu
 
@@ -569,7 +569,7 @@ Cross-run chứng minh thành viên có thể tự chạy script của người 
 
 Các confirmation run hiện có do trợ lý thực thi trên workspace B, chưa được ghi là B/A/C trực tiếp thao tác hoặc xác nhận. Còn cần B xác nhận lượt k6 thực tế và A/C chạy JMeter, kèm người chạy, môi trường, lệnh, run ID, log/summary và nhận xét. Không đánh dấu cross-run toàn nhóm hoàn thành. [Bảng sign-off và hướng dẫn](../05_PhanCong/cross_run_signoff.md) ghi rõ các mục Pending.
 
-## 6 Web automation và ứng dụng AI của Trịnh Hồ Minh Thắng
+## 6 Web automation và ứng dụng AI
 
 ### 6.1 Mục tiêu và kết quả triển khai
 
