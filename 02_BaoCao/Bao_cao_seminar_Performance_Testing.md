@@ -1101,7 +1101,7 @@ Kết quả k6 ở chương 4 (đợt đo chính thức 06/11/2026) xác nhận 
 
 Ngày đối chiếu nguồn: 23/10/2026. Nội dung triển khai, số liệu và nhận xét về case study dựa trên source/evidence của nhóm; các nguồn trên giải thích khái niệm và cách sử dụng công cụ.
 
-### 9.3 Chỉ mục artifact của Trịnh Hồ Minh Thắng
+### 9.3 Chỉ mục artifact web audit và AI
 
 | Artifact | Nguồn và mục đích |
 | --- | --- |
@@ -1126,7 +1126,7 @@ Ngày đối chiếu nguồn: 23/10/2026. Nội dung triển khai, số liệu v
 Evidence không bao gồm file `.env` hoặc profile OAuth của ChatGPT. Các artifact và ảnh được dùng để người đọc truy lại từng bước thực hiện, thay vì chỉ dựa vào tổng điểm cuối.
 
 
-### 9.4 Minh chứng thực nghiệm k6 — Lê Nguyễn Quốc Thái
+### 9.4 Minh chứng thực nghiệm k6
 
 Toàn bộ mã nguồn, dữ liệu, telemetry, báo cáo chi tiết và kết quả gốc của 6 lượt đo chính thức ngày **06/11/2026** được lưu tại [`07_SourceCode/performance/k6/`](../07_SourceCode/performance/k6/). Các biểu đồ SVG tĩnh dùng trong Chương 4 được trích xuất và dựng tự động bằng script Python từ chính HTML báo cáo và `summary.json` đã lưu (không phát tải lại).
 
