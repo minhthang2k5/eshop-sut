@@ -567,7 +567,7 @@ Run IDs, metadata, logs, source hashes và cách tính: [confirmation report](..
 
 Cross-run chứng minh thành viên có thể tự chạy script của người khác và đọc kết quả, theo yêu cầu cả nhóm sử dụng được k6 lẫn JMeter. D8b đánh giá khả năng tái lập số liệu; cross-run đánh giá chuyển giao thao tác. Có thể dùng chung evidence nếu ghi đúng người thực hiện. SLO fail không tự làm cross-run fail nếu workload chạy đúng và người chạy giải thích được lỗi.
 
-Các confirmation run hiện có do trợ lý thực thi trên workspace B, chưa được ghi là B/A/C trực tiếp thao tác hoặc xác nhận. Còn cần B xác nhận lượt k6 thực tế và A/C chạy JMeter, kèm người chạy, môi trường, lệnh, run ID, log/summary và nhận xét. Không đánh dấu cross-run toàn nhóm hoàn thành. [Bảng sign-off và hướng dẫn](../05_PhanCong/cross_run_signoff.md) ghi rõ các mục Pending.
+Các confirmation run hiện có do trợ lý thực thi trên workspace B, chưa được ghi là B/A/C trực tiếp thao tác hoặc xác nhận. Còn cần B xác nhận lượt k6 thực tế và A/C chạy JMeter, kèm người chạy, môi trường, lệnh, run ID, log/summary và nhận xét. Không đánh dấu cross-run toàn nhóm hoàn thành.
 
 ## 6 Web automation và ứng dụng AI
 
@@ -1068,7 +1068,7 @@ Số commit được đếm trên nhánh nộp bài `refactor/submission-layout`
 | Võ Hữu Thắng | 6 | [db5530b](https://github.com/minhthang2k5/eshop-sut/commit/db5530b) chuẩn bị tuần 1; [31a4838](https://github.com/minhthang2k5/eshop-sut/commit/31a4838) workload JMeter CLI; [3620841](https://github.com/minhthang2k5/eshop-sut/commit/3620841) kiểm chứng tái lập tuần 3; [af0eb2a](https://github.com/minhthang2k5/eshop-sut/commit/af0eb2a) slide và bài tập; [3c4ba0f](https://github.com/minhthang2k5/eshop-sut/commit/3c4ba0f) cập nhật kiểm chứng D8b |
 | Trịnh Hồ Minh Thắng | 18 | [419a983](https://github.com/minhthang2k5/eshop-sut/commit/419a983) proposal và chia task; [49be397](https://github.com/minhthang2k5/eshop-sut/commit/49be397) HAR; [fcbaf22](https://github.com/minhthang2k5/eshop-sut/commit/fcbaf22) hai script AI; [00f10e2](https://github.com/minhthang2k5/eshop-sut/commit/00f10e2) web audit và Luna; [4b8a930](https://github.com/minhthang2k5/eshop-sut/commit/4b8a930) bộ chấm và test hồi quy; [29b886f](https://github.com/minhthang2k5/eshop-sut/commit/29b886f) báo cáo và evidence; [cfa3e9c](https://github.com/minhthang2k5/eshop-sut/commit/cfa3e9c) tổ chức lại bài nộp; [9ebee7b](https://github.com/minhthang2k5/eshop-sut/commit/9ebee7b) website bài tập |
 
-Việc các thành viên tự chạy công cụ của nhau (cross-run) được theo dõi riêng tại [cross_run_signoff.md](../05_PhanCong/cross_run_signoff.md) và mục 5.5.
+Trạng thái việc các thành viên tự chạy công cụ của nhau (cross-run) được trình bày ở mục 5.5.
 
 ### 8.6 Tổng hợp của nhóm
 
@@ -1141,6 +1141,6 @@ Toàn bộ mã nguồn, dữ liệu, telemetry, báo cáo chi tiết và kết q
 | [Báo cáo 04 — Spike gốc](../07_SourceCode/performance/k6/reports/04-spike-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/spike-20261106-182250-CyyDmN/summary.json) · [HTML](../07_SourceCode/performance/k6/output/spike-20261106-182250-CyyDmN/spike_report.html) | `spike-20261106-182250-CyyDmN` (50 → 800 → 50 VUs, 75/75 PASS; mục 4.3.3, 4.4.3) |
 | [Báo cáo 05 — Soak gốc](../07_SourceCode/performance/k6/reports/05-soak-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/soak-20261106-195208-BINgxV/summary.json) · [HTML](../07_SourceCode/performance/k6/output/soak-20261106-195208-BINgxV/soak_report.html) | `soak-20261106-195208-BINgxV` (400 VUs, steady 900s, 25/25 PASS; mục 4.3.2, 4.4.3) |
 | [Báo cáo 06 — Stress tuned](../07_SourceCode/performance/k6/reports/06-tuned-stress-test-report.md) · [summary.json](../07_SourceCode/performance/k6/output/stress-20261106-201722-ryYFCZ/summary.json) · [HTML](../07_SourceCode/performance/k6/output/stress-20261106-201722-ryYFCZ/stress_report.html) | `stress-20261106-201722-ryYFCZ` (SQLite WAL + index, 260/275 FAIL; mục 4.4.2, 4.4.3) |
-| [Biểu đồ pha HTML & SVG](../07_SourceCode/performance/k6/reports/figures/) · [render_figures.py](../07_SourceCode/performance/k6/reports/render_figures.py) | Hình K6-1 (`01-spike-phase-chart.svg`), K6-2 (`02-stress-untuned-phase-chart.svg`), `03-stress-tuned-phase-chart.svg`, K6-4 (`04-stress-comparison.svg`) và 5 file `*-phase-charts.html` |
+| [Biểu đồ pha HTML & SVG](../07_SourceCode/performance/k6/reports/figures/) | Hình K6-1 (`01-spike-phase-chart.svg`), K6-2 (`02-stress-untuned-phase-chart.svg`), `03-stress-tuned-phase-chart.svg`, K6-4 (`04-stress-comparison.svg`) và 5 file `*-phase-charts.html` |
 
 *Lưu trữ lịch sử:* Bộ kết quả k6 đợt đo đầu tiên (ngày 22–23/10/2026) được giữ nguyên tại [`06_MinhChung/k6/`](../06_MinhChung/k6/README.md) kèm [`SHA256SUMS.txt`](../06_MinhChung/k6/SHA256SUMS.txt) để bảo toàn liên kết đối chiếu lịch sử từ Chương 5.

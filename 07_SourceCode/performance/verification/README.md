@@ -10,7 +10,7 @@ Quy ước: A là thành viên đo k6 ban đầu trên Linux; B là thành viên
 | --- | --- | --- |
 | D8b — xác minh tái lập | Hoàn tất chạy và phân tích; tái lập một phần kết quả A | [Verification report](verification_report.md), summary/log/metadata: baseline gốc/tuned mỗi bản một lần, spike mỗi bản hai lần, hai smoke entry |
 | Phần B trong báo cáo chung | Đã điền chương 5 và kết luận liên quan | [Báo cáo chung](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md) |
-| Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Hướng dẫn và bảng Pending](../../../05_PhanCong/cross_run_signoff.md) |
+| Cross-run | Chưa hoàn tất sign-off trực tiếp của thành viên | [Mục 5.5 của báo cáo](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#55-cross-run--phạm-vi-và-trạng-thái) |
 
 D8b hoàn tất công việc kiểm chứng dù spike SLO fail: hai baseline đạt, spike gốc/tuned đều fail sau hai lượt trên B. Không coi đây là bằng chứng PASS spike tuned của A đã tái lập. D6/D7 thuộc C theo phân công mới.
 

@@ -2,7 +2,7 @@
 
 Ngày chạy: 23/10/2026. Người thực thi: trợ lý Codex trên môi trường Windows của Võ Hữu Thắng. Trong báo cáo, máy A là môi trường Linux đo k6 ban đầu; máy B là môi trường Windows chạy lại để kiểm chứng. “Tuned” là backend bật SQLite WAL và thêm index tên sản phẩm. Nhiệm vụ này có mã D8b trong bảng phân công.
 
-Các lần chạy cung cấp bằng chứng kỹ thuật về khả năng tái lập. Việc từng thành viên tự chạy công cụ của người khác và xác nhận hiểu kết quả (cross-run) được theo dõi riêng tại [bảng xác nhận](../../../05_PhanCong/cross_run_signoff.md).
+Các lần chạy cung cấp bằng chứng kỹ thuật về khả năng tái lập. Việc từng thành viên tự chạy công cụ của người khác và xác nhận hiểu kết quả (cross-run) được trình bày riêng ở [mục 5.5 của báo cáo](../../../02_BaoCao/Bao_cao_seminar_Performance_Testing.md#55-cross-run--phạm-vi-và-trạng-thái).
 
 ## Phương pháp và môi trường
 

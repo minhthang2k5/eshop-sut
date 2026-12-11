@@ -13,7 +13,7 @@ Mở [báo cáo chính](Bao_cao_seminar_Performance_Testing.md) bằng VS Code M
 | 7 | Bài tập áp dụng: website Performance Lab | Trịnh Hồ Minh Thắng |
 | 8–9 | Phân công, kết luận, tài liệu tham khảo | Cả nhóm |
 
-Việc các thành viên tự chạy công cụ của nhau (cross-run) được theo dõi tại [cross_run_signoff.md](../05_PhanCong/cross_run_signoff.md).
+Trạng thái việc các thành viên tự chạy công cụ của nhau (cross-run) được trình bày ở mục 5.5 của báo cáo.
 
 Chương 2 giải thích các khái niệm bằng ví dụ EShop: loại test, SUT/contract, script k6, VU/iteration, workload/think-time, metric/phân vị, check/threshold, HAR, data driven/correlation, phân tích source/runtime, tuning/hồi quy và evidence/AI. Chương 7 giới thiệu website bài tập [Performance Lab](https://group4-performance-lab.onrender.com/) với 4 bài Smoke, Baseline, Stress, Spike và 16 câu trắc nghiệm; ảnh chụp lưu ở `04_BaiTap/website_exercise/`.
 
