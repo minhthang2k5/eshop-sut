@@ -21,7 +21,7 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 | --- | --- | --- | --- |
 | 1 | Slide trình bày | [01_Slides](01_Slides/) | 70 slide: [Slide.pptx](01_Slides/Slide.pptx), [Slide.pdf](01_Slides/Slide.pdf), bản Markdown [Slide.md](01_Slides/Slide.md) |
 | 2 | Báo cáo chi tiết | [02_BaoCao](02_BaoCao/) | [Báo cáo seminar (Markdown)](02_BaoCao/Bao_cao_seminar_Performance_Testing.md), [bản PDF](02_BaoCao/Bao_cao_seminar_Performance_Testing.pdf); gồm so sánh k6–JMeter ở chương 3 |
-| 3 | Demo (video YouTube) | [03_Demo](03_Demo/) | [Danh sách video](03_Demo/README.md) kèm link YouTube |
+| 3 | Video demo | [03_VideoDemo](03_VideoDemo/) | [4 video demo](03_VideoDemo/README.md) trên YouTube: k6, JMeter (GUI và CLI), web audit |
 | 4 | Bài tập áp dụng | [04_BaiTap](04_BaiTap/) | Website [Performance Lab](https://group4-performance-lab.onrender.com/): 4 bài Smoke/Baseline/Stress/Spike, 16 câu trắc nghiệm; ảnh chụp trong `website_exercise/` |
 | 5 | Phân công và minh chứng | [05_PhanCong](05_PhanCong/) | Ảnh Jira 3 sprint, phân công chi tiết, proposal khảo sát công cụ |
 | 6 | Minh chứng thực nghiệm | [06_MinhChung](06_MinhChung/) | Ảnh, log, summary JSON, script đã chạy, kết quả kiểm chứng |
@@ -38,7 +38,7 @@ Tài liệu tham khảo bên ngoài được liệt kê ở [chương 9 của b�
 .
 ├── 01_Slides/                   # Slide.pptx, Slide.pdf, Slide.md
 ├── 02_BaoCao/                   # báo cáo .md + .pdf
-├── 03_Demo/
+├── 03_VideoDemo/                # link 4 video demo YouTube
 ├── 04_BaiTap/
 │   └── website_exercise/        # link website Performance Lab + 19 ảnh chụp
 ├── 05_PhanCong/
