@@ -7,7 +7,7 @@
 - **Hướng AI hiện tại của C:** hai script Gemini/Claude từ HAR; web audit React/Express chạy Acorn + k6; ChatGPT kết nối Luna để nhận xét và đề xuất threshold/correlation.
 - **Chi phí:** k6, JMeter và mã nguồn web dùng công cụ mã nguồn mở; phần AI phụ thuộc quyền tài khoản/dịch vụ được sử dụng.
 
-**Phạm vi thực hiện của C ngày 23/10/2026:** D1 là HAR và chuẩn bị input; D5 là hai script thực tế `gemini_script_real.js` và `claude_scipt_real.js`; D6 là web audit 10 tiêu chí, chạy smoke, duyệt điểm và xuất scorecard; D7 là Luna đề xuất threshold/correlation thành bảng. Phần C trong báo cáo chính dùng phạm vi này; các bảng kế hoạch ban đầu bên dưới được đọc cùng bản phân công cập nhật. Báo cáo và evidence: `submission/Bao_cao_seminar_Performance_Testing.md`.
+**Phạm vi thực hiện của C ngày 23/10/2026:** D1 là HAR và chuẩn bị input; D5 là hai script thực tế `gemini_script_real.js` và `claude_scipt_real.js`; D6 là web audit 10 tiêu chí, chạy smoke, duyệt điểm và xuất scorecard; D7 là Luna đề xuất threshold/correlation thành bảng. Phần C trong báo cáo chính dùng phạm vi này; các bảng kế hoạch ban đầu bên dưới được đọc cùng bản phân công cập nhật. Báo cáo: `02_BaoCao/Bao_cao_seminar_Performance_Testing.md`; evidence: `06_MinhChung/`.
 
 ---
 
