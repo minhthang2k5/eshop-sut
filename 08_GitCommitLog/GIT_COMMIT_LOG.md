@@ -2,7 +2,7 @@
 
 - Repository: <https://github.com/minhthang2k5/eshop-sut>
 - Nhánh nộp bài: [`refactor/submission-layout`](https://github.com/minhthang2k5/eshop-sut/tree/refactor/submission-layout)
-- Tính đến commit [`24e41e6`](https://github.com/minhthang2k5/eshop-sut/commit/24e41e6057d72a975a99fd14ab3e08c8d2bbb38b) ngày 2026-12-11 21:48; tổng 64 commit (5 commit merge).
+- Tính đến commit [`a2a57de`](https://github.com/minhthang2k5/eshop-sut/commit/a2a57de57f018d6ef63fde6463f4387c0181aae7) ngày 2026-12-11 22:24; tổng 65 commit (5 commit merge).
 - Mỗi tên tác giả git được quy về thành viên tương ứng: `quocthaLN` → Lê Nguyễn Quốc Thái; `vhthawng` → Võ Hữu Thắng; `minh thang`, `Minh_Thang` → Trịnh Hồ Minh Thắng. Hai commit đầu tiên là mã nguồn EShop ban đầu được cung cấp làm hệ thống kiểm thử (SUT).
 - Các nhánh bài tập cá nhân (`HW*`) không thuộc seminar nên không có trong log này.
 - File được sinh từ `git log`; có thể tạo lại bằng lệnh ở cuối file.
@@ -11,7 +11,7 @@
 
 | Thành viên | Số commit (không tính merge) | Commit đầu | Commit cuối |
 | --- | ---: | --- | --- |
-| Trịnh Hồ Minh Thắng (23120354) | 28 | 2026-10-13 | 2026-12-11 |
+| Trịnh Hồ Minh Thắng (23120354) | 29 | 2026-10-13 | 2026-12-11 |
 | Lê Nguyễn Quốc Thái (23120352) | 22 | 2026-10-22 | 2026-12-10 |
 | Võ Hữu Thắng (23120355) | 7 | 2026-10-21 | 2026-12-11 |
 | Mã nguồn EShop ban đầu (SUT) | 2 | 2026-05-15 | 2026-05-15 |
@@ -86,6 +86,7 @@ Số commit chỉ phản ánh tần suất cập nhật repository, không dùng
 | 62 | [`446d110`](https://github.com/minhthang2k5/eshop-sut/commit/446d110f0e4b69e2f950b2fca4497d0de1ac3d24) | 2026-12-11 21:36 | Trịnh Hồ Minh Thắng (23120354) | docs(slides): add 'without performance testing' slide and fix page numbers |
 | 63 | [`0f90d1a`](https://github.com/minhthang2k5/eshop-sut/commit/0f90d1ac789c637a4a9368552c2083bb031e6c2b) | 2026-12-11 21:41 | Trịnh Hồ Minh Thắng (23120354) | docs(slides): update k6 workload mix on slide 23 to 40/20/22/18 |
 | 64 | [`24e41e6`](https://github.com/minhthang2k5/eshop-sut/commit/24e41e6057d72a975a99fd14ab3e08c8d2bbb38b) | 2026-12-11 21:48 | Trịnh Hồ Minh Thắng (23120354) | docs(slides): show both k6 workload mixes on slide 23 |
+| 65 | [`a2a57de`](https://github.com/minhthang2k5/eshop-sut/commit/a2a57de57f018d6ef63fde6463f4387c0181aae7) | 2026-12-11 22:24 | Trịnh Hồ Minh Thắng (23120354) | docs: add PDF/Markdown deliverables, git commit log and AI usage declaration |
 
 ## Tạo lại file này
 
