@@ -19,7 +19,7 @@ Các thư mục được đánh số theo thứ tự mục "Yêu cầu về trì
 
 | # | Yêu cầu | Thư mục | Nội dung chính |
 | --- | --- | --- | --- |
-| 1 | Slide trình bày | [01_Slides](01_Slides/) | [Slide.pptx](01_Slides/Slide.pptx), 69 slide |
+| 1 | Slide trình bày | [01_Slides](01_Slides/) | [Slide.pptx](01_Slides/Slide.pptx), 70 slide |
 | 2 | Báo cáo chi tiết | [02_BaoCao](02_BaoCao/) | [Báo cáo seminar](02_BaoCao/Bao_cao_seminar_Performance_Testing.md), gồm so sánh k6–JMeter ở chương 3 |
 | 3 | Demo (video YouTube) | [03_Demo](03_Demo/) | [Danh sách video](03_Demo/README.md) kèm link YouTube |
 | 4 | Bài tập áp dụng | [04_BaiTap](04_BaiTap/) | Website [Performance Lab](https://group4-performance-lab.onrender.com/): 4 bài Smoke/Baseline/Stress/Spike, 16 câu trắc nghiệm; ảnh chụp trong `website_exercise/` |
