@@ -977,13 +977,15 @@ Câu hỏi: định nghĩa Spike test; hình dạng tải Spike khác Stress th�
 | --- | --- | --- | --- | --- |
 | Lê Nguyễn Quốc Thái (A) | 23120352 | Thiết kế và chạy kiểm thử tải bằng k6; bộ dữ liệu 10.000 tài khoản/200 sản phẩm; telemetry CPU/RAM; tuning SQLite và đối chiếu trước/sau | k6 | Chương 4; số liệu dùng cho website bài tập ở chương 7 |
 | Võ Hữu Thắng (B) | 23120355 | Chuẩn bị SUT, dữ liệu và cách reset; dựng workload bằng JMeter; đối chiếu k6–JMeter; chạy lại k6 trên Windows để kiểm chứng tái lập | JMeter, k6 | Chương 5 |
-| Trịnh Hồ Minh Thắng (C) | 23120354 | Capture HAR, prompt và rubric; hai script k6 do AI sinh; web audit có Luna; website bài tập Performance Lab; tổ chức bài nộp | React/Express, k6, LLM | Chương 6, 7 |
+| Trịnh Hồ Minh Thắng (C) | 23120354 | **Chia việc cho các thành viên** (kế hoạch phân công 3 tuần); capture HAR, prompt và rubric; hai script k6 do AI sinh; web audit có Luna; **xây dựng website bài tập Performance Lab**; tổ chức bài nộp | React/Express, k6, LLM | Chương 6, 7 |
 
 Chương 1–3 (mục tiêu, lý thuyết, khảo sát và so sánh công cụ) và chương 8 do cả nhóm cùng hoàn thiện.
 
 ### 8.2 Quản lý công việc trên Jira
 
 Nhóm quản lý công việc trên [Jira — QA Testing team](https://testing-best-team.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog), chia thành ba sprint tương ứng ba giai đoạn: chuẩn bị, kiểm thử chính và hoàn thiện. Mỗi task có người phụ trách, mô tả, tiêu chí hoàn thành, estimate 2 điểm và thuộc một Epic theo nhóm chức năng.
+
+Trịnh Hồ Minh Thắng là người chia việc cho các thành viên: lập kế hoạch phân công chi tiết gồm WBS, tiến độ 3 tuần, phụ thuộc giữa các demo, ma trận rủi ro và checklist đầu ra của từng người ([Task_Assignment_Detail.md](../05_PhanCong/Task_Assignment_Detail.md), commit [419a983](https://github.com/minhthang2k5/eshop-sut/commit/419a983)). Các task trên Jira bám theo kế hoạch này.
 
 | Sprint (tuần kế hoạch) | Quốc Thái | Hữu Thắng | Minh Thắng | Tổng task | Tổng estimate |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1026,6 +1028,18 @@ Tên task ban đầu "smoke.js 5 luồng" và "Postman test 5 endpoint" được
 
 Task SCRUM-43 thuộc Epic mang tên cũ "D7 - Grafana k6 AI", nhưng phần đã thực hiện là Luna trên web audit (chương 6).
 
+**Phân công bổ sung sau sprint 3**
+
+Các việc sau được giao và thực hiện sau khi kết thúc sprint 3 nên không có task Jira tương ứng; minh chứng là commit và sản phẩm trên repository.
+
+| Thời gian | Thành viên | Công việc | Đầu ra |
+| --- | --- | --- | --- |
+| 02–06/11/2026 | Lê Nguyễn Quốc Thái | Chạy lại toàn bộ bộ k6 với dữ liệu 10.000 tài khoản/200 sản phẩm, thêm soak, telemetry CPU/RAM và stress sau tuning | Bộ số liệu chính thức ở chương 4, report 01–06 trong `07_SourceCode/performance/k6/reports/` |
+| 08/11/2026 | Võ Hữu Thắng | Cập nhật báo cáo kiểm chứng tái lập trên Windows và artifact k6 | Mục 5.4, `06_MinhChung/assignee-b/` |
+| Sau 06/11/2026 | Trịnh Hồ Minh Thắng | **Website bài tập Performance Lab:** thiết kế và xây dựng website cho người học thực hành 4 bài Smoke, Baseline, Stress, Spike với số liệu k6 ngày 06/11; mỗi bài có hình dạng tải, chỉ số, biểu đồ p95, bảng số liệu và 4 câu trắc nghiệm (16 câu); có bảng kết quả của lớp và lưu tiến độ tự động | <https://group4-performance-lab.onrender.com/>, chương 7, ảnh chụp trong `04_BaiTap/website_exercise/` |
+| 09/12/2026 | Trịnh Hồ Minh Thắng | Tổ chức lại cấu trúc bài nộp, bổ sung so sánh công cụ ở chương 3, kiểm tra liên kết | Cấu trúc thư mục 01–07, mục 3.1–3.2 |
+| 10/12/2026 | Lê Nguyễn Quốc Thái | Viết lại chương 4 theo bộ số liệu 06/11/2026 | Chương 4 |
+
 ### 8.4 Ảnh minh chứng phân công trên Jira
 
 Ba ảnh Jira được giữ nguyên trong `05_PhanCong/Split_task/`, hiển thị mã task, người được giao, trạng thái và estimate tại thời điểm chụp. Ảnh sprint 1–2 còn nút Complete sprint vì được chụp trước khi hai sprint này được đóng.
@@ -1044,19 +1058,7 @@ Ba ảnh Jira được giữ nguyên trong `05_PhanCong/Split_task/`, hiển th�
 
 Tính toàn vẹn của ba ảnh được kiểm tra bằng [SHA256SUMS](../05_PhanCong/Split_task/SHA256SUMS.txt). Kế hoạch phân công ban đầu (WBS, Gantt, phụ thuộc giữa các demo, ma trận rủi ro) nằm trong [Task_Assignment_Detail.md](../05_PhanCong/Task_Assignment_Detail.md).
 
-### 8.5 Công việc sau ba sprint
-
-Các việc sau được làm sau khi kết thúc sprint 3 nên không có task Jira tương ứng; minh chứng là commit trên repository.
-
-| Thời gian | Thành viên | Công việc |
-| --- | --- | --- |
-| 02–06/11/2026 | Lê Nguyễn Quốc Thái | Chạy lại toàn bộ bộ k6 với dữ liệu 10.000 tài khoản/200 sản phẩm, thêm soak, telemetry CPU/RAM và stress sau tuning; đây là bộ số liệu chính thức ở chương 4 |
-| 08/11/2026 | Võ Hữu Thắng | Cập nhật báo cáo kiểm chứng tái lập trên Windows và artifact k6 |
-| Sau 06/11/2026 | Trịnh Hồ Minh Thắng | Xây dựng website bài tập Performance Lab dựa trên bộ số liệu k6 ngày 06/11 (chương 7) |
-| 09/12/2026 | Trịnh Hồ Minh Thắng | Tổ chức lại cấu trúc bài nộp, bổ sung so sánh công cụ ở chương 3, kiểm tra liên kết |
-| 10/12/2026 | Lê Nguyễn Quốc Thái | Viết lại chương 4 theo bộ số liệu 06/11/2026 |
-
-### 8.6 Minh chứng commit theo thành viên
+### 8.5 Minh chứng commit theo thành viên
 
 Số commit được đếm trên nhánh nộp bài `refactor/submission-layout` (đã gồm `main`) đến ngày 10/12/2026. Số commit chỉ phản ánh tần suất cập nhật repository, không dùng để so sánh mức đóng góp.
 
@@ -1068,7 +1070,7 @@ Số commit được đếm trên nhánh nộp bài `refactor/submission-layout`
 
 Việc các thành viên tự chạy công cụ của nhau (cross-run) được theo dõi riêng tại [cross_run_signoff.md](../05_PhanCong/cross_run_signoff.md) và mục 5.5.
 
-### 8.7 Tổng hợp của nhóm
+### 8.6 Tổng hợp của nhóm
 
 Kết quả k6 ở chương 4 (đợt đo chính thức 06/11/2026) xác nhận SUT gốc đạt 100% SLO ở baseline 50 VUs, spike 800 VUs và soak 400 VUs/15 phút; khi tải bậc thang 200–2000 VUs, tuning SQLite (`WAL` + index) giúp chuyển toàn bộ dải 1000–1600 VUs từ FAIL sang PASS và giảm vi phạm từ 76 xuống 15/275 thresholds, nhưng vẫn vi phạm độ trễ `p95` tại 600, 1800 và 2000 VUs. Chương 5 bổ sung D3 JMeter đạt SLO cho workload đã đo, với dữ liệu/mix/cửa sổ khác D2 nên chưa dùng để xếp hạng công cụ. D8b trên Windows B tái lập baseline và xu hướng latency, nhưng hai lượt spike tuned vẫn fail lỗi/checks/skipped, khác kết quả PASS của A. Kết luận giới hạn theo môi trường và số lượt thực đo; cross-run toàn nhóm còn chờ sign-off trực tiếp như mục 5.5.
 
